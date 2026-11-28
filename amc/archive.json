@@ -1,0 +1,1824 @@
+[
+ {
+  "id": "maa",
+  "lv": "basic",
+  "sec": "info",
+  "t": "MAA 官方：AMC 10／12 說明與日期",
+  "src": "MAA",
+  "m": 0,
+  "l": [
+   {
+    "n": "AMC 總覽",
+    "u": "https://maa.org/student-programs/amc/"
+   },
+   {
+    "n": "報名與日期",
+    "u": "https://maa.org/amcreg"
+   }
+  ],
+  "note": "比賽日期、資格與 AIME 規則以官方公告為準。"
+ },
+ {
+  "id": "tw99",
+  "lv": "basic",
+  "sec": "info",
+  "t": "台灣考區：九九文教基金會",
+  "src": "九九文教基金會",
+  "m": 0,
+  "l": [
+   {
+    "n": "官方網站",
+    "u": "https://www.99cef.org.tw"
+   },
+   {
+    "n": "2025 報名簡章（範例）",
+    "u": "https://jr.hs.ntnu.edu.tw/wp-content/uploads/2025/09/活動簡章-1.pdf"
+   }
+  ],
+  "note": "2025 年：10A、10B 分別在 11 月 6 日與 14 日晚上考，9 月中下旬報名，每項 700 元，可選中文或英文試卷。成績可登錄學習歷程（AMC10A 代碼 0802、AMC10B 0804）。"
+ },
+ {
+  "id": "cut",
+  "lv": "basic",
+  "sec": "info",
+  "t": "歷年 AIME 門檻與獎項分數",
+  "src": "AoPS Wiki",
+  "m": 0,
+  "l": [
+   {
+    "n": "AMC historical results",
+    "u": "https://artofproblemsolving.com/wiki/index.php/AMC_historical_results"
+   }
+  ],
+  "note": "2025 年 AMC 10A 的 AIME 門檻 105、前 5% 為 112.5；10B 門檻 99、前 5% 為 105。用來設定自己的目標分數。"
+ },
+ {
+  "id": "p2026amc10a",
+  "lv": "basic",
+  "sec": "p1",
+  "t": "2026 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2026A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2026A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2026_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2026_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2026_AMC_10A"
+   }
+  ],
+  "note": "近五年題型最接近現在的考試。計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 算分。入門程度先做前 15 題（約 45 分鐘）。"
+ },
+ {
+  "id": "p2026amc10b",
+  "lv": "basic",
+  "sec": "p1",
+  "t": "2026 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2026B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2026B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2026_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2026_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2026_AMC_10B"
+   }
+  ],
+  "note": "近五年題型最接近現在的考試。計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 算分。入門程度先做前 15 題（約 45 分鐘）。"
+ },
+ {
+  "id": "p2025amc10a",
+  "lv": "basic",
+  "sec": "p1",
+  "t": "2025 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2025A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2025A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2025_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2025_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2025_AMC_10A"
+   }
+  ],
+  "note": "近五年題型最接近現在的考試。計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 算分。入門程度先做前 15 題（約 45 分鐘）。"
+ },
+ {
+  "id": "p2025amc10b",
+  "lv": "basic",
+  "sec": "p1",
+  "t": "2025 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2025B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2025B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2025_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2025_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2025_AMC_10B"
+   }
+  ],
+  "note": "近五年題型最接近現在的考試。計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 算分。入門程度先做前 15 題（約 45 分鐘）。"
+ },
+ {
+  "id": "p2024amc10a",
+  "lv": "basic",
+  "sec": "p1",
+  "t": "2024 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2024A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2024A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2024_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2024_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2024_AMC_10A"
+   }
+  ],
+  "note": "近五年題型最接近現在的考試。計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 算分。入門程度先做前 15 題（約 45 分鐘）。"
+ },
+ {
+  "id": "p2024amc10b",
+  "lv": "basic",
+  "sec": "p1",
+  "t": "2024 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2024B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2024B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2024_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2024_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2024_AMC_10B"
+   }
+  ],
+  "note": "近五年題型最接近現在的考試。計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 算分。入門程度先做前 15 題（約 45 分鐘）。"
+ },
+ {
+  "id": "p2023amc10a",
+  "lv": "basic",
+  "sec": "p1",
+  "t": "2023 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2023A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2023A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_10A"
+   }
+  ],
+  "note": "近五年題型最接近現在的考試。計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 算分。入門程度先做前 15 題（約 45 分鐘）。"
+ },
+ {
+  "id": "p2023amc10b",
+  "lv": "basic",
+  "sec": "p1",
+  "t": "2023 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2023B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2023B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_10B"
+   }
+  ],
+  "note": "近五年題型最接近現在的考試。計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 算分。入門程度先做前 15 題（約 45 分鐘）。"
+ },
+ {
+  "id": "p2022amc10a",
+  "lv": "basic",
+  "sec": "p1",
+  "t": "2022 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2022A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2022A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2022_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2022_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2022_AMC_10A"
+   }
+  ],
+  "note": "近五年題型最接近現在的考試。計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 算分。入門程度先做前 15 題（約 45 分鐘）。"
+ },
+ {
+  "id": "p2022amc10b",
+  "lv": "basic",
+  "sec": "p1",
+  "t": "2022 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2022B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2022B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2022_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2022_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2022_AMC_10B"
+   }
+  ],
+  "note": "近五年題型最接近現在的考試。計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 算分。入門程度先做前 15 題（約 45 分鐘）。"
+ },
+ {
+  "id": "p2021fallamc10a",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2021 Fall AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2021C"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2021C"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2021_Fall_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2021_Fall_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2021_Fall_AMC_10A"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2021fallamc10b",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2021 Fall AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2021D"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2021D"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2021_Fall_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2021_Fall_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2021_Fall_AMC_10B"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2021amc10a",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2021 Spring AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2021A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2021A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2021_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2021_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2021_AMC_10A"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2021amc10b",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2021 Spring AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2021B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2021B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2021_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2021_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2021_AMC_10B"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2020amc10a",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2020 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2020A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2020A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2020_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2020_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2020_AMC_10A"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2020amc10b",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2020 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2020B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2020B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2020_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2020_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2020_AMC_10B"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2019amc10a",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2019 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2019A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2019A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2019_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2019_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2019_AMC_10A"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2019amc10b",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2019 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2019B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2019B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2019_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2019_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2019_AMC_10B"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2018amc10a",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2018 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2018A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2018A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2018_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2018_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2018_AMC_10A"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2018amc10b",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2018 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2018B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2018B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2018_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2018_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2018_AMC_10B"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2017amc10a",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2017 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2017A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2017A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2017_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2017_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2017_AMC_10A"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2017amc10b",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2017 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2017B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2017B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2017_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2017_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2017_AMC_10B"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2016amc10a",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2016 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2016A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2016A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_10A"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2016amc10b",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2016 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2016B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2016B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_10B"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2015amc10a",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2015 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2015A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2015A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2015_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2015_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2015_AMC_10A"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2015amc10b",
+  "lv": "basic",
+  "sec": "p2",
+  "t": "2015 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2015B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2015B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2015_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2015_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2015_AMC_10B"
+   }
+  ],
+  "note": "計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。"
+ },
+ {
+  "id": "p2014amc10a",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2014 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2014A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2014A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2014_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2014_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2014_AMC_10A"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2014amc10b",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2014 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2014B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2014B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2014_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2014_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2014_AMC_10B"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2013amc10a",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2013 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2013A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2013A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2013_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2013_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2013_AMC_10A"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2013amc10b",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2013 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2013B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2013B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2013_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2013_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2013_AMC_10B"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2012amc10a",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2012 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2012A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2012A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2012_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2012_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2012_AMC_10A"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2012amc10b",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2012 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2012B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2012B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2012_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2012_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2012_AMC_10B"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2011amc10a",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2011 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2011A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2011A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2011_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2011_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2011_AMC_10A"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2011amc10b",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2011 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2011B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2011B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2011_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2011_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2011_AMC_10B"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2010amc10a",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2010 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2010A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2010A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2010_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2010_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2010_AMC_10A"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2010amc10b",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2010 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2010B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2010B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2010_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2010_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2010_AMC_10B"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2009amc10a",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2009 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2009A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2009A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2009_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2009_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2009_AMC_10A"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2009amc10b",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2009 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2009B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2009B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2009_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2009_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2009_AMC_10B"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2008amc10a",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2008 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2008A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2008A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2008_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2008_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2008_AMC_10A"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2008amc10b",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2008 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2008B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2008B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2008_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2008_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2008_AMC_10B"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2007amc10a",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2007 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2007A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2007A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2007_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2007_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2007_AMC_10A"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2007amc10b",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2007 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2007B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2007B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2007_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2007_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2007_AMC_10B"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2006amc10a",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2006 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2006A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2006A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2006_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2006_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2006_AMC_10A"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2006amc10b",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2006 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2006B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2006B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2006_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2006_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2006_AMC_10B"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2005amc10a",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2005 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2005A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2005A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2005_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2005_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2005_AMC_10A"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2005amc10b",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2005 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2005B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2005B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2005_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2005_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2005_AMC_10B"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2004amc10a",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2004 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2004A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2004A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2004_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2004_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2004_AMC_10A"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2004amc10b",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2004 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2004B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2004B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2004_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2004_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2004_AMC_10B"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2003amc10a",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2003 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2003A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2003A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2003_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2003_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2003_AMC_10A"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2003amc10b",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2003 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2003B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2003B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2003_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2003_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2003_AMC_10B"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2002amc10a",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2002 AMC 10A",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2002A"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2002A"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2002_AMC_10A_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2002_AMC_10A_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2002_AMC_10A"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2002amc10b",
+  "lv": "basic",
+  "sec": "p3",
+  "t": "2002 AMC 10B",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2002B"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2002B"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2002_AMC_10B_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2002_AMC_10B_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2002_AMC_10B"
+   }
+  ],
+  "note": "較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。"
+ },
+ {
+  "id": "p2001amc10",
+  "lv": "basic",
+  "sec": "p4",
+  "t": "2001 AMC 10",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2001"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2001"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2001_AMC_10_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2001_AMC_10_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2001_AMC_10"
+   }
+  ],
+  "note": "AMC 10 最早的兩屆，只有一份試卷，題目偏基礎，適合入門暖身。"
+ },
+ {
+  "id": "p2000amc10",
+  "lv": "basic",
+  "sec": "p4",
+  "t": "2000 AMC 10",
+  "src": "MAA",
+  "m": 75,
+  "l": [
+   {
+    "n": "線上計時作答（LIVE・英文）",
+    "u": "https://live.poshenloh.com/past-contests/amc10/2000"
+   },
+   {
+    "n": "簡體中文版（LIVE）",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10/2000"
+   },
+   {
+    "n": "題目",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2000_AMC_10_Problems"
+   },
+   {
+    "n": "答案",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2000_AMC_10_Answer_Key"
+   },
+   {
+    "n": "逐題詳解",
+    "u": "https://artofproblemsolving.com/wiki/index.php/2000_AMC_10"
+   }
+  ],
+  "note": "AMC 10 最早的兩屆，只有一份試卷，題目偏基礎，適合入門暖身。"
+ },
+ {
+  "id": "live",
+  "lv": "basic",
+  "sec": "learn",
+  "t": "LIVE by Po-Shen Loh：歷屆 AMC 10 線上作答（英文、附提示）",
+  "src": "LIVE by Po-Shen Loh",
+  "m": 0,
+  "l": [
+   {
+    "n": "英文版題庫",
+    "u": "https://live.poshenloh.com/past-contests/amc10"
+   },
+   {
+    "n": "簡體中文版題庫",
+    "u": "https://live.poshenloh.com/zh/past-contests/amc10"
+   },
+   {
+    "n": "依難度找題",
+    "u": "https://live.poshenloh.com/past-contests/difficulty"
+   }
+  ],
+  "note": "2000–2026 共 54 份試卷，每題有小提示和完整解答，可以計時線上作答或印成 PDF，免費，題目經 MAA 授權。網站的中文版是簡體字，沒有正體中文版；建議以英文版為主，看不懂時再對照中文。"
+ },
+ {
+  "id": "think",
+  "lv": "basic",
+  "sec": "learn",
+  "t": "Think Academy：AMC 10 分主題練習與考後分析",
+  "src": "Think Academy",
+  "m": 0,
+  "l": [
+   {
+    "n": "AMC 10 資源中心",
+    "u": "https://www.thethinkacademy.com/resources/amc10"
+   },
+   {
+    "n": "2025 AMC 10A 解析（簡體中文）",
+    "u": "https://www.thethinkacademy.com/blog/?p=12147"
+   }
+  ],
+  "note": "300 多題依主題分類的練習題，以及每年的題型分布分析。部分內容為簡體中文。"
+ },
+ {
+  "id": "maasample",
+  "lv": "basic",
+  "sec": "learn",
+  "t": "MAA 官方：範例試卷與教師手冊",
+  "src": "MAA",
+  "m": 0,
+  "l": [
+   {
+    "n": "2022 AMC 10A 範例",
+    "u": "https://maa.org/?p=4624"
+   },
+   {
+    "n": "教師手冊（2025）",
+    "u": "https://maa.org/wp-content/uploads/2025/08/2025-AMC-10AMC-12-Teachers-Manual.pdf"
+   }
+  ],
+  "note": "官方範例與考試規則。學生入口網站也有數位版練習考卷，可以先熟悉線上作答介面。"
+ },
+ {
+  "id": "aopsall",
+  "lv": "basic",
+  "sec": "learn",
+  "t": "AoPS Wiki：AMC 10 歷屆題目總表（2000 起）",
+  "src": "AoPS",
+  "m": 0,
+  "l": [
+   {
+    "n": "總表",
+    "u": "https://artofproblemsolving.com/wiki/index.php/AMC_10_Problems_and_Solutions"
+   }
+  ],
+  "note": "每題都有多種社群解法，做完一份後挑錯的題目看不同解法。題目版權屬 MAA。"
+ },
+ {
+  "id": "alcumus",
+  "lv": "basic",
+  "sec": "learn",
+  "t": "AoPS 練習資源：Alcumus 與競賽資源總覽",
+  "src": "AoPS",
+  "m": 0,
+  "l": [
+   {
+    "n": "競賽資源總覽",
+    "u": "https://artofproblemsolving.com/wiki/index.php/Resources_for_mathematics_competitions"
+   },
+   {
+    "n": "Alcumus",
+    "u": "https://artofproblemsolving.com/alcumus"
+   }
+  ],
+  "note": "Alcumus 會依程度自動出題，適合每天 15 分鐘的零碎練習。"
+ }
+]

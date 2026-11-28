@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBO 生物練功房</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool for biology olympiad practice, clear and calm
+   IDEA a field biologist's notebook: leaf-green cover, data tables like lab records
+   PICTURE the experiment's data table, large and readable, with questions beneath
+   COLOUR white paper, forest green #1d6b45 cover, coral for wrong, teal for right */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a120e);--paper:light-dark(#f1f7f3,#10211a);--ink:light-dark(#10131f,#eef1ff);--mute:light-dark(#4b5a52,#b3c9bd);--line:light-dark(#cfe3d6,#28463a);--co:#1d6b45;--co2:light-dark(#1d6b45,#6fd3a0);--ok:light-dark(#0f8a6a,#3fd2a5);--okbg:light-dark(#e3f6ef,#0f2f28);--no:light-dark(#d4321c,#ff7a66);--nobg:light-dark(#fde9e5,#3a1712)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.top{background:var(--co);color:#fff;padding:14px max(4vw,16px) 0}
+.top h1{margin:0;font:700 clamp(24px,3.4vw,34px)/1.1 "Inter Tight","Noto Sans TC",sans-serif;letter-spacing:-.02em}
+.top p{margin:4px 0 12px;opacity:.85;font-size:14px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;color:#fff;padding:10px 16px;min-height:44px;border-radius:10px 10px 0 0;opacity:.8;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 8px;font-size:15px}
+.panel h2+p{margin:-4px 0 10px;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.big{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--co);color:#fff;font-weight:700;font-size:16px}
+.ghost{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 16px;font-weight:500}
+.count{font:600 13px "Inter Tight",sans-serif;color:var(--mute);margin:8px 0 0}
+.bubbles{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
+.bubbles button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font:600 11px "Inter Tight",sans-serif;padding:0}
+.bubbles .cur{border-color:var(--co2);box-shadow:0 0 0 2px var(--co2)}
+.bubbles .r{background:var(--ok);border-color:var(--ok);color:#fff}
+.bubbles .w{background:var(--no);border-color:var(--no);color:#fff}
+.bubbles .d{background:var(--co);border-color:var(--co);color:#fff}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:12px}
+.tag{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.tag.yr{background:var(--co);color:#fff;border-color:var(--co);font:600 13px "Inter Tight",sans-serif}
+.star{margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px}
+.star[aria-pressed=true]{background:#ffd84d;color:#10131f;border-color:#e0b800}
+.stem{font:500 clamp(18px,2.1vw,21px)/1.5 "Inter Tight",sans-serif;margin:0 0 10px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 14px}
+.hint button{border:0;background:none;color:var(--co2);font-weight:700;padding:4px 0;min-height:32px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:52px;font:16px/1.45 "Inter Tight","Noto Sans TC",sans-serif}
+.opt b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--co2)}
+.opt.pick b{background:var(--co);border-color:var(--co);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.no b{background:var(--no);border-color:var(--no);color:#fff}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--paper);border-left:5px solid var(--ok)}
+.exp.bad{border-left-color:var(--no)}
+.exp strong{display:block;margin-bottom:4px}
+.exp p{margin:0}
+.src{font-size:12px;color:var(--mute);margin-top:6px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.nav .big{width:auto;padding:0 24px}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:12px 0 18px}
+.score div{background:var(--paper);border-radius:12px;padding:12px 14px}
+.score b{display:block;font:700 clamp(26px,4vw,40px)/1.1 "Inter Tight",sans-serif}
+.score span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar i s{display:block;height:100%;background:var(--co2);text-decoration:none}
+.bar em{font:600 13px "Inter Tight",sans-serif;font-style:normal;text-align:right;white-space:nowrap}
+.list{display:grid;gap:8px;margin:12px 0}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);text-align:left;width:100%}
+.row small{color:var(--mute)}
+.pill{font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.w{background:var(--nobg);color:var(--no)}
+.pill.r{background:var(--okbg);color:var(--ok)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.hide{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+@media(max-width:600px){.tabs button{padding:8px 10px;font-size:14px}.bar{grid-template-columns:7em minmax(0,1fr) 4em}.nav .big,.nav .ghost{flex:1}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lang{border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;min-height:40px;padding:0 6px;display:flex;align-items:center;gap:2px;font-weight:700}
+.lang span{padding:4px 12px;border-radius:999px}
+.lang span.on{background:#fff;color:var(--co)}
+.seg{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.oqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.oqcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:120px;display:grid;gap:6px;align-content:start}
+.oqcard b{font-size:17px}
+.oqcard small{color:var(--mute)}
+.scen{background:var(--paper);border-radius:12px;padding:14px 16px;margin:0 0 16px;font:16px/1.6 "Inter Tight","Noto Sans TC",sans-serif}
+.part{border-top:1px solid var(--line);padding:16px 0}
+.part h3{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:baseline}
+.part h3 span{font:600 13px "Inter Tight",sans-serif;color:var(--co2);white-space:nowrap}
+.part p.q{margin:0 0 10px;font:16px/1.55 "Inter Tight","Noto Sans TC",sans-serif}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:16px/1.5 "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--co2);outline-offset:1px}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.prow label{font-size:14px;color:var(--mute)}
+.prow input{width:5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.kp section{background:var(--paper);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.kp h3{margin:0 0 8px;font-size:17px}
+.kp ul{margin:0;padding-left:1.2em}
+.kp li{margin:4px 0}
+.kp code{font:600 14px "Inter Tight",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px;white-space:nowrap}
+.fmt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 18px}
+.fmt th,.fmt td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.fmt th{font-weight:700}
+
+.lvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.lvbar>span{font-weight:700;margin-right:4px}
+.sh{font-size:17px;margin:4px 0 10px}
+.h2{margin:0 0 8px;font-size:24px}
+.lead{color:var(--mute);margin:0 0 14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:18px}
+.pcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.pcard b{font-size:17px}
+.pcard small{color:var(--mute)}
+.pl{justify-self:start;font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:2px 9px;color:#fff;background:var(--co)}
+.pl.basic{background:#0f8a6a}.pl.challenge{background:#3b2a6b}
+.meter{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--co2)}
+em.bad{color:var(--no);font-style:normal;font-weight:700}
+table.data{border-collapse:collapse;min-width:60%;margin:10px 0;font:16px/1.4 "Inter Tight","Noto Sans TC",sans-serif}
+table.data th{background:var(--paper);text-align:left;padding:8px 12px;border-bottom:2px solid var(--line)}
+table.data td{padding:7px 12px;border-bottom:1px solid var(--line)}
+table.data.bigtxt td:first-child,.opt.bigtxt span{font-size:30px;line-height:1.2}
+.qrow{border-top:1px solid var(--line);padding:14px 0}
+.qhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.qhead .pill{margin-left:auto}
+input.ans{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:18px "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
+input.ans:focus{outline:3px solid var(--co2);outline-offset:1px}
+input.ans.okb{border-color:var(--ok);background:var(--okbg)}
+input.ans.nob{border-color:var(--no);background:var(--nobg)}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.big.sm,.ghost.sm{min-height:40px;padding:0 16px;width:auto;font-size:15px}
+.timer{display:flex;align-items:baseline;gap:10px;margin:6px 0 8px}
+.timer b{font:700 34px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.timer span{color:var(--mute);font-size:14px}
+@media(min-width:861px){.sticky{position:sticky;top:12px}}
+.arc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--bg)}
+.arc.done{background:var(--paper)}
+.arch{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.arch b{display:block;font-size:16px}
+.arch small{color:var(--mute)}
+.chk{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:14px}
+.chk input{width:20px;height:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);color:var(--co2);font-weight:600;text-decoration:none;background:var(--bg)}
+.links a:hover{border-color:var(--co2)}
+.num{width:5.5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.arc textarea{min-height:64px;margin-top:8px}
+ol.tight{margin:0;padding-left:1.2em;font-size:14px;line-height:1.7}
+.kp ol{margin:0;padding-left:1.2em}.kp ol li{margin:4px 0}
+.brl{display:inline-block;width:.9em;height:1.35em;vertical-align:middle;margin-right:.18em}
+.brl .on{fill:currentColor}.brl .off{fill:var(--line)}
+table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
+
+.exportbox{margin-top:14px;background:var(--bg)}
+.exportbox input.ans{max-width:100%;margin-top:4px}
+.rphost{position:fixed;left:-10000px;top:0}
+.rp{width:760px;background:#fff;color:#111;padding:8px 4px;font:15px/1.6 "Noto Sans TC","Inter Tight",sans-serif}
+.rp h1{font-size:24px;margin:0 0 4px;color:#1d6b45}
+.rp h2{font-size:18px;margin:18px 0 6px;border-bottom:2px solid #1d6b45;padding-bottom:4px}
+.rp h3{font-size:16px;margin:0 0 2px}
+.rp .rph p{margin:0;color:#444}
+.rps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.rps div{background:#f1f7f3;border-radius:8px;padding:8px 10px}
+.rps b{display:block;font-size:22px}.rps span{font-size:12px;color:#555}
+.rpa{border-bottom:1px solid #cfe3d6;padding:8px 0}
+.rpm{color:#555;font-size:13px;margin:0}
+.rpn{white-space:pre-wrap;margin:4px 0 0;background:#faf7f8;border-radius:6px;padding:6px 8px}
+.rp table{width:100%;border-collapse:collapse;font-size:13px}
+.rp th,.rp td{border-bottom:1px solid #cfe3d6;padding:5px 6px;text-align:left}
+.rpw{border-bottom:1px solid #cfe3d6;padding:6px 0;font-size:13px}
+.rp .brl .off{fill:#e5d5db}
+
+.pl.bbo{background:#7a4b12}.pl.bc{background:#1d6b45}
+.langsw{display:inline-flex;gap:6px;margin-left:auto}
+.kind{font:600 12px "Inter Tight",sans-serif;font-style:normal;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:8px;color:var(--mute)}
+.opt.sq b{border-radius:7px}
+.tfs{display:grid;gap:8px}
+.tfr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.tfr.ok{border-color:var(--ok);background:var(--okbg)}.tfr.no{border-color:var(--no);background:var(--nobg)}
+.tfn{font:700 14px "Inter Tight",sans-serif;color:var(--mute)}
+.tfb{display:flex;gap:6px}
+.tfbtn{min-width:52px;min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700}
+.tfbtn.on{background:var(--co);border-color:var(--co);color:#fff}
+.tfbtn.key:not(.on){border-color:var(--ok);color:var(--ok)}
+.numrow{display:flex;align-items:center;gap:10px}.numrow .ans{max-width:220px}
+.unit{font-weight:700;color:var(--mute)}
+.count.bad{color:var(--no)}
+@media (max-width:560px){.tfr{grid-template-columns:22px minmax(0,1fr)}.tfb{grid-column:2}.langsw{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="topbar"><div><h1>BBO 生物練功房</h1>
+<p>英國生物奧林匹亞練習站・入門（國中・Biology Challenge）與 BBO 衝刺（高中）</p></div>
+<button class="lang" id="lang" aria-label="切換語言"><span data-l="zh" class="on">中文</span><span data-l="en">English</span></button></div>
+<nav class="tabs" role="tablist">
+<button role="tab" data-v="sets" aria-selected="true">練習題組</button>
+<button role="tab" data-v="archive" aria-selected="false">考古題</button>
+<button role="tab" data-v="wrong" aria-selected="false">錯題本</button>
+<button role="tab" data-v="keys" aria-selected="false">考前重點</button>
+<button role="tab" data-v="stats" aria-selected="false">我的進度</button>
+</nav>
+</header>
+<main id="app"><p class="empty">題目載入中…</p></main>
+<template id="keys-bc">
+<article class="card">
+<h2 class="h2">考前重點・入門（國中・Biology Challenge）</h2>
+<p class="lead">Biology Challenge 給英國 Y9–Y10（約國二、國三）學生，兩卷各 25 分鐘、全部選擇題、線上作答。除了課本知識，也會考平常觀察自然、看科普節目累積的常識。</p>
+<div class="kp">
+<section><h3>比賽怎麼進行</h3><ul>
+<li><b>題型</b>：兩份 25 分鐘的線上選擇題卷，兩卷都要做完才能拿獎。</li>
+<li><b>獎項</b>：金、銀、銅、Highly Commended、Commended、參加證明（電子證書）。</li>
+<li><b>報名</b>：只能由學校報名並在校內監考；英國以外的學校每校 £50。</li>
+<li><b>考古題</b>：官方沒有公開 Biology Challenge 考古題，可做本站入門題組，再挑戰 iBO 考古題。</li>
+</ul></section>
+<section><h3>和國內比賽怎麼銜接</h3><ul>
+<li><b>國內選拔</b>：中華民國生物奧林匹亞初賽每年 11 月、2 小時，由老師推薦、學校團體報名；BBO 可當英文版熱身。</li>
+<li><b>中文題目</b>：科學教育月刊有 IBO 國際賽的中文翻譯，題型（情境＋是非題組）和 BBO 很像。</li>
+<li><b>對答案</b>：BBO／iBO 官方不公布答案；美國 USABO、澳洲題庫和 IBO 2015 有答案。</li>
+</ul></section>
+<section><h3>一定要會的計算</h3><ul>
+<li><b>放大倍率</b>：影像大小 = 實際大小 × 放大倍率；1 mm = 1000 µm。</li>
+<li><b>機率</b>：Punnett 方格；每一胎是獨立事件。</li>
+<li><b>翻倍</b>：分裂次數 = 時間 ÷ 每次時間，數量 = 2ⁿ。</li>
+<li><b>能量傳遞</b>：每升一級約剩 10%。</li>
+<li><b>速率</b>：速率 = 1 ÷ 時間；時間越短速率越快。</li>
+</ul></section>
+<section><h3>實驗設計三種變因</h3><ul>
+<li><b>自變因</b>：刻意改變的（例：燈的距離、溫度）。</li>
+<li><b>應變因</b>：測量的結果（例：氣泡數、時間）。</li>
+<li><b>控制變因</b>：保持相同的（例：溫度、同一段水草、二氧化碳）。</li>
+</ul></section>
+<section><h3>常見陷阱</h3><ul>
+<li>「所有、一定、從不」：想想有沒有例外（有些爬蟲類胎生）。</li>
+<li>動脈不一定是含氧血（肺動脈）。</li>
+<li>不是所有植物細胞都有葉綠體（根、洋蔥表皮）。</li>
+<li>抗生素對病毒無效；抗藥性來自隨機突變與天擇。</li>
+<li>低溫讓酵素變慢，高溫才會變性。</li>
+<li>蜘蛛、蜈蚣、鼠婦都不是昆蟲。</li>
+</ul></section>
+<section><h3>英文關鍵字</h3><ul>
+<li>magnification 放大倍率・nucleus 細胞核・vacuole 液泡</li>
+<li>dependent / independent variable 應變／自變因</li>
+<li>dominant / recessive 顯性／隱性・allele 等位基因</li>
+<li>producer 生產者・consumer 消費者・decomposer 分解者</li>
+<li>denatured 變性・optimum 最適・antibiotic 抗生素</li>
+</ul></section>
+</div></article>
+</template>
+<template id="keys-bbo">
+<article class="card">
+<h2 class="h2">考前重點・BBO 衝刺（高中）</h2>
+<p class="lead">BBO 兩卷各 45 分鐘、全部選擇題、可用計算機、答錯不倒扣。題目多是陌生的研究情境，考的是讀資料、推理和核心概念，而不是背誦。</p>
+<div class="kp">
+<section><h3>比賽與題型</h3><ul>
+<li><b>對象</b>：大學前最後一兩年（英國 Y12／Y13，約高二、高三），程度以 A-level 生物為準。</li>
+<li><b>四種題型</b>：單選（choose ONE）、複選（as many as appropriate）、是非題組、分類／計算。</li>
+<li><b>不倒扣</b>：每題都要作答，不要留白。</li>
+<li><b>時間</b>：一卷約 10–15 個大題，平均每大題 3–4 分鐘；先挑會做的。</li>
+<li><b>2027 年</b>：1 月 15–25 日舉行，只能由學校報名、校內監考。前幾名受邀參加英國國手選拔。</li>
+</ul></section>
+<section><h3>必備計算</h3><ul>
+<li><b>Michaelis–Menten</b>：Km＝速率達 Vmax 一半時的 [S]。</li>
+<li><b>Hardy–Weinberg</b>：從 q² 開始，帶因者 = 2pq。</li>
+<li><b>重組率</b>：重組型 ÷ 總數；1% ≈ 1 cM。</li>
+<li><b>Lincoln index</b>：N = M × C ÷ R。</li>
+<li><b>水勢</b>：質量變化 0 的點用內插法。</li>
+<li><b>心輸出量</b> = 心跳 × 搏出量；<b>PCR</b> 拷貝數 = 2ⁿ。</li>
+</ul></section>
+<section><h3>讀陌生情境的方法</h3><ol>
+<li>先看問題，再讀情境，畫出關鍵數據。</li>
+<li>把陌生名詞換成你熟悉的概念（受器、酵素、選擇壓力…）。</li>
+<li>是非題組逐句判斷，每句獨立給分；「一定、只有、所有」通常是錯的。</li>
+<li>複選題：每個選項當作一句是非題來判斷。</li>
+<li>計算題先寫單位，最後檢查數量級是否合理。</li>
+</ol></section>
+<section><h3>高頻觀念</h3><ul>
+<li>競爭型抑制：Km↑、Vmax 不變；非競爭型：Vmax↓。</li>
+<li>氧解離曲線右移＝釋放更多氧（CO₂↑、pH↓、溫度↑）。</li>
+<li>環狀 DNA 切 n 刀 → n 段；線性 → n + 1 段。</li>
+<li>同源 vs 同功構造；突變隨機、天擇篩選。</li>
+<li>CRISPR：gRNA + PAM → 雙股斷裂；NHEJ 產生 indel。</li>
+</ul></section>
+<section><h3>和國內比賽怎麼銜接</h3><ul>
+<li><b>國內選拔</b>：中華民國生物奧林匹亞初賽每年 11 月、2 小時，由老師推薦、學校團體報名；BBO 成績不影響國內選拔，但題型可互相練習。</li>
+<li><b>中文題目</b>：科學教育月刊有 IBO 國際賽的中文翻譯，題型（情境＋是非題組）和 BBO 很像。</li>
+<li><b>對答案</b>：BBO／iBO 官方不公布答案；美國 USABO、澳洲題庫和 IBO 2015 有答案。</li>
+</ul></section>
+<section><h3>準備建議</h3><ul>
+<li>BBO／iBO 考古題沒有官方答案：寫完後查課本、和同學討論。</li>
+<li>想對答案就做美國 USABO 初賽和澳洲生物奧林匹亞試題。</li>
+<li>多讀英文科普（例如 New Scientist、BBC 自然節目），習慣英文讀題速度。</li>
+<li>錯題本的是非題組錯誤最值得檢討：通常是讀錯一個字。</li>
+</ul></section>
+</div></article>
+</template>
+<template id="keys-bc-en">
+<article class="card">
+<h2 class="h2">Key points · Beginner (junior high · Biology Challenge)</h2>
+<p class="lead">Biology Challenge is for UK Y9–Y10 students (about grades 8–9): two 25-minute online papers, all multiple choice. Besides textbook knowledge, it rewards general knowledge from watching nature and reading about science.</p>
+<div class="kp">
+<section><h3>How the competition works</h3><ul>
+<li><b>Format</b>: two 25-minute online multiple-choice papers; you must do both to get an award.</li>
+<li><b>Awards</b>: Gold, Silver, Bronze, Highly Commended, Commended and Participation (e-certificates).</li>
+<li><b>Entry</b>: only schools can register students, and the papers are sat at school under supervision; schools outside the UK pay £50 each.</li>
+<li><b>Past papers</b>: none are published for Biology Challenge. Use this site's beginner sets, then try iBO past papers.</li>
+</ul></section>
+<section><h3>Links with competitions in Taiwan</h3><ul>
+<li><b>National selection</b>: the first round of Taiwan's Biology Olympiad is every November (2 hours). Teachers nominate students and schools enter them as a group; BBO makes good English warm-up practice.</li>
+<li><b>Questions in Chinese</b>: 科學教育月刊 (Science Education Monthly) has Chinese translations of IBO papers in the same scenario + true/false style as BBO.</li>
+<li><b>Checking answers</b>: BBO and iBO don't publish answers; USABO, the Australian olympiad and IBO 2015 do.</li>
+</ul></section>
+<section><h3>Calculations you must know</h3><ul>
+<li><b>Magnification</b>: image size = actual size × magnification; 1 mm = 1000 µm.</li>
+<li><b>Probability</b>: Punnett squares; each child is an independent event.</li>
+<li><b>Doubling</b>: number of divisions = time ÷ time per division; number = 2ⁿ.</li>
+<li><b>Energy transfer</b>: about 10% passes to each next level.</li>
+<li><b>Rate</b>: rate = 1 ÷ time; a shorter time means a faster rate.</li>
+</ul></section>
+<section><h3>Three kinds of variable</h3><ul>
+<li><b>Independent</b>: what you change on purpose (e.g. lamp distance, temperature).</li>
+<li><b>Dependent</b>: what you measure (e.g. bubbles, time).</li>
+<li><b>Control</b>: what you keep the same (e.g. temperature, the same pondweed, carbon dioxide).</li>
+</ul></section>
+<section><h3>Common traps</h3><ul>
+<li>"All", "always", "never": think of exceptions (some reptiles give birth to live young).</li>
+<li>Arteries don't always carry oxygen-rich blood (pulmonary artery).</li>
+<li>Not every plant cell has chloroplasts (roots, onion epidermis).</li>
+<li>Antibiotics don't work on viruses; resistance comes from random mutation and natural selection.</li>
+<li>Cold slows enzymes down; only heat denatures them.</li>
+<li>Spiders, centipedes and woodlice are not insects.</li>
+</ul></section>
+<section><h3>Key English words</h3><ul>
+<li>magnification · nucleus · vacuole</li>
+<li>dependent / independent variable</li>
+<li>dominant / recessive · allele</li>
+<li>producer · consumer · decomposer</li>
+<li>denatured · optimum · antibiotic</li>
+</ul></section>
+</div></article>
+</template>
+<template id="keys-bbo-en">
+<article class="card">
+<h2 class="h2">Key points · BBO sprint (senior high)</h2>
+<p class="lead">BBO is two 45-minute papers, all multiple choice; calculators are allowed and wrong answers lose nothing. Most questions put you in an unfamiliar research context and test reading data, reasoning and core ideas rather than memorising.</p>
+<div class="kp">
+<section><h3>Competition and question types</h3><ul>
+<li><b>Who</b>: the last one or two years before university (UK Y12/Y13, about grades 11–12), at A-level biology standard.</li>
+<li><b>Four formats</b>: choose ONE, choose as many as appropriate, true/false statement sets, grouping and calculations.</li>
+<li><b>No negative marking</b>: answer every question; never leave a blank.</li>
+<li><b>Time</b>: about 10–15 main questions per paper, 3–4 minutes each on average; do the ones you can first.</li>
+<li><b>2027</b>: 15–25 January. Only schools can register students, with supervised sittings at school. Top UK scorers are invited to the UK team selection.</li>
+</ul></section>
+<section><h3>Calculations you need</h3><ul>
+<li><b>Michaelis–Menten</b>: Km = [S] at half of Vmax.</li>
+<li><b>Hardy–Weinberg</b>: start from q²; carriers = 2pq.</li>
+<li><b>Recombination frequency</b>: recombinants ÷ total; 1% ≈ 1 cM.</li>
+<li><b>Lincoln index</b>: N = M × C ÷ R.</li>
+<li><b>Water potential</b>: interpolate to the point of zero mass change.</li>
+<li><b>Cardiac output</b> = heart rate × stroke volume; <b>PCR</b> copies = 2ⁿ.</li>
+</ul></section>
+<section><h3>Reading an unfamiliar scenario</h3><ol>
+<li>Read the question first, then the scenario, and mark the key data.</li>
+<li>Translate unfamiliar terms into ideas you know (receptor, enzyme, selection pressure…).</li>
+<li>Judge true/false sets one statement at a time; each is marked on its own. "Always", "only" and "all" are usually false.</li>
+<li>Multi-select: treat each option as its own true/false statement.</li>
+<li>Calculations: write the units first, then check the answer's order of magnitude.</li>
+</ol></section>
+<section><h3>High-frequency ideas</h3><ul>
+<li>Competitive inhibition: Km↑, Vmax unchanged; non-competitive: Vmax↓.</li>
+<li>Oxygen dissociation curve shifts right = more oxygen released (CO₂↑, pH↓, temperature↑).</li>
+<li>Circular DNA cut n times → n fragments; linear → n + 1.</li>
+<li>Homologous vs analogous structures; mutation is random, selection filters.</li>
+<li>CRISPR: gRNA + PAM → double-strand break; NHEJ creates indels.</li>
+</ul></section>
+<section><h3>Links with competitions in Taiwan</h3><ul>
+<li><b>National selection</b>: the first round of Taiwan's Biology Olympiad is every November (2 hours), with teacher nomination and school entry. BBO results don't count towards it, but the question styles train each other.</li>
+<li><b>Questions in Chinese</b>: 科學教育月刊 (Science Education Monthly) has Chinese translations of IBO papers in the same scenario + true/false style as BBO.</li>
+<li><b>Checking answers</b>: BBO and iBO don't publish answers; USABO, the Australian olympiad and IBO 2015 do.</li>
+</ul></section>
+<section><h3>How to prepare</h3><ul>
+<li>BBO and iBO past papers have no official answers: check textbooks and discuss with classmates after you finish.</li>
+<li>To check answers, do USABO open exams and Australian Biology Olympiad papers.</li>
+<li>Read popular science in English (e.g. New Scientist, BBC nature programmes) to build reading speed.</li>
+<li>True/false-set mistakes in your mistake book are the most worth reviewing: usually one misread word.</li>
+</ul></section>
+</div></article>
+</template>
+
+
+<script>
+/* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
+if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
+</script>
+<script>
+/* UI language layer: translates interface text nodes and a few attributes to English
+   from a dictionary (exact strings) plus regex rules; restores Chinese on switch back.
+   Content outside the dictionary (questions, explanations) is left as it is. */
+const I18N=(()=>{
+  const HAN=/[㐀-鿿（）、。：]/;
+  const ATTRS=["placeholder","aria-label","title"];
+  let lang="zh",D={},R=[];
+  function tr(t){
+    if(Object.prototype.hasOwnProperty.call(D,t))return D[t];
+    for(const [re,f] of R){if(re.test(t))return t.replace(re,typeof f==="function"?(...m)=>f(...m):f)}
+    return null;
+  }
+  function trText(s){
+    const t=s.trim();if(!t||!/[㐀-鿿]/.test(t))return null;
+    const r=tr(t);if(r==null)return null;
+    return s.slice(0,s.indexOf(t))+r+s.slice(s.indexOf(t)+t.length);
+  }
+  function skip(el){return el&&el.closest&&el.closest("[data-i18n-skip],script,style,textarea,template")}
+  function doText(n){
+    if(skip(n.parentElement))return;
+    if(n.__zh===undefined||(n.nodeValue!==n.__zh&&n.nodeValue!==n.__en)){n.__zh=n.nodeValue;n.__en=undefined}
+    if(lang==="en"){if(n.__en===undefined){const r=trText(n.__zh);n.__en=r==null?n.__zh:r}if(n.nodeValue!==n.__en)n.nodeValue=n.__en}
+    else if(n.nodeValue!==n.__zh)n.nodeValue=n.__zh;
+  }
+  function doAttrs(el){
+    if(el.closest("[data-i18n-skip],template"))return;
+    const z=el.__zhA||(el.__zhA={}),e=el.__enA||(el.__enA={});
+    for(const a of ATTRS){if(!el.hasAttribute(a))continue;const v=el.getAttribute(a);
+      if(z[a]===undefined||(v!==z[a]&&v!==e[a])){z[a]=v;e[a]=undefined}
+      let want=z[a];if(lang==="en"){if(e[a]===undefined){const r=trText(z[a]);e[a]=r==null?z[a]:r}want=e[a]}
+      if(v!==want)el.setAttribute(a,want)}
+  }
+  function walk(n){
+    if(n.nodeType===3){doText(n);return}
+    if(n.nodeType!==1)return;
+    doAttrs(n);
+    for(let c=n.firstChild;c;c=c.nextSibling)walk(c);
+  }
+  const mo=new MutationObserver(ms=>{
+    for(const m of ms){
+      if(m.type==="characterData")doText(m.target);
+      else if(m.type==="attributes")doAttrs(m.target);
+      else m.addedNodes.forEach(walk);
+    }
+  });
+  function start(){mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS})}
+  return{
+    add(dict,rules){Object.assign(D,dict||{});if(rules)R=R.concat(rules)},
+    set(l){lang=l==="en"?"en":"zh";document.documentElement.lang=lang==="en"?"en":"zh-Hant";walk(document.body)},
+    get lang(){return lang},
+    apply(root){walk(root||document.body)},
+    t(s){return lang==="en"?(tr(s)??s):s},
+    start
+  };
+})();
+
+I18N.add({
+"BBO 生物練功房":"BBO Biology Dojo",
+"英國生物奧林匹亞練習站・入門（國中・Biology Challenge）與 BBO 衝刺（高中）":"British Biology Olympiad practice · Beginner (junior high · Biology Challenge) and BBO sprint (senior high)",
+"切換語言":"Switch language",
+"練習題組":"Practice sets","考古題":"Past papers","錯題本":"Mistake book","考前重點":"Key points","我的進度":"My progress",
+"題目載入中…":"Loading questions…","資料載入失敗，請重新整理頁面。":"Could not load the data. Please reload the page.",
+"程度":"Level","入門（國中・Biology Challenge）":"Beginner (junior high · Biology Challenge)","BBO 衝刺（高中）":"BBO sprint (senior high)","入門":"Beginner",
+"單選":"Single choice","複選":"Multi-select","是非題組":"True/false set","計算":"Calculation",
+"原創題組":"Original question sets",
+"仿照 BBO 的出題方式：先給情境或數據，再用單選、複選、是非題組和計算題考理解與推理。每題作答後立刻批改並附中文解析。":"Written the BBO way: a scenario or data first, then single-choice, multi-select, true/false and calculation questions on understanding and reasoning. Each answer is marked straight away with an explanation in Chinese.",
+"比賽是全英文。熟悉後請按右上角切換到 English，練習讀題速度；解析一律為中文。":"The competition is entirely in English. Once you're comfortable, switch to English at the top right to build reading speed. Explanations are in Chinese.",
+"BBO／iBO 程度（高中）":"BBO / iBO level (senior high)","入門程度（國中）":"Beginner level (junior high)",
+"尚未作答":"Not answered yet","建議":"Suggested","問題":"Questions","全部檢查":"Check all","回到題組列表":"Back to question sets",
+"開始計時":"Start timer","暫停計時":"Pause timer","歸零":"Reset","檢查":"Check","再試一次":"Try again","給我一個提示":"Give me a hint","想提示中…":"Thinking of a hint…",
+"答對了！":"Correct!","已答對":"Correct","待訂正":"To correct","AI 提示":"AI hint","看重點整理":"See the summary","重點整理":"Summary",
+"選出所有正確的選項":"Choose all the correct options","對":"True","錯":"False",
+"每一句都要選「對」或「錯」才能檢查。":"Choose True or False for every statement before checking.","請先作答再檢查。":"Answer first, then check.",
+"再讀一次情境，找出和這一小題有關的數據。":"Read the scenario again and find the data that matters for this question.","暫時無法取得提示，請再試一次。":"Could not get a hint right now. Please try again.","使用次數暫時太多，請過幾分鐘再試。":"Too many requests right now. Please try again in a few minutes.",
+"考古題怎麼用":"How to use past papers","點連結開啟官方 PDF。":"Open the official PDF from the link.","照建議時間計時，寫在紙上。":"Time yourself to the suggested length and write on paper.",
+"BBO／iBO 官方不公布答案：寫完後查課本、和同學討論，把結論寫進筆記。":"BBO and iBO don't publish answers: afterwards, check textbooks, discuss with classmates and write your conclusions in your notes.",
+"想對答案，請做有附答案的美國、澳洲題庫。":"To check answers, use the US and Australian papers, which come with answers.",
+"試卷版權屬原主辦單位，本站只提供連結與練習紀錄。":"Papers belong to their organisers; this site only links to them and keeps your practice records.",
+"比賽官方資訊":"Official competition information","BBO 考古題（高中）":"BBO past papers (senior high)","iBO 考古題（高一程度，國中可挑戰）":"iBO past papers (grade 10 level; a stretch for junior high)","國內資源・中文":"Resources in Taiwan · Chinese","有答案的他國題庫":"Other countries' papers with answers","國際賽 IBO":"International Biology Olympiad (IBO)","準備方法與書單":"How to prepare and reading lists",
+"已完成":"Done","已讀過":"Read","未完成":"Not done","自評分數":"Self-score","花了":"Time","分鐘":"min",
+"筆記：哪幾題不確定、查到的答案與理由":"Notes: which questions you were unsure of, the answers you found and why",
+"學習紀錄":"Learning record","把考古題筆記、練習成績與錯題本整理成一份 PDF，可以存檔或放進學習歷程。":"Put your past-paper notes, practice scores and mistake book into one PDF to keep or add to your portfolio.",
+"姓名（會印在紀錄上）":"Name (printed on the record)","例如：王小明":"e.g. Alex Wang","下載學習紀錄 PDF":"Download learning record PDF","產生中…":"Creating…","正在產生 PDF…":"Creating the PDF…","已下載 PDF。":"PDF downloaded.","已取消下載。":"Download cancelled.","PDF 工具載入失敗，請確認網路後再試。":"The PDF tools failed to load. Check your connection and try again.","這個環境不能下載檔案，請改用電腦瀏覽器開啟。":"Files can't be downloaded here. Please open this page in a computer browser.","產生 PDF 時發生問題，請再試一次。":"Something went wrong creating the PDF. Please try again.","這個環境不能下載檔案，請用電腦瀏覽器開啟本頁。":"Files can't be downloaded here. Please open this page in a computer browser.",
+"答錯的小題會自動收進來；是非題組要整組全對才算答對。點一題回到原題重做，答對就標為「已訂正」。":"Questions you get wrong are collected here automatically; a true/false set only counts as correct when every statement is right. Tap one to redo it; a right answer marks it corrected.",
+"待訂正（錯越多次排越前面）":"To correct (most-missed first)","已訂正":"Corrected","清除已訂正紀錄":"Clear corrected records","目前沒有待訂正的錯題。":"No mistakes to correct right now.",
+"做過的小題":"Questions attempted","最近一次答對率":"Latest accuracy","待訂正錯題":"Mistakes to correct","完成的考古題":"Past papers done","各題組答對小題數":"Correct questions per set","各題型答對率（找出弱點）":"Accuracy by question type (find your weak spots)",
+"進度只存在這台裝置的瀏覽器裡，建議定期下載學習紀錄 PDF 存檔。":"Progress is saved only in this device's browser. Download the learning record PDF regularly to keep a copy.",
+"清除全部進度":"Clear all progress","再按一次確認清除":"Press again to confirm",
+"BBO 生物練功房・學習紀錄":"BBO Biology Dojo · Learning record","做過的練習小題":"Practice questions attempted","考古題紀錄與筆記":"Past-paper records and notes","還沒有考古題紀錄。":"No past-paper records yet.","練習題組成績":"Practice set scores","題組":"Set","主題":"Topics","答對 / 小題":"Correct / questions","沒有錯題紀錄。":"No mistakes recorded.",
+"人體":"human body","人體生理":"human physiology","光合作用":"photosynthesis","免疫":"immunity","分子生物":"molecular biology","分類":"classification","前沿生物":"cutting-edge biology","圖表":"graphs and tables","實驗":"experiments","實驗設計":"experimental design","循環":"circulation","微生物":"microbes","數據分析":"data analysis","族群遺傳":"population genetics","植物生理":"plant physiology","機率":"probability","演化":"evolution","生化":"biochemistry","生態":"ecology","細胞":"cells","自然史":"natural history","親緣樹":"phylogenetic trees","計算":"calculation","遺傳":"genetics","酵素":"enzymes",
+"試卷（英文）":"Paper (English)",
+"兩卷各 45 分鐘，可用計算機，答錯不倒扣。官方不提供答案：寫完後查課本或和同學討論，把不確定的題號記在筆記。":"Two 45-minute papers, calculators allowed, no negative marking. No official answers: check textbooks or discuss with classmates afterwards, and note the questions you were unsure of.",
+"高一程度（英國 Y12），國中生可當進階挑戰；大量是非題組與分類題。官方不提供答案。":"Grade 10 level (UK Y12), an advanced challenge for junior high; lots of true/false sets and grouping questions. No official answers.",
+"UKBC 官方：BBO／iBO／Biology Challenge 說明":"UKBC official pages: BBO / iBO / Biology Challenge",
+"報名、日期、資格以官網為準；只能由學校報名、在校內監考。Biology Challenge 沒有公開考古題，本站入門題組就是為它設計的。":"Check entry, dates and eligibility on the official site. Only schools can register students, with supervised sittings at school. Biology Challenge has no published past papers; this site's beginner sets were written for it.",
+"USABO 美國生物奧林匹亞歷屆初賽（附答案）":"USABO open exams (with answers)","50 題單選、50 分鐘，有官方答案可以對，適合補足 BBO 沒有答案的缺點。":"50 single-choice questions in 50 minutes, with official answers to check against, which makes up for BBO having none.","歷屆試卷與答案連結":"Past papers and answer links",
+"澳洲生物奧林匹亞歷屆試題（附答案）":"Australian Biology Olympiad past exams (with answers)","題型偏數據判讀，附答案。":"Mostly data interpretation, with answers.","歷屆試題":"Past exams",
+"中華民國生物奧林匹亞競賽（國內選拔，初賽每年 11 月）":"Taiwan Biology Olympiad (national selection; first round every November)",
+"國內選拔國手的正式管道：初賽 2 小時、錄取前 5%，再經複賽、選拔營、決選營。簡章寫明高級中等以下學校的中學生可由老師推薦、以學校團體報名。BBO 可以當作這條路的英文熱身。":"The official route to Taiwan's national team: a 2-hour first round (top 5% go through), then a second round, selection camp and final camp. The rules say secondary students at schools up to senior high can be nominated by a teacher and entered as a school group. BBO is a good English warm-up for this route.",
+"官方網站":"Official website","國教署・中山大學生物科學系":"K-12 Education Administration · NSYSU Dept. of Biological Sciences","科學教育月刊":"Science Education Monthly (科學教育月刊)",
+"IBO 2014 理論試題 A 卷・中文翻譯（附是非答案）":"IBO 2014 theory paper A · Chinese translation (with true/false answers)","國手團隊翻成中文的國際賽題，題型就是 BBO 也常用的是非題組，並附答案。適合先用中文熟悉題型。":"International papers translated into Chinese by Taiwan's team, in the true/false-set format BBO also uses, with answers. Good for learning the format in Chinese first.","中文試題":"Paper (Chinese)",
+"IBO 2013 理論試題・中文翻譯（附答案）":"IBO 2013 theory papers · Chinese translation (with answers)","情境＋數據＋是非題組，和 BBO 風格最接近。":"Scenario + data + true/false sets: the closest to BBO's style.","A 卷（I）":"Paper A (I)","B 卷（V）":"Paper B (V)",
+"IBO 2011、2012 理論試題・中文翻譯":"IBO 2011 and 2012 theory papers · Chinese translation","單選題比例較高，適合複習細胞與分子生物。":"More single-choice questions; good for revising cell and molecular biology.",
+"IBO 國際生物奧林匹亞・官方試題庫":"IBO · official paper archive","BBO 是英國選拔 IBO 國手的第一關。國際賽理論卷約 100 題，多為是非題組，難度遠高於 BBO，挑一兩題感受即可。":"BBO is the UK's first step in choosing its IBO team. IBO theory papers have about 100 tasks, mostly true/false sets, far harder than BBO; try one or two to get a feel.","歷屆試題總覽":"All past papers","IBO 2024 理論 B（英文）":"IBO 2024 theory B (English)","IBO 2015 理論解答":"IBO 2015 theory answer key",
+"Biolympiads：準備生物奧林匹亞的方法與書單":"Biolympiads: how to prepare and reading lists","前生物奧林匹亞選手經營的網站：推薦自己整理筆記、讀大學教科書（如 Campbell Biology），也整理了各國考古題。":"Run by a former olympiad competitor: recommends making your own notes and reading university textbooks (such as Campbell Biology), and collects past papers from many countries.","如何準備":"How to prepare","讀書建議":"Study advice","IBO 歷屆試題整理":"IBO past papers"
+},[
+[/^BBO (\d{4}) 英國生物奧林匹亞$/,"BBO $1 British Biology Olympiad"],[/^iBO (\d{4}) 中級生物奧林匹亞$/,"iBO $1 Intermediate Biology Olympiad"],
+[/^(\d{4}) 第 (\d+) 屆初賽簡章$/,"$1 rules for the $2th first round"],[/^(\d{4}) A 卷$/,"$1 paper A"],
+[/^入門顯示 (\d+) 個題組，對應國中生物與 Biology Challenge。$/,"Beginner shows $1 sets, matching junior-high biology and Biology Challenge."],
+[/^BBO 衝刺顯示全部 (\d+) 個題組：上面 (\d+) 個是高中程度。$/,"BBO sprint shows all $1 sets; the $2 at the top are senior-high level."],
+[/^(.+)・(\d+) 小題・約 (\d+) 分鐘$/,(m,t,n,k)=>t.split("、").map(x=>I18N.t(x)).join(", ")+" · "+n+" questions · about "+k+" min"],
+[/^建議 (\d+) 分鐘$/,"Suggested $1 min"],[/^(.+)・建議 (\d+) 分鐘$/,(m,a,n)=>I18N.t(a)+" · suggested "+n+" min"],
+[/^答對 (\d+) \/ (\d+)・$/,"Correct $1 / $2 · "],[/^答對 (\d+) \/ (\d+)$/,"Correct $1 / $2"],[/^待訂正 (\d+)$/,"To correct: $1"],[/^錯 (\d+) 次$/,"Wrong $1×"],
+[/^待訂正 (\d+) 題・已訂正 (\d+) 題$/,"To correct: $1 · Corrected: $2"],
+[/^再想想（(\d+) \/ (\d+) 句正確）・正確答案：(.+)$/s,"Not quite ($1 / $2 statements right) · Answer: $3"],[/^再想想・正確答案：(.+)$/s,"Not quite · Answer: $1"],
+[/^(.+)・第 (\d+) 小題（(.+)）$/,(m,a,n,k)=>a+" · Q"+n+" ("+I18N.t(k)+")"],[/^第 (\d+) 小題答案$/,"Answer to question $1"],
+[/^我的進度・(.+)$/,(m,a)=>"My progress · "+I18N.t(a)],
+[/^(.+)、(.+)$/,(m)=>{const p=m.split("、");const r=p.map(x=>I18N.t(x));return r.every((x,i)=>x!==p[i])?r.join(", "):m}],
+[/^姓名：(.*)　程度：(.*)　產出日期：(.*)$/,(m,a,b,c)=>"Name: "+a.replace(/＿+/,"______")+"　Level: "+I18N.t(b)+"　Date: "+c],
+[/^(已完成|未完成)(.*)$/,(m,a,b)=>(a==="已完成"?"Done":"Not done")+b.replace(/・自評 (\S+) \/ 100/,"・self-score $1 / 100").replace(/・花了 (\S+) 分鐘/,"・took $1 min")],
+[/^待訂正・錯 (\d+) 次$/,"To correct · wrong $1×"],
+[/^(.+) 第 (\d+) 小題：(.*)$/s,(m,a,n,r)=>" "+a.trim()+" · Q"+n+": "+r],[/^正確答案：(.*)$/s,"Answer: $1"]
+]);
+
+</script>
+<script>
+{
+const LV={bc:"入門（國中・Biology Challenge）",bbo:"BBO 衝刺（高中）"};
+const TAG={bc:"入門",bbo:"BBO"};
+const KIND={single:"單選",multi:"複選",tf:"是非題組",num:"計算"};
+const KEY="bbo-dojo-v1";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let P=[],A=[],byP={};
+let store={lv:"bc",lang:"zh",res:{},wrong:{},arc:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.res)store=Object.assign(store,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let view="sets",cur=null,draft={},shown={},warn={},showSol=false,hints={},busy={},SAMPLE=null,aiOff=false;
+let timer={id:null,start:0,acc:0};
+const app=document.getElementById("app");
+const tx=o=>o==null?"":typeof o==="string"?o:(o[store.lang]||o.zh);
+const tz=o=>o==null?"":typeof o==="string"?o:o.zh;
+const inLevel=p=>store.lv==="bc"?p.lv==="bc":true;
+const res=(pid,i)=>(store.res[pid]||{})[i];
+function pStat(p){let ok=0,done=0;p.qs.forEach((q,i)=>{const r=res(p.id,i);if(r){done++;if(r.last)ok++}});return{ok,done,n:p.qs.length}}
+const fmtN=n=>String(+n.toFixed(4));
+
+function ansText(q,lang){const L=o=>lang==="zh"?tz(o):tx(o);
+  if(q.k==="single")return "ABCDEF"[q.a]+". "+L(q.o[q.a]);
+  if(q.k==="multi")return q.a.map(i=>"ABCDEF"[i]+". "+L(q.o[i])).join("；");
+  if(q.k==="tf")return q.s.map((s,i)=>(i+1)+" "+(s.a?"T":"F")).join("、");
+  return fmtN(q.a)+(q.unit?" "+q.unit:"")}
+function filled(q,v){if(q.k==="multi")return Array.isArray(v)&&v.length>0;if(q.k==="tf")return Array.isArray(v)&&q.s.every((s,i)=>v[i]==="T"||v[i]==="F");return v!==undefined&&String(v).trim()!==""}
+function judge(q,v){
+  if(q.k==="single")return +v===q.a;
+  if(q.k==="multi")return [...v].map(Number).sort((a,b)=>a-b).join(",")===q.a.join(",");
+  if(q.k==="tf")return q.s.every((s,i)=>(v[i]==="T")===s.a);
+  const x=parseFloat(String(v).replace(/,/g,"").replace(/[^\d.\-eE]/g,""));return isFinite(x)&&Math.abs(x-q.a)<=q.tol+1e-9}
+
+function header(){
+  return `<div class="lvbar"><span>程度</span>${Object.keys(LV).map(k=>`<button class="chip" data-lv="${k}" aria-pressed="${store.lv===k}">${LV[k]}</button>`).join("")}</div>`;
+}
+function setList(){
+  const list=P.filter(inLevel);
+  const card=p=>{const s=pStat(p),w=p.qs.filter((q,i)=>store.wrong[p.id+"#"+i]&&!store.wrong[p.id+"#"+i].fixed).length;
+   return `<button class="pcard" data-open="${p.id}"><span class="pl ${p.lv}">${TAG[p.lv]}</span><b>${esc(tx(p.title))}</b><small>${p.tags.map(esc).join("、")}・${p.qs.length} 小題・約 ${p.min} 分鐘</small>
+   <span class="meter"><i style="width:${s.n?Math.round(s.ok/s.n*100):0}%"></i></span><small>${s.done?`答對 ${s.ok} / ${s.n}`:"尚未作答"}${w?`・<em class="bad">待訂正 ${w}</em>`:""}</small></button>`};
+  const bc=list.filter(p=>p.lv==="bc"),bb=list.filter(p=>p.lv==="bbo");
+  return `${header()}<div class="grid"><aside class="side panel"><h2>原創題組</h2><p>仿照 BBO 的出題方式：先給情境或數據，再用單選、複選、是非題組和計算題考理解與推理。每題作答後立刻批改並附中文解析。</p>
+  <p class="count">${store.lv==="bc"?`入門顯示 ${bc.length} 個題組，對應國中生物與 Biology Challenge。`:`BBO 衝刺顯示全部 ${list.length} 個題組：上面 ${bb.length} 個是高中程度。`}</p>
+  <p class="count">比賽是全英文。熟悉後請按右上角切換到 English，練習讀題速度；解析一律為中文。</p></aside>
+  <section>${bb.length?`<h2 class="sh">BBO／iBO 程度（高中）</h2><div class="pgrid">${bb.map(card).join("")}</div>`:""}<h2 class="sh">入門程度（國中）</h2><div class="pgrid">${bc.map(card).join("")}</div></section></div>`;
+}
+function fmtTime(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function elapsed(){return timer.acc+(timer.id?Date.now()-timer.start:0)}
+function qInput(p,q,i){
+  const key=p.id+"#"+i,sh=shown[key],v=draft[key];
+  if(q.k==="single"||q.k==="multi"){
+    const sel=q.k==="multi"?(v||[]):(v===undefined?[]:[+v]);
+    return `${q.k==="multi"?`<p class="count">選出所有正確的選項</p>`:""}<div class="opts">${q.o.map((o,k)=>{let c="";const right=q.k==="multi"?q.a.includes(k):q.a===k,picked=sel.includes(k);
+      if(sh){if(right)c="ok";else if(picked)c="no"}else if(picked)c="pick";
+      return `<button class="opt ${c} ${q.k==="multi"?"sq":""}" data-pick="${i}" data-val="${k}" aria-pressed="${picked}" ${sh?"disabled":""}><b>${"ABCDEF"[k]}</b><span>${esc(tx(o))}</span></button>`}).join("")}</div>`}
+  if(q.k==="tf"){const arr=v||[];
+    return `<div class="tfs">${q.s.map((s,j)=>{const mark=sh?((arr[j]==="T")===s.a?"ok":"no"):"";
+      return `<div class="tfr ${mark}"><span class="tfn">${j+1}</span><span class="tft">${esc(tx(s))}</span><span class="tfb">${["T","F"].map(t=>`<button class="tfbtn ${arr[j]===t?"on":""} ${sh&&((t==="T")===s.a)?"key":""}" data-tf="${i}" data-j="${j}" data-val="${t}" aria-pressed="${arr[j]===t}" ${sh?"disabled":""}>${store.lang==="en"?(t==="T"?"True":"False"):(t==="T"?"對":"錯")}</button>`).join("")}</span></div>`}).join("")}</div>`}
+  return `<div class="numrow"><input class="ans num ${sh?(judge(q,v||"")?"okb":"nob"):""}" inputmode="decimal" data-ans="${i}" value="${esc(v||"")}" ${sh?"disabled":""} autocomplete="off" aria-label="第 ${i+1} 小題答案">${q.unit?`<span class="unit">${esc(q.unit)}</span>`:""}</div>`;
+}
+function setView(){
+  const p=byP[cur];
+  const table=p.table?`<div class="scroll"><table class="data"><thead><tr>${p.table.head.map(h=>`<th>${esc(tx(h))}</th>`).join("")}</tr></thead><tbody>${p.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(tx(c))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"";
+  const qs=p.qs.map((q,i)=>{
+    const key=p.id+"#"+i,r=res(p.id,i),sh=shown[key],w=store.wrong[key]&&!store.wrong[key].fixed;
+    let fb="";
+    if(sh){const ok=judge(q,draft[key]);let part="";
+      if(q.k==="tf"){const n=q.s.filter((s,j)=>((draft[key]||[])[j]==="T")===s.a).length;part=`（${n} / ${q.s.length} 句正確）`}
+      fb=`<div class="exp ${ok?"":"bad"}"><strong>${ok?"答對了！":"再想想"+part+"・正確答案："+esc(ansText(q))}</strong><p>${esc(q.e)}</p></div>`}
+    const wn=warn[key]&&!sh?`<p class="count bad">${esc(warn[key])}</p>`:"";
+    const hint=hints[key]?`<div class="exp ai"><strong>AI 提示</strong><p>${esc(hints[key])}</p></div>`:"";
+    const ai=SAMPLE&&!aiOff&&!sh?`<button class="ghost sm" data-hint="${i}" ${busy[key]?"disabled":""}>${busy[key]?"想提示中…":"給我一個提示"}</button>`:"";
+    return `<div class="qrow" id="q-${i}"><div class="qhead"><b>${i+1}.</b> <span><em class="kind">${KIND[q.k]}</em>${esc(tx(q.q))}</span>${w?`<span class="pill w">待訂正</span>`:r&&r.last?`<span class="pill r">已答對</span>`:""}</div>
+    ${qInput(p,q,i)}<div class="prow">${sh?`<button class="ghost sm" data-retry="${i}">再試一次</button>`:`<button class="big sm" data-check="${i}">檢查</button>`}${ai}</div>${wn}${hint}${fb}</div>`;
+  }).join("");
+  return `<div class="grid"><aside class="side panel sticky"><h2>${esc(tx(p.title))}</h2><p>${p.tags.map(esc).join("、")}</p>
+  <div class="timer"><b id="clock">${fmtTime(elapsed())}</b><span>建議 ${p.min} 分鐘</span></div>
+  <div class="prow"><button class="ghost sm" data-act="timer">${timer.id?"暫停計時":"開始計時"}</button><button class="ghost sm" data-act="timerReset">歸零</button></div>
+  <button class="ghost" style="width:100%;margin-top:12px" data-act="checkAll">全部檢查</button>
+  <button class="ghost" style="width:100%;margin-top:8px" data-act="back">回到題組列表</button></aside>
+  <article class="card"><div class="meta"><span class="tag yr">${TAG[p.lv]}</span>${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+  <h2 class="h2">${esc(tx(p.title))}</h2><p>${esc(tx(p.intro))}</p>${table}${p.note?`<p class="note">${esc(tx(p.note))}</p>`:""}
+  <h3 class="sh">${store.lang==="en"?"Questions":"問題"}</h3>${qs}
+  <div class="nav">${showSol?`<div class="exp ai" style="width:100%"><strong>重點整理</strong><p>${esc(p.sol)}</p></div>`:`<button class="ghost" data-act="sol">看重點整理</button>`}</div></article></div>`;
+}
+function check(i){
+  const p=byP[cur],q=p.qs[i],key=p.id+"#"+i,v=draft[key];
+  if(!filled(q,v))return false;
+  const ok=judge(q,v);
+  const r=(store.res[p.id]=store.res[p.id]||{})[i]||{n:0,c:0};r.n++;if(ok)r.c++;r.last=ok;store.res[p.id][i]=r;
+  const w=store.wrong[key];
+  if(!ok)store.wrong[key]={times:(w?w.times:0)+1,fixed:false,at:Date.now()};
+  else if(w&&!w.fixed)w.fixed=true;
+  shown[key]=true;save();return true;
+}
+async function hint(i){
+  const p=byP[cur],q=p.qs[i],key=p.id+"#"+i;if(!SAMPLE||busy[key])return;
+  busy[key]=1;render();
+  const opts=q.o?"選項："+q.o.map((o,k)=>"ABCDEF"[k]+". "+tz(o)).join("／"):q.s?"敘述："+q.s.map((s,j)=>(j+1)+". "+tz(s)).join("／"):"";
+  const prompt=`你是生物奧林匹亞的家教，學生是台灣的中學生。請給「一個」提示，引導學生自己想出答案：可以提醒相關概念或該看哪個數據，但絕對不要說出答案、選項代號或計算結果。${store.lang==="en"?"用簡單的英文回答":"用繁體中文"}，兩句以內。
+【情境】${tz(p.intro)}
+${p.table?p.table.head.map(tz).join(" | ")+"\n"+p.table.rows.map(r=>r.map(tz).join(" | ")).join("\n"):""}
+${p.note?tz(p.note):""}
+【小題】${tz(q.q)}
+${opts}
+【正確答案（不可透露）】${ansText(q,"zh")}
+【解析（不可照抄）】${q.e}`;
+  try{const r=await SAMPLE(prompt,{modelTier:"quick"});hints[key]=String(r.text||"").trim()||"再讀一次情境，找出和這一小題有關的數據。"}
+  catch(e){if(e&&e.code==="not_granted")aiOff=true;else hints[key]=e&&e.code==="rate_limited"?"使用次數暫時太多，請過幾分鐘再試。":"暫時無法取得提示，請再試一次。"}
+  delete busy[key];render();
+}
+
+let DL=null,pdfBusy=false,pdfMsg="";
+function loadScript(src){return new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>no(new Error("load"));document.head.appendChild(t)})}
+function fmtDate(t){if(!t)return"";const d=new Date(t);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()}
+const lvArc=()=>A.filter(a=>a.m&&(store.lv==="bc"?a.lv==="bc":true));
+function reportHTML(){
+  const lvA=lvArc(),lvP=P.filter(inLevel);
+  let ok=0,done=0,n=0;lvP.forEach(p=>{const s=pStat(p);ok+=s.ok;done+=s.done;n+=s.n});
+  const ar=a=>store.arc[a.id]||{};
+  const arcs=lvA.filter(a=>ar(a).done||ar(a).nt||(ar(a).sc!==undefined&&ar(a).sc!==""));
+  const wr=Object.entries(store.wrong).map(([k,v])=>{const[pid,i]=k.split("#");return{p:byP[pid],i:+i,v}}).filter(x=>x.p&&x.p.qs[x.i]);
+  return `<div class="rp">
+  <div class="blk rph"><h1>BBO 生物練功房・學習紀錄</h1><p>姓名：${esc(store.name||"＿＿＿＿＿＿")}　程度：${LV[store.lv]}　產出日期：${fmtDate(Date.now())}</p></div>
+  <div class="blk rps"><div><b>${done} / ${n}</b><span>做過的練習小題</span></div><div><b>${done?Math.round(ok/done*100):0}%</b><span>最近一次答對率</span></div><div><b>${wr.filter(x=>!x.v.fixed).length}</b><span>待訂正錯題</span></div><div><b>${lvA.filter(a=>ar(a).done).length} / ${lvA.length}</b><span>完成的考古題</span></div></div>
+  <div class="blk"><h2>考古題紀錄與筆記</h2>${arcs.length?"":"<p class=\"rpm\">還沒有考古題紀錄。</p>"}</div>
+  ${arcs.map(a=>{const r=ar(a);return `<div class="blk rpa"><h3>${esc(a.t)}</h3><p class="rpm">${r.done?"已完成":"未完成"}${r.at?"・"+fmtDate(r.at):""}${r.sc!==undefined&&r.sc!==""?"・自評 "+esc(r.sc)+" / 100":""}${r.mn?"・花了 "+esc(r.mn)+" 分鐘":""}</p>${r.nt?`<p class="rpn">${esc(r.nt)}</p>`:""}</div>`}).join("")}
+  <div class="blk"><h2>練習題組成績</h2><table><thead><tr><th>題組</th><th>主題</th><th>答對 / 小題</th></tr></thead><tbody>${lvP.map(p=>{const s=pStat(p);return `<tr><td>${esc(tx(p.title))}</td><td>${p.tags.map(esc).join("、")}</td><td>${s.done?s.ok+" / "+s.n:"尚未作答"}</td></tr>`}).join("")}</tbody></table></div>
+  <div class="blk"><h2>錯題本</h2>${wr.length?"":"<p class=\"rpm\">沒有錯題紀錄。</p>"}</div>
+  ${wr.sort((a,b)=>(a.v.fixed-b.v.fixed)||b.v.times-a.v.times).map(x=>{const q=x.p.qs[x.i];return `<div class="blk rpw"><b>${x.v.fixed?"已訂正":"待訂正・錯 "+x.v.times+" 次"}</b>　${esc(tx(x.p.title))} 第 ${x.i+1} 小題：${esc(tx(q.q))}<br><span class="rpm">正確答案：${esc(ansText(q,store.lang))}　${esc(q.e)}</span></div>`}).join("")}
+  </div>`;
+}
+async function makePDF(){
+  if(pdfBusy||!DL)return;pdfBusy=true;pdfMsg="正在產生 PDF…";render();
+  try{
+    if(!window.html2canvas)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+    if(!window.jspdf)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    const host=document.createElement("div");host.className="rphost";host.innerHTML=reportHTML();document.body.appendChild(host);I18N.apply(host);
+    const root=host.firstElementChild;
+    const canvas=await html2canvas(root,{scale:2,backgroundColor:"#ffffff",useCORS:true});
+    const W=root.offsetWidth,pageH=Math.floor(W*297/210)-80;
+    const blocks=[...root.querySelectorAll(".blk")].map(b=>({top:b.offsetTop,bottom:b.offsetTop+b.offsetHeight}));
+    const pages=[];let start=0;
+    for(const b of blocks){if(b.bottom-start>pageH&&b.top>start){pages.push([start,b.top]);start=b.top}}
+    pages.push([start,root.offsetHeight]);
+    const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:"mm",format:"a4"});const mm=190/W;
+    pages.forEach(([a,b],i)=>{
+      const h=Math.min(b-a,pageH+400);const c=document.createElement("canvas");c.width=canvas.width;c.height=Math.ceil(h*2);
+      c.getContext("2d").drawImage(canvas,0,a*2,canvas.width,h*2,0,0,canvas.width,h*2);
+      if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",10,10,190,h*mm);
+      pdf.setFontSize(8);pdf.text(`${i+1} / ${pages.length}`,200,290,{align:"right"});
+    });
+    host.remove();
+    const d=new Date(),stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+    await DL.save({filename:`BBO學習紀錄_${store.name||"學生"}_${stamp}.pdf`,data:pdf.output("blob")});
+    pdfMsg="已下載 PDF。";
+  }catch(e){
+    document.querySelectorAll(".rphost").forEach(x=>x.remove());
+    pdfMsg=e&&e.code==="declined"?"已取消下載。":e&&e.message==="load"?"PDF 工具載入失敗，請確認網路後再試。":e&&(e.code==="host_unavailable"||e.code==="unavailable")?"這個環境不能下載檔案，請改用電腦瀏覽器開啟。":"產生 PDF 時發生問題，請再試一次。";
+  }
+  pdfBusy=false;render();
+}
+function exportBox(){
+  return `<div class="panel exportbox"><h2>學習紀錄</h2><p>把考古題筆記、練習成績與錯題本整理成一份 PDF，可以存檔或放進學習歷程。</p>
+  <label for="stuname" class="count">姓名（會印在紀錄上）</label><input id="stuname" class="ans" data-name value="${esc(store.name||"")}" placeholder="例如：王小明" autocomplete="off">
+  ${DL?`<button class="big" style="margin-top:10px" data-act="pdf" ${pdfBusy?"disabled":""}>${pdfBusy?"產生中…":"下載學習紀錄 PDF"}</button>`:`<p class="count">這個環境不能下載檔案，請用電腦瀏覽器開啟本頁。</p>`}
+  ${pdfMsg?`<p class="count">${esc(pdfMsg)}</p>`:""}</div>`;
+}
+function archiveView(){
+  const list=A.filter(a=>store.lv==="bc"?a.lv==="bc":true);
+  const row=a=>{const r=store.arc[a.id]||{};return `<article class="arc ${r.done?"done":""}"><div class="arch"><div><b>${esc(a.t)}</b><small>${esc(a.src)}${a.m?`・建議 ${a.m} 分鐘`:""}</small></div>
+   <label class="chk"><input type="checkbox" data-done="${a.id}" ${r.done?"checked":""}> ${a.m?"已完成":"已讀過"}</label></div>
+   <p class="note">${esc(a.note)}</p><div class="links">${a.l.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join("")}</div>
+   ${a.m?`<div class="prow"><label for="sc-${a.id}">自評分數</label><input id="sc-${a.id}" class="num" type="number" min="0" max="100" data-sc="${a.id}" value="${esc(r.sc??"")}"><span class="count">/ 100</span>
+   <label for="mn-${a.id}">花了</label><input id="mn-${a.id}" class="num" type="number" min="0" max="600" data-mn="${a.id}" value="${esc(r.mn??"")}"><span class="count">分鐘</span></div>
+   <textarea data-nt="${a.id}" placeholder="筆記：哪幾題不確定、查到的答案與理由">${esc(r.nt||"")}</textarea>`:""}</article>`};
+  const SEC=[["info","比賽官方資訊"],["bbo","BBO 考古題（高中）"],["ibo","iBO 考古題（高一程度，國中可挑戰）"],["tw","國內資源・中文"],["ext","有答案的他國題庫"],["intl","國際賽 IBO"],["learn","準備方法與書單"]];
+  return `${header()}<div class="grid"><aside class="side panel"><h2>考古題怎麼用</h2><ol class="tight"><li>點連結開啟官方 PDF。</li><li>照建議時間計時，寫在紙上。</li><li>BBO／iBO 官方不公布答案：寫完後查課本、和同學討論，把結論寫進筆記。</li><li>想對答案，請做有附答案的美國、澳洲題庫。</li></ol><p class="count">試卷版權屬原主辦單位，本站只提供連結與練習紀錄。</p>${exportBox()}</aside>
+  <section>${SEC.map(([k,h])=>{const g=list.filter(a=>a.sec===k);return g.length?`<h2 class="sh">${h}</h2>${g.map(row).join("")}`:""}).join("")}</section></div>`;
+}
+function wrongView(){
+  const items=Object.entries(store.wrong).map(([k,v])=>{const[pid,i]=k.split("#");return{p:byP[pid],i:+i,v,k}}).filter(x=>x.p&&x.p.qs[x.i]);
+  const open=items.filter(x=>!x.v.fixed).sort((a,b)=>b.v.times-a.v.times),fixed=items.filter(x=>x.v.fixed);
+  const row=x=>`<button class="row" data-open="${x.p.id}" data-q="${x.i}"><span class="tag yr">${TAG[x.p.lv]}</span><span>${esc(tx(x.p.title))}・第 ${x.i+1} 小題（${KIND[x.p.qs[x.i].k]}）<br><small>${esc(tx(x.p.qs[x.i].q))}</small></span><span class="pill ${x.v.fixed?"r":"w"}">${x.v.fixed?"已訂正":"錯 "+x.v.times+" 次"}</span></button>`;
+  return `<div class="grid"><aside class="side panel"><h2>錯題本</h2><p>答錯的小題會自動收進來；是非題組要整組全對才算答對。點一題回到原題重做，答對就標為「已訂正」。</p>
+  <p class="count">待訂正 ${open.length} 題・已訂正 ${fixed.length} 題</p>
+  ${fixed.length?`<button class="ghost" style="width:100%;margin-top:10px" data-act="clearFixed">清除已訂正紀錄</button>`:""}</aside>
+  <section>${open.length?`<h2 class="sh">待訂正（錯越多次排越前面）</h2><div class="list">${open.map(row).join("")}</div>`:`<div class="panel empty">目前沒有待訂正的錯題。</div>`}
+  ${fixed.length?`<h2 class="sh">已訂正</h2><div class="list">${fixed.map(row).join("")}</div>`:""}</section></div>`;
+}
+function statsView(){
+  const mine=P.filter(inLevel);let ok=0,done=0,n=0;mine.forEach(p=>{const s=pStat(p);ok+=s.ok;done+=s.done;n+=s.n});
+  const arcs=lvArc(),ad=arcs.filter(a=>(store.arc[a.id]||{}).done).length;
+  const bars=mine.map(p=>{const s=pStat(p);return `<div class="bar"><span>${esc(tx(p.title))}</span><i><s style="width:${s.n?Math.round(s.ok/s.n*100):0}%"></s></i><em>${s.ok} / ${s.n}</em></div>`}).join("");
+  const kinds={};mine.forEach(p=>p.qs.forEach((q,i)=>{const r=res(p.id,i);if(!r)return;const k=kinds[q.k]=kinds[q.k]||{d:0,o:0};k.d++;if(r.last)k.o++}));
+  const kr=Object.keys(KIND).filter(k=>kinds[k]).map(k=>`<div class="bar"><span>${KIND[k]}</span><i><s style="width:${Math.round(kinds[k].o/kinds[k].d*100)}%"></s></i><em>${kinds[k].o} / ${kinds[k].d}</em></div>`).join("");
+  return `${header()}<article class="card"><h2 class="h2">我的進度・${LV[store.lv]}</h2>
+  <div class="score"><div><b>${done} / ${n}</b><span>做過的小題</span></div><div><b>${done?Math.round(ok/done*100):0}%</b><span>最近一次答對率</span></div><div><b>${Object.values(store.wrong).filter(v=>!v.fixed).length}</b><span>待訂正</span></div><div><b>${ad} / ${arcs.length}</b><span>完成的考古題</span></div></div>
+  <h3 class="sh">各題組答對小題數</h3><div class="bars">${bars}</div>
+  ${kr?`<h3 class="sh">各題型答對率（找出弱點）</h3><div class="bars">${kr}</div>`:""}
+  <p class="note">進度只存在這台裝置的瀏覽器裡，建議定期下載學習紀錄 PDF 存檔。</p>${exportBox()}<div class="nav"><span></span><button class="ghost" data-act="reset">清除全部進度</button></div></article>`;
+}
+function render(){
+  document.querySelectorAll("#lang span").forEach(s=>s.classList.toggle("on",s.dataset.l===store.lang));
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===view));
+  if(!P.length)return;
+  if(view==="sets")app.innerHTML=cur?setView():setList();
+  else if(view==="archive")app.innerHTML=archiveView();
+  else if(view==="wrong")app.innerHTML=wrongView();
+  else if(view==="keys")app.innerHTML=header()+document.getElementById("keys-"+store.lv+(store.lang==="en"?"-en":"")).innerHTML;
+  else app.innerHTML=statsView();
+}
+function openSet(id,qi){cur=id;draft={};shown={};warn={};hints={};showSol=false;stopTimer();timer.acc=0;view="sets";render();if(qi!==undefined){const el=document.getElementById("q-"+qi);if(el)el.scrollIntoView({block:"center"})}else scrollTo(0,0)}
+function stopTimer(){if(timer.id){timer.acc+=Date.now()-timer.start;clearInterval(timer.id);timer.id=null}}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;if(view!=="sets")stopTimer();if(view==="sets"&&b.getAttribute("aria-selected")==="true")cur=null;render()});
+app.addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.ans!==undefined){draft[cur+"#"+t.dataset.ans]=t.value;return}
+  if(t.dataset.name!==undefined){store.name=t.value.trim().slice(0,20);save();return}
+  const id=t.dataset.sc||t.dataset.mn||t.dataset.nt;if(!id)return;const r=store.arc[id]=store.arc[id]||{};
+  if(t.dataset.sc)r.sc=t.value===""?"":Math.max(0,Math.min(100,Math.round(+t.value)));
+  if(t.dataset.mn)r.mn=t.value===""?"":Math.max(0,Math.round(+t.value));
+  if(t.dataset.nt)r.nt=t.value;save()});
+app.addEventListener("change",e=>{const t=e.target;if(t.dataset.done){const r=store.arc[t.dataset.done]=store.arc[t.dataset.done]||{};r.done=t.checked;if(t.checked&&!r.at)r.at=Date.now();save();render()}});
+app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.ans!==undefined){check(+e.target.dataset.ans);render()}});
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  if(b.dataset.lv){store.lv=b.dataset.lv;save();if(cur&&!inLevel(byP[cur]))cur=null;render();return}
+  if(b.dataset.open){openSet(b.dataset.open,b.dataset.q!==undefined?+b.dataset.q:undefined);return}
+  if(b.dataset.pick!==undefined){const i=+b.dataset.pick,k=cur+"#"+i,q=byP[cur].qs[i],val=+b.dataset.val;
+    if(q.k==="multi"){const s=new Set(draft[k]||[]);s.has(val)?s.delete(val):s.add(val);draft[k]=[...s]}else draft[k]=val;render();return}
+  if(b.dataset.tf!==undefined){const k=cur+"#"+b.dataset.tf,arr=(draft[k]||[]).slice();arr[+b.dataset.j]=b.dataset.val;draft[k]=arr;render();return}
+  if(b.dataset.check!==undefined){const i=+b.dataset.check,inp=app.querySelector(`[data-ans="${i}"]`);if(inp)draft[cur+"#"+i]=inp.value;
+    if(!check(i)){const q=byP[cur].qs[i];warn[cur+"#"+i]=q.k==="tf"?"每一句都要選「對」或「錯」才能檢查。":"請先作答再檢查。"}else delete warn[cur+"#"+i];render();return}
+  if(b.dataset.retry!==undefined){const k=cur+"#"+b.dataset.retry;delete shown[k];delete draft[k];render();return}
+  if(b.dataset.hint!==undefined){hint(+b.dataset.hint);return}
+  const a=b.dataset.act;
+  if(a==="back"){stopTimer();cur=null;render()}
+  else if(a==="sol"){showSol=true;render()}
+  else if(a==="pdf"){makePDF()}
+  else if(a==="checkAll"){app.querySelectorAll("[data-ans]").forEach(inp=>{if(!inp.disabled)draft[cur+"#"+inp.dataset.ans]=inp.value});byP[cur].qs.forEach((q,i)=>{if(!shown[cur+"#"+i])check(i)});render()}
+  else if(a==="timer"){if(timer.id)stopTimer();else{timer.start=Date.now();timer.id=setInterval(()=>{const c=document.getElementById("clock");if(c)c.textContent=fmtTime(elapsed())},1000)}render()}
+  else if(a==="timerReset"){stopTimer();timer.acc=0;render()}
+  else if(a==="clearFixed"){Object.keys(store.wrong).forEach(k=>{if(store.wrong[k].fixed)delete store.wrong[k]});save();render()}
+  else if(a==="reset"){if(b.dataset.sure){store={lv:store.lv,lang:store.lang,res:{},wrong:{},arc:{}};save();render()}else{b.dataset.sure="1";b.textContent="再按一次確認清除"}}
+});
+render();
+if(window.claude&&window.claude.use)window.claude.use("sample").then(x=>{SAMPLE=x;render()}).catch(()=>{});
+if(window.claude&&window.claude.use)window.claude.use("downloads").then(x=>{DL=x;render()}).catch(()=>{});
+document.getElementById("lang").addEventListener("click",()=>{store.lang=store.lang==="zh"?"en":"zh";save();render();I18N.set(store.lang)});
+I18N.start();I18N.set(store.lang);
+Promise.all([fetch("sets.json").then(r=>r.json()),fetch("archive.json").then(r=>r.json())]).then(([p,a])=>{P=p;A=a;P.forEach(x=>byP[x.id]=x);render()}).catch(()=>{app.innerHTML='<p class="empty">資料載入失敗，請重新整理頁面。</p>'});
+}
+
+</script>
+</body>
+</html>

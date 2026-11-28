@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAT 練功房</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE steady, exam-day calm; a study desk for the digital SAT
+   IDEA the Bluebook screen: a short passage on the left, one question, a module clock
+   PICTURE the passage set like a printed excerpt, the question and four choices beneath
+   COLOUR white paper, deep teal #0f5e63 cover, green for right, coral for wrong */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081314);--paper:light-dark(#eff7f6,#0c1d1e);--ink:light-dark(#10131f,#eef1ff);--mute:light-dark(#4a5a59,#b2cfcc);--line:light-dark(#cfe5e3,#24504f);--co:#0f5e63;--co2:light-dark(#0f5e63,#7fd3cf);--ok:light-dark(#0f8a6a,#3fd2a5);--okbg:light-dark(#e3f6ef,#0f2f28);--no:light-dark(#d4321c,#ff7a66);--nobg:light-dark(#fde9e5,#3a1712)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.top{background:var(--co);color:#fff;padding:14px max(4vw,16px) 0}
+.top h1{margin:0;font:700 clamp(24px,3.4vw,34px)/1.1 "Inter Tight","Noto Sans TC",sans-serif;letter-spacing:-.02em}
+.top p{margin:4px 0 12px;opacity:.85;font-size:14px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;color:#fff;padding:10px 16px;min-height:44px;border-radius:10px 10px 0 0;opacity:.8;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 8px;font-size:15px}
+.panel h2+p{margin:-4px 0 10px;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.big{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--co);color:#fff;font-weight:700;font-size:16px}
+.ghost{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 16px;font-weight:500}
+.count{font:600 13px "Inter Tight",sans-serif;color:var(--mute);margin:8px 0 0}
+.bubbles{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
+.bubbles button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font:600 11px "Inter Tight",sans-serif;padding:0}
+.bubbles .cur{border-color:var(--co2);box-shadow:0 0 0 2px var(--co2)}
+.bubbles .r{background:var(--ok);border-color:var(--ok);color:#fff}
+.bubbles .w{background:var(--no);border-color:var(--no);color:#fff}
+.bubbles .d{background:var(--co);border-color:var(--co);color:#fff}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:12px}
+.tag{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.tag.yr{background:var(--co);color:#fff;border-color:var(--co);font:600 13px "Inter Tight",sans-serif}
+.star{margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px}
+.star[aria-pressed=true]{background:#ffd84d;color:#10131f;border-color:#e0b800}
+.stem{font:500 clamp(18px,2.1vw,21px)/1.5 "Inter Tight",sans-serif;margin:0 0 10px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 14px}
+.hint button{border:0;background:none;color:var(--co2);font-weight:700;padding:4px 0;min-height:32px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:52px;font:16px/1.45 "Inter Tight","Noto Sans TC",sans-serif}
+.opt b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--co2)}
+.opt.pick b{background:var(--co);border-color:var(--co);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.no b{background:var(--no);border-color:var(--no);color:#fff}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--paper);border-left:5px solid var(--ok)}
+.exp.bad{border-left-color:var(--no)}
+.exp strong{display:block;margin-bottom:4px}
+.exp p{margin:0}
+.src{font-size:12px;color:var(--mute);margin-top:6px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.nav .big{width:auto;padding:0 24px}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:12px 0 18px}
+.score div{background:var(--paper);border-radius:12px;padding:12px 14px}
+.score b{display:block;font:700 clamp(26px,4vw,40px)/1.1 "Inter Tight",sans-serif}
+.score span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar i s{display:block;height:100%;background:var(--co2);text-decoration:none}
+.bar em{font:600 13px "Inter Tight",sans-serif;font-style:normal;text-align:right;white-space:nowrap}
+.list{display:grid;gap:8px;margin:12px 0}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);text-align:left;width:100%}
+.row small{color:var(--mute)}
+.pill{font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.w{background:var(--nobg);color:var(--no)}
+.pill.r{background:var(--okbg);color:var(--ok)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.hide{display:none!important}
+.chalwrap{grid-column:2}
+.chal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
+.chalcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px;border:1.5px solid #0f5e63;border-radius:14px;background:linear-gradient(135deg,#fff,#e8f3f3);cursor:pointer;font:inherit;color:inherit}
+.chalcard:hover{background:#d9eeee}
+.chalcard b{font-size:1.05rem;color:#0f5e63}
+.chalcard em{font-style:normal;font-size:.85rem;color:#4b5563}
+@media(max-width:860px){.chalwrap{grid-column:auto}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+@media(max-width:600px){.tabs button{padding:8px 10px;font-size:14px}.bar{grid-template-columns:7em minmax(0,1fr) 4em}.nav .big,.nav .ghost{flex:1}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lang{border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;min-height:40px;padding:0 6px;display:flex;align-items:center;gap:2px;font-weight:700}
+.lang span{padding:4px 12px;border-radius:999px}
+.lang span.on{background:#fff;color:var(--co)}
+.seg{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.oqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.oqcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:120px;display:grid;gap:6px;align-content:start}
+.oqcard b{font-size:17px}
+.oqcard small{color:var(--mute)}
+.scen{background:var(--paper);border-radius:12px;padding:14px 16px;margin:0 0 16px;font:16px/1.6 "Inter Tight","Noto Sans TC",sans-serif}
+.part{border-top:1px solid var(--line);padding:16px 0}
+.part h3{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:baseline}
+.part h3 span{font:600 13px "Inter Tight",sans-serif;color:var(--co2);white-space:nowrap}
+.part p.q{margin:0 0 10px;font:16px/1.55 "Inter Tight","Noto Sans TC",sans-serif}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:16px/1.5 "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--co2);outline-offset:1px}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.prow label{font-size:14px;color:var(--mute)}
+.prow input{width:5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.kp section{background:var(--paper);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.kp h3{margin:0 0 8px;font-size:17px}
+.kp ul{margin:0;padding-left:1.2em}
+.kp li{margin:4px 0}
+.kp code{font:600 14px "Inter Tight",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px;white-space:nowrap}
+.fmt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 18px}
+.fmt th,.fmt td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.fmt th{font-weight:700}
+
+.lvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.lvbar>span{font-weight:700;margin-right:4px}
+.sh{font-size:17px;margin:4px 0 10px}
+.h2{margin:0 0 8px;font-size:24px}
+.lead{color:var(--mute);margin:0 0 14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:18px}
+.pcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.pcard b{font-size:17px}
+.pcard small{color:var(--mute)}
+.pl{justify-self:start;font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:2px 9px;color:#fff;background:var(--co)}
+.pl.basic{background:#0f8a6a}.pl.challenge{background:#3b2a6b}
+.meter{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--co2)}
+em.bad{color:var(--no);font-style:normal;font-weight:700}
+table.data{border-collapse:collapse;min-width:60%;margin:10px 0;font:16px/1.4 "Inter Tight","Noto Sans TC",sans-serif}
+table.data th{background:var(--paper);text-align:left;padding:8px 12px;border-bottom:2px solid var(--line)}
+table.data td{padding:7px 12px;border-bottom:1px solid var(--line)}
+table.data.bigtxt td:first-child,.opt.bigtxt span{font-size:30px;line-height:1.2}
+.qrow{border-top:1px solid var(--line);padding:14px 0}
+.qhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.qhead .pill{margin-left:auto}
+input.ans{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:18px "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
+input.ans:focus{outline:3px solid var(--co2);outline-offset:1px}
+input.ans.okb{border-color:var(--ok);background:var(--okbg)}
+input.ans.nob{border-color:var(--no);background:var(--nobg)}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.big.sm,.ghost.sm{min-height:40px;padding:0 16px;width:auto;font-size:15px}
+.timer{display:flex;align-items:baseline;gap:10px;margin:6px 0 8px}
+.timer b{font:700 34px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.timer span{color:var(--mute);font-size:14px}
+@media(min-width:861px){.sticky{position:sticky;top:12px}}
+.arc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--bg)}
+.arc.done{background:var(--paper)}
+.arch{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.arch b{display:block;font-size:16px}
+.arch small{color:var(--mute)}
+.chk{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:14px}
+.chk input{width:20px;height:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);color:var(--co2);font-weight:600;text-decoration:none;background:var(--bg)}
+.links a:hover{border-color:var(--co2)}
+.num{width:5.5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.arc textarea{min-height:64px;margin-top:8px}
+ol.tight{margin:0;padding-left:1.2em;font-size:14px;line-height:1.7}
+.kp ol{margin:0;padding-left:1.2em}.kp ol li{margin:4px 0}
+.brl{display:inline-block;width:.9em;height:1.35em;vertical-align:middle;margin-right:.18em}
+.brl .on{fill:currentColor}.brl .off{fill:var(--line)}
+table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
+
+.exportbox{margin-top:14px;background:var(--bg)}
+.exportbox input.ans{max-width:100%;margin-top:4px}
+.rphost{position:fixed;left:-10000px;top:0}
+.rp{width:760px;background:#fff;color:#111;padding:8px 4px;font:15px/1.6 "Noto Sans TC","Inter Tight",sans-serif}
+.rp h1{font-size:24px;margin:0 0 4px;color:#0f5e63}
+.rp h2{font-size:18px;margin:18px 0 6px;border-bottom:2px solid #0f5e63;padding-bottom:4px}
+.rp h3{font-size:16px;margin:0 0 2px}
+.rp .rph p{margin:0;color:#444}
+.rps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.rps div{background:#eff7f6;border-radius:8px;padding:8px 10px}
+.rps b{display:block;font-size:22px}.rps span{font-size:12px;color:#555}
+.rpa{border-bottom:1px solid #cfe5e3;padding:8px 0}
+.rpm{color:#555;font-size:13px;margin:0}
+.rpn{white-space:pre-wrap;margin:4px 0 0;background:#faf7f8;border-radius:6px;padding:6px 8px}
+.rp table{width:100%;border-collapse:collapse;font-size:13px}
+.rp th,.rp td{border-bottom:1px solid #cfe5e3;padding:5px 6px;text-align:left}
+.rpw{border-bottom:1px solid #cfe5e3;padding:6px 0;font-size:13px}
+.rp .brl .off{fill:#e5d5db}
+
+.pl.bbo{background:#7c2d12}.pl.bc{background:#0f5e63}
+.langsw{display:inline-flex;gap:6px;margin-left:auto}
+.kind{font:600 12px "Inter Tight",sans-serif;font-style:normal;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:8px;color:var(--mute)}
+.opt.sq b{border-radius:7px}
+.tfs{display:grid;gap:8px}
+.tfr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.tfr.ok{border-color:var(--ok);background:var(--okbg)}.tfr.no{border-color:var(--no);background:var(--nobg)}
+.tfn{font:700 14px "Inter Tight",sans-serif;color:var(--mute)}
+.tfb{display:flex;gap:6px}
+.tfbtn{min-width:52px;min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700}
+.tfbtn.on{background:var(--co);border-color:var(--co);color:#fff}
+.tfbtn.key:not(.on){border-color:var(--ok);color:var(--ok)}
+.numrow{display:flex;align-items:center;gap:10px}.numrow .ans{max-width:220px}
+.unit{font-weight:700;color:var(--mute)}
+.count.bad{color:var(--no)}
+@media (max-width:560px){.tfr{grid-template-columns:22px minmax(0,1fr)}.tfb{grid-column:2}.langsw{margin-left:0}}
+
+.stem{font-size:20px;line-height:1.6;margin:10px 0 16px}
+.opts.five{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.opts.five .opt span{font:600 18px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font:600 13px "Inter Tight",sans-serif;color:var(--mute);padding:0}
+.dot.cur{border-color:var(--co);color:var(--co);box-shadow:0 0 0 2px var(--co) inset}
+.dot.ans{background:var(--co);border-color:var(--co);color:#fff}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}.dot.no{background:var(--no);border-color:var(--no);color:#fff}.dot.bl{background:var(--line);color:var(--ink)}
+.secd{margin:0 0 14px}.secd>summary{display:flex;align-items:baseline;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;padding:10px 4px;border-bottom:1px solid var(--line);margin-bottom:10px}.secd>summary::-webkit-details-marker{display:none}.secd>summary .sh{margin:0}.secd>summary::before{content:"▸";color:var(--co);margin-right:6px}.secd[open]>summary::before{content:"▾"}.secd>summary{justify-content:flex-start}.secd>summary .count{margin-left:auto}
+.fig{margin:0 0 16px;color:var(--ink);display:flex;justify-content:center}.fig svg{max-width:100%;height:auto}
+.big-score{font:800 52px "Inter Tight",sans-serif;color:var(--co);line-height:1.1;margin:6px 0}.big-score small{font-size:20px;color:var(--mute)}
+
+.passage{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 14px;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.65}
+.passage p{margin:0 0 8px}.passage .tlabel{font:700 13px "Inter Tight",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-top:10px}
+.passage table.data{font-family:"Inter Tight",sans-serif;font-size:15px}
+ul.notes{margin:4px 0 8px;padding-left:20px}ul.notes li{margin:3px 0}
+.stem p{margin:0 0 6px}.stem{font-size:18px}
+.mockpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:10px}
+.mockcard{display:flex;flex-direction:column;gap:6px;text-align:left;padding:18px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);min-height:96px}
+.mockcard b{font-size:19px;color:var(--co)}.mockcard span{color:var(--mute)}.mockcard:hover{border-color:var(--co)}
+.slog{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:10px 0}
+.slog label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.row.static{cursor:default}
+.bar .ghost.sm{padding:2px 8px;min-height:28px}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="topbar"><div><h1>SAT 練功房</h1>
+<p>數位 SAT 練習站・八大領域原創題、適性模組模擬、官方資源與成績追蹤</p></div>
+<button class="lang" id="lang" aria-label="切換語言"><span data-l="zh" class="on">中文</span><span data-l="en">English</span></button></div>
+<nav class="tabs" role="tablist">
+<button role="tab" data-v="practice" aria-selected="true">練習</button>
+<button role="tab" data-v="mock" aria-selected="false">模組模擬</button>
+<button role="tab" data-v="archive" aria-selected="false">官方資源</button>
+<button role="tab" data-v="wrong" aria-selected="false">錯題本</button>
+<button role="tab" data-v="keys" aria-selected="false">考前重點</button>
+<button role="tab" data-v="stats" aria-selected="false">我的進度</button>
+</nav>
+</header>
+<main id="app"><p class="empty">題目載入中…</p></main>
+<template id="keys-zh">
+<article class="card">
+<h2 class="h2">考前重點</h2>
+<p class="lead">數位 SAT：閱讀與寫作 54 題（兩個 32 分鐘模組）＋數學 44 題（兩個 35 分鐘模組），共 2 小時 14 分，中間休息 10 分鐘。總分 400–1600，答錯不扣分。</p>
+<div class="kp">
+<section><h3>適性測驗怎麼運作</h3><ul>
+<li>每科第一模組是難易混合；表現好，第二模組會比較難，分數上限也比較高。</li>
+<li>模組交出後不能回頭，但同一模組內可以跳題、標記題目。</li>
+<li><b>答錯不扣分</b>：時間快到時，每一題都要填答案。</li>
+<li>第一模組最重要：前面的簡單題不能粗心。</li>
+</ul></section>
+<section><h3>時間分配</h3><ul>
+<li>閱讀與寫作：每題約 71 秒。文章短，先讀題目再讀文章。</li>
+<li>數學：每題約 95 秒。卡住超過 2 分鐘就標記、先跳過。</li>
+<li>每個模組留 2–3 分鐘回頭檢查標記的題目。</li>
+</ul></section>
+<section><h3>閱讀與寫作：四個領域</h3><ul>
+<li><b>技巧與結構（約 28%）</b>：字義、文章結構與目的、兩篇文章的關係。</li>
+<li><b>資訊與觀點（約 26%）</b>：主旨、細節、用證據（引文或圖表）支持主張、推論。</li>
+<li><b>標準英文慣例（約 26%）</b>：標點、句子界線、主詞動詞一致、時態、代名詞、修飾語。</li>
+<li><b>表達觀點（約 20%）</b>：轉折詞、根據筆記完成指定目標（rhetorical synthesis）。</li>
+</ul></section>
+<section><h3>閱讀與寫作解題技巧</h3><ul>
+<li>字義題：先用自己的話填空，再找最接近的選項；注意 but、although 等轉折。</li>
+<li>證據題：答案必須「直接」支持主張；看圖表題要每個數字都對得上。</li>
+<li>筆記綜合題：先讀「目標」，只選完成目標的選項，資訊正確但不符目標也是錯的。</li>
+<li>兩個完整句子之間：句號、分號，或「逗號＋and/but」；只用逗號是錯的。</li>
+<li>找真正的主詞：跳過 of… 等修飾語再判斷單複數。</li>
+<li>分詞片語開頭（Having…, Known as…）：逗號後面要接做這件事的人或物。</li>
+</ul></section>
+<section><h3>數學：四個領域</h3><ul>
+<li><b>代數</b>：一次方程式、不等式、聯立方程式、線性函數與斜率意義。</li>
+<li><b>進階數學</b>：二次函數、指數函數、多項式與有理式、等價式。</li>
+<li><b>解題與資料分析</b>：比例、百分比、單位換算、平均數與中位數、機率、抽樣推論。</li>
+<li><b>幾何與三角</b>：面積體積、畢氏定理、相似、圓的方程式、sin／cos、弧長。</li>
+</ul></section>
+<section><h3>數學解題技巧</h3><ul>
+<li>整節都能用內建 <b>Desmos</b>：畫圖找交點、解方程式、檢查等價式。</li>
+<li>考試有公式表，但常用公式要熟到不必查。</li>
+<li>填充題（約四分之一）：答案可填分數或小數，負數可以；不用寫單位。</li>
+<li>聯立方程式「無解」＝斜率相同截距不同；「無限多解」＝兩式其實相同。</li>
+<li>二次式「恰一解」＝判別式 b² − 4ac = 0。</li>
+<li>百分比先漲後跌不會回到原值：1.2 × 0.8 = 0.96。</li>
+</ul></section>
+<section><h3>在台灣報考</h3><ul>
+<li>2026–27 年場次：12/5、2027 年 3/6、5/1、6/5，報名約在考前兩週截止。</li>
+<li>費用 68 美元報名費＋43 美元國際費；部分台北考場另收 24 美元考場費。</li>
+<li>要自備安裝好 Bluebook 的電腦或平板，並在考前完成考試設定，取得准考證。</li>
+<li>考前至少做 2–3 份 Bluebook 官方模考：官方研究顯示平均可提高約 45–60 分。</li>
+</ul></section>
+</div></article>
+</template>
+<template id="keys-en">
+<article class="card">
+<h2 class="h2">Key points</h2>
+<p class="lead">Digital SAT: Reading and Writing, 54 questions (two 32-minute modules), plus Math, 44 questions (two 35-minute modules); 2 hours 14 minutes in all, with a 10-minute break. Total score 400–1600, with no penalty for wrong answers.</p>
+<div class="kp">
+<section><h3>How the adaptive test works</h3><ul>
+<li>Module 1 of each section mixes easy and hard questions; do well and module 2 is harder, with a higher score ceiling.</li>
+<li>Once you submit a module you can't go back, but within a module you can skip and mark questions.</li>
+<li><b>No penalty for wrong answers</b>: as time runs out, answer every question.</li>
+<li>Module 1 matters most: don't make careless mistakes on the easy questions.</li>
+</ul></section>
+<section><h3>Timing</h3><ul>
+<li>Reading and Writing: about 71 seconds per question. Passages are short; read the question first.</li>
+<li>Math: about 95 seconds per question. Stuck for over 2 minutes? Mark it and move on.</li>
+<li>Leave 2–3 minutes per module to revisit marked questions.</li>
+</ul></section>
+<section><h3>Reading and Writing: four domains</h3><ul>
+<li><b>Craft and Structure (~28%)</b>: words in context, text structure and purpose, cross-text connections.</li>
+<li><b>Information and Ideas (~26%)</b>: central ideas, details, command of evidence (quotations or graphics), inferences.</li>
+<li><b>Standard English Conventions (~26%)</b>: punctuation, sentence boundaries, subject–verb agreement, tense, pronouns, modifiers.</li>
+<li><b>Expression of Ideas (~20%)</b>: transitions and rhetorical synthesis from notes.</li>
+</ul></section>
+<section><h3>Reading and Writing tips</h3><ul>
+<li>Words in context: predict the word in your own words first; watch for but and although.</li>
+<li>Evidence questions: the answer must directly support the claim; for graphics, every number must match.</li>
+<li>Rhetorical synthesis: read the goal first; a true statement that misses the goal is wrong.</li>
+<li>Between two complete sentences: a period, a semicolon, or a comma + and/but; a comma alone is wrong.</li>
+<li>Find the real subject: skip modifiers like "of…" before deciding singular or plural.</li>
+<li>Opening participle phrases (Having…, Known as…): what follows the comma must be who or what did it.</li>
+</ul></section>
+<section><h3>Math: four domains</h3><ul>
+<li><b>Algebra</b>: linear equations, inequalities, systems, linear functions and what slope means.</li>
+<li><b>Advanced Math</b>: quadratics, exponentials, polynomials and rational expressions, equivalent forms.</li>
+<li><b>Problem-Solving and Data Analysis</b>: ratios, percentages, unit conversion, mean and median, probability, inference from samples.</li>
+<li><b>Geometry and Trigonometry</b>: area and volume, Pythagorean theorem, similarity, circle equations, sine and cosine, arc length.</li>
+</ul></section>
+<section><h3>Math tips</h3><ul>
+<li>The built-in <b>Desmos</b> calculator is available for the whole section: graph to find intersections, solve equations, check equivalent forms.</li>
+<li>A formula sheet is provided, but know the common formulas without looking.</li>
+<li>Student-produced responses (about a quarter): fractions or decimals are fine, negatives allowed; no units.</li>
+<li>A system with "no solution" = same slope, different intercept; "infinitely many" = the same line.</li>
+<li>A quadratic with "exactly one solution" = discriminant b² − 4ac = 0.</li>
+<li>A rise then fall by the same percentage doesn't return to the start: 1.2 × 0.8 = 0.96.</li>
+</ul></section>
+<section><h3>Taking the SAT in Taiwan</h3><ul>
+<li>2026–27 dates: December 5, then March 6, May 1 and June 5, 2027; registration closes about two weeks before.</li>
+<li>Fees: $68 registration + $43 international fee; some Taipei centers add a $24 test center fee.</li>
+<li>Bring your own computer or tablet with Bluebook installed, and complete exam setup beforehand to get your admission ticket.</li>
+<li>Take at least 2–3 official Bluebook practice tests: College Board research links this to scores about 45–60 points higher.</li>
+</ul></section>
+</div></article>
+</template>
+
+
+
+<script>
+/* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
+if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
+</script>
+<script>
+/* UI language layer: translates interface text nodes and a few attributes to English
+   from a dictionary (exact strings) plus regex rules; restores Chinese on switch back.
+   Content outside the dictionary (questions, explanations) is left as it is. */
+const I18N=(()=>{
+  const HAN=/[㐀-鿿（）、。：]/;
+  const ATTRS=["placeholder","aria-label","title"];
+  let lang="zh",D={},R=[];
+  function tr(t){
+    if(Object.prototype.hasOwnProperty.call(D,t))return D[t];
+    for(const [re,f] of R){if(re.test(t))return t.replace(re,typeof f==="function"?(...m)=>f(...m):f)}
+    return null;
+  }
+  function trText(s){
+    const t=s.trim();if(!t||!/[㐀-鿿]/.test(t))return null;
+    const r=tr(t);if(r==null)return null;
+    return s.slice(0,s.indexOf(t))+r+s.slice(s.indexOf(t)+t.length);
+  }
+  function skip(el){return el&&el.closest&&el.closest("[data-i18n-skip],script,style,textarea,template")}
+  function doText(n){
+    if(skip(n.parentElement))return;
+    if(n.__zh===undefined||(n.nodeValue!==n.__zh&&n.nodeValue!==n.__en)){n.__zh=n.nodeValue;n.__en=undefined}
+    if(lang==="en"){if(n.__en===undefined){const r=trText(n.__zh);n.__en=r==null?n.__zh:r}if(n.nodeValue!==n.__en)n.nodeValue=n.__en}
+    else if(n.nodeValue!==n.__zh)n.nodeValue=n.__zh;
+  }
+  function doAttrs(el){
+    if(el.closest("[data-i18n-skip],template"))return;
+    const z=el.__zhA||(el.__zhA={}),e=el.__enA||(el.__enA={});
+    for(const a of ATTRS){if(!el.hasAttribute(a))continue;const v=el.getAttribute(a);
+      if(z[a]===undefined||(v!==z[a]&&v!==e[a])){z[a]=v;e[a]=undefined}
+      let want=z[a];if(lang==="en"){if(e[a]===undefined){const r=trText(z[a]);e[a]=r==null?z[a]:r}want=e[a]}
+      if(v!==want)el.setAttribute(a,want)}
+  }
+  function walk(n){
+    if(n.nodeType===3){doText(n);return}
+    if(n.nodeType!==1)return;
+    doAttrs(n);
+    for(let c=n.firstChild;c;c=c.nextSibling)walk(c);
+  }
+  const mo=new MutationObserver(ms=>{
+    for(const m of ms){
+      if(m.type==="characterData")doText(m.target);
+      else if(m.type==="attributes")doAttrs(m.target);
+      else m.addedNodes.forEach(walk);
+    }
+  });
+  function start(){mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS})}
+  return{
+    add(dict,rules){Object.assign(D,dict||{});if(rules)R=R.concat(rules)},
+    set(l){lang=l==="en"?"en":"zh";document.documentElement.lang=lang==="en"?"en":"zh-Hant";walk(document.body)},
+    get lang(){return lang},
+    apply(root){walk(root||document.body)},
+    t(s){return lang==="en"?(tr(s)??s):s},
+    start
+  };
+})();
+
+I18N.add({
+"SAT 練功房":"SAT Dojo",
+"挑戰":"Challenge","挑戰組":"Challenge sets","閱讀與寫作挑戰 I":"Reading and Writing challenge I","閱讀與寫作挑戰 II":"Reading and Writing challenge II","數學挑戰 I":"Math challenge I","數學挑戰 II":"Math challenge II",
+"選科目、領域與難度，一題一頁，作答後立刻看詳解；切換到 English 時，詳解也會變成英文。":"Choose sections, domains and difficulty. One question per page, with an explanation straight after you answer; in English mode the explanations are in English too.",
+"比正式考試最難的題目再難一點的原創題，專練常見陷阱：轉折前後、削弱與支持、倒裝主詞、判別式、相似形面積比。每組 6 題，有中英文詳解。":"Original questions a notch harder than the hardest ones on the real test, built around common traps: before vs. after a contrast word, weaken vs. support, inverted subjects, discriminants, area ratios of similar figures. 6 questions per set, with explanations in Chinese and English.",
+"挑戰組在「SAT 衝刺」程度才會開放，請先切換上方的程度。":"Challenge sets open at the “SAT sprint” level. Switch the level above first.",
+"挑戰組：最近一次答對 / 做過":"Challenge sets: latest correct / attempted",
+"數位 SAT 練習站・八大領域原創題、適性模組模擬、官方資源與成績追蹤":"Digital SAT practice · original questions in all eight domains, adaptive module mocks, official resources and score tracking",
+"切換語言":"Switch language",
+"練習":"Practice","模組模擬":"Module mock","官方資源":"Official resources","錯題本":"Mistake book","考前重點":"Key points","我的進度":"My progress",
+"題目載入中…":"Loading questions…","資料載入失敗，請重新整理頁面。":"Could not load the data. Please reload the page.",
+"程度":"Level","入門（國中・PSAT 8/9）":"Beginner (junior high · PSAT 8/9)","SAT 衝刺":"SAT sprint",
+"閱讀與寫作":"Reading and Writing","數學":"Math",
+"技巧與結構":"Craft and Structure","資訊與觀點":"Information and Ideas","表達觀點":"Expression of Ideas","標準英文慣例":"Standard English Conventions",
+"代數":"Algebra","進階數學":"Advanced Math","解題與資料分析":"Problem-Solving and Data Analysis","幾何與三角":"Geometry and Trigonometry",
+"基礎":"Easy","中等":"Medium","困難":"Hard","填充題":"Student-produced response",
+"練習模式":"Practice mode","選科目、領域與難度，一題一頁，作答後立刻看中文詳解。":"Choose sections, domains and difficulty. One question per page, with an explanation in Chinese straight after you answer.",
+"題目全部原創，依 College Board 公布的八個領域出題；數學答案都用程式驗算過。官方練習題請到「官方資源」。":"All questions are original, written for College Board's eight published domains; every math answer has been checked by computer. For official practice, go to Official resources.",
+"SAT 只有英文版，所以題目一律是英文；右上角的中文／English 會切換介面文字和詳解。":"The SAT is only in English, so questions are always in English; the 中文／English switch changes the interface and the explanations.",
+"開始練習":"Start practice","科目":"Section","領域":"Domain","難度":"Difficulty",
+"確認答案":"Check answer","下一題":"Next","上一題":"Previous","看結果":"See results","結束並看結果":"Finish and see results","給我一個提示":"Give me a hint","想提示中…":"Thinking of a hint…","AI 提示":"AI hint","答對了！":"Correct!","未作答":"Not answered","答錯了":"Wrong",
+"作答":"Your answer","自己填答案：可填整數、分數（如 3/4）或小數，負數用 -":"Enter your own answer: a whole number, fraction (e.g. 3/4) or decimal; use - for negatives",
+"請先作答再確認。":"Answer first, then check.","請輸入數字，例如 12、-3、3/4 或 0.75。":"Enter a number, such as 12, -3, 3/4 or 0.75.",
+"練習結果":"Practice results","答對":"Correct","答對率":"Accuracy","答錯的題目已加入錯題本。":"Questions you got wrong were added to the mistake book.","回到選單":"Back to menu","重做這次的錯題":"Redo this round's mistakes",
+"再讀一次題目最後一句，確定題目問的是什麼。":"Reread the last sentence of the question to be sure what it asks.","暫時無法取得提示，請再試一次。":"Could not get a hint right now. Please try again.","使用次數暫時太多，請過幾分鐘再試。":"Too many requests right now. Please try again in a few minutes.",
+"模組模擬考":"Module mock exam",
+"模擬數位 SAT 的「兩階段適性測驗」：第一模組難易混合，答對 2/3 以上進入較難的第二模組，否則進入較基礎的第二模組。":"Simulates the digital SAT's two-stage adaptive design: module 1 mixes easy and hard questions; get 2/3 or more right and module 2 is harder, otherwise it is easier.",
+"題數縮短為正式的三分之一，每題時間和正式相同（閱讀寫作約 71 秒、數學約 95 秒）。模組交出後不能回頭修改，和正式考試一樣。":"Modules are one third of the real length, with the same time per question (about 71 seconds for Reading and Writing, 95 for Math). As in the real test, you can't go back after submitting a module.",
+"本站不換算成 200–800 分：正式分數由 College Board 依題目難度計算，請用 Bluebook 官方模考估分。":"This site does not convert to a 200–800 score: official scores are calculated by College Board from question difficulty, so use Bluebook practice tests to estimate your score.",
+"選擇科目":"Choose a section","2 個模組・各 9 題・各 11 分鐘":"2 modules · 9 questions each · 11 minutes each","2 個模組・各 8 題・各 13 分鐘・可用計算機":"2 modules · 8 questions each · 13 minutes each · calculator allowed",
+"最近紀錄":"Recent results","進入較難模組":"Routed to harder module","進入較基礎模組":"Routed to easier module",
+"第一模組完成":"Module 1 complete","第一模組答對":"Module 1 correct",
+"表現不錯！第二模組會出比較難的題目——這也是拿高分的必經之路。":"Nice work! Module 2 will be harder, which is the route to a high score.",
+"第二模組會出比較基礎的題目。正式考試進入這個模組，分數上限會比較低，所以第一模組的穩定很重要。":"Module 2 will be easier. On the real test this route has a lower score ceiling, so steady work in module 1 matters.",
+"開始第二模組":"Start module 2","剩餘時間":"Time left","交出這個模組":"Submit this module","再按一次確認交出（交出後不能修改）":"Press again to submit (no changes after this)","回到模擬考首頁":"Back to mock home",
+"錯題本":"Mistake book","練習和模擬考答錯（含未作答）的題目會自動收進來。點一題重做，答對就標為「已訂正」。":"Questions you get wrong in practice or mocks (including unanswered ones) are collected here. Tap one to redo it; a right answer marks it corrected.",
+"待訂正（錯越多次排越前面）":"To correct (most-missed first)","已訂正":"Corrected","清除已訂正紀錄":"Clear corrected records","目前沒有待訂正的錯題。":"No mistakes to correct right now.",
+"怎麼準備":"How to prepare","先做一份 Bluebook 官方全長模考，找出最弱的 1–2 個領域。":"Take one official full-length Bluebook practice test to find your 1–2 weakest domains.","用本站和官方題庫針對弱點練習。":"Practise those domains here and in the official question bank.","每隔 2–3 週再做一份模考，把成績記在右邊。":"Take another practice test every 2–3 weeks and log your score here.",
+"College Board 的研究：做過 1、2、3 份官方模考的學生，分數平均分別高出約 25、45、60 分。":"College Board research: students who took 1, 2 or 3 official practice tests scored about 25, 45 and 60 points higher on average.",
+"考試資訊":"Test information","官方練習（免費）":"Official practice (free)","其他練習資源":"Other practice resources","已使用":"Used",
+"我的 Bluebook 模考成績":"My Bluebook practice test scores","每做完一份官方全長模考，把成績記在這裡，追蹤進步。":"Log each official full-length practice test here to track your progress.",
+"模考名稱":"Test name","日期":"Date","加入":"Add","例如：Practice Test 4":"e.g. Practice Test 4","最高總分":"Best total","最近一次":"Latest","完成的模考":"Tests taken","模考":"Practice test","刪除":"Delete",
+"分數要在 200–800 之間，而且是 10 的倍數。":"Scores must be between 200 and 800, in steps of 10.",
+"學習紀錄":"Learning record","把模考成績、模組模擬、各領域答對率與錯題本整理成一份 PDF，可以存檔或放進學習歷程。":"Put your practice test scores, module mocks, domain accuracy and mistake book into one PDF to keep or add to your portfolio.",
+"姓名（會印在紀錄上）":"Name (printed on the record)","例如：王小明":"e.g. Alex Wang","下載學習紀錄 PDF":"Download learning record PDF","產生中…":"Creating…","正在產生 PDF…":"Creating the PDF…","已下載 PDF。":"PDF downloaded.","已取消下載。":"Download cancelled.","PDF 工具載入失敗，請確認網路後再試。":"The PDF tools failed to load. Check your connection and try again.","這個環境不能下載檔案，請改用電腦瀏覽器開啟。":"Files can't be downloaded here. Please open this page in a computer browser.","產生 PDF 時發生問題，請再試一次。":"Something went wrong creating the PDF. Please try again.","這個環境不能下載檔案，請用電腦瀏覽器開啟本頁。":"Files can't be downloaded here. Please open this page in a computer browser.",
+"做過的題目":"Questions attempted","最近一次答對率":"Latest accuracy","Bluebook 最高總分":"Best Bluebook total","待訂正錯題":"Mistakes to correct",
+"進度只存在這台裝置的瀏覽器裡，建議定期下載學習紀錄 PDF 存檔。":"Progress is saved only in this device's browser. Download the learning record PDF regularly to keep a copy.",
+"清除全部進度":"Clear all progress","再按一次確認清除":"Press again to confirm",
+"SAT 練功房・學習紀錄":"SAT Dojo · Learning record","Bluebook 模考成績":"Bluebook practice test scores","還沒有模考紀錄。":"No practice tests logged yet.","模組模擬紀錄":"Module mock records","還沒有模組模擬紀錄。":"No module mocks yet.","第一模組":"Module 1","第二模組":"Module 2","路線":"Route","較難模組":"Harder module","較基礎模組":"Easier module","總分":"Total","各領域答對率":"Accuracy by domain","答對 / 做過":"Correct / attempted","沒有錯題紀錄。":"No mistakes recorded.",
+"College Board：考試日期與報名截止":"College Board: test dates and registration deadlines","日期與截止日":"Dates and deadlines",
+"國際考生和美國考生用同一份日期表。2026–27 年還有 12/5、2027 年 3/6、5/1、6/5 等場次，報名大約在考前兩週截止。":"International and US students share one calendar. Remaining 2026–27 dates include December 5 and March 6, May 1 and June 5, 2027; registration closes about two weeks before.",
+"國際考生費用與台灣考場":"International fees and Taiwan test centers","國際費用":"International fees","國際考試規定":"International testing policies",
+"報名費 68 美元加國際費 43 美元，共 111 美元；部分考場另收 24 美元考場費（台北有幾個考場列在名單上）。考試在 Bluebook 應用程式上作答，要自備已安裝 Bluebook 的裝置。":"$68 registration plus a $43 international fee, $111 in total; some centers add a $24 test center fee (several Taipei centers are on the list). The test is taken in the Bluebook app on your own device.",
+"SAT 考什麼：八個內容領域":"What the SAT tests: eight content domains","內容領域說明":"Content domains",
+"閱讀與寫作四個領域（技巧與結構約 28%、資訊與觀點約 26%、標準英文慣例約 26%、表達觀點約 20%），數學四個領域。本站的練習題就依這八個領域分類。":"Four Reading and Writing domains (Craft and Structure ~28%, Information and Ideas ~26%, Standard English Conventions ~26%, Expression of Ideas ~20%) and four Math domains. This site's questions are organised by these eight domains.",
+"Bluebook 官方全長模考（數位、適性）":"Bluebook official full-length practice tests (digital, adaptive)","Bluebook 模考說明":"About Bluebook practice tests","My Practice 看成績與詳解":"My Practice: scores and explanations",
+"和正式考試一樣的介面與適性設計，做完會給 400–1600 的分數，並可在 My Practice 看每題詳解。最接近正式考試的練習，考前至少做 2–3 份。":"The same interface and adaptive design as the real test, scored 400–1600, with explanations for every question in My Practice. The closest thing to the real test; take at least 2–3 before test day.",
+"官方題庫（Student Question Bank／SAT Suite Question Bank）":"Official question banks (Student Question Bank / SAT Suite Question Bank)","學生題庫說明":"Student Question Bank","題庫（教師版，公開）":"Question bank (educator version, public)",
+"數千題官方題目，可依科目、領域、技能、難度篩選，附解析。學生題庫要用 College Board 帳號登入 My Practice；做完 Bluebook 模考後，針對最弱的領域來這裡練。":"Thousands of official questions you can filter by section, domain, skill and difficulty, with explanations. The Student Question Bank needs a College Board login to My Practice; after a Bluebook test, practise your weakest domains here.",
+"Khan Academy：Official Digital SAT Prep":"Khan Academy: Official Digital SAT Prep","Digital SAT 課程":"Digital SAT course","College Board 合作的免費課程，有影片、練習題與提示，適合補觀念。":"A free course built with College Board, with videos, practice questions and hints; good for filling gaps.",
+"紙本（非適性）練習卷":"Paper (non-adaptive) practice tests","紙本練習卷":"Paper practice tests","可下載列印的 PDF，適合在紙上練習或給老師上課使用。官方提醒：紙本卷和數位卷不完全相同，正式考試以 Bluebook 為準。":"Printable PDFs for practising on paper or classroom use. College Board notes that paper and digital tests are not identical; the real test is in Bluebook.",
+"Desmos 計算機（考試內建）":"Desmos calculator (built into the test)","考試版計算機":"Testing calculator","數學整節都可以用內建的 Desmos 繪圖計算機。先熟悉用它畫圖找交點、解方程式，能省下很多時間。":"The built-in Desmos graphing calculator is available for the whole Math section. Getting fluent at graphing intersections and solving equations with it saves a lot of time.",
+"每日一題（Question of the Day）與 Schoolhouse 免費家教":"Question of the Day and free Schoolhouse tutoring","每日一題":"Question of the Day","官方練習總覽":"All official practice","時間不多時每天做一題；Schoolhouse.world 有免費的線上 SAT 小組家教。":"Short on time? Do one question a day. Schoolhouse.world offers free online SAT group tutoring.",
+"研究：做官方模考能提高多少分？":"Research: how much do official practice tests help?","官方練習資源說明（PDF）":"Official practice resources (PDF)",
+"College Board 研究：做過 1、2、3 份官方全長模考的學生，平均分別比沒做的同類學生高約 25、45、60 分。":"College Board research: students who took 1, 2 or 3 official full-length practice tests scored about 25, 45 and 60 points higher than similar students who took none."
+},[
+[/^符合條件 (\d+) 題（未選＝全部）$/,"$1 questions match (none selected = all)"],[/^開始練習（(\d+) 題）$/,"Start practice ($1 questions)"],[/^重做錯題（(\d+)）$/,"Redo mistakes ($1)"],[/^重做全部錯題（(\d+)）$/,"Redo all mistakes ($1)"],
+[/^練習・(\d+) \/ (\d+)$/,"Practice · $1 / $2"],[/^答錯了・正確答案 (.+)$/s,"Not quite · Answer: $1"],[/^(答錯了|未作答)・正確答案 (.+)$/s,(m,a,b)=>(a==="未作答"?"Not answered":"Wrong")+" · Answer: "+b],[/^第 (\d+) 題$/,"Question $1"],
+[/^已作答 (\d+) \/ (\d+)$/,"Answered $1 / $2"],[/^錯 (\d+) 次$/,"Wrong $1×"],[/^待訂正 (\d+) 題・已訂正 (\d+) 題$/,"To correct: $1 · Corrected: $2"],
+[/^(閱讀與寫作|數學)・第 (\d) 模組$/,(m,a,n)=>I18N.t(a)+" · Module "+n],[/^模擬結果・(.+)$/,(m,a)=>"Mock results · "+I18N.t(a)],
+[/^第一模組 (\d+) \/ (\d+)・第二模組（(較難|較基礎)）(\d+) \/ (\d+)$/,(m,a,b,c,d,e)=>"Module 1: "+a+" / "+b+" · Module 2 ("+(c==="較難"?"harder":"easier")+"): "+d+" / "+e],
+[/^(.+)・第一模組 (\d+)、第二模組 (\d+)（共 (\d+) 題）$/,"$1 · module 1: $2, module 2: $3 ($4 questions)"],
+[/^(\d+)（(\d+) \+ (\d+)）$/,"$1 ($2 + $3)"],
+[/^(\d+) \/ (\d+)（共 (\d+)）$/,"$1 / $2 (of $3)"],
+[/^我的進度・(.+)$/,(m,a)=>"My progress · "+I18N.t(a)],
+[/^(閱讀與寫作|數學)：各領域最近一次答對 \/ 做過$/,(m,a)=>I18N.t(a)+": by domain, latest correct / attempted"],
+[/^姓名：(.*)　程度：(.*)　產出日期：(.*)$/,(m,a,b,c)=>"Name: "+a.replace(/＿+/,"______")+"　Level: "+I18N.t(b)+"　Date: "+c],
+[/^待訂正・錯 (\d+) 次$/,"To correct · wrong $1×"],
+[/^挑戰組 ([A-D])$/,"Challenge set $1"],[/^最近一次答對 (\d+) \/ (\d+)$/,"Last attempt: $1 / $2 correct"],[/^(\d+) 題・還沒挑戰$/,"$1 questions · not tried yet"],
+[/^(.*)・(.*)$/,(m,a,b)=>{const x=I18N.t(a);return x!==a?x+" · "+b:m}],
+[/^(.+)：$/,(m,a)=>{const x=I18N.t(a);return x!==a?x+": ":m}],[/^正確答案：(.*)$/s,"Answer: $1"]
+]);
+
+</script>
+<script>
+{
+const LV={basic:"入門（國中・PSAT 8/9）",adv:"SAT 衝刺"};
+const SEC={rw:"閱讀與寫作",m:"數學"};
+const DOM={cs:"技巧與結構",ii:"資訊與觀點",ei:"表達觀點",sec:"標準英文慣例",alg:"代數",adv:"進階數學",psda:"解題與資料分析",geo:"幾何與三角"};
+const DOMS={rw:["cs","ii","ei","sec"],m:["alg","adv","psda","geo"]};
+const DIF={1:"基礎",2:"中等",3:"困難",4:"挑戰"};
+const CH={A:"閱讀與寫作挑戰 I",B:"閱讀與寫作挑戰 II",C:"數學挑戰 I",D:"數學挑戰 II"};
+const EX=q=>store.lang==="en"&&q.ee?q.ee:q.e;
+const L="ABCD";
+const KEY="sat-dojo-v1";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let Q=[],A=[],byQ={};
+let store={lv:"basic",lang:"zh",res:{},wrong:{},arc:{},mocks:[],scores:[],fs:[],fdom:[],fd:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.res)store=Object.assign(store,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let view="practice",sess=null,mock=null,hints={},busy={},SAMPLE=null,aiOff=false,DL=null,pdfBusy=false,pdfMsg="",tick=null;
+const app=document.getElementById("app");
+const maxD=()=>store.lv==="basic"?2:4;
+const pool=()=>Q.filter(q=>q.d<=maxD()&&(!store.fs.length||store.fs.includes(q.s))&&(!store.fdom.length||store.fdom.includes(q.dom))&&(!store.fd.length||store.fd.includes(q.d)));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function parseNum(s){s=String(s||"").trim().replace(/−/g,"-").replace(/\s+/g,"");if(!s)return NaN;
+  if(/^-?\d+\/\d+$/.test(s)){const [a,b]=s.split("/").map(Number);return b?a/b:NaN}
+  if(/^-?(\d+\.?\d*|\.\d+)$/.test(s))return Number(s);return NaN}
+function correct(q,v){if(v===undefined||v===null||v==="")return false;if(q.k==="mc")return v===q.a;const x=parseNum(v);return isFinite(x)&&Math.abs(x-q.a[0]/q.a[1])<=0.0015}
+const ansText=q=>q.k==="mc"?L[q.a]+". "+q.o[q.a]:q.show;
+function record(id,ok){const r=store.res[id]||{n:0,c:0};r.n++;if(ok)r.c++;r.last=ok;store.res[id]=r;
+  const w=store.wrong[id];if(!ok)store.wrong[id]={times:(w?w.times:0)+1,fixed:false,at:Date.now()};else if(w&&!w.fixed)w.fixed=true}
+function header(){return `<div class="lvbar"><span>程度</span>${Object.keys(LV).map(k=>`<button class="chip" data-lv="${k}" aria-pressed="${store.lv===k}">${LV[k]}</button>`).join("")}</div>`}
+function passage(p){
+  if(!p)return "";
+  const lines=p.split("\n");let out="",tbl=[],ul=[];
+  const flush=()=>{if(tbl.length){const [h,...r]=tbl;out+=`<div class="scroll"><table class="data"><thead><tr>${h.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${r.map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;tbl=[]}
+    if(ul.length){out+=`<ul class="notes">${ul.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;ul=[]}};
+  for(const ln of lines){
+    if(ln.includes(" | ")){if(ul.length)flush();tbl.push(ln.split(" | "));continue}
+    if(ln.startsWith("• ")){if(tbl.length)flush();ul.push(ln.slice(2));continue}
+    flush();if(!ln.trim())continue;
+    out+=/^Text \d$/.test(ln.trim())?`<p class="tlabel">${esc(ln)}</p>`:`<p>${esc(ln)}</p>`;
+  }
+  flush();return `<div class="passage" lang="en">${out}</div>`;
+}
+function qBody(q,pick,show,attr){
+  const qparts=q.q.split("\n").filter(x=>x.trim());
+  let ans;
+  if(q.k==="mc"){
+    ans=`<div class="opts">${q.o.map((o,k)=>{let c="";if(show){if(k===q.a)c="ok";else if(k===pick)c="no"}else if(k===pick)c="pick";
+      return `<button class="opt ${c}" data-${attr}="${k}" aria-pressed="${k===pick}" ${show?"disabled":""} lang="en"><b>${L[k]}</b><span>${esc(o)}</span></button>`}).join("")}</div>`;
+  }else{
+    const ok=show&&correct(q,pick);
+    ans=`<div class="numrow"><input class="ans num ${show?(ok?"okb":"nob"):""}" inputmode="decimal" data-spr="${attr}" value="${esc(pick??"")}" ${show?"disabled":""} autocomplete="off" aria-label="作答">
+    <span class="count">自己填答案：可填整數、分數（如 3/4）或小數，負數用 -</span></div>`;
+  }
+  return `<div class="meta"><span class="tag yr">${SEC[q.s]}</span><span class="tag">${DOM[q.dom]}</span><span class="tag">${DIF[q.d]}</span>${q.k==="spr"?`<span class="tag">填充題</span>`:""}</div>
+  ${passage(q.p)}<div class="stem" lang="en">${qparts.map(x=>`<p>${esc(x)}</p>`).join("")}</div>${ans}`;
+}
+/* ---------- practice ---------- */
+function chips(obj,key,arr,keys){return (keys||Object.keys(obj)).map(k=>{const v=key==="fd"?+k:k;return `<button class="chip" data-f="${key}" data-k="${k}" aria-pressed="${arr.includes(v)}">${obj[k]}</button>`}).join("")}
+function practiceSetup(){
+  const n=pool().length,open=Object.values(store.wrong).filter(w=>!w.fixed).length;
+  const doms=(store.fs.length?store.fs:["rw","m"]).flatMap(s=>DOMS[s]);
+  return `${header()}<div class="grid"><aside class="side panel"><h2>練習模式</h2><p>選科目、領域與難度，一題一頁，作答後立刻看詳解；切換到 English 時，詳解也會變成英文。</p>
+  <p class="count">題目全部原創，依 College Board 公布的八個領域出題；數學答案都用程式驗算過。官方練習題請到「官方資源」。</p>
+  <p class="count">SAT 只有英文版，所以題目一律是英文；右上角的中文／English 會切換介面文字和詳解。</p></aside>
+  <section class="card"><h2 class="h2">開始練習</h2>
+  <h3 class="sh">科目</h3><div class="chips">${chips(SEC,"fs",store.fs)}</div>
+  <h3 class="sh">領域</h3><div class="chips">${chips(DOM,"fdom",store.fdom,doms)}</div>
+  <h3 class="sh">難度</h3><div class="chips">${chips(DIF,"fd",store.fd,Object.keys(DIF).filter(d=>+d<=maxD()))}</div>
+  <p class="count">符合條件 ${n} 題（未選＝全部）</p>
+  <div class="prow"><button class="big" data-act="startPractice" ${n?"":"disabled"}>開始練習（${Math.min(10,n)} 題）</button>
+  ${open?`<button class="ghost" data-act="redoWrong">重做錯題（${open}）</button>`:""}</div></section>
+  ${chalBox()}</div>`;
+}
+function chalBox(){
+  const g=Object.keys(CH);
+  const body=store.lv==="basic"?`<p class="count">挑戰組在「SAT 衝刺」程度才會開放，請先切換上方的程度。</p>`:
+  `<div class="chal">${g.map(k=>{const qs=Q.filter(q=>q.g===k),x=acc(q=>q.g===k);return `<button class="chalcard" data-act="chal" data-g="${k}"><b>挑戰組 ${k}</b><span>${CH[k]}</span><em>${x.d?`最近一次答對 ${x.o} / ${qs.length}`:`${qs.length} 題・還沒挑戰`}</em></button>`}).join("")}</div>`;
+  return `<section class="card chalwrap"><h2 class="h2">挑戰組</h2><p class="count">比正式考試最難的題目再難一點的原創題，專練常見陷阱：轉折前後、削弱與支持、倒裝主詞、判別式、相似形面積比。每組 6 題，有中英文詳解。</p>${body}</section>`}
+function startPractice(ids){sess={ids,i:0,pick:{},shown:{}};hints={};view="practice";render();scrollTo(0,0)}
+function practiceView(){
+  if(!sess)return practiceSetup();
+  if(sess.i>=sess.ids.length)return practiceResult();
+  const id=sess.ids[sess.i],q=byQ[id],pick=sess.pick[id],show=sess.shown[id],ok=show&&correct(q,pick);
+  const ai=SAMPLE&&!aiOff&&!show?`<button class="ghost sm" data-act="hint" ${busy[id]?"disabled":""}>${busy[id]?"想提示中…":"給我一個提示"}</button>`:"";
+  return `<div class="grid"><aside class="side panel"><h2>練習・${sess.i+1} / ${sess.ids.length}</h2>
+  <div class="dots">${sess.ids.map((x,k)=>`<span class="dot ${sess.shown[x]?(correct(byQ[x],sess.pick[x])?"ok":"no"):k===sess.i?"cur":""}">${k+1}</span>`).join("")}</div>
+  <button class="ghost" style="width:100%;margin-top:12px" data-act="endPractice">結束並看結果</button></aside>
+  <article class="card">${qBody(q,pick,show,"pick")}
+  <div class="prow">${show?`<button class="big" data-act="next">${sess.i+1<sess.ids.length?"下一題":"看結果"}</button>`:`<button class="big" data-act="check">確認答案</button>`}${ai}</div>
+  ${hints[id]&&!show?`<div class="exp ai"><strong>AI 提示</strong><p>${esc(hints[id])}</p></div>`:""}
+  ${show?`<div class="exp ${ok?"":"bad"}"><strong>${ok?"答對了！":"答錯了・正確答案 "+esc(ansText(q))}</strong><p lang="${store.lang==="en"&&q.ee?"en":"zh-Hant"}">${esc(EX(q))}</p></div>`:""}</article></div>`;
+}
+function practiceResult(){
+  const ids=sess.ids.filter(x=>sess.shown[x]),ok=ids.filter(x=>correct(byQ[x],sess.pick[x])).length;
+  return `<article class="card"><h2 class="h2">練習結果</h2><div class="score"><div><b>${ok} / ${ids.length}</b><span>答對</span></div><div><b>${ids.length?Math.round(ok/ids.length*100):0}%</b><span>答對率</span></div></div>
+  <p class="note">答錯的題目已加入錯題本。</p><div class="nav"><button class="ghost" data-act="home">回到選單</button>${ok<ids.length?`<button class="big" data-act="redoSess">重做這次的錯題</button>`:""}</div></article>`;
+}
+async function hint(){
+  const id=sess.ids[sess.i],q=byQ[id];if(!SAMPLE||busy[id])return;busy[id]=1;render();
+  const prompt=`你是 SAT 家教，學生是台灣的國高中生。請給「一個」提示，引導學生自己找出答案：可以提醒該注意文章的哪個部分、哪個文法規則或第一步算式，但絕對不要說出答案、選項代號或最後的數值。${store.lang==="en"?"用簡單的英文回答":"用繁體中文"}，兩句以內。
+【文章】${q.p||"（無）"}
+【題目】${q.q}
+${q.k==="mc"?"【選項】"+q.o.map((o,k)=>L[k]+". "+o).join("　"):"【填充題】"}
+【正確答案（不可透露）】${ansText(q)}
+【詳解（不可照抄）】${q.e}`;
+  try{const r=await SAMPLE(prompt,{modelTier:"quick"});hints[id]=String(r.text||"").trim()||"再讀一次題目最後一句，確定題目問的是什麼。"}
+  catch(e){if(e&&e.code==="not_granted")aiOff=true;else hints[id]=e&&e.code==="rate_limited"?"使用次數暫時太多，請過幾分鐘再試。":"暫時無法取得提示，請再試一次。"}
+  delete busy[id];render();
+}
+/* ---------- adaptive mini mock ---------- */
+const MOD={rw:{n:9,min:11,m1:[3,3,3]},m:{n:8,min:13,m1:[3,3,2]}};
+function pickN(arr,n){return shuffle(arr).slice(0,n)}
+function startMock(s){
+  const cfg=MOD[s];let m1=[];
+  cfg.m1.forEach((n,i)=>{m1=m1.concat(pickN(Q.filter(q=>q.s===s&&q.d===i+1),n).map(q=>q.id))});
+  m1.sort((a,b)=>byQ[a].d-byQ[b].d);
+  mock={s,mod:1,ids:m1,pick:{},i:0,end:Date.now()+cfg.min*60000,done:false,m1:null,route:null};
+  runClock();view="mock";render();scrollTo(0,0);
+}
+function runClock(){clearInterval(tick);tick=setInterval(()=>{if(!mock||mock.done||mock.between){clearInterval(tick);return}
+  const c=document.getElementById("mclock"),left=mock.end-Date.now();if(left<=0){submitModule();return}if(c)c.textContent=fmt(left)},1000)}
+function fmt(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function submitModule(){
+  if(!mock||mock.done)return;clearInterval(tick);
+  const c=mock.ids.filter(id=>correct(byQ[id],mock.pick[id])).length;
+  if(mock.mod===1){
+    mock.m1={ids:mock.ids,pick:mock.pick,c};
+    const cfg=MOD[mock.s],hard=c>=Math.ceil(mock.ids.length*2/3);mock.route=hard?"hard":"easy";
+    const used=new Set(mock.ids),cand=Q.filter(q=>q.s===mock.s&&!used.has(q.id)&&(hard?q.d>=2&&q.d<=3:q.d<=2));
+    mock.between={ids:pickN(cand,cfg.n).sort((a,b)=>a.d-b.d).map(q=>q.id)};
+  }else{
+    mock.m2={ids:mock.ids,pick:mock.pick,c};mock.done=true;
+    const all=[...mock.m1.ids.map(id=>[id,mock.m1.pick[id]]),...mock.m2.ids.map(id=>[id,mock.m2.pick[id]])];
+    all.forEach(([id,p])=>record(id,correct(byQ[id],p)));
+    mock.all=all;mock.i=0;
+    store.mocks.push({at:Date.now(),s:mock.s,route:mock.route,c1:mock.m1.c,c2:mock.m2.c,n:all.length});save();
+  }
+  render();scrollTo(0,0);
+}
+function startModule2(){const cfg=MOD[mock.s];mock.ids=mock.between.ids;mock.between=null;mock.mod=2;mock.pick={};mock.i=0;mock.end=Date.now()+cfg.min*60000;runClock();render();scrollTo(0,0)}
+function mockView(){
+  if(!mock){const hist=store.mocks.slice(-8).reverse();
+    return `<div class="grid"><aside class="side panel"><h2>模組模擬考</h2><p>模擬數位 SAT 的「兩階段適性測驗」：第一模組難易混合，答對 2/3 以上進入較難的第二模組，否則進入較基礎的第二模組。</p>
+    <p class="count">題數縮短為正式的三分之一，每題時間和正式相同（閱讀寫作約 71 秒、數學約 95 秒）。模組交出後不能回頭修改，和正式考試一樣。</p>
+    <p class="count">本站不換算成 200–800 分：正式分數由 College Board 依題目難度計算，請用 Bluebook 官方模考估分。</p></aside>
+    <section class="card"><h2 class="h2">選擇科目</h2>
+    <div class="mockpick"><button class="mockcard" data-act="mockRW"><b>閱讀與寫作</b><span>2 個模組・各 9 題・各 11 分鐘</span></button>
+    <button class="mockcard" data-act="mockM"><b>數學</b><span>2 個模組・各 8 題・各 13 分鐘・可用計算機</span></button></div>
+    ${hist.length?`<h3 class="sh">最近紀錄</h3><div class="list">${hist.map(m=>`<div class="row static"><span class="tag yr">${SEC[m.s]}</span><span>${fmtDate(m.at)}・第一模組 ${m.c1}、第二模組 ${m.c2}（共 ${m.n} 題）</span><span class="pill ${m.route==="hard"?"r":"w"}">${m.route==="hard"?"進入較難模組":"進入較基礎模組"}</span></div>`).join("")}</div>`:""}
+    </section></div>`}
+  if(mock.between){const c=mock.m1.c,n=mock.m1.ids.length;
+    return `<article class="card"><h2 class="h2">第一模組完成</h2><div class="score"><div><b>${c} / ${n}</b><span>第一模組答對</span></div></div>
+    <p class="lead">${mock.route==="hard"?"表現不錯！第二模組會出比較難的題目——這也是拿高分的必經之路。":"第二模組會出比較基礎的題目。正式考試進入這個模組，分數上限會比較低，所以第一模組的穩定很重要。"}</p>
+    <div class="nav"><span></span><button class="big" data-act="mod2">開始第二模組</button></div></article>`}
+  if(mock.done){
+    const [id,pick]=mock.all[mock.i],q=byQ[id],ok=correct(q,pick);
+    const dots=`<div class="dots">${mock.all.map(([x,p],k)=>`<button class="dot ${k===mock.i?"cur":""} ${p===undefined||p===""?"bl":correct(byQ[x],p)?"ok":"no"}" data-go="${k}">${k+1}</button>`).join("")}</div>`;
+    const byDom={};mock.all.forEach(([x,p])=>{const d=byQ[x].dom;byDom[d]=byDom[d]||{n:0,c:0};byDom[d].n++;if(correct(byQ[x],p))byDom[d].c++});
+    return `<div class="grid"><aside class="side panel"><h2>模擬結果・${SEC[mock.s]}</h2>
+    <div class="big-score">${mock.m1.c+mock.m2.c}<small> / ${mock.all.length}</small></div>
+    <p class="count">第一模組 ${mock.m1.c} / ${mock.m1.ids.length}・第二模組（${mock.route==="hard"?"較難":"較基礎"}）${mock.m2.c} / ${mock.m2.ids.length}</p>
+    <div class="bars">${Object.keys(byDom).map(d=>`<div class="bar"><span>${DOM[d]}</span><i><s style="width:${Math.round(byDom[d].c/byDom[d].n*100)}%"></s></i><em>${byDom[d].c} / ${byDom[d].n}</em></div>`).join("")}</div>
+    ${dots}<button class="ghost" style="width:100%;margin-top:10px" data-act="mockHome">回到模擬考首頁</button></aside>
+    <article class="card"><h2 class="h2">第 ${mock.i+1} 題</h2>${qBody(q,pick,true,"x")}
+    <div class="exp ${ok?"":"bad"}"><strong>${ok?"答對了！":(pick===undefined||pick===""?"未作答":"答錯了")+"・正確答案 "+esc(ansText(q))}</strong><p lang="${store.lang==="en"&&q.ee?"en":"zh-Hant"}">${esc(EX(q))}</p></div>
+    <div class="nav"><button class="ghost" data-act="rprev" ${mock.i?"":"disabled"}>上一題</button><button class="ghost" data-act="rnext" ${mock.i<mock.all.length-1?"":"disabled"}>下一題</button></div></article></div>`;
+  }
+  const id=mock.ids[mock.i],q=byQ[id],pick=mock.pick[id];
+  const answered=mock.ids.filter(x=>mock.pick[x]!==undefined&&mock.pick[x]!=="").length;
+  return `<div class="grid"><aside class="side panel sticky"><h2>${SEC[mock.s]}・第 ${mock.mod} 模組</h2><div class="timer"><b id="mclock">${fmt(mock.end-Date.now())}</b><span>剩餘時間</span></div>
+  <p class="count">已作答 ${answered} / ${mock.ids.length}</p>
+  <div class="dots">${mock.ids.map((x,k)=>`<button class="dot ${k===mock.i?"cur":""} ${mock.pick[x]!==undefined&&mock.pick[x]!==""?"ans":""}" data-go="${k}">${k+1}</button>`).join("")}</div>
+  <button class="big" style="width:100%;margin-top:12px" data-act="submitModule">交出這個模組</button></aside>
+  <article class="card"><h2 class="h2">第 ${mock.i+1} 題</h2>${qBody(q,pick,false,"mpick")}
+  <div class="nav"><button class="ghost" data-act="mprev" ${mock.i?"":"disabled"}>上一題</button><button class="ghost" data-act="mnext" ${mock.i<mock.ids.length-1?"":"disabled"}>下一題</button></div></article></div>`;
+}
+/* ---------- wrong book ---------- */
+function wrongView(){
+  const items=Object.entries(store.wrong).filter(([id])=>byQ[id]).map(([id,v])=>({q:byQ[id],v}));
+  const open=items.filter(x=>!x.v.fixed).sort((a,b)=>b.v.times-a.v.times),fixed=items.filter(x=>x.v.fixed);
+  const row=x=>`<button class="row" data-redo="${x.q.id}"><span class="tag yr">${DOM[x.q.dom]}</span><span lang="en">${esc((x.q.p||x.q.q).slice(0,90))}…</span><span class="pill ${x.v.fixed?"r":"w"}">${x.v.fixed?"已訂正":"錯 "+x.v.times+" 次"}</span></button>`;
+  return `<div class="grid"><aside class="side panel"><h2>錯題本</h2><p>練習和模擬考答錯（含未作答）的題目會自動收進來。點一題重做，答對就標為「已訂正」。</p>
+  <p class="count">待訂正 ${open.length} 題・已訂正 ${fixed.length} 題</p>
+  ${open.length?`<button class="big" style="width:100%" data-act="redoWrong">重做全部錯題（${open.length}）</button>`:""}
+  ${fixed.length?`<button class="ghost" style="width:100%;margin-top:8px" data-act="clearFixed">清除已訂正紀錄</button>`:""}</aside>
+  <section>${open.length?`<h2 class="sh">待訂正（錯越多次排越前面）</h2><div class="list">${open.map(row).join("")}</div>`:`<div class="panel empty">目前沒有待訂正的錯題。</div>`}
+  ${fixed.length?`<h2 class="sh">已訂正</h2><div class="list">${fixed.map(row).join("")}</div>`:""}</section></div>`;
+}
+/* ---------- official resources + score log ---------- */
+function exportBox(){
+  return `<div class="panel exportbox"><h2>學習紀錄</h2><p>把模考成績、模組模擬、各領域答對率與錯題本整理成一份 PDF，可以存檔或放進學習歷程。</p>
+  <label for="stuname" class="count">姓名（會印在紀錄上）</label><input id="stuname" class="ans" data-name value="${esc(store.name||"")}" placeholder="例如：王小明" autocomplete="off">
+  ${DL?`<button class="big" style="margin-top:10px" data-act="pdf" ${pdfBusy?"disabled":""}>${pdfBusy?"產生中…":"下載學習紀錄 PDF"}</button>`:`<p class="count">這個環境不能下載檔案，請用電腦瀏覽器開啟本頁。</p>`}
+  ${pdfMsg?`<p class="count">${esc(pdfMsg)}</p>`:""}</div>`;
+}
+function scoreLog(){
+  const sc=store.scores.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+  const best=sc.length?Math.max(...sc.map(s=>s.rw+s.m)):null;
+  return `<section class="card"><h2 class="h2">我的 Bluebook 模考成績</h2><p class="count">每做完一份官方全長模考，把成績記在這裡，追蹤進步。</p>
+  <div class="slog"><label>模考名稱<input class="ans" id="sl-name" placeholder="例如：Practice Test 4"></label><label>日期<input class="ans" id="sl-date" type="date"></label>
+  <label>閱讀與寫作<input class="ans num" id="sl-rw" type="number" min="200" max="800" step="10" placeholder="200–800"></label><label>數學<input class="ans num" id="sl-m" type="number" min="200" max="800" step="10" placeholder="200–800"></label>
+  <button class="big" data-act="addScore">加入</button></div><p class="count" id="sl-msg"></p>
+  ${sc.length?`<div class="score"><div><b>${best}</b><span>最高總分</span></div><div><b>${sc[sc.length-1].rw+sc[sc.length-1].m}</b><span>最近一次</span></div><div><b>${sc.length}</b><span>完成的模考</span></div></div>
+  <div class="bars">${sc.map((s,i)=>`<div class="bar"><span>${esc(s.name||"模考")}・${esc(s.date||"")}</span><i><s style="width:${Math.round((s.rw+s.m-400)/12)}%"></s></i><em>${s.rw+s.m}（${s.rw} + ${s.m}）</em><button class="ghost sm" data-delscore="${i}" aria-label="刪除">×</button></div>`).join("")}</div>`:""}</section>`;
+}
+function archiveView(){
+  const row=a=>{const r=store.arc[a.id]||{};return `<article class="arc ${r.done?"done":""}"><div class="arch"><div><b>${esc(a.t)}</b><small>${esc(a.src)}</small></div>
+   <label class="chk"><input type="checkbox" data-done="${a.id}" ${r.done?"checked":""}> 已使用</label></div>
+   <p class="note">${esc(a.note)}</p><div class="links">${a.l.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join("")}</div></article>`};
+  const SECS=[["info","考試資訊"],["prac","官方練習（免費）"],["learn","其他練習資源"]];
+  return `<div class="grid"><aside class="side panel"><h2>怎麼準備</h2><ol class="tight"><li>先做一份 Bluebook 官方全長模考，找出最弱的 1–2 個領域。</li><li>用本站和官方題庫針對弱點練習。</li><li>每隔 2–3 週再做一份模考，把成績記在右邊。</li></ol>
+  <p class="count">College Board 的研究：做過 1、2、3 份官方模考的學生，分數平均分別高出約 25、45、60 分。</p>${exportBox()}</aside>
+  <section>${scoreLog()}${SECS.map(([k,h])=>{const g=A.filter(a=>a.sec===k);return g.length?`<h2 class="sh">${h}</h2>${g.map(row).join("")}`:""}).join("")}</section></div>`;
+}
+/* ---------- stats ---------- */
+function acc(filter){let d=0,o=0;Q.filter(filter).forEach(q=>{const r=store.res[q.id];if(r){d++;if(r.last)o++}});return{d,o}}
+function statsView(){
+  const all=acc(q=>q.d<=maxD());
+  const bar=(lab,x,n)=>`<div class="bar"><span>${lab}</span><i><s style="width:${x.d?Math.round(x.o/x.d*100):0}%"></s></i><em>${x.o} / ${x.d}${n?"（共 "+n+"）":""}</em></div>`;
+  const best=store.scores.length?Math.max(...store.scores.map(s=>s.rw+s.m)):null;
+  return `${header()}<article class="card"><h2 class="h2">我的進度・${LV[store.lv]}</h2>
+  <div class="score"><div><b>${all.d} / ${Q.filter(q=>q.d<=maxD()).length}</b><span>做過的題目</span></div><div><b>${all.d?Math.round(all.o/all.d*100):0}%</b><span>最近一次答對率</span></div><div><b>${best??"—"}</b><span>Bluebook 最高總分</span></div><div><b>${Object.values(store.wrong).filter(v=>!v.fixed).length}</b><span>待訂正錯題</span></div></div>
+  ${["rw","m"].map(s=>`<h3 class="sh">${SEC[s]}：各領域最近一次答對 / 做過</h3><div class="bars">${DOMS[s].map(d=>bar(DOM[d],acc(q=>q.dom===d&&q.d<=maxD()),Q.filter(q=>q.dom===d&&q.d<=maxD()).length)).join("")}</div>`).join("")}
+  ${store.lv==="adv"?`<h3 class="sh">挑戰組：最近一次答對 / 做過</h3><div class="bars">${Object.keys(CH).map(k=>bar("挑戰組 "+k,acc(q=>q.g===k),Q.filter(q=>q.g===k).length)).join("")}</div>`:""}
+  <p class="note">進度只存在這台裝置的瀏覽器裡，建議定期下載學習紀錄 PDF 存檔。</p>${exportBox()}
+  <div class="nav"><span></span><button class="ghost" data-act="reset">清除全部進度</button></div></article>`;
+}
+/* ---------- PDF ---------- */
+function loadScript(src){return new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>no(new Error("load"));document.head.appendChild(t)})}
+function fmtDate(t){if(!t)return"";const d=new Date(t);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()}
+function reportHTML(){
+  const all=acc(q=>q.d<=maxD()),sc=store.scores.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+  const wr=Object.entries(store.wrong).filter(([id])=>byQ[id]).map(([id,v])=>({q:byQ[id],v}));
+  return `<div class="rp">
+  <div class="blk rph"><h1>SAT 練功房・學習紀錄</h1><p>姓名：${esc(store.name||"＿＿＿＿＿＿")}　程度：${LV[store.lv]}　產出日期：${fmtDate(Date.now())}</p></div>
+  <div class="blk rps"><div><b>${all.d}</b><span>做過的題目</span></div><div><b>${all.d?Math.round(all.o/all.d*100):0}%</b><span>最近一次答對率</span></div><div><b>${sc.length?Math.max(...sc.map(s=>s.rw+s.m)):"—"}</b><span>Bluebook 最高總分</span></div><div><b>${wr.filter(x=>!x.v.fixed).length}</b><span>待訂正錯題</span></div></div>
+  <div class="blk"><h2>Bluebook 模考成績</h2>${sc.length?`<table><thead><tr><th>模考</th><th>日期</th><th>閱讀與寫作</th><th>數學</th><th>總分</th></tr></thead><tbody>${sc.map(s=>`<tr><td>${esc(s.name||"")}</td><td>${esc(s.date||"")}</td><td>${s.rw}</td><td>${s.m}</td><td>${s.rw+s.m}</td></tr>`).join("")}</tbody></table>`:"<p class=\"rpm\">還沒有模考紀錄。</p>"}</div>
+  <div class="blk"><h2>模組模擬紀錄</h2>${store.mocks.length?`<table><thead><tr><th>日期</th><th>科目</th><th>第一模組</th><th>第二模組</th><th>路線</th></tr></thead><tbody>${store.mocks.map(m=>`<tr><td>${fmtDate(m.at)}</td><td>${SEC[m.s]}</td><td>${m.c1}</td><td>${m.c2}</td><td>${m.route==="hard"?"較難模組":"較基礎模組"}</td></tr>`).join("")}</tbody></table>`:"<p class=\"rpm\">還沒有模組模擬紀錄。</p>"}</div>
+  <div class="blk"><h2>各領域答對率</h2><table><thead><tr><th>領域</th><th>答對 / 做過</th></tr></thead><tbody>${Object.keys(DOM).map(d=>{const x=acc(q=>q.dom===d&&q.d<=maxD());return `<tr><td>${DOM[d]}</td><td>${x.o} / ${x.d}</td></tr>`}).join("")}</tbody></table></div>
+  <div class="blk"><h2>錯題本</h2>${wr.length?"":"<p class=\"rpm\">沒有錯題紀錄。</p>"}</div>
+  ${wr.sort((a,b)=>(a.v.fixed-b.v.fixed)||b.v.times-a.v.times).map(x=>`<div class="blk rpw"><b>${x.v.fixed?"已訂正":"待訂正・錯 "+x.v.times+" 次"}</b>　${DOM[x.q.dom]}：<span lang="en">${esc(x.q.q.split("\n")[0])}</span><br><span class="rpm">正確答案：${esc(ansText(x.q))}　${esc(EX(x.q))}</span></div>`).join("")}
+  </div>`;
+}
+async function makePDF(){
+  if(pdfBusy||!DL)return;pdfBusy=true;pdfMsg="正在產生 PDF…";render();
+  try{
+    if(!window.html2canvas)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+    if(!window.jspdf)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    const host=document.createElement("div");host.className="rphost";host.innerHTML=reportHTML();document.body.appendChild(host);I18N.apply(host);
+    const root=host.firstElementChild;
+    const canvas=await html2canvas(root,{scale:2,backgroundColor:"#ffffff",useCORS:true});
+    const W=root.offsetWidth,pageH=Math.floor(W*297/210)-80;
+    const blocks=[...root.querySelectorAll(".blk")].map(b=>({top:b.offsetTop,bottom:b.offsetTop+b.offsetHeight}));
+    const pages=[];let start=0;
+    for(const b of blocks){if(b.bottom-start>pageH&&b.top>start){pages.push([start,b.top]);start=b.top}}
+    pages.push([start,root.offsetHeight]);
+    const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:"mm",format:"a4"});const mm=190/W;
+    pages.forEach(([a,b],i)=>{
+      const h=Math.min(b-a,pageH+400);const c=document.createElement("canvas");c.width=canvas.width;c.height=Math.ceil(h*2);
+      c.getContext("2d").drawImage(canvas,0,a*2,canvas.width,h*2,0,0,canvas.width,h*2);
+      if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",10,10,190,h*mm);
+      pdf.setFontSize(8);pdf.text(`${i+1} / ${pages.length}`,200,290,{align:"right"});
+    });
+    host.remove();
+    const d=new Date(),stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+    await DL.save({filename:`SAT學習紀錄_${store.name||"學生"}_${stamp}.pdf`,data:pdf.output("blob")});
+    pdfMsg="已下載 PDF。";
+  }catch(e){
+    document.querySelectorAll(".rphost").forEach(x=>x.remove());
+    pdfMsg=e&&e.code==="declined"?"已取消下載。":e&&e.message==="load"?"PDF 工具載入失敗，請確認網路後再試。":e&&(e.code==="host_unavailable"||e.code==="unavailable")?"這個環境不能下載檔案，請改用電腦瀏覽器開啟。":"產生 PDF 時發生問題，請再試一次。";
+  }
+  pdfBusy=false;render();
+}
+/* ---------- render & events ---------- */
+function render(){
+  document.querySelectorAll("#lang span").forEach(s=>s.classList.toggle("on",s.dataset.l===store.lang));
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===view));
+  if(!Q.length)return;
+  if(view==="practice")app.innerHTML=practiceView();
+  else if(view==="mock")app.innerHTML=mockView();
+  else if(view==="archive")app.innerHTML=archiveView();
+  else if(view==="wrong")app.innerHTML=wrongView();
+  else if(view==="keys")app.innerHTML=header()+document.getElementById("keys-"+(store.lang==="en"?"en":"zh")).innerHTML;
+  else app.innerHTML=statsView();
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.v==="practice"&&view==="practice"&&sess&&sess.i>=sess.ids.length)sess=null;
+  view=b.dataset.v;render()});
+document.getElementById("lang").addEventListener("click",()=>{store.lang=store.lang==="zh"?"en":"zh";save();render();I18N.set(store.lang)});
+app.addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.name!==undefined){store.name=t.value.trim().slice(0,20);save();return}
+  if(t.dataset.spr==="pick"&&sess){sess.pick[sess.ids[sess.i]]=t.value;return}
+  if(t.dataset.spr==="mpick"&&mock){mock.pick[mock.ids[mock.i]]=t.value;return}});
+app.addEventListener("change",e=>{const t=e.target;if(t.dataset.done){const r=store.arc[t.dataset.done]=store.arc[t.dataset.done]||{};r.done=t.checked;save();render()}});
+app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.spr==="pick"){const b=app.querySelector('[data-act="check"]');if(b)b.click()}});
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  if(b.dataset.lv){if(mock&&!mock.done)return;store.lv=b.dataset.lv;store.fd=store.fd.filter(d=>d<=maxD());save();sess=null;render();return}
+  if(b.dataset.f){const arr=store[b.dataset.f],k=b.dataset.f==="fd"?+b.dataset.k:b.dataset.k,i=arr.indexOf(k);i<0?arr.push(k):arr.splice(i,1);
+    if(b.dataset.f==="fs"&&store.fs.length)store.fdom=store.fdom.filter(d=>store.fs.some(s=>DOMS[s].includes(d)));save();render();return}
+  if(b.dataset.pick!==undefined){sess.pick[sess.ids[sess.i]]=+b.dataset.pick;render();return}
+  if(b.dataset.mpick!==undefined){mock.pick[mock.ids[mock.i]]=+b.dataset.mpick;render();return}
+  if(b.dataset.go!==undefined){mock.i=+b.dataset.go;render();return}
+  if(b.dataset.redo){startPractice([b.dataset.redo]);return}
+  if(b.dataset.delscore!==undefined){const sc=store.scores.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||""));const x=sc[+b.dataset.delscore];store.scores=store.scores.filter(s=>s!==x);save();render();return}
+  const a=b.dataset.act;
+  if(a==="chal")startPractice(Q.filter(q=>q.g===b.dataset.g).map(q=>q.id));
+  else if(a==="startPractice")startPractice(shuffle(pool().map(q=>q.id)).slice(0,10).sort((x,y)=>byQ[x].d-byQ[y].d));
+  else if(a==="redoWrong")startPractice(Object.keys(store.wrong).filter(id=>byQ[id]&&!store.wrong[id].fixed));
+  else if(a==="redoSess")startPractice(sess.ids.filter(x=>sess.shown[x]&&!correct(byQ[x],sess.pick[x])));
+  else if(a==="check"){const id=sess.ids[sess.i],q=byQ[id];const inp=app.querySelector('[data-spr="pick"]');if(inp)sess.pick[id]=inp.value;
+    if(sess.pick[id]===undefined||sess.pick[id]===""){hints[id]="請先作答再確認。";render();return}
+    if(q.k==="spr"&&!isFinite(parseNum(sess.pick[id]))){hints[id]="請輸入數字，例如 12、-3、3/4 或 0.75。";render();return}
+    delete hints[id];sess.shown[id]=true;record(id,correct(q,sess.pick[id]));save();render()}
+  else if(a==="next"){sess.i++;render();scrollTo(0,0)}
+  else if(a==="endPractice"){sess.i=sess.ids.length;render()}
+  else if(a==="home"){sess=null;render()}
+  else if(a==="hint")hint();
+  else if(a==="mockRW")startMock("rw");
+  else if(a==="mockM")startMock("m");
+  else if(a==="submitModule"){if(b.dataset.sure)submitModule();else{b.dataset.sure="1";b.textContent="再按一次確認交出（交出後不能修改）"}}
+  else if(a==="mod2")startModule2();
+  else if(a==="mprev"){mock.i--;render()}
+  else if(a==="mnext"){mock.i++;render()}
+  else if(a==="rprev"){mock.i--;render()}
+  else if(a==="rnext"){mock.i++;render()}
+  else if(a==="mockHome"){mock=null;render()}
+  else if(a==="addScore"){const g=id=>document.getElementById(id).value,rw=+g("sl-rw"),m=+g("sl-m"),msg=document.getElementById("sl-msg");
+    const ok=v=>v>=200&&v<=800&&v%10===0;
+    if(!ok(rw)||!ok(m)){msg.textContent="分數要在 200–800 之間，而且是 10 的倍數。";return}
+    store.scores.push({name:g("sl-name").trim().slice(0,30),date:g("sl-date"),rw,m});save();render()}
+  else if(a==="pdf")makePDF();
+  else if(a==="clearFixed"){Object.keys(store.wrong).forEach(k=>{if(store.wrong[k].fixed)delete store.wrong[k]});save();render()}
+  else if(a==="reset"){if(b.dataset.sure){store={lv:store.lv,lang:store.lang,res:{},wrong:{},arc:{},mocks:[],scores:[],fs:[],fdom:[],fd:[]};sess=null;mock=null;save();render()}else{b.dataset.sure="1";b.textContent="再按一次確認清除"}}
+});
+I18N.start();I18N.set(store.lang);render();
+if(window.claude&&window.claude.use)window.claude.use("sample").then(x=>{SAMPLE=x;render()}).catch(()=>{});
+if(window.claude&&window.claude.use)window.claude.use("downloads").then(x=>{DL=x;render()}).catch(()=>{});
+Promise.all([fetch("questions.json").then(r=>r.json()),fetch("archive.json").then(r=>r.json())]).then(([q,a])=>{Q=q;A=a;Q.forEach(x=>byQ[x.id]=x);render()}).catch(()=>{app.innerHTML='<p class="empty">資料載入失敗，請重新整理頁面。</p>'});
+}
+
+</script>
+</body>
+</html>

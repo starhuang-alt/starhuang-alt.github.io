@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>語奧解謎練功房</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool for language puzzles, curious and calm
+   IDEA a field linguist's notebook: raspberry cover, data tables like collected wordlists
+   PICTURE the puzzle's data table itself, large and readable, with answers beneath
+   COLOUR white paper, raspberry #9b1b4b cover, coral for wrong, teal #0f8a6a for right
+   TYPE Inter Tight for numbers and English stems, Noto Sans TC for Chinese
+   LAYOUT laptop: setup rail left, card right; phone: tabs, card, sticky action bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0f);--paper:light-dark(#fbf2f5,#24121a);--ink:light-dark(#10131f,#eef1ff);--mute:light-dark(#5e4a52,#c9aeb8);--line:light-dark(#ecd3dc,#4a2633);--co:#9b1b4b;--co2:light-dark(#9b1b4b,#ff7fae);--ok:light-dark(#0f8a6a,#3fd2a5);--okbg:light-dark(#e3f6ef,#0f2f28);--no:light-dark(#d4321c,#ff7a66);--nobg:light-dark(#fde9e5,#3a1712)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.top{background:var(--co);color:#fff;padding:14px max(4vw,16px) 0}
+.top h1{margin:0;font:700 clamp(24px,3.4vw,34px)/1.1 "Inter Tight","Noto Sans TC",sans-serif;letter-spacing:-.02em}
+.top p{margin:4px 0 12px;opacity:.85;font-size:14px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;color:#fff;padding:10px 16px;min-height:44px;border-radius:10px 10px 0 0;opacity:.8;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 8px;font-size:15px}
+.panel h2+p{margin:-4px 0 10px;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.big{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--co);color:#fff;font-weight:700;font-size:16px}
+.ghost{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 16px;font-weight:500}
+.count{font:600 13px "Inter Tight",sans-serif;color:var(--mute);margin:8px 0 0}
+.bubbles{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
+.bubbles button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font:600 11px "Inter Tight",sans-serif;padding:0}
+.bubbles .cur{border-color:var(--co2);box-shadow:0 0 0 2px var(--co2)}
+.bubbles .r{background:var(--ok);border-color:var(--ok);color:#fff}
+.bubbles .w{background:var(--no);border-color:var(--no);color:#fff}
+.bubbles .d{background:var(--co);border-color:var(--co);color:#fff}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:12px}
+.tag{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.tag.yr{background:var(--co);color:#fff;border-color:var(--co);font:600 13px "Inter Tight",sans-serif}
+.star{margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px}
+.star[aria-pressed=true]{background:#ffd84d;color:#10131f;border-color:#e0b800}
+.stem{font:500 clamp(18px,2.1vw,21px)/1.5 "Inter Tight",sans-serif;margin:0 0 10px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 14px}
+.hint button{border:0;background:none;color:var(--co2);font-weight:700;padding:4px 0;min-height:32px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:52px;font:16px/1.45 "Inter Tight","Noto Sans TC",sans-serif}
+.opt b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--co2)}
+.opt.pick b{background:var(--co);border-color:var(--co);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.no b{background:var(--no);border-color:var(--no);color:#fff}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--paper);border-left:5px solid var(--ok)}
+.exp.bad{border-left-color:var(--no)}
+.exp strong{display:block;margin-bottom:4px}
+.exp p{margin:0}
+.src{font-size:12px;color:var(--mute);margin-top:6px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.nav .big{width:auto;padding:0 24px}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:12px 0 18px}
+.score div{background:var(--paper);border-radius:12px;padding:12px 14px}
+.score b{display:block;font:700 clamp(26px,4vw,40px)/1.1 "Inter Tight",sans-serif}
+.score span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar i s{display:block;height:100%;background:var(--co2);text-decoration:none}
+.bar em{font:600 13px "Inter Tight",sans-serif;font-style:normal;text-align:right;white-space:nowrap}
+.list{display:grid;gap:8px;margin:12px 0}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);text-align:left;width:100%}
+.row small{color:var(--mute)}
+.pill{font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.w{background:var(--nobg);color:var(--no)}
+.pill.r{background:var(--okbg);color:var(--ok)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.hide{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+@media(max-width:600px){.tabs button{padding:8px 10px;font-size:14px}.bar{grid-template-columns:7em minmax(0,1fr) 4em}.nav .big,.nav .ghost{flex:1}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lang{border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;min-height:40px;padding:0 6px;display:flex;align-items:center;gap:2px;font-weight:700}
+.lang span{padding:4px 12px;border-radius:999px}
+.lang span.on{background:#fff;color:var(--co)}
+.seg{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.oqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.oqcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:120px;display:grid;gap:6px;align-content:start}
+.oqcard b{font-size:17px}
+.oqcard small{color:var(--mute)}
+.scen{background:var(--paper);border-radius:12px;padding:14px 16px;margin:0 0 16px;font:16px/1.6 "Inter Tight","Noto Sans TC",sans-serif}
+.part{border-top:1px solid var(--line);padding:16px 0}
+.part h3{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:baseline}
+.part h3 span{font:600 13px "Inter Tight",sans-serif;color:var(--co2);white-space:nowrap}
+.part p.q{margin:0 0 10px;font:16px/1.55 "Inter Tight","Noto Sans TC",sans-serif}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:16px/1.5 "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--co2);outline-offset:1px}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.prow label{font-size:14px;color:var(--mute)}
+.prow input{width:5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.kp section{background:var(--paper);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.kp h3{margin:0 0 8px;font-size:17px}
+.kp ul{margin:0;padding-left:1.2em}
+.kp li{margin:4px 0}
+.kp code{font:600 14px "Inter Tight",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px;white-space:nowrap}
+.fmt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 18px}
+.fmt th,.fmt td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.fmt th{font-weight:700}
+
+.lvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.lvbar>span{font-weight:700;margin-right:4px}
+.sh{font-size:17px;margin:4px 0 10px}
+.h2{margin:0 0 8px;font-size:24px}
+.lead{color:var(--mute);margin:0 0 14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:18px}
+.pcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.pcard b{font-size:17px}
+.pcard small{color:var(--mute)}
+.pl{justify-self:start;font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:2px 9px;color:#fff;background:var(--co)}
+.pl.basic{background:#0f8a6a}.pl.challenge{background:#3b2a6b}
+.meter{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--co2)}
+em.bad{color:var(--no);font-style:normal;font-weight:700}
+table.data{border-collapse:collapse;min-width:60%;margin:10px 0;font:16px/1.4 "Inter Tight","Noto Sans TC",sans-serif}
+table.data th{background:var(--paper);text-align:left;padding:8px 12px;border-bottom:2px solid var(--line)}
+table.data td{padding:7px 12px;border-bottom:1px solid var(--line)}
+table.data.bigtxt td:first-child,.opt.bigtxt span{font-size:30px;line-height:1.2}
+.qrow{border-top:1px solid var(--line);padding:14px 0}
+.qhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.qhead .pill{margin-left:auto}
+input.ans{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:18px "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
+input.ans:focus{outline:3px solid var(--co2);outline-offset:1px}
+input.ans.okb{border-color:var(--ok);background:var(--okbg)}
+input.ans.nob{border-color:var(--no);background:var(--nobg)}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.big.sm,.ghost.sm{min-height:40px;padding:0 16px;width:auto;font-size:15px}
+.timer{display:flex;align-items:baseline;gap:10px;margin:6px 0 8px}
+.timer b{font:700 34px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.timer span{color:var(--mute);font-size:14px}
+@media(min-width:861px){.sticky{position:sticky;top:12px}}
+.arc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--bg)}
+.arc.done{background:var(--paper)}
+.arch{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.arch b{display:block;font-size:16px}
+.arch small{color:var(--mute)}
+.chk{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:14px}
+.chk input{width:20px;height:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);color:var(--co2);font-weight:600;text-decoration:none;background:var(--bg)}
+.links a:hover{border-color:var(--co2)}
+.num{width:5.5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.arc textarea{min-height:64px;margin-top:8px}
+ol.tight{margin:0;padding-left:1.2em;font-size:14px;line-height:1.7}
+.kp ol{margin:0;padding-left:1.2em}.kp ol li{margin:4px 0}
+.brl{display:inline-block;width:.9em;height:1.35em;vertical-align:middle;margin-right:.18em}
+.brl .on{fill:currentColor}.brl .off{fill:var(--line)}
+table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
+
+.exportbox{margin-top:14px;background:var(--bg)}
+.exportbox input.ans{max-width:100%;margin-top:4px}
+.rphost{position:fixed;left:-10000px;top:0}
+.rp{width:760px;background:#fff;color:#111;padding:8px 4px;font:15px/1.6 "Noto Sans TC","Inter Tight",sans-serif}
+.rp h1{font-size:24px;margin:0 0 4px;color:#9b1b4b}
+.rp h2{font-size:18px;margin:18px 0 6px;border-bottom:2px solid #9b1b4b;padding-bottom:4px}
+.rp h3{font-size:16px;margin:0 0 2px}
+.rp .rph p{margin:0;color:#444}
+.rps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.rps div{background:#fbf2f5;border-radius:8px;padding:8px 10px}
+.rps b{display:block;font-size:22px}.rps span{font-size:12px;color:#555}
+.rpa{border-bottom:1px solid #ecd3dc;padding:8px 0}
+.rpm{color:#555;font-size:13px;margin:0}
+.rpn{white-space:pre-wrap;margin:4px 0 0;background:#faf7f8;border-radius:6px;padding:6px 8px}
+.rp table{width:100%;border-collapse:collapse;font-size:13px}
+.rp th,.rp td{border-bottom:1px solid #ecd3dc;padding:5px 6px;text-align:left}
+.rpw{border-bottom:1px solid #ecd3dc;padding:6px 0;font-size:13px}
+.rp .brl .off{fill:#e5d5db}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="topbar"><div><h1>語奧解謎練功房</h1>
+<p>語言學奧林匹亞練習站・入門（國中・鐵人賽）與台灣語奧初賽</p></div>
+<button class="lang" id="lang" aria-label="切換語言"><span data-l="zh" class="on">中文</span><span data-l="en">English</span></button></div>
+<nav class="tabs" role="tablist">
+<button role="tab" data-v="puzzles" aria-selected="true">練習題</button>
+<button role="tab" data-v="archive" aria-selected="false">考古題</button>
+<button role="tab" data-v="wrong" aria-selected="false">錯題本</button>
+<button role="tab" data-v="keys" aria-selected="false">考前重點</button>
+<button role="tab" data-v="stats" aria-selected="false">我的進度</button>
+</nav>
+</header>
+<main id="app"><p class="empty">題目載入中…</p></main>
+<template id="keys-basic">
+<article class="card">
+<h2 class="h2">考前重點・入門（國中・鐵人賽）</h2>
+<p class="lead">語奧題目不需要先懂任何語言或語言學，所有線索都在題目裡；靠的是觀察、比對和耐心。</p>
+<div class="kp">
+<section><h3>解題五步驟</h3><ol>
+<li><b>先看問題</b>：知道最後要翻譯什麼，再回頭看資料。</li>
+<li><b>找重複</b>：同一個中文意思出現兩次以上，找出原文中也重複出現的部分。</li>
+<li><b>拆零件</b>：把詞切成「字根＋字首／字尾」，列成表格。</li>
+<li><b>寫規則</b>：用一句話寫下規則（例如「複數加 -i」）。</li>
+<li><b>回頭驗證</b>：用你的規則檢查每一筆資料，有一筆不合就要修改。</li>
+</ol></section>
+<section><h3>最常出現的題型</h3><ul>
+<li><b>數字系統</b>：找出基數（10、20、5、6…）；前面是乘、後面是加，有時用減法（「差一到二十」）。</li>
+<li><b>文字解碼</b>：點字、韓文、音節文字；先對照已知的字，一個符號一個符號比對。</li>
+<li><b>詞綴</b>：字首、字尾、中綴（插在中間）、重疊（重複一部分表示複數或強調）。</li>
+<li><b>語序</b>：中文是「主詞－動詞－受詞」，很多語言把動詞放最後（主詞－受詞－動詞）。</li>
+<li><b>一致性</b>：形容詞、動詞跟著名詞改變形式（例如史瓦希里語 ki- / vi-）。</li>
+</ul></section>
+<section><h3>團體賽（鐵人賽）分工</h3><ul>
+<li>一人先讀完所有題目，標出哪題最好下手。</li>
+<li>兩人一組攻一題，一人找規律、一人負責驗證。</li>
+<li>把發現寫在共用的紙上，讓隊友不必重找。</li>
+<li>卡住 10 分鐘就換題，最後再回來。</li>
+</ul></section>
+<section><h3>常見陷阱</h3><ul>
+<li>翻譯順序被打亂：先用最短的句子或最特別的詞配對。</li>
+<li>同一個字有兩種形狀：可能是因為後面接的音不同（音變）。</li>
+<li>中文意思相同，原文卻不同：可能是單複數、尊稱或男女說法不同。</li>
+<li>不要用自己學過的語言硬套，資料怎麼說就怎麼算。</li>
+</ul></section>
+<section><h3>練習建議</h3><ul>
+<li>每週做 1–2 題本站的入門練習，錯題用錯題本訂正。</li>
+<li>做完再挑戰鐵人賽題本與 UKLO 的 Breakthrough、Foundation 等級。</li>
+<li>做題時寫下推理過程，事後對照解答，看自己在哪一步想錯。</li>
+</ul></section>
+</div></article>
+</template>
+<template id="keys-prelim">
+<article class="card">
+<h2 class="h2">考前重點・初賽衝刺</h2>
+<p class="lead">以 2026 年為例：初賽 2 月下旬舉行、150 分鐘、5 題；成績前 25% 進入第一階段培訓與複賽。請以當年度簡章為準。</p>
+<div class="scroll"><table class="fmt"><thead><tr><th>階段</th><th>2026 年時間</th><th>形式</th></tr></thead><tbody>
+<tr><td>報名</td><td>1 月中旬至 2 月上旬</td><td>國一到高三皆可，報名費 1,200 元</td></tr>
+<tr><td>初賽</td><td>2 月 27 日</td><td>150 分鐘、5 題，台大、逢甲、中興設考場</td></tr>
+<tr><td>第一階段培訓＋複賽</td><td>3 月 14–15 日</td><td>複賽 4 小時、5 題</td></tr>
+<tr><td>決賽（亞太語奧）</td><td>3 月 29 日</td><td>前 8 名為國手</td></tr>
+</tbody></table></div>
+<div class="kp">
+<section><h3>時間分配（150 分鐘、5 題）</h3><ul>
+<li>前 10 分鐘：五題全部瀏覽一次，依「資料量少、題型熟」排序。</li>
+<li>每題約 25 分鐘；超過 35 分鐘還沒進展就先換題。</li>
+<li>最後 10 分鐘：檢查答案是否符合你自己找出的規則（拼字、字尾、語序）。</li>
+<li>每小題分開計分：寫不完也要把會的部分寫上去。</li>
+<li>除非題目要求，不必解釋規則；但被要求解釋時，沒寫理由會被扣分。</li>
+</ul></section>
+<section><h3>歷屆初賽題型</h3><ul>
+<li><b>雙向翻譯</b>（每年都有）：先建詞彙表，再整理語序與詞綴。</li>
+<li><b>配對題</b>：句子與翻譯打亂；從最短、最特別的開始配。</li>
+<li><b>音韻</b>：重音位置、母音和諧、音變（2026 葡萄牙語）。</li>
+<li><b>文字系統</b>：音節文字、字母轉寫（2025 奧羅莫語的三種文字）。</li>
+<li><b>非語言符號系統</b>：數學數列、棋譜、樂譜點字（2023 卡特蘭數、2026 波斯象棋、2022 音樂點字）。</li>
+</ul></section>
+<section><h3>必備的語言學概念</h3><ul>
+<li><b>詞素</b>：最小的有意義單位；把詞切成字根和詞綴。</li>
+<li><b>語序</b>：SVO、SOV、VSO…；修飾語在名詞前或後。</li>
+<li><b>格標記</b>：用詞尾表示主詞、受詞、接受者、地點。</li>
+<li><b>一致性</b>：動詞隨主詞的人稱與數改變；形容詞隨名詞類別改變。</li>
+<li><b>人稱</b>：包括式與排除式「我們」、雙數（兩個人）、尊稱。</li>
+<li><b>音韻</b>：母音和諧、同化（相鄰的音變得相像）、清濁、重音規則。</li>
+<li><b>領屬</b>：可分離（物品）與不可分離（身體、親屬）。</li>
+</ul></section>
+<section><h3>數字系統速查</h3><ul>
+<li>基數：10、20（法語、巴斯克語）、5、6、12 都出現過。</li>
+<li>前乘後加：「二 十 三」＝ 2 × 10 + 3。</li>
+<li>減法：「差一到十」＝ 9。</li>
+<li>「朝向下一個」：例如「第三個十的 5」＝ 25。</li>
+<li>先找 1–10 各自的詞，再看大數怎麼組合。</li>
+</ul></section>
+<section><h3>音標（IPA）基本知識</h3><ul>
+<li>ʃ 像「ㄕ」、ʒ 像英文 measure 的 s、ŋ 是「ㄥ」的尾音、ɲ 像「ㄋㄧ」。</li>
+<li>ʔ 是喉塞音（短暫停住氣流），ː 表示長音，ˈ 標在重音音節前面。</li>
+<li>清音（p t k s）與濁音（b d g z）常成對出現，只差聲帶有沒有振動。</li>
+<li>題目會說明需要的符號；遇到不認識的符號，先把它當成一個「代號」來比對。</li>
+</ul></section>
+<section><h3>考前一週</h3><ul>
+<li>照正式時間完整寫一份近三年的初賽（本站「考古題」有連結）。</li>
+<li>把錯題本裡的題目全部重做一次。</li>
+<li>讀一份官方解答，學習解答怎麼寫規則、怎麼列表格。</li>
+<li>準備藍或黑原子筆與證件；考場不能用電子設備。</li>
+</ul></section>
+</div></article>
+</template>
+<template id="keys-basic-en">
+<article class="card">
+<h2 class="h2">Key points · Beginner (junior high · LingPuz Marathon)</h2>
+<p class="lead">You don't need to know any language or any linguistics: every clue is in the problem. What matters is observing, comparing and being patient.</p>
+<div class="kp">
+<section><h3>Five steps to solve a problem</h3><ol>
+<li><b>Read the questions first</b>: know what you will have to translate, then go back to the data.</li>
+<li><b>Look for repeats</b>: when a meaning appears twice or more, find the part of the original that repeats too.</li>
+<li><b>Take words apart</b>: split words into "root + prefix / suffix" and put them in a table.</li>
+<li><b>Write the rule</b>: put each rule into one sentence (e.g. "the plural adds -i").</li>
+<li><b>Check back</b>: test your rule on every piece of data; if one item doesn't fit, change the rule.</li>
+</ol></section>
+<section><h3>The most common problem types</h3><ul>
+<li><b>Number systems</b>: find the base (10, 20, 5, 6…); multiply what comes before, add what comes after, sometimes subtract ("one short of twenty").</li>
+<li><b>Decoding scripts</b>: braille, Korean, syllabaries; match known words first, then compare symbol by symbol.</li>
+<li><b>Affixes</b>: prefixes, suffixes, infixes (inserted inside), reduplication (repeating part of a word for plural or emphasis).</li>
+<li><b>Word order</b>: Chinese is subject–verb–object; many languages put the verb last (subject–object–verb).</li>
+<li><b>Agreement</b>: adjectives and verbs change form to match the noun (e.g. Swahili ki- / vi-).</li>
+</ul></section>
+<section><h3>Team round (Marathon): sharing the work</h3><ul>
+<li>One person reads every problem first and marks the easiest place to start.</li>
+<li>Work in pairs on a problem: one finds patterns, the other checks them.</li>
+<li>Write findings on a shared sheet so teammates don't have to rediscover them.</li>
+<li>Stuck for 10 minutes? Move on and come back at the end.</li>
+</ul></section>
+<section><h3>Common traps</h3><ul>
+<li>Translations in scrambled order: match the shortest sentence or the most unusual word first.</li>
+<li>One word with two shapes: the sound that follows may be changing it (sound change).</li>
+<li>Same meaning, different original: it may be singular vs plural, polite forms, or male vs female speech.</li>
+<li>Don't force a language you know onto the data; go only by what the data says.</li>
+</ul></section>
+<section><h3>How to practise</h3><ul>
+<li>Do 1–2 beginner puzzles on this site each week and correct them in the mistake book.</li>
+<li>Then try the Marathon booklets and UKLO's Breakthrough and Foundation levels.</li>
+<li>Write down your reasoning as you work, then compare with the solution to see where you went wrong.</li>
+</ul></section>
+</div></article>
+</template>
+<template id="keys-prelim-en">
+<article class="card">
+<h2 class="h2">Key points · First-round sprint</h2>
+<p class="lead">Taking 2026 as an example: the first round was in late February, 150 minutes, 5 problems; the top 25% went on to stage-one training and the second round. Always check that year's official rules.</p>
+<div class="scroll"><table class="fmt"><thead><tr><th>Stage</th><th>2026 dates</th><th>Format</th></tr></thead><tbody>
+<tr><td>Registration</td><td>Mid-January to early February</td><td>Open to grades 7–12; fee NT$1,200</td></tr>
+<tr><td>First round</td><td>27 February</td><td>150 minutes, 5 problems; venues at NTU, Feng Chia and Chung Hsing</td></tr>
+<tr><td>Stage-one training + second round</td><td>14–15 March</td><td>Second round: 4 hours, 5 problems</td></tr>
+<tr><td>Final (APLO)</td><td>29 March</td><td>The top 8 form the national team</td></tr>
+</tbody></table></div>
+<div class="kp">
+<section><h3>Time plan (150 minutes, 5 problems)</h3><ul>
+<li>First 10 minutes: skim all five and order them by "little data, familiar type".</li>
+<li>About 25 minutes per problem; if you have no progress after 35, move on.</li>
+<li>Last 10 minutes: check that your answers follow your own rules (spelling, endings, word order).</li>
+<li>Each part is marked separately: write down what you can even if you can't finish.</li>
+<li>Don't explain rules unless asked; but when asked, answers without reasons lose marks.</li>
+</ul></section>
+<section><h3>Past first-round problem types</h3><ul>
+<li><b>Translation both ways</b> (every year): build a vocabulary list, then work out word order and affixes.</li>
+<li><b>Matching</b>: sentences and translations are scrambled; start with the shortest and most unusual.</li>
+<li><b>Phonology</b>: stress, vowel harmony, sound changes (2026 Portuguese).</li>
+<li><b>Writing systems</b>: syllabaries and transliteration (2025: three scripts for Oromo).</li>
+<li><b>Non-language symbol systems</b>: number sequences, chess notation, music braille (2023 Catalan numbers, 2026 Persian chess, 2022 music braille).</li>
+</ul></section>
+<section><h3>Linguistics ideas you need</h3><ul>
+<li><b>Morpheme</b>: the smallest unit with meaning; split words into roots and affixes.</li>
+<li><b>Word order</b>: SVO, SOV, VSO…; modifiers before or after the noun.</li>
+<li><b>Case marking</b>: endings that show subject, object, recipient, place.</li>
+<li><b>Agreement</b>: verbs change with the subject's person and number; adjectives change with the noun's class.</li>
+<li><b>Person</b>: inclusive vs exclusive "we", dual (two people), polite forms.</li>
+<li><b>Phonology</b>: vowel harmony, assimilation (neighbouring sounds become alike), voicing, stress rules.</li>
+<li><b>Possession</b>: alienable (objects) vs inalienable (body parts, relatives).</li>
+</ul></section>
+<section><h3>Number systems at a glance</h3><ul>
+<li>Bases: 10, 20 (French, Basque), 5, 6 and 12 have all appeared.</li>
+<li>Multiply before, add after: "two ten three" = 2 × 10 + 3.</li>
+<li>Subtraction: "one short of ten" = 9.</li>
+<li>"Counting towards the next": e.g. "5 of the third ten" = 25.</li>
+<li>Find the words for 1–10 first, then see how bigger numbers are built.</li>
+</ul></section>
+<section><h3>Phonetic symbols (IPA) basics</h3><ul>
+<li>ʃ is like English "sh", ʒ is the s in "measure", ŋ is the "ng" in "sing", ɲ is like "ny".</li>
+<li>ʔ is a glottal stop (a brief stop of the airflow), ː marks a long sound, ˈ goes before the stressed syllable.</li>
+<li>Voiceless (p t k s) and voiced (b d g z) sounds often come in pairs, differing only in whether the vocal cords vibrate.</li>
+<li>Problems explain the symbols you need; treat an unfamiliar symbol as a "code" and compare it like any other.</li>
+</ul></section>
+<section><h3>The week before</h3><ul>
+<li>Do one recent first-round paper in full under real timing (links on this site's Past papers page).</li>
+<li>Redo every problem in your mistake book.</li>
+<li>Read one official solution to learn how rules and tables are written up.</li>
+<li>Bring a blue or black pen and ID; no electronic devices in the exam room.</li>
+</ul></section>
+</div></article>
+</template>
+
+
+
+
+<script>
+/* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
+if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
+</script>
+<script>
+/* UI language layer: translates interface text nodes and a few attributes to English
+   from a dictionary (exact strings) plus regex rules; restores Chinese on switch back.
+   Content outside the dictionary (questions, explanations) is left as it is. */
+const I18N=(()=>{
+  const HAN=/[㐀-鿿（）、。：]/;
+  const ATTRS=["placeholder","aria-label","title"];
+  let lang="zh",D={},R=[];
+  function tr(t){
+    if(Object.prototype.hasOwnProperty.call(D,t))return D[t];
+    for(const [re,f] of R){if(re.test(t))return t.replace(re,typeof f==="function"?(...m)=>f(...m):f)}
+    return null;
+  }
+  function trText(s){
+    const t=s.trim();if(!t||!/[㐀-鿿]/.test(t))return null;
+    const r=tr(t);if(r==null)return null;
+    return s.slice(0,s.indexOf(t))+r+s.slice(s.indexOf(t)+t.length);
+  }
+  function skip(el){return el&&el.closest&&el.closest("[data-i18n-skip],script,style,textarea,template")}
+  function doText(n){
+    if(skip(n.parentElement))return;
+    if(n.__zh===undefined||(n.nodeValue!==n.__zh&&n.nodeValue!==n.__en)){n.__zh=n.nodeValue;n.__en=undefined}
+    if(lang==="en"){if(n.__en===undefined){const r=trText(n.__zh);n.__en=r==null?n.__zh:r}if(n.nodeValue!==n.__en)n.nodeValue=n.__en}
+    else if(n.nodeValue!==n.__zh)n.nodeValue=n.__zh;
+  }
+  function doAttrs(el){
+    if(el.closest("[data-i18n-skip],template"))return;
+    const z=el.__zhA||(el.__zhA={}),e=el.__enA||(el.__enA={});
+    for(const a of ATTRS){if(!el.hasAttribute(a))continue;const v=el.getAttribute(a);
+      if(z[a]===undefined||(v!==z[a]&&v!==e[a])){z[a]=v;e[a]=undefined}
+      let want=z[a];if(lang==="en"){if(e[a]===undefined){const r=trText(z[a]);e[a]=r==null?z[a]:r}want=e[a]}
+      if(v!==want)el.setAttribute(a,want)}
+  }
+  function walk(n){
+    if(n.nodeType===3){doText(n);return}
+    if(n.nodeType!==1)return;
+    doAttrs(n);
+    for(let c=n.firstChild;c;c=c.nextSibling)walk(c);
+  }
+  const mo=new MutationObserver(ms=>{
+    for(const m of ms){
+      if(m.type==="characterData")doText(m.target);
+      else if(m.type==="attributes")doAttrs(m.target);
+      else m.addedNodes.forEach(walk);
+    }
+  });
+  function start(){mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS})}
+  return{
+    add(dict,rules){Object.assign(D,dict||{});if(rules)R=R.concat(rules)},
+    set(l){lang=l==="en"?"en":"zh";document.documentElement.lang=lang==="en"?"en":"zh-Hant";walk(document.body)},
+    get lang(){return lang},
+    apply(root){walk(root||document.body)},
+    t(s){return lang==="en"?(tr(s)??s):s},
+    start
+  };
+})();
+
+I18N.add({
+"語奧解謎練功房":"Linguistics Olympiad Puzzle Dojo","台灣語奧":"Taiwan Linguistics Olympiad",
+"語言學奧林匹亞練習站・入門（國中・鐵人賽）與台灣語奧初賽":"Linguistics olympiad practice · Beginner (junior high · LingPuz Marathon) and Taiwan Linguistics Olympiad first round",
+"切換語言":"Switch language",
+"練習題":"Puzzles","考古題":"Past papers","錯題本":"Mistake book","考前重點":"Key points","我的進度":"My progress",
+"題目載入中…":"Loading puzzles…","資料載入失敗，請重新整理頁面。":"Could not load the data. Please reload the page.",
+"程度":"Level","入門（國中・鐵人賽）":"Beginner (junior high · Marathon)","初賽衝刺":"First-round sprint",
+"入門":"Beginner","初賽":"First round","挑戰":"Challenge","入門程度":"Beginner level","初賽程度":"First-round level",
+"原創練習題":"Original practice puzzles",
+"每題都附資料表，作答後立刻批改並說明規則。真實語言題只使用可查證的資料；虛構語言題依規則產生，前後一致。":"Every puzzle comes with a data table and is marked as soon as you answer, with the rule explained. Real-language puzzles use only verifiable data; invented-language puzzles are generated from rules, so they are always consistent.",
+"想練真正的考古題，請到「考古題」分頁。":"For real past papers, go to the Past papers tab.",
+"入門程度顯示 10 題；切換到「初賽衝刺」可看到初賽題與挑戰題。":"Beginner shows 10 puzzles. Switch to First-round sprint for first-round and challenge puzzles.",
+"初賽衝刺顯示全部 20 題：入門 10 題、初賽 6 題，最上面是 4 題難度接近初賽後段的挑戰題。":"First-round sprint shows all 20 puzzles: 10 beginner, 6 first-round, and at the top 4 challenge puzzles close to the hardest first-round problems.",
+"尚未作答":"Not answered yet","建議":"Suggested","問題":"Questions","全部檢查":"Check all","回到題目列表":"Back to puzzle list",
+"開始計時":"Start timer","暫停計時":"Pause timer","歸零":"Reset","檢查":"Check","再試一次":"Try again","給我一個提示":"Give me a hint","想提示中…":"Thinking of a hint…",
+"答對了！":"Correct!","已答對":"Correct","待訂正":"To correct","AI 提示":"AI hint","看完整解析":"See full solution","完整解析":"Full solution",
+"再看看資料表中重複出現的部分。":"Look again at the parts that repeat in the data table.","暫時無法取得提示，請再試一次。":"Could not get a hint right now. Please try again.","使用次數暫時太多，請過幾分鐘再試。":"Too many requests right now. Please try again in a few minutes.",
+"請先作答再檢查。":"Answer first, then check.",
+"考古題怎麼用":"How to use past papers","點連結開啟題目（官方 PDF）。":"Open the paper from the link (official PDF).","照建議時間計時，寫在紙上。":"Time yourself to the suggested length and write on paper.","對照官方解答，給自己打分數並寫下筆記。":"Compare with the official solutions, score yourself and take notes.",
+"題目版權屬原主辦單位，本站只提供連結與練習紀錄。":"Papers belong to their organisers; this site only links to them and keeps your practice records.",
+"初賽考古題":"First-round past papers","進階挑戰・繁體中文版國際題本":"Advanced challenge · international papers in Traditional Chinese","入門題本":"Beginner booklets","國外題庫・入門到初賽":"Foreign problem banks · beginner to first round","解題技巧與教材":"Problem-solving guides and materials",
+"已完成":"Done","已讀過":"Read","未完成":"Not done","自評分數":"Self-score","花了":"Time","分鐘":"min",
+"筆記：卡在哪裡、學到什麼規律":"Notes: where you got stuck, what patterns you learned",
+"學習紀錄":"Learning record","把考古題筆記、練習成績與錯題本整理成一份 PDF，可以存檔或放進學習歷程。":"Put your past-paper notes, practice scores and mistake book into one PDF to keep or add to your portfolio.",
+"姓名（會印在紀錄上）":"Name (printed on the record)","例如：王小明":"e.g. Alex Wang","下載學習紀錄 PDF":"Download learning record PDF","產生中…":"Creating…","正在產生 PDF…":"Creating the PDF…","已下載 PDF。":"PDF downloaded.","已取消下載。":"Download cancelled.","PDF 工具載入失敗，請確認網路後再試。":"The PDF tools failed to load. Check your connection and try again.","這個環境不能下載檔案，請改用電腦瀏覽器開啟。":"Files can't be downloaded here. Please open this page in a computer browser.","產生 PDF 時發生問題，請再試一次。":"Something went wrong creating the PDF. Please try again.","這個環境不能下載檔案，請用電腦瀏覽器開啟本頁。":"Files can't be downloaded here. Please open this page in a computer browser.",
+"答錯的小題會自動收進來。點一題回到原題重做，答對就標為「已訂正」。":"Questions you get wrong are collected here automatically. Tap one to redo it; a right answer marks it corrected.",
+"待訂正（錯越多次排越前面）":"To correct (most-missed first)","已訂正":"Corrected","清除已訂正紀錄":"Clear corrected records","目前沒有待訂正的錯題。":"No mistakes to correct right now.",
+"做過的小題":"Questions attempted","最近一次答對率":"Latest accuracy","待訂正錯題":"Mistakes to correct","完成的考古題":"Past papers done","各題答對小題數":"Correct questions per puzzle",
+"進度只存在這台裝置的瀏覽器裡，建議定期下載學習紀錄 PDF 存檔。":"Progress is saved only in this device's browser. Download the learning record PDF regularly to keep a copy.",
+"清除全部進度":"Clear all progress","再按一次確認清除":"Press again to confirm",
+"語奧解謎練功房・學習紀錄":"Linguistics Olympiad Puzzle Dojo · Learning record","做過的練習小題":"Practice questions attempted","考古題紀錄與筆記":"Past-paper records and notes","還沒有考古題紀錄。":"No past-paper records yet.","練習題成績":"Practice scores","題目":"Puzzle","類型":"Type","答對 / 小題":"Correct / questions","沒有錯題紀錄。":"No mistakes recorded.",
+"歐坎語的數字":"Okan numbers","虛構語言：卡拉語的動詞":"Invented language: Kala verbs","加拿大原住民音節文字":"Canadian Aboriginal syllabics","瓦拉語的作格":"Ergativity in Vara","虛構語言：六進位的數字":"Invented language: base-6 numbers","印尼語的 meN- 字首":"The Indonesian prefix meN-","法語的 70 到 99":"French numbers 70 to 99","韓文字母解碼":"Decoding Hangul","虛構語言：奧卡語的格標記":"Invented language: case marking in Oka","史瓦希里語的名詞類別":"Swahili noun classes","史瓦希里語的動詞拼裝":"Building Swahili verbs","虛構語言：親屬稱謂":"Invented language: kinship terms","世界語的構詞":"Word building in Esperanto","虛構語言：魯米語":"Invented language: Lumi","點字解碼":"Decoding braille","土耳其語的複數":"Turkish plurals","他加祿語的中綴":"Tagalog infixes","日語數字":"Japanese numbers","虛構語言：可分離與不可分離":"Invented language: alienable and inalienable","巴斯克語的二十進位":"Basque base-20 numbers",
+"奧卡語（虛構）":"Oka (invented)","印尼語":"Indonesian","洛卡語（虛構）":"Loka (invented)","巴斯克語":"Basque","日語":"Japanese","土耳其語":"Turkish","英文點字":"English braille","伊努克提圖特語的音節文字":"Inuktitut syllabics","卡拉語（虛構）":"Kala (invented)","法語":"French","世界語（Esperanto）":"Esperanto","韓語（Hangul 韓文字母）":"Korean (Hangul)","瓦拉語（虛構）":"Vara (invented)","歐坎語（虛構）":"Okan (invented)","恩德語（虛構）":"Ende (invented)","史瓦希里語":"Swahili","塔雅語（虛構）":"Taya (invented)","他加祿語（菲律賓）":"Tagalog (Philippines)","魯米語（虛構）":"Lumi (invented)",
+"一致性":"agreement","句法":"syntax","數字系統":"number systems","文字系統":"writing systems","格標記":"case marking","詞法":"morphology","語意":"semantics","音韻":"phonology",
+"第一屆語言解謎鐵人賽試題本（2023）":"1st LingPuz Marathon booklet (2023)","國中組團體賽題目，中英對照；適合 3–5 人一組練習。":"Junior-high team problems, Chinese and English side by side; good for teams of 3–5.","試題本":"Booklet",
+"IOL 國際語奧範例題本（依難度排列）":"IOL sample problems (ordered by difficulty)","從 Easy 的前幾題開始，每次做 2–3 題。":"Start with the first Easy problems, 2–3 at a time.","題目（英文）":"Problems (English)","解答（英文）":"Solutions (English)","題目（中文）":"Problems (Chinese)","解答（中文）":"Solutions (Chinese)","題目（修訂版）":"Problems (revised)","解答":"Solutions",
+"UKLO 英國語奧歷屆題目（分級）":"UKLO past problems (by level)","由易到難：Breakthrough → Foundation → Intermediate → Advanced → Round 2；國中生從 Breakthrough、Foundation 開始。":"From easy to hard: Breakthrough → Foundation → Intermediate → Advanced → Round 2. Junior-high students start with Breakthrough and Foundation.","題目清單":"Problem list",
+"國手經驗談：語奧簡介與入門指南":"A national team member's guide: introduction and getting started","台灣代表隊選手寫的入門建議，先讀這篇再開始寫題。":"Advice for beginners from a Taiwan team member. Read this before you start.","文章":"Article",
+"照正式時間計時，寫完再對解答。":"Time yourself as in the real exam, then check the solutions.","中英對照。":"Chinese and English side by side.","只有題目，沒有公開解答。":"Problems only; no published solutions.","第一屆選拔。":"The first selection round.",
+"通過初賽後的程度，4 小時 5 題。":"Level after passing the first round: 4 hours, 5 problems.","台灣語奧舉辦的長篇解題活動。":"A long-form problem-solving event run by the Taiwan Linguistics Olympiad.",
+"IOL 國際賽歷屆題目與解題簡報（進階）":"IOL past problems and solution slides (advanced)","國際賽個人賽 5 題 6 小時，難度最高。":"International individual round: 5 problems in 6 hours, the hardest level.","歷屆題目":"Past problems","解題簡報":"Solution slides",
+"台灣語奧官方歷屆試題頁":"Taiwan Linguistics Olympiad official past papers page","所有年份與成績統計的官方入口。":"The official page for every year's papers and results.","官方頁面":"Official page",
+"APLO 亞太語奧題本・繁體中文版":"APLO booklets · Traditional Chinese edition","5 題、5 小時、要寫出推理說明，比初賽難一級。初賽後想挑戰複選的同學，先挑 1 題計時 60 分鐘。":"5 problems in 5 hours with written reasoning, a step above the first round. If you're aiming for the next round, try 1 problem in 60 minutes.","2019–2026 全部題本與解答":"All booklets and solutions 2019–2026",
+"APLO 優秀解答範例（含繁中示範）":"APLO best solutions (including a Traditional Chinese example)","看高分選手怎麼「寫出規則」：先列對應表、再寫規則、最後套用。2024 第 2 題 Wemba Wemba 有繁中示範解答。":"See how top scorers write up rules: list the correspondences, state the rules, then apply them. 2024 problem 2 (Wemba Wemba) has an example in Traditional Chinese.","優秀解答列表":"Best solutions",
+"IOL 國際語奧個人賽題本・繁體中文版":"IOL individual round booklets · Traditional Chinese edition","國際賽難度，當作「挑戰題」：一次只做一題，卡住就翻官方解題簡報。":"International difficulty, so treat these as challenges: one problem at a time, and check the official solution slides when stuck.","歷屆解題簡報":"Past solution slides",
+"NACLO 北美語奧題庫（附答對率）":"NACLO problem bank (with solve rates)","題庫標有選手答對率：答對率高的當入門，低的當初賽衝刺。題目較短，適合 15–20 分鐘一題。":"Problems show how many contestants solved them: high solve rates for beginners, low ones for first-round practice. Problems are short, about 15–20 minutes each.","依年份題庫＋解答":"Problems and solutions by year",
+"OzCLO 澳洲語奧考古題與訓練資料":"OzCLO past problems and training materials","對象是 7–12 年級、4 人一組，很適合國中鐵人賽的團隊練習。":"For years 7–12 in teams of 4, which suits Marathon team practice.","訓練資料頁":"Training materials page",
+"UKLO：五分鐘認識語言分析＋訓練教材":"UKLO: a 5-minute introduction to language analysis + training materials","數字系統教材從易到難示範解法，可接著做本站的「六進位」題。":"The number-system material works from easy to hard; follow it with this site's base-6 puzzle.","快速入門":"Quick start","訓練教材":"Training materials","數字系統自學教材":"Number systems self-study",
+"NACLO 解題心法簡報":"NACLO problem-solving slides","核心四句：每題都解得出來、細節很重要、用你已知的知識、不要放棄。":"Four key ideas: every problem is solvable, details matter, build on what you know, don't give up.",
+"《Linguistics Olympiad: Training guide》免費電子書":"Linguistics Olympiad: Training guide (free e-book)","依題型分章（文字系統、構詞、句法、數字…），附解法說明。英文，適合老師備課或程度好的學生。":"Chapters by problem type (writing systems, morphology, syntax, numbers…) with worked explanations. In English; good for teachers and strong students.","免費 PDF":"Free PDF",
+"台灣語奧：學習資源與國手經驗":"Taiwan Linguistics Olympiad: learning resources and team members' advice","國手寫的入門指南與詞素分析策略（中文），另有推薦書單。":"Beginner guides and morpheme-analysis strategies written by team members (in Chinese), plus a reading list.","學習資源整理":"Learning resources"
+},[
+[/^(\d{4}) 台灣語奧初賽（第一輪）$/,"$1 Taiwan Linguistics Olympiad first round"],[/^(\d{4}) 台灣語奧初賽$/,"$1 Taiwan Linguistics Olympiad first round"],[/^(\d{4}) 台灣語奧複賽（進階）$/,"$1 Taiwan Linguistics Olympiad second round (advanced)"],[/^(\d{4}) 語言分析黑客松（進階）$/,"$1 Language Analysis Hackathon (advanced)"],
+[/^(\d+) 題。照正式時間計時，寫完再對解答。$/,"$1 problems. Time yourself as in the real exam, then check the solutions."],
+[/^(\d{4}) 題目（繁中）$/,"$1 problems (Trad. Chinese)"],[/^(\d{4}) 解答（英文）$/,"$1 solutions (English)"],[/^(\d{4}) 個人賽（繁中）$/,"$1 individual round (Trad. Chinese)"],[/^(\d{4}) 團體賽（繁中）$/,"$1 team round (Trad. Chinese)"],[/^(\d{4}) 第一輪試卷$/,"$1 round 1 paper"],
+[/^(.+)・建議 (\d+) 分鐘$/,(m,a,n)=>I18N.t(a)+" · suggested "+n+" min"],[/^建議 (\d+) 分鐘$/,"Suggested $1 min"],
+[/^(.+)・(.+)・約 (\d+) 分鐘$/,(m,l,t,n)=>I18N.t(l)+" · "+t.split("、").map(x=>I18N.t(x)).join(", ")+" · about "+n+" min"],
+[/^挑戰題・難度接近初賽後段，每題約 (\d+) 分鐘$/,"Challenge puzzles · close to the hardest first-round problems, about $1 min each"],
+[/^答對 (\d+) \/ (\d+)・$/,"Correct $1 / $2 · "],[/^答對 (\d+) \/ (\d+)$/,"Correct $1 / $2"],[/^待訂正 (\d+)$/,"To correct: $1"],[/^錯 (\d+) 次$/,"Wrong $1×"],
+[/^待訂正 (\d+) 題・已訂正 (\d+) 題$/,"To correct: $1 · Corrected: $2"],
+[/^再想想・正確答案：(.+)$/s,"Not quite · Answer: $1"],[/^再想想（(.+)）・正確答案：(.+)$/s,"Not quite ($1) · Answer: $2"],
+[/^(.+)・第 (\d+) 小題$/,(m,a,n)=>I18N.t(a)+" · Q"+n],[/^第 (\d+) 小題答案$/,"Answer to question $1"],
+[/^我的進度・(.+)$/,(m,a)=>"My progress · "+I18N.t(a)],[/^考前重點・(.+)$/,(m,a)=>"Key points · "+I18N.t(a)],
+[/^姓名：(.*)　程度：(.*)　產出日期：(.*)$/,(m,a,b,c)=>"Name: "+a.replace(/＿+/,"______")+"　Level: "+I18N.t(b)+"　Date: "+c],
+[/^(已完成|未完成)(.*)$/,(m,a,b)=>(a==="已完成"?"Done":"Not done")+b.replace(/・自評 (\S+) \/ 100/,"・self-score $1 / 100").replace(/・花了 (\S+) 分鐘/,"・took $1 min")],
+[/^待訂正・錯 (\d+) 次$/,"To correct · wrong $1×"],
+[/^(.+) 第 (\d+) 小題：(.*)$/s,(m,a,n,r)=>" "+I18N.t(a.trim())+" · Q"+n+": "+r],[/^正確答案：(.*)$/s,"Answer: $1"]
+]);
+
+</script>
+<script>
+{
+const LV={basic:"入門（國中・鐵人賽）",prelim:"初賽衝刺"};
+const TAG={basic:"入門",prelim:"初賽",challenge:"挑戰"};
+const KEY="ling-dojo-v1";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let P=[],A=[],byP={};
+let store={lv:"basic",lang:"zh",res:{},wrong:{},arc:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.res)store=Object.assign(store,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let view="puzzles",cur=null,draft={},shown={},showSol=false,hints={},busy={},SAMPLE=null,aiOff=false;
+let timer={id:null,start:0,acc:0};
+const app=document.getElementById("app");
+
+
+function brl(ch){const b=ch.charCodeAt(0)-0x2800;const pos=[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]];
+  return `<svg class="brl" viewBox="0 0 20 30" role="img" aria-label="點字">${pos.map(([x,y],k)=>`<circle cx="${5+x*10}" cy="${5+y*10}" r="${b&(1<<k)?3.6:1.4}" class="${b&(1<<k)?"on":"off"}"/>`).join("")}</svg>`}
+const fx=t=>esc(t).replace(/[⠀-⣿]/g,c=>brl(c));
+function norm(s,mode){
+  s=String(s).normalize("NFC").toLowerCase().trim();
+  if(mode==="tr")s=s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
+  if(mode==="ja")s=s.replace(/ū/g,"u").replace(/uu/g,"u").replace(/ō/g,"o").replace(/ou/g,"o");
+  return s.replace(/[\s\-‐–—'’.,，。、!?！？]/g,"").replace(/×/g,"x");
+}
+function isRight(q,v){return q.a.some(a=>norm(a,q.n)===norm(v,q.n))}
+const res=(pid,i)=>(store.res[pid]||{})[i];
+function pStat(p){let ok=0,done=0;p.qs.forEach((q,i)=>{const r=res(p.id,i);if(r){done++;if(r.last)ok++}});return{ok,done,n:p.qs.length}}
+function inLevel(p){return store.lv==="basic"?p.lv==="basic":true}
+
+function header(){
+  return `<div class="lvbar"><span>程度</span>${Object.keys(LV).map(k=>`<button class="chip" data-lv="${k}" aria-pressed="${store.lv===k}">${LV[k]}</button>`).join("")}</div>`;
+}
+function puzzleList(){
+  const list=P.filter(inLevel);
+  const card=p=>{const s=pStat(p),w=p.qs.filter((q,i)=>store.wrong[p.id+"#"+i]&&!store.wrong[p.id+"#"+i].fixed).length;
+   return `<button class="pcard" data-open="${p.id}"><span class="pl ${p.lv}">${TAG[p.lv]}</span><b>${esc(p.title)}</b><small>${esc(p.lang)}・${p.tags.map(esc).join("、")}・約 ${p.min} 分鐘</small>
+   <span class="meter"><i style="width:${s.n?Math.round(s.ok/s.n*100):0}%"></i></span><small>${s.done?`答對 ${s.ok} / ${s.n}`:"尚未作答"}${w?`・<em class="bad">待訂正 ${w}</em>`:""}</small></button>`};
+  const basic=list.filter(p=>p.lv==="basic"),pre=list.filter(p=>p.lv==="prelim"),ch=list.filter(p=>p.lv==="challenge");
+  return `${header()}<div class="grid"><aside class="side panel"><h2>原創練習題</h2><p>每題都附資料表，作答後立刻批改並說明規則。真實語言題只使用可查證的資料；虛構語言題依規則產生，前後一致。</p>
+  <p class="count">${store.lv==="basic"?"入門程度顯示 10 題；切換到「初賽衝刺」可看到初賽題與挑戰題。":"初賽衝刺顯示全部 20 題：入門 10 題、初賽 6 題，最上面是 4 題難度接近初賽後段的挑戰題。"}</p>
+  <p class="count">想練真正的考古題，請到「考古題」分頁。</p></aside>
+  <section>${ch.length?`<h2 class="sh">挑戰題・難度接近初賽後段，每題約 40 分鐘</h2><div class="pgrid">${ch.map(card).join("")}</div>`:""}${pre.length?`<h2 class="sh">初賽程度</h2><div class="pgrid">${pre.map(card).join("")}</div>`:""}<h2 class="sh">入門程度</h2><div class="pgrid">${basic.map(card).join("")}</div></section></div>`;
+}
+function fmtTime(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function elapsed(){return timer.acc+(timer.id?Date.now()-timer.start:0)}
+function puzzleView(){
+  const p=byP[cur];
+  const table=`<div class="scroll"><table class="data ${p.big?"bigtxt":""}"><thead><tr>${p.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${p.rows.map(r=>`<tr>${r.map(c=>`<td>${fx(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const qs=p.qs.map((q,i)=>{
+    const key=p.id+"#"+i,r=res(p.id,i),sh=shown[key],w=store.wrong[key]&&!store.wrong[key].fixed;
+    let input;
+    if(q.k==="choice")input=`<div class="opts">${q.o.map((o,k)=>{let c="";if(sh){if(q.a.includes(o))c="ok";else if(draft[key]===o)c="no"}else if(draft[key]===o)c="pick";return `<button class="opt ${c} ${p.big&&o.length<=6?"bigtxt":""}" data-pick="${i}" data-val="${esc(o)}" ${sh?"disabled":""}><b>${"ABCD"[k]}</b><span>${fx(o)}</span></button>`}).join("")}</div>`;
+    else input=`<input class="ans ${sh?(isRight(q,draft[key]||"")?"okb":"nob"):""}" data-ans="${i}" value="${esc(draft[key]||"")}" ${sh?"disabled":""} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="第 ${i+1} 小題答案">`;
+    const fb=sh?(()=>{const ok=q.k==="choice"?q.a.includes(draft[key]):isRight(q,draft[key]||"");return `<div class="exp ${ok?"":"bad"}"><strong>${ok?"答對了！":"再想想・正確答案："+fx(q.a[0])}</strong><p>${esc(q.e)}</p></div>`})():"";
+    const hint=hints[key]?`<div class="exp ai"><strong>AI 提示</strong><p>${esc(hints[key])}</p></div>`:"";
+    const ai=SAMPLE&&!aiOff&&!sh?`<button class="ghost sm" data-hint="${i}" ${busy[key]?"disabled":""}>${busy[key]?"想提示中…":"給我一個提示"}</button>`:"";
+    return `<div class="qrow" id="q-${i}"><div class="qhead"><b>${i+1}.</b> <span>${fx(q.q)}</span>${w?`<span class="pill w">待訂正</span>`:r&&r.last?`<span class="pill r">已答對</span>`:""}</div>
+    ${input}<div class="prow">${sh?`<button class="ghost sm" data-retry="${i}">再試一次</button>`:`<button class="big sm" data-check="${i}">檢查</button>`}${ai}</div>${hint}${fb}</div>`;
+  }).join("");
+  return `<div class="grid"><aside class="side panel sticky"><h2>${esc(p.title)}</h2><p>${esc(p.lang)}</p>
+  <div class="timer"><b id="clock">${fmtTime(elapsed())}</b><span>建議 ${p.min} 分鐘</span></div>
+  <div class="prow"><button class="ghost sm" data-act="timer">${timer.id?"暫停計時":"開始計時"}</button><button class="ghost sm" data-act="timerReset">歸零</button></div>
+  <button class="ghost" style="width:100%;margin-top:12px" data-act="checkAll">全部檢查</button>
+  <button class="ghost" style="width:100%;margin-top:8px" data-act="back">回到題目列表</button></aside>
+  <article class="card"><div class="meta"><span class="tag yr">${TAG[p.lv]}</span>${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+  <h2 class="h2">${esc(p.title)}</h2><p>${esc(p.intro)}</p>${table}${p.note?`<p class="note">${esc(p.note)}</p>`:""}
+  <h3 class="sh">問題</h3>${qs}
+  <div class="nav">${showSol?`<div class="exp ai" style="width:100%"><strong>完整解析</strong><p>${esc(p.sol)}</p></div>`:`<button class="ghost" data-act="sol">看完整解析</button>`}</div></article></div>`;
+}
+function check(i){
+  const p=byP[cur],q=p.qs[i],key=p.id+"#"+i,v=draft[key];
+  if(v===undefined||v==="")return;
+  const ok=q.k==="choice"?q.a.includes(v):isRight(q,v);
+  const r=(store.res[p.id]=store.res[p.id]||{})[i]||{n:0,c:0};r.n++;if(ok)r.c++;r.last=ok;store.res[p.id][i]=r;
+  const w=store.wrong[key];
+  if(!ok)store.wrong[key]={times:(w?w.times:0)+1,fixed:false,at:Date.now()};
+  else if(w&&!w.fixed)w.fixed=true;
+  shown[key]=true;save();
+}
+async function hint(i){
+  const p=byP[cur],q=p.qs[i],key=p.id+"#"+i;if(!SAMPLE||busy[key])return;
+  busy[key]=1;render();
+  const prompt=`你是語言學奧林匹亞的家教，學生是台灣的中學生。請給「一個」提示，引導學生自己找到規律，絕對不要直接說出答案或答案的拼法。${store.lang==="en"?"用簡單的英文回答":"用繁體中文"}，兩句以內。
+【題目資料】
+${p.intro}
+${p.head.join(" | ")}
+${p.rows.map(r=>r.join(" | ")).join("\n")}
+${p.note||""}
+【小題】${q.q}
+${q.o?"選項："+q.o.join("／"):""}
+【正確答案（不可透露）】${q.a[0]}
+【解題要點（不可直接照抄）】${q.e}
+【學生目前的答案】${draft[key]||"（還沒寫）"}`;
+  try{const r=await SAMPLE(prompt,{modelTier:"quick"});hints[key]=String(r.text||"").trim()||"再看看資料表中重複出現的部分。"}
+  catch(e){if(e&&e.code==="not_granted")aiOff=true;else hints[key]=e&&e.code==="rate_limited"?"使用次數暫時太多，請過幾分鐘再試。":"暫時無法取得提示，請再試一次。"}
+  delete busy[key];render();
+}
+
+let DL=null,pdfBusy=false,pdfMsg="";
+function loadScript(src){return new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>no(new Error("load"));document.head.appendChild(t)})}
+function fmtDate(t){if(!t)return"";const d=new Date(t);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()}
+function reportHTML(){
+  const lvA=A.filter(a=>a.m&&(store.lv==="basic"?a.lv==="basic":true)),lvP=P.filter(inLevel);
+  let ok=0,done=0,n=0;lvP.forEach(p=>{const s=pStat(p);ok+=s.ok;done+=s.done;n+=s.n});
+  const arcs=lvA.filter(a=>a.m&&(store.arc[a.id]||{}).done||(store.arc[a.id]||{}).nt||(store.arc[a.id]||{}).sc!==undefined&&(store.arc[a.id]||{}).sc!=="");
+  const wr=Object.entries(store.wrong).map(([k,v])=>{const[pid,i]=k.split("#");return{p:byP[pid],i:+i,v}}).filter(x=>x.p&&x.p.qs[x.i]);
+  const today=fmtDate(Date.now());
+  return `<div class="rp">
+  <div class="blk rph"><h1>語奧解謎練功房・學習紀錄</h1><p>姓名：${esc(store.name||"＿＿＿＿＿＿")}　程度：${LV[store.lv]}　產出日期：${today}</p></div>
+  <div class="blk rps"><div><b>${done} / ${n}</b><span>做過的練習小題</span></div><div><b>${done?Math.round(ok/done*100):0}%</b><span>最近一次答對率</span></div><div><b>${wr.filter(x=>!x.v.fixed).length}</b><span>待訂正錯題</span></div><div><b>${lvA.filter(a=>(store.arc[a.id]||{}).done).length} / ${lvA.length}</b><span>完成的考古題</span></div></div>
+  <div class="blk"><h2>考古題紀錄與筆記</h2>${arcs.length?"":"<p class=\"rpm\">還沒有考古題紀錄。</p>"}</div>
+  ${arcs.map(a=>{const r=store.arc[a.id]||{};return `<div class="blk rpa"><h3>${esc(a.t)}</h3><p class="rpm">${r.done?"已完成":"未完成"}${r.at?"・"+fmtDate(r.at):""}${r.sc!==undefined&&r.sc!==""?"・自評 "+esc(r.sc)+" / 100":""}${r.mn?"・花了 "+esc(r.mn)+" 分鐘":""}</p>${r.nt?`<p class="rpn">${esc(r.nt)}</p>`:""}</div>`}).join("")}
+  <div class="blk"><h2>練習題成績</h2><table><thead><tr><th>題目</th><th>類型</th><th>答對 / 小題</th></tr></thead><tbody>${lvP.map(p=>{const s=pStat(p);return `<tr><td>${esc(p.title)}</td><td>${p.tags.map(esc).join("、")}</td><td>${s.done?s.ok+" / "+s.n:"尚未作答"}</td></tr>`}).join("")}</tbody></table></div>
+  <div class="blk"><h2>錯題本</h2>${wr.length?"":"<p class=\"rpm\">沒有錯題紀錄。</p>"}</div>
+  ${wr.sort((a,b)=>(a.v.fixed-b.v.fixed)||b.v.times-a.v.times).map(x=>`<div class="blk rpw"><b>${x.v.fixed?"已訂正":"待訂正・錯 "+x.v.times+" 次"}</b>　${esc(x.p.title)} 第 ${x.i+1} 小題：${fx(x.p.qs[x.i].q)}<br><span class="rpm">正確答案：${fx(x.p.qs[x.i].a[0])}　${esc(x.p.qs[x.i].e)}</span></div>`).join("")}
+  </div>`;
+}
+async function makePDF(){
+  if(pdfBusy||!DL)return;pdfBusy=true;pdfMsg="正在產生 PDF…";render();
+  try{
+    if(!window.html2canvas)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+    if(!window.jspdf)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    const host=document.createElement("div");host.className="rphost";host.innerHTML=reportHTML();document.body.appendChild(host);I18N.apply(host);
+    const root=host.firstElementChild;
+    const canvas=await html2canvas(root,{scale:2,backgroundColor:"#ffffff",useCORS:true});
+    const W=root.offsetWidth,pageH=Math.floor(W*297/210)-80;
+    const blocks=[...root.querySelectorAll(".blk")].map(b=>({top:b.offsetTop,bottom:b.offsetTop+b.offsetHeight}));
+    const pages=[];let start=0;
+    for(const b of blocks){if(b.bottom-start>pageH&&b.top>start){pages.push([start,b.top]);start=b.top}}
+    pages.push([start,root.offsetHeight]);
+    const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:"mm",format:"a4"});const mm=190/W;
+    pages.forEach(([a,b],i)=>{
+      const h=Math.min(b-a,pageH+400);const c=document.createElement("canvas");c.width=canvas.width;c.height=Math.ceil(h*2);
+      c.getContext("2d").drawImage(canvas,0,a*2,canvas.width,h*2,0,0,canvas.width,h*2);
+      if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",10,10,190,h*mm);
+      pdf.setFontSize(8);pdf.text(`${i+1} / ${pages.length}`,200,290,{align:"right"});
+    });
+    host.remove();
+    const d=new Date(),stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+    await DL.save({filename:`語奧學習紀錄_${store.name||"學生"}_${stamp}.pdf`,data:pdf.output("blob")});
+    pdfMsg="已下載 PDF。";
+  }catch(e){
+    document.querySelectorAll(".rphost").forEach(x=>x.remove());
+    pdfMsg=e&&e.code==="declined"?"已取消下載。":e&&e.message==="load"?"PDF 工具載入失敗，請確認網路後再試。":e&&(e.code==="host_unavailable"||e.code==="unavailable")?"這個環境不能下載檔案，請改用電腦瀏覽器開啟。":"產生 PDF 時發生問題，請再試一次。";
+  }
+  pdfBusy=false;render();
+}
+function exportBox(){
+  return `<div class="panel exportbox"><h2>學習紀錄</h2><p>把考古題筆記、練習成績與錯題本整理成一份 PDF，可以存檔或放進學習歷程。</p>
+  <label for="stuname" class="count">姓名（會印在紀錄上）</label><input id="stuname" class="ans" data-name value="${esc(store.name||"")}" placeholder="例如：王小明" autocomplete="off">
+  ${DL?`<button class="big" style="margin-top:10px" data-act="pdf" ${pdfBusy?"disabled":""}>${pdfBusy?"產生中…":"下載學習紀錄 PDF"}</button>`:`<p class="count">這個環境不能下載檔案，請用電腦瀏覽器開啟本頁。</p>`}
+  ${pdfMsg?`<p class="count">${esc(pdfMsg)}</p>`:""}</div>`;
+}
+function archiveView(){
+  const list=A.filter(a=>store.lv==="basic"?a.lv==="basic":true);
+  const row=a=>{const r=store.arc[a.id]||{};return `<article class="arc ${r.done?"done":""}"><div class="arch"><div><b>${esc(a.t)}</b><small>${esc(a.src)}${a.m?`・建議 ${a.m} 分鐘`:""}</small></div>
+   <label class="chk"><input type="checkbox" data-done="${a.id}" ${r.done?"checked":""}> ${a.m?"已完成":"已讀過"}</label></div>
+   <p class="note">${esc(a.note)}</p><div class="links">${a.l.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join("")}</div>
+   ${a.m?`<div class="prow"><label for="sc-${a.id}">自評分數</label><input id="sc-${a.id}" class="num" type="number" min="0" max="100" data-sc="${a.id}" value="${esc(r.sc??"")}"><span class="count">/ 100</span>
+   <label for="mn-${a.id}">花了</label><input id="mn-${a.id}" class="num" type="number" min="0" max="600" data-mn="${a.id}" value="${esc(r.mn??"")}"><span class="count">分鐘</span></div>
+   <textarea data-nt="${a.id}" placeholder="筆記：卡在哪裡、學到什麼規律">${esc(r.nt||"")}</textarea>`:""}</article>`};
+  const SEC=[["past","初賽考古題"],["zh","進階挑戰・繁體中文版國際題本"],["book","入門題本"],["ext","國外題庫・入門到初賽"],["learn","解題技巧與教材"]];
+  return `${header()}<div class="grid"><aside class="side panel"><h2>考古題怎麼用</h2><ol class="tight"><li>點連結開啟題目（官方 PDF）。</li><li>照建議時間計時，寫在紙上。</li><li>對照官方解答，給自己打分數並寫下筆記。</li></ol><p class="count">題目版權屬原主辦單位，本站只提供連結與練習紀錄。</p>${exportBox()}</aside>
+  <section>${SEC.map(([k,h])=>{const g=list.filter(a=>a.sec===k);return g.length?`<h2 class="sh">${h}</h2>${g.map(row).join("")}`:""}).join("")}</section></div>`;
+}
+function wrongView(){
+  const items=Object.entries(store.wrong).map(([k,v])=>{const[pid,i]=k.split("#");return{p:byP[pid],i:+i,v,k}}).filter(x=>x.p&&x.p.qs[x.i]);
+  const open=items.filter(x=>!x.v.fixed).sort((a,b)=>b.v.times-a.v.times),fixed=items.filter(x=>x.v.fixed);
+  const row=x=>`<button class="row" data-open="${x.p.id}" data-q="${x.i}"><span class="tag yr">${TAG[x.p.lv]}</span><span>${esc(x.p.title)}・第 ${x.i+1} 小題<br><small>${esc(x.p.qs[x.i].q)}</small></span><span class="pill ${x.v.fixed?"r":"w"}">${x.v.fixed?"已訂正":"錯 "+x.v.times+" 次"}</span></button>`;
+  return `<div class="grid"><aside class="side panel"><h2>錯題本</h2><p>答錯的小題會自動收進來。點一題回到原題重做，答對就標為「已訂正」。</p>
+  <p class="count">待訂正 ${open.length} 題・已訂正 ${fixed.length} 題</p>
+  ${fixed.length?`<button class="ghost" style="width:100%;margin-top:10px" data-act="clearFixed">清除已訂正紀錄</button>`:""}</aside>
+  <section>${open.length?`<h2 class="sh">待訂正（錯越多次排越前面）</h2><div class="list">${open.map(row).join("")}</div>`:`<div class="panel empty">目前沒有待訂正的錯題。</div>`}
+  ${fixed.length?`<h2 class="sh">已訂正</h2><div class="list">${fixed.map(row).join("")}</div>`:""}</section></div>`;
+}
+function statsView(){
+  const mine=P.filter(inLevel);let ok=0,done=0,n=0;mine.forEach(p=>{const s=pStat(p);ok+=s.ok;done+=s.done;n+=s.n});
+  const arcs=A.filter(a=>a.m&&(store.lv==="basic"?a.lv==="basic":true)),ad=arcs.filter(a=>(store.arc[a.id]||{}).done).length;
+  const bars=mine.map(p=>{const s=pStat(p);return `<div class="bar"><span>${esc(p.title)}</span><i><s style="width:${s.n?Math.round(s.ok/s.n*100):0}%"></s></i><em>${s.ok} / ${s.n}</em></div>`}).join("");
+  return `${header()}<article class="card"><h2 class="h2">我的進度・${LV[store.lv]}</h2>
+  <div class="score"><div><b>${done} / ${n}</b><span>做過的小題</span></div><div><b>${done?Math.round(ok/done*100):0}%</b><span>最近一次答對率</span></div><div><b>${Object.values(store.wrong).filter(v=>!v.fixed).length}</b><span>待訂正</span></div><div><b>${ad} / ${arcs.length}</b><span>完成的考古題</span></div></div>
+  <h3 class="sh">各題答對小題數</h3><div class="bars">${bars}</div>
+  <p class="note">進度只存在這台裝置的瀏覽器裡，建議定期下載學習紀錄 PDF 存檔。</p>${exportBox()}<div class="nav"><span></span><button class="ghost" data-act="reset">清除全部進度</button></div></article>`;
+}
+function render(){
+  document.querySelectorAll("#lang span").forEach(s=>s.classList.toggle("on",s.dataset.l===store.lang));
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===view));
+  if(!P.length)return;
+  if(view==="puzzles")app.innerHTML=cur?puzzleView():puzzleList();
+  else if(view==="archive")app.innerHTML=archiveView();
+  else if(view==="wrong")app.innerHTML=wrongView();
+  else if(view==="keys")app.innerHTML=header()+document.getElementById("keys-"+store.lv+(store.lang==="en"?"-en":"")).innerHTML;
+  else app.innerHTML=statsView();
+}
+function openPuzzle(id,qi){cur=id;draft={};shown={};hints={};showSol=false;stopTimer();timer.acc=0;view="puzzles";render();if(qi!==undefined){const el=document.getElementById("q-"+qi);if(el)el.scrollIntoView({block:"center"})}else scrollTo(0,0)}
+function stopTimer(){if(timer.id){timer.acc+=Date.now()-timer.start;clearInterval(timer.id);timer.id=null}}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;if(view!=="puzzles")stopTimer();if(view==="puzzles"&&b.getAttribute("aria-selected")==="true")cur=null;render()});
+app.addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.ans!==undefined){draft[cur+"#"+t.dataset.ans]=t.value;return}
+  if(t.dataset.name!==undefined){store.name=t.value.trim().slice(0,20);save();return}
+  const id=t.dataset.sc||t.dataset.mn||t.dataset.nt;if(!id)return;const r=store.arc[id]=store.arc[id]||{};
+  if(t.dataset.sc)r.sc=t.value===""?"":Math.max(0,Math.min(100,Math.round(+t.value)));
+  if(t.dataset.mn)r.mn=t.value===""?"":Math.max(0,Math.round(+t.value));
+  if(t.dataset.nt)r.nt=t.value;save()});
+app.addEventListener("change",e=>{const t=e.target;if(t.dataset.done){const r=store.arc[t.dataset.done]=store.arc[t.dataset.done]||{};r.done=t.checked;if(t.checked&&!r.at)r.at=Date.now();save();render()}});
+app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.ans!==undefined){check(+e.target.dataset.ans);render()}});
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  if(b.dataset.lv){store.lv=b.dataset.lv;save();if(cur&&!inLevel(byP[cur]))cur=null;render();return}
+  if(b.dataset.open){openPuzzle(b.dataset.open,b.dataset.q!==undefined?+b.dataset.q:undefined);return}
+  if(b.dataset.pick!==undefined){draft[cur+"#"+b.dataset.pick]=b.dataset.val;render();return}
+  if(b.dataset.check!==undefined){const inp=app.querySelector(`[data-ans="${b.dataset.check}"]`);if(inp)draft[cur+"#"+b.dataset.check]=inp.value;check(+b.dataset.check);render();return}
+  if(b.dataset.retry!==undefined){const k=cur+"#"+b.dataset.retry;delete shown[k];delete draft[k];render();return}
+  if(b.dataset.hint!==undefined){hint(+b.dataset.hint);return}
+  const a=b.dataset.act;
+  if(a==="back"){stopTimer();cur=null;render()}
+  else if(a==="sol"){showSol=true;render()}
+  else if(a==="pdf"){makePDF()}
+  else if(a==="checkAll"){app.querySelectorAll("[data-ans]").forEach(inp=>{if(!inp.disabled)draft[cur+"#"+inp.dataset.ans]=inp.value});byP[cur].qs.forEach((q,i)=>{const k=cur+"#"+i;if(!shown[k]&&draft[k])check(i)});render()}
+  else if(a==="timer"){if(timer.id)stopTimer();else{timer.start=Date.now();timer.id=setInterval(()=>{const c=document.getElementById("clock");if(c)c.textContent=fmtTime(elapsed())},1000)}render()}
+  else if(a==="timerReset"){stopTimer();timer.acc=0;render()}
+  else if(a==="clearFixed"){Object.keys(store.wrong).forEach(k=>{if(store.wrong[k].fixed)delete store.wrong[k]});save();render()}
+  else if(a==="reset"){if(b.dataset.sure){store={lv:store.lv,res:{},wrong:{},arc:{}};save();render()}else{b.dataset.sure="1";b.textContent="再按一次確認清除"}}
+});
+render();
+if(window.claude&&window.claude.use)window.claude.use("sample").then(x=>{SAMPLE=x;render()}).catch(()=>{});
+if(window.claude&&window.claude.use)window.claude.use("downloads").then(x=>{DL=x;render()}).catch(()=>{});
+document.getElementById("lang").addEventListener("click",()=>{store.lang=store.lang==="zh"?"en":"zh";save();render();I18N.set(store.lang)});
+I18N.start();I18N.set(store.lang);
+Promise.all([fetch("puzzles.json").then(r=>r.json()),fetch("archive.json").then(r=>r.json())]).then(([p,a])=>{P=p;A=a;P.forEach(x=>byP[x.id]=x);render()}).catch(()=>{app.innerHTML='<p class="empty">資料載入失敗，請重新整理頁面。</p>'});
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEO 經濟練功房</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and exact, for students on tablets
+   IDEA an exam answer booklet: cobalt cover strip, numbered bubble row, marked answers
+   PICTURE the live question card itself, one question per screen, with the bubble strip as progress
+   COLOUR white paper, cobalt #1240e0 cover, coral #e8402a for wrong, deep green-teal #0f8a6a for right
+   TYPE Inter Tight for numbers and English stems, Noto Sans TC for Chinese
+   LAYOUT laptop: setup rail left, card right; phone: tabs, card, sticky action bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e1a);--paper:light-dark(#f3f5ff,#141a33);--ink:light-dark(#10131f,#eef1ff);--mute:light-dark(#4d5470,#a9b0cf);--line:light-dark(#d7dcf2,#2a3256);--co:#1240e0;--co2:light-dark(#1240e0,#7d97ff);--ok:light-dark(#0f8a6a,#3fd2a5);--okbg:light-dark(#e3f6ef,#0f2f28);--no:light-dark(#d4321c,#ff7a66);--nobg:light-dark(#fde9e5,#3a1712)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.top{background:var(--co);color:#fff;padding:14px max(4vw,16px) 0}
+.top h1{margin:0;font:700 clamp(24px,3.4vw,34px)/1.1 "Inter Tight","Noto Sans TC",sans-serif;letter-spacing:-.02em}
+.top p{margin:4px 0 12px;opacity:.85;font-size:14px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;color:#fff;padding:10px 16px;min-height:44px;border-radius:10px 10px 0 0;opacity:.8;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 8px;font-size:15px}
+.panel h2+p{margin:-4px 0 10px;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.big{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--co);color:#fff;font-weight:700;font-size:16px}
+.ghost{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 16px;font-weight:500}
+.count{font:600 13px "Inter Tight",sans-serif;color:var(--mute);margin:8px 0 0}
+.bubbles{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
+.bubbles button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font:600 11px "Inter Tight",sans-serif;padding:0}
+.bubbles .cur{border-color:var(--co2);box-shadow:0 0 0 2px var(--co2)}
+.bubbles .r{background:var(--ok);border-color:var(--ok);color:#fff}
+.bubbles .w{background:var(--no);border-color:var(--no);color:#fff}
+.bubbles .d{background:var(--co);border-color:var(--co);color:#fff}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:12px}
+.tag{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.tag.yr{background:var(--co);color:#fff;border-color:var(--co);font:600 13px "Inter Tight",sans-serif}
+.star{margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px}
+.star[aria-pressed=true]{background:#ffd84d;color:#10131f;border-color:#e0b800}
+.stem{font:500 clamp(18px,2.1vw,21px)/1.5 "Inter Tight",sans-serif;margin:0 0 10px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 14px}
+.hint button{border:0;background:none;color:var(--co2);font-weight:700;padding:4px 0;min-height:32px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:52px;font:16px/1.45 "Inter Tight","Noto Sans TC",sans-serif}
+.opt b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--co2)}
+.opt.pick b{background:var(--co);border-color:var(--co);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.no b{background:var(--no);border-color:var(--no);color:#fff}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--paper);border-left:5px solid var(--ok)}
+.exp.bad{border-left-color:var(--no)}
+.exp strong{display:block;margin-bottom:4px}
+.exp p{margin:0}
+.src{font-size:12px;color:var(--mute);margin-top:6px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.nav .big{width:auto;padding:0 24px}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:12px 0 18px}
+.score div{background:var(--paper);border-radius:12px;padding:12px 14px}
+.score b{display:block;font:700 clamp(26px,4vw,40px)/1.1 "Inter Tight",sans-serif}
+.score span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar i s{display:block;height:100%;background:var(--co2);text-decoration:none}
+.bar em{font:600 13px "Inter Tight",sans-serif;font-style:normal;text-align:right;white-space:nowrap}
+.list{display:grid;gap:8px;margin:12px 0}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);text-align:left;width:100%}
+.row small{color:var(--mute)}
+.pill{font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.w{background:var(--nobg);color:var(--no)}
+.pill.r{background:var(--okbg);color:var(--ok)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.hide{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+@media(max-width:600px){.tabs button{padding:8px 10px;font-size:14px}.bar{grid-template-columns:7em minmax(0,1fr) 4em}.nav .big,.nav .ghost{flex:1}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lang{border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;min-height:40px;padding:0 6px;display:flex;align-items:center;gap:2px;font-weight:700}
+.lang span{padding:4px 12px;border-radius:999px}
+.lang span.on{background:#fff;color:var(--co)}
+.seg{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.oqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.oqcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:120px;display:grid;gap:6px;align-content:start}
+.oqcard b{font-size:17px}
+.oqcard small{color:var(--mute)}
+.scen{background:var(--paper);border-radius:12px;padding:14px 16px;margin:0 0 16px;font:16px/1.6 "Inter Tight","Noto Sans TC",sans-serif}
+.part{border-top:1px solid var(--line);padding:16px 0}
+.part h3{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:baseline}
+.part h3 span{font:600 13px "Inter Tight",sans-serif;color:var(--co2);white-space:nowrap}
+.part p.q{margin:0 0 10px;font:16px/1.55 "Inter Tight","Noto Sans TC",sans-serif}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:16px/1.5 "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--co2);outline-offset:1px}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.prow label{font-size:14px;color:var(--mute)}
+.prow input{width:5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.kp section{background:var(--paper);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.kp h3{margin:0 0 8px;font-size:17px}
+.kp ul{margin:0;padding-left:1.2em}
+.kp li{margin:4px 0}
+.kp code{font:600 14px "Inter Tight",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.fmt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 18px}
+.fmt th,.fmt td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.fmt th{font-weight:700}
+.exp.ai{border-left-color:var(--co2)}
+.exp ul{margin:4px 0 8px;padding-left:1.2em}
+.exp .lbl{font-weight:700;margin:8px 0 2px}
+.exp .model{font:15px/1.6 "Inter Tight",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.core{margin:0 0 6px;padding-left:1.2em}.core li{margin:4px 0}
+.nq{border-top:1px solid var(--line);padding:14px 0}
+.nq .meta{margin-bottom:6px}
+.nqs{margin:0 0 6px;font:16px/1.55 "Inter Tight","Noto Sans TC",sans-serif}
+.nqa{margin:0 0 4px;color:var(--ok)}
+.nqe{margin:0;color:var(--ink);background:var(--paper);border-radius:8px;padding:8px 10px;font-size:15px}
+@media print{.top,.side,.nav{display:none!important}.grid{display:block}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="topbar"><div><h1>IEO 經濟練功房</h1>
+<p>國際經濟學奧林匹亞 2018–2026・經濟選擇題、金融素養、開放題、考前要點</p></div>
+<button class="lang" id="lang" aria-label="切換題目語言"><span data-l="zh">中文</span><span data-l="en">English</span></button></div>
+<nav class="tabs" role="tablist">
+<button role="tab" data-v="practice" aria-selected="true">選擇題練習</button>
+<button role="tab" data-v="mock" aria-selected="false">模擬考</button>
+<button role="tab" data-v="open" aria-selected="false">開放題</button>
+<button role="tab" data-v="wrong" aria-selected="false">錯題本</button>
+<button role="tab" data-v="notes" aria-selected="false">主題講義</button>
+<button role="tab" data-v="keys" aria-selected="false">考前要點</button>
+<button role="tab" data-v="stats" aria-selected="false">我的進度</button>
+</nav>
+</header>
+<main id="app"><p class="empty">題庫載入中…</p></main>
+<template id="keys">
+<article class="card">
+<h2 style="margin:0 0 6px;font-size:26px">考前必背要點</h2>
+<p style="margin:0 0 14px;color:var(--mute)">依歷屆題目整理：每一點都至少考過一次，括號內是英文關鍵字，正式比賽以英文出題。</p>
+<h3 style="margin:0 0 4px">比賽格式</h3>
+<div class="scroll"><table class="fmt"><thead><tr><th>項目</th><th>形式</th><th>計分</th></tr></thead><tbody>
+<tr><td>經濟學選擇題（2018–2025）</td><td>20 題，四選一</td><td>答對 +4、答錯 −1、不答 0</td></tr>
+<tr><td>經濟學開放題</td><td>5 題擇優計 4 題，每題 30 分，英文作答</td><td>依步驟給部分分數</td></tr>
+<tr><td>金融素養選擇題（2023 起）</td><td>25 題，四選一</td><td>與經濟選擇題同樣規則</td></tr>
+<tr><td>2026 年起</td><td>經濟與金融合併為一份：40 題選擇題＋開放題</td><td>金融題比重明顯提高</td></tr>
+<tr><td>商業個案（團體）</td><td>隊伍分析真實企業問題，英文簡報給評審</td><td>團體分數計入每位隊員</td></tr>
+</tbody></table></div>
+<div class="kp">
+<section><h3>作答策略</h3><ul>
+<li>選擇題亂猜期望值 +0.25 分，刪掉一個選項升到 +0.67：<b>每題都要答</b>。</li>
+<li>看到 always、never、all、unambiguously 先懷疑；「以上皆是／皆非」要逐一檢查另外三項。</li>
+<li>注意單位：同一題常同時出現 $ 與 %（2022 Q19、2023 Q11）。</li>
+<li>題幹一字之差：natural 與 field experiment、NOT、least likely。</li>
+<li>開放題只批改前幾個理由：寫最有把握的，不要湊數；計算題寫出每一步，錯一步仍有部分分數。</li>
+</ul></section>
+<section><h3>供需與彈性</h3><ul>
+<li>自身價格變動 = 沿線移動；所得、相關商品價格、投入成本 = 曲線移動。</li>
+<li>彈性 <code>E = %ΔQ ÷ %ΔP</code>；中點法分母用平均值。|E| > 1 時降價使收入增加。</li>
+<li>數量固定 → 完全無彈性；支出固定 → 單位彈性；只接受一個價格 → 完全有彈性。</li>
+<li>兩條線同時移動，只能確定價格或數量其中一個。</li>
+<li>消費者剩餘 = Σ(願付 − 價格)，只算有買的人。</li>
+<li>效用函數做單調轉換（例如平方）不改變選擇。</li>
+</ul></section>
+<section><h3>租稅、補貼與管制</h3><ul>
+<li>租稅歸宿（tax incidence）：較陡（較無彈性）的一方負擔較多。</li>
+<li>彈性越大，無謂損失（DWL）越大；長期需求較有彈性。</li>
+<li>稅收 < 消費者與生產者損失總和；補貼支出 > 雙方利得總和。</li>
+<li>價格上限低於均衡 → 短缺；下限高於均衡 → 過剩。</li>
+<li>配額、關稅使國內價格上升，消費者剩餘移轉給國內生產者。</li>
+</ul></section>
+<section><h3>獨占與寡占</h3><ul>
+<li>利潤極大 <code>MR = MC</code>；線性需求 <code>P = a − bQ</code> 的 <code>MR = a − 2bQ</code>。</li>
+<li>獨占只在需求有彈性的區段生產（MR > 0）。</li>
+<li>線性需求＋固定 MC：從量稅轉嫁一半；MC 遞增時轉嫁更少。</li>
+<li>完全差別定價：產量達效率水準，無謂損失 = 0。</li>
+<li>Cournot：數量競爭想先動；Stackelberg 領導者產量是跟隨者兩倍。</li>
+<li>Bertrand（同質品價格競爭）：<code>P = MC</code>，利潤 0；價格競爭想後動。</li>
+<li>自然獨占 = 單一廠商平均成本最低（規模經濟），不是「環保」。</li>
+</ul></section>
+<section><h3>賽局理論</h3><ul>
+<li>優勢策略：不論對方怎麼做都比較好。囚犯困境的均衡不具 Pareto 效率。</li>
+<li>倒推法（backward induction）：從最後一步往回推；事後不划算的威脅不可信。</li>
+<li>有限次重複賽局倒推後無法勾結；無限次（或夠有耐心）可用懲罰維持合作。</li>
+<li>剪刀石頭布沒有純策略均衡，只有各 1/3 的混合策略均衡。</li>
+</ul></section>
+<section><h3>外部性與公共財</h3><ul>
+<li>Coase 定理：無交易成本時，產權給誰都有效率，只影響分配。</li>
+<li>Pigou 稅 = 最適產量下的邊際外部成本（不是平均）。</li>
+<li>排放交易均衡：各廠邊際減量成本相等 = 許可價格。</li>
+<li>公共財（非敵對、非排他）邊際願付「垂直加總」；免費 ≠ 公共財。</li>
+<li>逆選擇（adverse selection）在交易前、隱藏資訊；道德風險（moral hazard）在交易後、隱藏行為。</li>
+<li>共有財悲劇：開放捕撈會過度使用；Ostrom 原則可自治管理。</li>
+</ul></section>
+<section><h3>勞動市場</h3><ul>
+<li>競爭市場：最低工資高於均衡 → 失業。</li>
+<li>買方獨占（monopsony）：適度最低工資可同時提高工資與就業。</li>
+<li>就業租 = 工作淨得 − 失業淨得；保留工資 = 剛好願意工作的工資。</li>
+<li>工資下降：替代效果 → 工作較少；所得效果 → 工作較多。</li>
+<li>失業率 = 失業 ÷ 勞動力；怯志工作者開始找工作會讓失業率上升。</li>
+</ul></section>
+<section><h3>生產可能線與貿易</h3><ul>
+<li>比較利益看機會成本，不看產量；絕對利益不影響貿易利得。</li>
+<li>合併 PPF：要生產某物時，先由機會成本最低的人生產，再依序加入。</li>
+<li>貿易後相對價格介於雙方機會成本之間。</li>
+<li>Heckscher–Ohlin：出口密集使用豐富要素的產品，豐富要素的所有者受益。</li>
+</ul></section>
+<section><h3>總體數據</h3><ul>
+<li><code>GDP = C + I + G + (X − M)</code>；看境內生產，不看國籍；買股票不算。</li>
+<li>實質變化 ≈ 名目變化 − 通膨；70 法則：翻倍年數 ≈ 70 ÷ 成長率。</li>
+<li>全球 GDP 約 100 兆美元；美中合計約全球 40%。</li>
+<li>需求面衰退：產出與物價同降；供給面衝擊：產出降、物價升（停滯性通膨）。</li>
+</ul></section>
+<section><h3>總體政策與國際金融</h3><ul>
+<li>減稅、政府支出是財政政策；利率、公開市場操作、準備率是貨幣政策。</li>
+<li>自動穩定因子：失業給付、累進稅，不需新決策。</li>
+<li>乘數 <code>1 ÷ [1 − MPC(1 − t)]</code>；存款乘數 <code>1 ÷ 法定準備率</code>。</li>
+<li>升息 → 資金流入 → 本幣升值 → 出口變貴；寬鬆則相反。</li>
+<li>利率平價：高利率貨幣預期（遠期）貶值，<code>F = S × (1 + i國內) ÷ (1 + i外國)</code>。</li>
+<li>殖利率曲線：預期降息 → 倒掛；預期理論說長期利率是未來短期利率的平均。</li>
+<li>自然失業率：不使通膨加速的失業率，不含循環性失業。</li>
+</ul></section>
+<section><h3>金融與理財</h3><ul>
+<li>現值 <code>PV = C ÷ (1 + r)^t</code>；永續年金 <code>C ÷ r</code>；成長年金 <code>C₁ ÷ (r − g)</code>。</li>
+<li>債券價格與利率反向；期限越長、票息越低越敏感；票息率 > 殖利率 → 溢價。</li>
+<li>實質報酬 <code>(1 + 名目) ÷ (1 + 通膨) − 1</code>。</li>
+<li>CAPM：預期報酬只補償系統性風險；相關係數 < 1 就有分散效果。</li>
+<li>NPV > 0 才投資；回收期法不看時間價值；沉沒成本無關、機會成本要算。</li>
+<li>總股東報酬 = (股利 + 價差) ÷ 期初股價。</li>
+<li>保證遠高於無風險利率的報酬 = 詐騙警訊（龐氏騙局）。</li>
+<li>借外幣投資本國：外幣升值時可能還不起（匯率風險）；未來收款可用遠期合約避險。</li>
+</ul></section>
+<section><h3>不平等</h3><ul>
+<li>Gini = (完全平均線下面積 − Lorenz 曲線下面積) ÷ 完全平均線下面積。</li>
+<li>累進稅、定額補貼 → Gini 下降；定額稅、累退稅 → 上升；比例稅不變。</li>
+<li>可支配所得 Gini < 市場所得 Gini；兩者差距越大，稅制越累進。</li>
+<li>以家庭為單位的 Gini < 以個人為單位；全球個人 Gini 約 0.6–0.7。</li>
+</ul></section>
+<section><h3>實證方法與時事</h3><ul>
+<li>自然實驗：研究者沒介入，外生事件造成分組（南北韓、各地罰款不同）。</li>
+<li>田野實驗：研究者在真實環境刻意分組；實驗室實驗在控制環境進行。</li>
+<li>行為偏誤：沉沒成本謬誤、倖存者偏誤、稟賦效應、承諾機制。</li>
+<li>近年諾貝爾獎：2026 Hall、Woodford（總體穩定政策）；2025 Mokyr、Aghion、Howitt（創新與成長）；2024 Acemoglu、Johnson、Robinson（制度）；2023 Goldin（女性勞動）；2022 Bernanke 等（銀行與金融危機）；2021 Card、Angrist、Imbens（自然實驗）；2019 Banerjee、Duflo、Kremer（實驗方法對抗貧窮）。</li>
+</ul></section>
+<section><h3>開放題寫法</h3><ul>
+<li>先寫結論，再寫理由；因果題寫成完整的因果鏈，每少一環扣分（2024 證券化題）。</li>
+<li>要求「兩個理由」就只寫兩個，評審只看前兩個。</li>
+<li>政策題：說明機制，並寫出新的報酬矩陣或圖形，確認新均衡。</li>
+<li>計算題：先寫公式與假設，再代數字；結果寫單位。</li>
+<li>常見題材：賽局與合作、Coase 與外部性、Lorenz 與 Gini、年金現值、貨幣政策傳導、平台經濟。</li>
+</ul></section>
+</div></article>
+</template>
+<template id="keys-en">
+<article class="card">
+<h2 style="margin:0 0 6px;font-size:26px">Key points to know before the exam</h2>
+<p style="margin:0 0 14px;color:var(--mute)">Built from past papers: every point has been tested at least once. The competition itself is set in English.</p>
+<h3 style="margin:0 0 4px">Competition format</h3>
+<div class="scroll"><table class="fmt"><thead><tr><th>Part</th><th>Format</th><th>Scoring</th></tr></thead><tbody>
+<tr><td>Economics multiple choice (2018–2025)</td><td>20 questions, 4 options each</td><td>Correct +4, wrong −1, blank 0</td></tr>
+<tr><td>Economics open questions</td><td>Best 4 of 5 count, 30 points each, answered in English</td><td>Partial credit for each step</td></tr>
+<tr><td>Financial literacy multiple choice (from 2023)</td><td>25 questions, 4 options each</td><td>Same rules as economics multiple choice</td></tr>
+<tr><td>From 2026</td><td>Economics and finance combined into one paper: 40 multiple-choice questions plus open questions</td><td>Finance carries much more weight</td></tr>
+<tr><td>Business case (team)</td><td>Teams analyse a real company problem and present it in English to judges</td><td>The team score counts for every member</td></tr>
+</tbody></table></div>
+<div class="kp">
+<section><h3>Exam strategy</h3><ul>
+<li>A blind guess is worth +0.25 points on average, and +0.67 once you rule out one option: <b>answer every question</b>.</li>
+<li>Be suspicious of always, never, all and unambiguously. For "all/none of the above", check the other three options one by one.</li>
+<li>Watch units: one question often mixes $ and % (2022 Q19, 2023 Q11).</li>
+<li>One word can change the question: natural vs field experiment, NOT, least likely.</li>
+<li>Open questions only mark the first few reasons: write the ones you are surest of, don't pad. Show every step in calculations; you still get partial credit after a slip.</li>
+</ul></section>
+<section><h3>Supply, demand and elasticity</h3><ul>
+<li>A change in the good's own price = a movement along the curve; income, prices of related goods and input costs = a shift of the curve.</li>
+<li>Elasticity <code>E = %ΔQ ÷ %ΔP</code>; the midpoint method uses the average as the base. When |E| > 1, a price cut raises revenue.</li>
+<li>Fixed quantity → perfectly inelastic; fixed spending → unit elastic; only one acceptable price → perfectly elastic.</li>
+<li>When both curves shift, you can only be sure of the direction of price or quantity, not both.</li>
+<li>Consumer surplus = Σ(willingness to pay − price), counting only people who buy.</li>
+<li>A monotonic transformation of a utility function (e.g. squaring it) does not change choices.</li>
+</ul></section>
+<section><h3>Taxes, subsidies and regulation</h3><ul>
+<li>Tax incidence: the steeper (less elastic) side bears more of the tax.</li>
+<li>The more elastic the curves, the larger the deadweight loss (DWL); long-run demand is more elastic.</li>
+<li>Tax revenue < consumers' plus producers' losses; subsidy cost > the two sides' gains.</li>
+<li>A price ceiling below equilibrium → shortage; a price floor above equilibrium → surplus.</li>
+<li>Quotas and tariffs raise the domestic price and transfer consumer surplus to domestic producers.</li>
+</ul></section>
+<section><h3>Monopoly and oligopoly</h3><ul>
+<li>Profit is maximised where <code>MR = MC</code>; for linear demand <code>P = a − bQ</code>, <code>MR = a − 2bQ</code>.</li>
+<li>A monopoly only produces where demand is elastic (MR > 0).</li>
+<li>Linear demand + constant MC: half of a per-unit tax is passed on; less when MC is rising.</li>
+<li>Perfect price discrimination: output reaches the efficient level and deadweight loss = 0.</li>
+<li>Cournot: in quantity competition you want to move first; a Stackelberg leader produces twice the follower's output.</li>
+<li>Bertrand (price competition, identical goods): <code>P = MC</code> and zero profit; in price competition you want to move second.</li>
+<li>Natural monopoly = one firm has the lowest average cost (economies of scale), not "environmentally friendly".</li>
+</ul></section>
+<section><h3>Game theory</h3><ul>
+<li>Dominant strategy: better whatever the other player does. The prisoner's dilemma equilibrium is not Pareto efficient.</li>
+<li>Backward induction: reason back from the last move; threats that would not pay off afterwards are not credible.</li>
+<li>Finitely repeated games unravel by backward induction, so no collusion; infinitely repeated (or patient enough) players can sustain cooperation with punishment.</li>
+<li>Rock–paper–scissors has no pure-strategy equilibrium, only the mixed equilibrium of 1/3 each.</li>
+</ul></section>
+<section><h3>Externalities and public goods</h3><ul>
+<li>Coase theorem: with no transaction costs the outcome is efficient whoever holds the property rights; rights only affect distribution.</li>
+<li>Pigouvian tax = marginal external cost at the optimal output (not the average).</li>
+<li>Emissions trading equilibrium: every firm's marginal abatement cost is equal = the permit price.</li>
+<li>Public goods (non-rival, non-excludable): add marginal willingness to pay "vertically"; free ≠ public good.</li>
+<li>Adverse selection happens before the deal (hidden information); moral hazard happens after it (hidden action).</li>
+<li>Tragedy of the commons: open-access fishing leads to overuse; Ostrom's principles allow self-governance.</li>
+</ul></section>
+<section><h3>Labour markets</h3><ul>
+<li>Competitive market: a minimum wage above equilibrium → unemployment.</li>
+<li>Monopsony: a moderate minimum wage can raise both wages and employment.</li>
+<li>Employment rent = net gain from working − net gain when unemployed; reservation wage = the wage that just makes someone willing to work.</li>
+<li>A wage cut: substitution effect → work less; income effect → work more.</li>
+<li>Unemployment rate = unemployed ÷ labour force; discouraged workers starting to look for work raise the unemployment rate.</li>
+</ul></section>
+<section><h3>Production possibilities and trade</h3><ul>
+<li>Comparative advantage depends on opportunity cost, not output; absolute advantage does not affect gains from trade.</li>
+<li>Combined PPF: to produce a good, start with the producer with the lowest opportunity cost, then add the others in order.</li>
+<li>After trade, the relative price lies between the two sides' opportunity costs.</li>
+<li>Heckscher–Ohlin: countries export goods that use their abundant factor intensively, and owners of that factor gain.</li>
+</ul></section>
+<section><h3>Macroeconomic data</h3><ul>
+<li><code>GDP = C + I + G + (X − M)</code>; it counts production inside the country, whatever the nationality; buying shares does not count.</li>
+<li>Real change ≈ nominal change − inflation; rule of 70: years to double ≈ 70 ÷ growth rate.</li>
+<li>World GDP is about 100 trillion US dollars; the US and China together are about 40% of it.</li>
+<li>Demand-side recession: output and prices both fall; supply shock: output falls and prices rise (stagflation).</li>
+</ul></section>
+<section><h3>Macro policy and international finance</h3><ul>
+<li>Tax cuts and government spending are fiscal policy; interest rates, open market operations and reserve ratios are monetary policy.</li>
+<li>Automatic stabilisers: unemployment benefits and progressive taxes, needing no new decisions.</li>
+<li>Multiplier <code>1 ÷ [1 − MPC(1 − t)]</code>; money multiplier <code>1 ÷ required reserve ratio</code>.</li>
+<li>Higher interest rates → capital inflow → currency appreciates → exports become dearer; easing does the opposite.</li>
+<li>Interest rate parity: the high-interest currency is expected (forward) to depreciate, <code>F = S × (1 + i_home) ÷ (1 + i_foreign)</code>.</li>
+<li>Yield curve: expected rate cuts → inversion; the expectations theory says long rates are the average of expected future short rates.</li>
+<li>Natural rate of unemployment: the rate that does not accelerate inflation; it excludes cyclical unemployment.</li>
+</ul></section>
+<section><h3>Finance and personal finance</h3><ul>
+<li>Present value <code>PV = C ÷ (1 + r)^t</code>; perpetuity <code>C ÷ r</code>; growing perpetuity <code>C₁ ÷ (r − g)</code>.</li>
+<li>Bond prices move opposite to interest rates; longer maturity and lower coupons mean more sensitivity; coupon rate > yield → premium.</li>
+<li>Real return <code>(1 + nominal) ÷ (1 + inflation) − 1</code>.</li>
+<li>CAPM: expected return only compensates systematic risk; any correlation below 1 gives some diversification.</li>
+<li>Invest only if NPV > 0; payback ignores the time value of money; sunk costs are irrelevant, opportunity costs count.</li>
+<li>Total shareholder return = (dividends + price change) ÷ opening share price.</li>
+<li>A guaranteed return far above the risk-free rate = a fraud warning (Ponzi scheme).</li>
+<li>Borrowing foreign currency to invest at home: if that currency appreciates you may not be able to repay (exchange-rate risk); hedge future receipts with forward contracts.</li>
+</ul></section>
+<section><h3>Inequality</h3><ul>
+<li>Gini = (area under the equality line − area under the Lorenz curve) ÷ area under the equality line.</li>
+<li>Progressive taxes and flat-amount subsidies → Gini falls; lump-sum and regressive taxes → it rises; a proportional tax leaves it unchanged.</li>
+<li>Disposable-income Gini < market-income Gini; the bigger the gap, the more progressive the system.</li>
+<li>Household Gini < individual Gini; the global individual Gini is about 0.6–0.7.</li>
+</ul></section>
+<section><h3>Empirical methods and current affairs</h3><ul>
+<li>Natural experiment: the researcher does not intervene; an outside event creates the groups (North vs South Korea, fines that differ by place).</li>
+<li>Field experiment: the researcher deliberately assigns groups in a real setting; lab experiments happen in a controlled setting.</li>
+<li>Behavioural biases: sunk cost fallacy, survivorship bias, endowment effect, commitment devices.</li>
+<li>Recent Nobel prizes: 2026 Hall, Woodford (macroeconomic stabilisation); 2025 Mokyr, Aghion, Howitt (innovation and growth); 2024 Acemoglu, Johnson, Robinson (institutions); 2023 Goldin (women's labour); 2022 Bernanke et al. (banks and financial crises); 2021 Card, Angrist, Imbens (natural experiments); 2019 Banerjee, Duflo, Kremer (experimental approach to poverty).</li>
+</ul></section>
+<section><h3>Writing open answers</h3><ul>
+<li>Conclusion first, then reasons; for cause-and-effect questions write the full chain — every missing link loses marks (2024 securitisation question).</li>
+<li>If asked for "two reasons", give exactly two; examiners only read the first two.</li>
+<li>Policy questions: explain the mechanism and write the new payoff matrix or graph to confirm the new equilibrium.</li>
+<li>Calculations: write the formula and assumptions first, then the numbers; give units in the result.</li>
+<li>Common themes: games and cooperation, Coase and externalities, Lorenz and Gini, annuity present value, monetary policy transmission, platform economics.</li>
+</ul></section>
+</div></article>
+</template>
+
+
+<script>
+/* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
+if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
+</script>
+<script>
+/* UI language layer: translates interface text nodes and a few attributes to English
+   from a dictionary (exact strings) plus regex rules; restores Chinese on switch back.
+   Content outside the dictionary (questions, explanations) is left as it is. */
+const I18N=(()=>{
+  const HAN=/[㐀-鿿（）、。：]/;
+  const ATTRS=["placeholder","aria-label","title"];
+  let lang="zh",D={},R=[];
+  function tr(t){
+    if(Object.prototype.hasOwnProperty.call(D,t))return D[t];
+    for(const [re,f] of R){if(re.test(t))return t.replace(re,typeof f==="function"?(...m)=>f(...m):f)}
+    return null;
+  }
+  function trText(s){
+    const t=s.trim();if(!t||!/[㐀-鿿]/.test(t))return null;
+    const r=tr(t);if(r==null)return null;
+    return s.slice(0,s.indexOf(t))+r+s.slice(s.indexOf(t)+t.length);
+  }
+  function skip(el){return el&&el.closest&&el.closest("[data-i18n-skip],script,style,textarea,template")}
+  function doText(n){
+    if(skip(n.parentElement))return;
+    if(n.__zh===undefined||(n.nodeValue!==n.__zh&&n.nodeValue!==n.__en)){n.__zh=n.nodeValue;n.__en=undefined}
+    if(lang==="en"){if(n.__en===undefined){const r=trText(n.__zh);n.__en=r==null?n.__zh:r}if(n.nodeValue!==n.__en)n.nodeValue=n.__en}
+    else if(n.nodeValue!==n.__zh)n.nodeValue=n.__zh;
+  }
+  function doAttrs(el){
+    if(el.closest("[data-i18n-skip],template"))return;
+    const z=el.__zhA||(el.__zhA={}),e=el.__enA||(el.__enA={});
+    for(const a of ATTRS){if(!el.hasAttribute(a))continue;const v=el.getAttribute(a);
+      if(z[a]===undefined||(v!==z[a]&&v!==e[a])){z[a]=v;e[a]=undefined}
+      let want=z[a];if(lang==="en"){if(e[a]===undefined){const r=trText(z[a]);e[a]=r==null?z[a]:r}want=e[a]}
+      if(v!==want)el.setAttribute(a,want)}
+  }
+  function walk(n){
+    if(n.nodeType===3){doText(n);return}
+    if(n.nodeType!==1)return;
+    doAttrs(n);
+    for(let c=n.firstChild;c;c=c.nextSibling)walk(c);
+  }
+  const mo=new MutationObserver(ms=>{
+    for(const m of ms){
+      if(m.type==="characterData")doText(m.target);
+      else if(m.type==="attributes")doAttrs(m.target);
+      else m.addedNodes.forEach(walk);
+    }
+  });
+  function start(){mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS})}
+  return{
+    add(dict,rules){Object.assign(D,dict||{});if(rules)R=R.concat(rules)},
+    set(l){lang=l==="en"?"en":"zh";document.documentElement.lang=lang==="en"?"en":"zh-Hant";walk(document.body)},
+    get lang(){return lang},
+    apply(root){walk(root||document.body)},
+    t(s){return lang==="en"?(tr(s)??s):s},
+    start
+  };
+})();
+
+I18N.add({
+"IEO 經濟練功房":"IEO Economics Dojo",
+"模擬考成績":"Mock exam score","顯示中文題目":"Show Chinese question",
+"模擬考計分：答對 +4、答錯 −1、未答 0；亂猜期望值仍為正，盡量每題作答。":"Mock exam scoring: correct +4, wrong −1, blank 0. Guessing still has a positive expected value, so try to answer every question.",
+"正式比賽以英文出題；右上角可切換中文／English，熟悉觀念後建議改用英文練習。":"The real exam is in English. Switch 中文 / English at the top right; once you know the ideas, practise in English.",
+"國際經濟學奧林匹亞 2018–2026・經濟選擇題、金融素養、開放題、考前要點":"International Economics Olympiad 2018–2026 · economics MCQs, financial literacy, open questions, key points",
+"切換題目語言":"Switch language","中文":"中文",
+"選擇題練習":"MCQ practice","模擬考":"Mock exam","開放題":"Open questions","錯題本":"Mistake book","主題講義":"Topic notes","考前要點":"Key points","我的進度":"My progress",
+"題庫載入中…":"Loading questions…","題庫載入失敗，請重新整理頁面。":"Could not load the questions. Please reload the page.",
+"市場與價格":"Markets and prices","市場結構與賽局":"Market structure and games","外部性與市場失靈":"Externalities and market failure","勞動、誘因與效率":"Labour, incentives and efficiency","生產可能線與貿易":"Production possibilities and trade","總體數據":"Macroeconomic data","總體政策與國際金融":"Macro policy and international finance","金融":"Finance","不平等":"Inequality","實證、行為與時事":"Evidence, behaviour and current affairs","個人理財與借貸":"Personal finance and borrowing","投資評估與現值":"Investment appraisal and present value","匯率與國際金融":"Exchange rates and international finance","企業財務與治理":"Corporate finance and governance","詐騙與數位金融":"Fraud and digital finance",
+"經濟學選擇題":"Economics MCQs","金融素養選擇題":"Financial literacy MCQs",
+"題型":"Question type","主題":"Topic","年份":"Year","順序":"Order","依年份":"By year","隨機":"Random","只做沒做過的":"Only new questions",
+"選題型、主題與年份，一題一頁，作答後立刻看解析。":"Choose a question type, topics and years. One question per page, with the explanation straight after you answer.",
+"從篩選範圍隨機抽題，比照正式計分，交卷後才公布答案。":"Random questions from your selection, scored like the real exam. Answers are shown after you submit.",
+"開始練習":"Start practice","清除作答":"Clear answer","確認答案":"Check answer","上一題":"Previous","下一題":"Next","先跳過":"Skip","★ 收藏":"★ Star","☆ 收藏":"☆ Star","交卷":"Submit","提前交卷":"Submit early","結束並看結果":"Finish and see results","看結果":"See results","回到選單":"Back to menu","逐題檢討":"Review each question","答對":"Correct","答錯":"Wrong","未作答":"Not answered","尚未作答":"Not answered yet","官方答案":"Official answer","本題庫推導":"Derived answer","本題庫推導的答案（該年未公布官方答案）":"Answer derived for this bank (no official answer that year)","看英文原題":"See the original English","看中文翻譯":"See the Chinese translation",
+"練習結果":"Practice results","模擬考檢討":"Mock exam review","錯題訂正":"Mistake correction","錯題訂正結果":"Correction results","錯題訂正模式":"Correction mode","原始分":"Raw score","計分":"Scoring",
+"點上方圓圈可跳題。綠色答對、紅色答錯、藍色已作答。":"Tap a circle above to jump to a question. Green = correct, red = wrong, blue = answered.",
+"點上方圓圈可跳題。綠色答對、紅色答錯。":"Tap a circle above to jump to a question. Green = correct, red = wrong.",
+"這次答對的題目已標為「已訂正」，答錯的會留在錯題本。":"Questions you got right this time are marked corrected; wrong ones stay in the mistake book.",
+"重做這次的錯題":"Redo this round's mistakes","各主題答對題數":"Correct answers by topic",
+"把還沒訂正的錯題重做一次；答對就標為「已訂正」，答錯會累計次數。點下方任一題可單獨重做。":"Redo the mistakes you haven't corrected yet. A right answer marks it corrected; a wrong one adds to its count. Tap any question below to redo it on its own.",
+"待訂正（錯越多次排越前面）":"To correct (most-missed first)","已訂正":"Corrected","收藏的題目":"Starred questions","重做收藏的題目":"Redo starred questions","清除已訂正紀錄":"Clear corrected records","目前沒有待訂正的錯題。":"No mistakes to correct right now.","待訂正":"To correct",
+"開放題怎麼練":"How to practise open questions","正式比賽 5 題擇優計 4 題，每題 30 分，要用英文寫出推理過程。":"In the real exam the best 4 of 5 questions count, 30 points each, and you must explain your reasoning in English.",
+"先自己在框內作答（會自動保存）。":"Write your answer in the box first (it saves automatically).",
+"按「AI 批改與修正建議」，看缺了哪些得分點，修改後可再批改。":"Press \"AI marking and feedback\" to see which marking points are missing, then revise and mark again.",
+"按「看參考解答」對照官方評分重點，給自己打分數。":"Press \"See model answer\" to compare with the official marking points and score yourself.",
+"在這裡寫下你的答案（正式比賽要用英文作答）":"Write your answer here (the real exam is answered in English)",
+"看參考解答":"See model answer","參考解答與評分重點":"Model answer and marking points","自評分數":"Self-score","回到題目列表":"Back to question list","清除這題的作答":"Clear this question's answers",
+"AI 批改與修正建議":"AI marking and feedback","修改後重新批改":"Mark again after revising","寫完至少 15 個字就能送出批改":"Write at least 15 characters to send for marking",
+"AI 批改中…":"AI is marking…","正在對照評分重點閱讀你的答案":"Reading your answer against the marking points","AI 批改沒有完成":"AI marking did not finish",
+"寫得好的地方":"What you did well","缺少的得分點":"Missing marking points","修改建議":"How to improve","英文用語提醒":"English usage tips","示範改寫（英文）":"Model rewrite (English)",
+"AI 依官方評分重點給的建議，僅供參考；最後分數請自己判斷。":"AI suggestions based on the official marking points, for reference only; decide your final score yourself.",
+"採用建議分數並看參考解答":"Use the suggested score and see the model answer",
+"使用次數暫時太多，請過幾分鐘再試。":"Too many requests right now. Please try again in a few minutes.","連線或回覆格式有問題，請再按一次。":"Something went wrong with the connection or reply. Please press again.",
+"經濟學開放題":"Economics open questions",
+"右上角可切換題目語言；解析一律為中文。":"Switch the language at the top right. Explanations are in Chinese.",
+"核心觀念":"Core ideas","歷屆題目、答案與解析":"Past questions, answers and explanations",
+"累計答對率":"Overall accuracy","待訂正錯題":"Mistakes to correct","各主題：最近一次答對 / 做過":"By topic: latest correct / attempted",
+"進度只存在這台裝置的瀏覽器裡；換裝置或清除瀏覽資料後會重新開始。":"Progress is saved only in this device's browser. It starts over on another device or if you clear browsing data.",
+"清除全部進度":"Clear all progress","再按一次確認清除":"Press again to confirm",
+"2022–2025 為官方答案，其他年份由題庫推導並在解析中註明；需要附圖的題目沒有收錄。":"2022–2025 use official answers; other years are derived and marked in the explanation. Questions that need a figure are not included.",
+"2024、2025 年金融素養題，皆為官方答案；需要附圖的 1 題沒有收錄。":"2024 and 2025 financial literacy questions, all with official answers. The 1 question that needs a figure is not included.",
+"參考解答整理自官方解答與評分標準；本頁收錄 2024、2025 兩屆共 10 題。":"Model answers are summarised from the official solutions and marking schemes. This page has 10 questions from 2024 and 2025.",
+"正式比賽答對 +4、答錯 −1、不答 0。":"Real exam: correct +4, wrong −1, blank 0.",
+"其他選項皆非":"None of the other options",
+"自身價格改變只沿著曲線移動；所得、替代品與互補品價格、投入成本才會讓曲線移動。":"A change in the good's own price only moves along the curve; income, prices of substitutes and complements, and input costs shift the curve.",
+"彈性 = %ΔQ ÷ %ΔP；|E| > 1 為有彈性，降價使總收入增加。中點法的分母用兩點平均。":"Elasticity = %ΔQ ÷ %ΔP; |E| > 1 is elastic, so a price cut raises total revenue. The midpoint method uses the average of the two points as the base.",
+"租稅歸宿：較無彈性（曲線較陡）的一方負擔較多；彈性越大，無謂損失越大。":"Tax incidence: the less elastic (steeper) side bears more; the more elastic the curves, the larger the deadweight loss.",
+"消費者剩餘 = 願付價格 − 市價，只算有買的人。":"Consumer surplus = willingness to pay − market price, counting only people who buy.",
+"價格上限低於均衡造成短缺；價格下限高於均衡造成過剩；配額使國內價格上升。":"A price ceiling below equilibrium causes a shortage; a price floor above it causes a surplus; quotas raise the domestic price.",
+"兩條曲線同時移動時，只能確定價格或數量其中一個的方向。":"When both curves shift, you can only be sure of the direction of price or quantity, not both.",
+"獨占利潤極大：MR = MC；線性需求 P = a − bQ 的 MR = a − 2bQ。獨占只在需求有彈性的區段生產。":"Monopoly profit maximisation: MR = MC; for linear demand P = a − bQ, MR = a − 2bQ. A monopoly only produces where demand is elastic.",
+"線性需求加固定 MC 時，從量稅只轉嫁一半給消費者；MC 遞增時轉嫁更少。":"With linear demand and constant MC, only half of a per-unit tax is passed on to consumers; less when MC is rising.",
+"數量競爭（Cournot、Stackelberg）想先動；同質品價格競爭（Bertrand）會使 P = MC、利潤為 0。":"In quantity competition (Cournot, Stackelberg) you want to move first; price competition with identical goods (Bertrand) gives P = MC and zero profit.",
+"Stackelberg（相同 MC、線性需求）：領導者產量是跟隨者的兩倍。":"Stackelberg (equal MC, linear demand): the leader produces twice the follower's output.",
+"倒推法：先看最後一步的最適選擇；事後不划算的威脅是不可信威脅。":"Backward induction: start from the best choice at the last step; a threat that would not pay off afterwards is not credible.",
+"優勢策略：不論對方怎麼做都較好的策略；剪刀石頭布沒有純策略均衡。":"Dominant strategy: better whatever the other player does. Rock–paper–scissors has no pure-strategy equilibrium.",
+"Coase 定理：無交易成本時，不論產權給誰，談判結果都有效率；產權只影響利益分配。交易成本高時不成立。":"Coase theorem: with no transaction costs, bargaining is efficient whoever holds the property rights; rights only affect distribution. It fails when transaction costs are high.",
+"Pigou 稅：在最適產量下，稅額等於那一點的邊際外部成本。":"Pigouvian tax: at the optimal output, the tax equals the marginal external cost at that point.",
+"排放交易：均衡時各廠商邊際減量成本相等，等於許可價格。":"Emissions trading: in equilibrium every firm's marginal abatement cost is equal, and equals the permit price.",
+"公共財（非敵對、非排他）的邊際願付價格要垂直加總；免費不等於公共財。":"For public goods (non-rival, non-excludable), add marginal willingness to pay vertically; free does not mean public good.",
+"逆選擇發生在交易前（隱藏資訊）；道德風險發生在交易後（隱藏行為）。":"Adverse selection happens before the deal (hidden information); moral hazard happens after it (hidden action).",
+"競爭勞動市場：最低工資高於均衡 → 失業；買方獨占：適度最低工資可同時提高工資與就業。":"Competitive labour market: a minimum wage above equilibrium → unemployment. Monopsony: a moderate minimum wage can raise both wages and employment.",
+"就業租 = 工作淨得 − 失業淨得；保留工資 = 剛好讓人願意工作的工資（CORE 教科書用語）。":"Employment rent = net gain from working − net gain when unemployed; reservation wage = the wage that just makes someone willing to work (CORE textbook terms).",
+"工資下降：替代效果使人工作較少，所得效果使人工作較多。":"A wage cut: the substitution effect makes people work less; the income effect makes them work more.",
+"搭便車：個人努力的私人報酬小於成本時，均衡是大家都不努力。":"Free riding: when the private return to effort is less than its cost, the equilibrium is that nobody makes an effort.",
+"Pareto 效率不保證公平，也可能有很多個。":"Pareto efficiency does not guarantee fairness, and there can be many efficient outcomes.",
+"比較利益看機會成本，不看產量；絕對利益不影響貿易利得。":"Comparative advantage depends on opportunity cost, not output; absolute advantage does not affect gains from trade.",
+"合併 PPF：要生產某物時，先讓機會成本最低的生產者做，不夠再依序加入。":"Combined PPF: to produce a good, use the producer with the lowest opportunity cost first, then add others in order.",
+"曲線型 PPF 的機會成本會變；雙方邊際機會成本相等時合產最多。":"On a curved PPF the opportunity cost changes; joint output is highest when both sides' marginal opportunity costs are equal.",
+"貿易後的相對價格介於雙方機會成本之間。":"After trade, the relative price lies between the two sides' opportunity costs.",
+"Heckscher–Ohlin：國家出口密集使用其豐富要素的產品，豐富要素的所有者受益。":"Heckscher–Ohlin: countries export goods that use their abundant factor intensively, and owners of that factor gain.",
+"GDP = C + I + G + (X − M)；只算境內生產，不看國籍或所有權；買股票、移轉支付不計入。":"GDP = C + I + G + (X − M); it counts production inside the country regardless of nationality or ownership; buying shares and transfer payments are excluded.",
+"實質變化 ≈ 名目變化 − 通膨率。":"Real change ≈ nominal change − inflation rate.",
+"失業率 = 失業 ÷ 勞動力；勞參率 = 勞動力 ÷ 勞動年齡人口；怯志工作者開始找工作會使失業率上升。":"Unemployment rate = unemployed ÷ labour force; participation rate = labour force ÷ working-age population; discouraged workers starting to look for work raise the unemployment rate.",
+"70 法則：翻倍年數 ≈ 70 ÷ 年成長率（%）。":"Rule of 70: years to double ≈ 70 ÷ annual growth rate (%).",
+"必背量級：全球 GDP 約 100 兆美元；美中兩國合計約占全球 40%。":"Orders of magnitude: world GDP is about 100 trillion US dollars; the US and China together are about 40% of it.",
+"財政政策：支出與稅；貨幣政策：利率、公開市場操作、準備率。減稅是財政政策。":"Fiscal policy: spending and taxes; monetary policy: interest rates, open market operations, reserve ratios. A tax cut is fiscal policy.",
+"自動穩定因子：不需新決策就自動調整的稅收與失業給付。":"Automatic stabilisers: taxes and unemployment benefits that adjust without new decisions.",
+"利率上升 → 資金流入 → 本幣升值 → 出口變貴；寬鬆則相反。":"Higher interest rates → capital inflow → currency appreciates → exports become dearer; easing does the opposite.",
+"利率平價：高利率貨幣預期（或遠期）貶值，貶值幅度約等於利差。":"Interest rate parity: the high-interest currency is expected (or forward) to depreciate by roughly the interest gap.",
+"需求面衰退：產出與物價同降；供給面衝擊：產出降、物價升（停滯性通膨）。":"Demand-side recession: output and prices both fall; supply shock: output falls and prices rise (stagflation).",
+"乘數 = 1 ÷ [1 − MPC × (1 − t)]；存款乘數 = 1 ÷ 法定準備率。":"Multiplier = 1 ÷ [1 − MPC × (1 − t)]; money multiplier = 1 ÷ required reserve ratio.",
+"現值 PV = C ÷ (1 + r)^t；永續年金 PV = C ÷ r；成長永續年金 PV = C₁ ÷ (r − g)。":"Present value PV = C ÷ (1 + r)^t; perpetuity PV = C ÷ r; growing perpetuity PV = C₁ ÷ (r − g).",
+"債券價格與利率反向；期限越長、票息越低，對利率越敏感；票息率高於殖利率時溢價。":"Bond prices move opposite to interest rates; longer maturity and lower coupons mean more sensitivity; a bond trades at a premium when the coupon rate exceeds the yield.",
+"實質報酬 = (1 + 名目) ÷ (1 + 通膨) − 1。":"Real return = (1 + nominal) ÷ (1 + inflation) − 1.",
+"CAPM：預期報酬只補償系統性風險；相關係數小於 1 就有分散效果。":"CAPM: expected return only compensates systematic risk; any correlation below 1 gives some diversification.",
+"基本價值由預期利潤與風險決定；價格遠高於基本價值就是泡沫。":"Fundamental value depends on expected profits and risk; a price far above it is a bubble.",
+"無套利定價：用可交易資產複製現金流，複製成本就是合理價值。":"No-arbitrage pricing: replicate the cash flows with traded assets; the cost of replicating is the fair value.",
+"Gini 介於 0（完全平均）與 1（一人獨占）；Lorenz 曲線離對角線越遠，Gini 越大。":"Gini runs from 0 (perfect equality) to 1 (one person has everything); the further the Lorenz curve from the diagonal, the higher the Gini.",
+"累進稅、定額補貼 → Gini 下降；定額稅、累退稅 → Gini 上升；比例稅不改變 Gini。":"Progressive taxes and flat-amount subsidies → Gini falls; lump-sum and regressive taxes → Gini rises; a proportional tax leaves Gini unchanged.",
+"可支配所得 Gini 小於市場所得 Gini；兩者差距越大，重分配越多。":"Disposable-income Gini is below market-income Gini; the bigger the gap, the more redistribution.",
+"以家庭為單位的 Gini 通常小於以個人為單位。":"Gini measured by household is usually lower than by individual.",
+"量級：多數國家 0.25–0.5；全球個人所得約 0.6–0.7。":"Orders of magnitude: most countries 0.25–0.5; global individual income about 0.6–0.7.",
+"自然實驗：研究者沒有介入，外生事件造成近似隨機的分組（南北韓、各地罰款不同）。":"Natural experiment: the researcher does not intervene; an outside event creates near-random groups (North vs South Korea, fines that differ by place).",
+"田野實驗：研究者在真實環境中刻意分組；實驗室實驗則在控制環境中進行。":"Field experiment: the researcher deliberately assigns groups in a real setting; lab experiments happen in a controlled setting.",
+"行為偏誤：沉沒成本謬誤、倖存者偏誤、稟賦效應、確認偏誤、承諾機制。":"Behavioural biases: sunk cost fallacy, survivorship bias, endowment effect, confirmation bias, commitment devices.",
+"近年諾貝爾獎：2026 Hall、Woodford；2025 Mokyr、Aghion、Howitt；2024 Acemoglu、Johnson、Robinson；2023 Goldin；2022 Bernanke 等；2021 Card、Angrist、Imbens；2019 Banerjee、Duflo、Kremer。":"Recent Nobel prizes: 2026 Hall, Woodford; 2025 Mokyr, Aghion, Howitt; 2024 Acemoglu, Johnson, Robinson; 2023 Goldin; 2022 Bernanke et al.; 2021 Card, Angrist, Imbens; 2019 Banerjee, Duflo, Kremer.",
+"及早開始儲蓄，複利與延後課稅效果最大；退休者重視穩定收入，終身年金風險最低。":"Start saving early: compounding and tax deferral matter most. Retirees value stable income, and a life annuity carries the least risk.",
+"平均稅率 = 總稅額 ÷ 所得，不等於最高級距的邊際稅率。":"Average tax rate = total tax ÷ income, which is not the top marginal rate.",
+"比較存款與債券要用稅後報酬；通膨對兩者影響相同。":"Compare deposits and bonds on after-tax returns; inflation affects both equally.",
+"浮動利率房貸在利率重設時有利率風險；借外幣有匯率風險。":"A variable-rate mortgage carries interest rate risk when the rate resets; borrowing in foreign currency carries exchange-rate risk.",
+"機會成本：自己煮飯省下的錢 ÷ 花的時間 = 無差異時薪。":"Opportunity cost: money saved by cooking yourself ÷ time spent = break-even hourly wage.",
+"NPV > 0 才投資；年金現值 = 每期金額 × 年金因子。":"Invest only if NPV > 0; present value of an annuity = payment per period × annuity factor.",
+"回收期法只看多久回本，不看時間價值與回本後的現金流；殘值不影響回收期。":"The payback method only asks how soon you recover the cost; it ignores the time value of money and later cash flows. Salvage value does not affect payback.",
+"攸關成本：只算未來會變動的現金流；沉沒成本不算，機會成本要算（例如庫存的轉售價）。":"Relevant costs: only future cash flows that change; ignore sunk costs, include opportunity costs (e.g. the resale value of stock).",
+"總股東報酬 = (股利 + 價差) ÷ 期初股價。":"Total shareholder return = (dividends + price change) ÷ opening share price.",
+"預算有限且專案不可分割時，要比較各種組合的總 NPV，不能只看單一比率。":"With a limited budget and indivisible projects, compare the total NPV of each combination, not a single ratio.",
+"本幣升值 X%：1 單位本幣可換更多外幣，外幣收入換回的本幣變少（÷ 1.X，不是 × (1 − X)）。":"If the home currency rises X%, one unit buys more foreign currency, so foreign income converts to less home currency (÷ 1.X, not × (1 − X)).",
+"國際費雪效果：遠期貶值的貨幣，其預期通膨與名目利率較高；實質利率相同。":"International Fisher effect: a currency expected to depreciate has higher expected inflation and nominal interest rates; real rates are the same.",
+"外國通膨相對較高，對該外幣的需求下降。":"If foreign inflation is relatively higher, demand for that foreign currency falls.",
+"交易、經濟、換算三種匯率風險；沒有海外子公司就沒有換算風險。":"Three exchange-rate risks: transaction, economic and translation; with no foreign subsidiary there is no translation risk.",
+"未來才收付外幣時，可用遠期合約鎖定匯率避險。":"For future foreign-currency payments or receipts, lock in the rate with a forward contract.",
+"彈性預算依實際活動量調整；滾動預算每過一期就往後加一期。":"A flexible budget adjusts to actual activity; a rolling budget adds a new period each time one ends.",
+"非參與式預算的優點是省時；參與式預算提高士氣與接受度。":"Non-participative budgeting saves time; participative budgeting improves morale and acceptance.",
+"利息保障倍數 = 息前利潤 ÷ 利息費用。":"Interest cover = profit before interest ÷ interest expense.",
+"業主投入資金：業主權益與資產同時增加（複式記帳的雙重影響）。":"When the owner invests money, equity and assets both increase (the dual effect of double-entry bookkeeping).",
+"公部門的策略目標主要受政府整體政策影響。":"Public-sector strategic goals are shaped mainly by overall government policy.",
+"保證遠高於無風險利率的報酬，是詐騙或龐氏騙局的典型警訊。":"A guaranteed return far above the risk-free rate is a classic warning sign of fraud or a Ponzi scheme.",
+"龐氏騙局：用新投資人的錢支付舊投資人的報酬。":"Ponzi scheme: paying earlier investors with new investors' money.",
+"區塊鏈難以竄改：改一個區塊要重算之後所有區塊，並掌握多數算力。":"Blockchains are hard to tamper with: changing one block means recomputing every later block and controlling most of the computing power."
+},[
+[/^共 (\d+) 題・經濟學選擇題$/,"$1 questions · Economics MCQs"],[/^共 (\d+) 題・金融素養選擇題$/,"$1 questions · Financial literacy MCQs"],
+[/^經濟學選擇題：(\d+) 題$/,"Economics MCQs: $1 questions"],[/^金融素養選擇題：(\d+) 題$/,"Financial literacy MCQs: $1 questions"],
+[/^經濟學選擇題（(.+)）$/,"Economics MCQs ($1)"],[/^金融素養選擇題（(\d+) 起）$/,"Financial literacy MCQs (from $1)"],
+[/^(\d+) 題$/,"$1 questions"],[/^(\d+) 分$/,"$1 pts"],[/^(\d+) 年起$/,"From $1"],
+[/^(\d+) \/ (\d+)（共 (\d+)）$/,"$1 / $2 (of $3)"],
+[/^做過的選擇題（共 (\d+)）$/,"MCQs attempted (of $1)"],[/^寫過的開放題（共 (\d+)）$/,"Open questions written (of $1)"],
+[/^已作答 (\d+) \/ (\d+)$/,"Answered $1 / $2"],[/^已訂正 (\d+) 題・收藏 (\d+) 題$/,"Corrected: $1 · Starred: $2"],
+[/^符合條件 (\d+) 題（未選＝全部）$/,"$1 questions match (none selected = all)"],[/^符合條件 (\d+) 題$/,"$1 questions match"],
+[/^答 ([A-D])$/,"Answer $1"],[/^答對了！・正確答案 ([A-D])$/,"Correct! · Answer $1"],[/^答錯了・正確答案 ([A-D])$/,"Not quite · Answer $1"],
+[/^答錯或未答的 (\d+) 題已加入錯題本。$/,"The $1 questions you got wrong or skipped were added to the mistake book."],
+[/^練習・(\d+) \/ (\d+)$/,"Practice · $1 / $2"],[/^模擬考檢討・(\d+) \/ (\d+)$/,"Mock exam review · $1 / $2"],[/^模擬考・(\d+) \/ (\d+)$/,"Mock exam · $1 / $2"],[/^錯題訂正・(\d+) \/ (\d+)$/,"Correction · $1 / $2"],
+[/^練習這個主題（(\d+) 題）$/,"Practise this topic ($1 questions)"],[/^自評 (\d+) \/ (\d+)$/,"Self-score $1 / $2"],
+[/^重做全部錯題（(\d+)）$/,"Redo all mistakes ($1)"],[/^錯 (\d+) 次$/,"Wrong $1×"],[/^開始 (\d+) 題模擬考$/,"Start a $1-question mock exam"],
+[/^原始分（滿分 (\d+)）$/,"Raw score (out of $1)"],[/^第 (\d+) 題$/,"Question $1"],
+[/^(\d+)・Open Question (\d+)・(\d+) 分$/,"$1 · Open Question $2 · $3 pts"],
+[/^正式比賽答對 \+4、答錯 −1、不答 0。這裡會隨機抽 (\d+) 題照同樣規則計分。$/,"Real exam: correct +4, wrong −1, blank 0. Here $1 random questions are scored the same way."],
+[/^(.+)：(\d+) 題$/,(m,a,n)=>I18N.t(a)+": "+n+" questions"],
+[/^AI 批改建議・建議分數 (.+)$/,"AI feedback · suggested score $1"],
+[/^(\d+)%$/,"$1%"]
+]);
+
+</script>
+<script>
+{
+const TOPICS={1:"市場與價格",2:"市場結構與賽局",3:"外部性與市場失靈",4:"勞動、誘因與效率",5:"生產可能線與貿易",6:"總體數據",7:"總體政策與國際金融",8:"金融",9:"不平等",10:"實證、行為與時事",11:"個人理財與借貸",12:"投資評估與現值",13:"匯率與國際金融",14:"企業財務與治理",15:"詐騙與數位金融"};
+const BANKS={eco:{name:"經濟學選擇題",topics:[1,2,3,4,5,6,7,8,9,10],years:[2018,2019,2020,2021,2022,2023,2024,2025,2026],mock:20},fl:{name:"金融素養選擇題",topics:[11,12,13,14,15],years:[2024,2025],mock:25}};
+const L="ABCD",KEY="ieo-dojo-v2";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let Q=[],byId={},OQ=[];
+let store={hist:{},wrong:{},star:{},oq:{},lang:"zh"};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.hist)store=Object.assign(store,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let view="practice",openId=null;
+let filt={b:"eco",t:new Set(),y:new Set(),order:"seq",fresh:false};
+let sess=null;const sessions={};let SAMPLE=null,aiOff=false;const busy={};
+const app=document.getElementById("app");
+const zh=()=>store.lang==="zh";
+const stem=q=>zh()?q.sz:q.s, opt=(q,k)=>zh()?q.oz[k]:q.o[k];
+
+function pool(){const B=BANKS[filt.b];return Q.filter(q=>q.b===filt.b&&(!filt.t.size||filt.t.has(q.t))&&(!filt.y.size||filt.y.has(q.y))&&(!filt.fresh||!store.hist[q.id]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function markWrong(id){const w=store.wrong[id];store.wrong[id]={times:(w?w.times:0)+1,fixed:false}}
+function record(q,pick){
+  const ok=pick===q.a,h=store.hist[q.id]||{n:0,c:0};h.n++;if(ok)h.c++;h.last=ok;store.hist[q.id]=h;
+  if(!ok)markWrong(q.id);else if(store.wrong[q.id]&&sess&&sess.kind==="redo")store.wrong[q.id].fixed=true;
+  save();
+}
+const chip=(attr,val,label,on)=>`<button class="chip" ${attr}="${val}" aria-pressed="${on}">${esc(label)}</button>`;
+function setupPanel(title,sub,btn,act){
+  const B=BANKS[filt.b],n=pool().length,mock=act==="startMock";
+  return `<aside class="side panel"><h2>${title}</h2><p>${sub}</p>
+  <h2>題型</h2><div class="chips">${Object.keys(BANKS).map(k=>chip("data-bank",k,BANKS[k].name,filt.b===k)).join("")}</div>
+  <h2>主題</h2><div class="chips">${B.topics.map(t=>chip("data-ft",t,TOPICS[t],filt.t.has(t))).join("")}</div>
+  <h2>年份</h2><div class="chips">${B.years.map(y=>chip("data-fy",y,String(y),filt.y.has(y))).join("")}</div>
+  ${mock?"":`<h2>順序</h2><div class="chips">${chip("data-o","seq","依年份",filt.order==="seq")}${chip("data-o","rnd","隨機",filt.order==="rnd")}${chip("data-fresh","1","只做沒做過的",filt.fresh)}</div>`}
+  <button class="big" data-act="${act}" ${n?"":"disabled"}>${mock?`開始 ${Math.min(n,B.mock)} 題模擬考`:btn}</button>
+  <p class="count">符合條件 ${n} 題${filt.t.size||filt.y.size?"":"（未選＝全部）"}</p></aside>`;
+}
+function qCard(){
+  const q=byId[sess.ids[sess.i]],pick=sess.picks[q.id],shown=sess.shown[q.id],mock=sess.kind==="mock"&&!sess.done;
+  const bub=sess.ids.map((id,k)=>{const p=sess.picks[id];let c="";if(p!==undefined)c=mock?"d":(p===byId[id].a?"r":"w");return `<button class="${c} ${k===sess.i?"cur":""}" data-go="${k}" aria-label="第 ${k+1} 題">${k+1}</button>`}).join("");
+  const opts=q.o.map((o,k)=>{let c="";if(shown){if(k===q.a)c="ok";else if(k===pick)c="no"}else if(k===pick)c="pick";return `<li><button class="opt ${c}" data-pick="${k}" ${shown?"disabled":""}><b>${L[k]}</b><span>${esc(opt(q,k))}</span></button></li>`}).join("");
+  const ok=pick===q.a;
+  const exp=shown?`<div class="exp ${ok?"":"bad"}"><strong>${pick===undefined?"未作答":ok?"答對了！":"答錯了"}・正確答案 ${L[q.a]}</strong><p>${esc(q.e)}</p><div class="src">${q.off?"官方答案":"本題庫推導的答案（該年未公布官方答案）"}</div></div>`:"";
+  const last=sess.i===sess.ids.length-1;
+  let next;
+  if(mock)next=last?`<button class="big" data-act="submit">交卷</button>`:`<button class="big" data-act="next">下一題</button>`;
+  else if(!shown)next=`<button class="big" data-act="check" ${pick===undefined?"disabled":""}>確認答案</button>`;
+  else next=last?`<button class="big" data-act="finish">看結果</button>`:`<button class="big" data-act="next">下一題</button>`;
+  const head={practice:"練習",redo:"錯題訂正",mock:sess.done?"模擬考檢討":"模擬考"}[sess.kind];
+  const other=sess.hint[q.id]?`<p class="hint">${zh()?"English：":"中文："}${esc(zh()?q.s:q.sz)}</p>`:`<p class="hint"><button data-hint>${zh()?"看英文原題":"顯示中文題目"}</button></p>`;
+  return `<section><div class="bubbles">${bub}</div><article class="card">
+  <div class="meta"><span class="tag yr">${q.y} ${q.b==="fl"?"FL":"Q"}${q.n}</span><span class="tag">${TOPICS[q.t]}</span><span>${head}・${sess.i+1} / ${sess.ids.length}</span>
+  <button class="star" data-star aria-pressed="${!!store.star[q.id]}">★ 收藏</button></div>
+  <p class="stem">${esc(stem(q))}</p>${other}
+  <ul class="opts">${opts}</ul>${exp}
+  <div class="nav"><button class="ghost" data-act="prev" ${sess.i?"":"disabled"}>上一題</button>
+  ${mock?`<button class="ghost" data-act="skip">${pick===undefined?"先跳過":"清除作答"}</button>`:""}${next}</div></article>
+  <p class="note">${mock?"模擬考計分：答對 +4、答錯 −1、未答 0；亂猜期望值仍為正，盡量每題作答。":"正式比賽以英文出題；右上角可切換中文／English，熟悉觀念後建議改用英文練習。"}</p></section>`;
+}
+function resultView(){
+  const ids=sess.ids;let r=0,w=0,b=0;const per={};
+  ids.forEach(id=>{const q=byId[id],p=sess.picks[id];per[q.t]=per[q.t]||[0,0];per[q.t][1]++;if(p===undefined)b++;else if(p===q.a){r++;per[q.t][0]++}else w++});
+  const mock=sess.kind==="mock";
+  const bars=Object.keys(per).sort((a,c)=>a-c).map(t=>{const[a,n]=per[t];return `<div class="bar"><span>${TOPICS[t]}</span><i><s style="width:${Math.round(a/n*100)}%"></s></i><em>${a} / ${n}</em></div>`}).join("");
+  const wl=ids.filter(id=>sess.picks[id]!==byId[id].a);
+  return `<article class="card"><h2 style="margin:0;font-size:24px">${mock?"模擬考成績":sess.kind==="redo"?"錯題訂正結果":"練習結果"}</h2>
+  <div class="score">${mock?`<div><b>${r*4-w}</b><span>原始分（滿分 ${ids.length*4}）</span></div>`:""}<div><b>${r}</b><span>答對</span></div><div><b>${w}</b><span>答錯</span></div>${mock?`<div><b>${b}</b><span>未作答</span></div>`:""}</div>
+  <h2 style="font-size:15px">各主題答對題數</h2><div class="bars">${bars}</div>
+  ${sess.kind==="redo"?`<p class="note">這次答對的題目已標為「已訂正」，答錯的會留在錯題本。</p>`:wl.length?`<p class="note">答錯或未答的 ${wl.length} 題已加入錯題本。</p>`:""}
+  <div class="nav">${mock?`<button class="ghost" data-act="review">逐題檢討</button>`:""}<button class="ghost" data-act="home">回到選單</button>${wl.length?`<button class="big" data-act="redoThese">重做這次的錯題</button>`:""}</div></article>`;
+}
+function wrongView(){
+  const all=Object.entries(store.wrong).filter(([id])=>byId[id]);
+  const open=all.filter(([,v])=>!v.fixed).sort((a,b)=>b[1].times-a[1].times),fixed=all.filter(([,v])=>v.fixed);
+  const stars=Object.keys(store.star).filter(id=>store.star[id]&&byId[id]);
+  const row=([id,v])=>{const q=byId[id];return `<button class="row" data-open="${id}"><span class="tag yr">${q.y} ${q.b==="fl"?"FL":"Q"}${q.n}</span><span>${esc(q.sz.length>60?q.sz.slice(0,60)+"…":q.sz)}<br><small>${TOPICS[q.t]}</small></span><span class="pill ${v.fixed?"r":"w"}">${v.fixed?"已訂正":"錯 "+v.times+" 次"}</span></button>`};
+  return `<div class="grid"><aside class="side panel"><h2>錯題訂正模式</h2><p>把還沒訂正的錯題重做一次；答對就標為「已訂正」，答錯會累計次數。點下方任一題可單獨重做。</p>
+  <button class="big" data-act="redoAll" ${open.length?"":"disabled"}>重做全部錯題（${open.length}）</button>
+  <p class="count">已訂正 ${fixed.length} 題・收藏 ${stars.length} 題</p>
+  ${stars.length?`<button class="ghost" style="width:100%;margin-top:10px" data-act="redoStar">練習收藏的題目</button>`:""}
+  ${fixed.length?`<button class="ghost" style="width:100%;margin-top:10px" data-act="clearFixed">清除已訂正紀錄</button>`:""}</aside>
+  <section>${open.length?`<h2 style="margin:0 0 4px;font-size:18px">待訂正（錯越多次排越前面）</h2><div class="list">${open.map(row).join("")}</div>`:`<div class="panel empty">目前沒有待訂正的錯題。去「選擇題練習」或「模擬考」做題吧！</div>`}
+  ${fixed.length?`<h2 style="margin:18px 0 4px;font-size:18px">已訂正</h2><div class="list">${fixed.map(row).join("")}</div>`:""}</section></div>`;
+}
+function oqScore(o){const s=store.oq[o.id]||{};let got=0,tot=0,done=0;o.parts.forEach((p,k)=>{tot+=p[0];const v=s[k];if(v&&v.sc!==undefined&&v.sc!==""){got+=+v.sc;done++}});return{got,tot,done}}
+function openList(){
+  return `<div class="grid"><aside class="side panel"><h2>開放題怎麼練</h2><p>正式比賽 5 題擇優計 4 題，每題 30 分，要用英文寫出推理過程。</p>
+  <ol style="margin:0;padding-left:1.2em;font-size:14px;line-height:1.7"><li>先自己在框內作答（會自動保存）。</li><li>按「AI 批改與修正建議」，看缺了哪些得分點，修改後可再批改。</li><li>按「看參考解答」對照官方評分重點，給自己打分數。</li></ol>
+  <p class="note">參考解答整理自官方解答與評分標準；本頁收錄 2024、2025 兩屆共 10 題。</p></aside>
+  <section><div class="oqgrid">${OQ.map(o=>{const s=oqScore(o);return `<button class="oqcard" data-oq="${o.id}"><small>${o.y}・Open Question ${o.id.split("-")[1]}・30 分</small><b>${esc(zh()?o.tz:o.te)}</b><small>${esc(o.k)}</small><small>${s.done?`自評 ${s.got} / ${s.tot}（已批 ${s.done} / ${o.parts.length} 小題）`:"尚未作答"}</small></button>`}).join("")}</div></section></div>`;
+}
+
+function aiBox(o,p,k,v){
+  const key=o.id+"/"+k,fb=v.fb;let h="";
+  if(busy[key])h=`<div class="exp ai"><strong>AI 批改中…</strong><p>${esc(busy[key])}</p></div>`;
+  else if(fb&&fb.err)h=`<div class="exp bad"><strong>AI 批改沒有完成</strong><p>${esc(fb.err)}</p></div>`;
+  else if(fb)h=`<div class="exp ai"><strong>AI 批改建議・建議分數 ${esc(fb.score)} / ${p[0]}</strong>
+   ${fb.good&&fb.good.length?`<p class="lbl">寫得好的地方</p><ul>${fb.good.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+   ${fb.missing&&fb.missing.length?`<p class="lbl">缺少的得分點</p><ul>${fb.missing.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+   ${fb.fix&&fb.fix.length?`<p class="lbl">修改建議</p><ul>${fb.fix.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+   ${fb.english?`<p class="lbl">英文用語提醒</p><p>${esc(fb.english)}</p>`:""}
+   ${fb.model?`<p class="lbl">示範改寫（英文）</p><p class="model">${esc(fb.model)}</p>`:""}
+   <div class="src">AI 依官方評分重點給的建議，僅供參考；最後分數請自己判斷。</div>
+   ${v.sc===undefined||v.sc===""?`<div class="prow"><button class="ghost" data-useai="${k}">採用建議分數並看參考解答</button></div>`:""}</div>`;
+  const ok=SAMPLE&&!aiOff;
+  const len=(v.txt||"").trim().length;
+  const btn=ok?`<button class="ghost" data-ai="${k}" ${busy[key]||len<15?"disabled":""}>${fb&&!fb.err?"修改後重新批改":"AI 批改與修正建議"}</button><span class="count">寫完至少 15 個字就能送出批改</span>`:"";
+  return h+(btn?`<div class="prow">${btn}</div>`:"");
+}
+async function runAI(k){
+  const o=OQ.find(x=>x.id===openId),p=o.parts[k],s=store.oq[o.id]=store.oq[o.id]||{},v=s[k]=s[k]||{},key=o.id+"/"+k;
+  if(!SAMPLE||busy[key])return;
+  busy[key]="正在對照評分重點閱讀你的答案";render();
+  const prompt=`你是國際經濟學奧林匹亞（IEO）開放題的評審兼家教，對象是台灣的中學生。請依官方評分重點批改學生的答案，並給具體的修正建議。
+
+【題目情境】
+${o.se}
+【這一小題（滿分 ${p[0]} 分）】
+${p[1]}
+【官方參考解答與評分重點（中文整理）】
+${p[3]}
+【學生的答案】
+${v.txt}
+
+批改規則：
+- 只依評分重點給分，0 到 ${p[0]} 的整數；推理正確但寫法不同也給分；沒寫出的步驟不給分。
+- 題目要求幾個理由，就只看學生寫的前幾個。
+- 計算題檢查公式、代入與答案，指出錯在哪一步。
+${zh()?"- 用繁體中文回饋，語氣具體、鼓勵，每點一句話。":"- 所有回饋（good、missing、fix、english）都用簡單的英文寫，語氣具體、鼓勵，每點一句話。"}
+- 學生若用英文作答，指出最多 3 個用詞或文法問題；若用中文作答，提醒正式比賽要用英文，並給 3 個這題該用的英文關鍵詞。
+- 示範改寫：用英文，以學生原本的思路為基礎補齊缺漏，120 字以內。
+
+只輸出 JSON，不要其他文字：
+{"score":整數,"good":["寫得好的地方"],"missing":["缺少的得分點"],"fix":["具體修改建議"],"english":"英文用語提醒","model":"英文示範改寫"}`;
+  try{
+    const r=await SAMPLE.json(prompt,{modelTier:"default"});
+    let sc=Math.round(+r.score);if(!(sc>=0))sc=0;sc=Math.min(sc,p[0]);
+    const arr=x=>Array.isArray(x)?x.map(String).slice(0,5):[];
+    v.fb={score:sc,good:arr(r.good),missing:arr(r.missing),fix:arr(r.fix),english:r.english?String(r.english):"",model:r.model?String(r.model):""};
+  }catch(e){
+    if(e&&e.code==="not_granted"){aiOff=true;v.fb=null}
+    else v.fb={err:e&&e.code==="rate_limited"?"使用次數暫時太多，請過幾分鐘再試。":"連線或回覆格式有問題，請再按一次。"};
+  }
+  delete busy[key];save();render();
+}
+const NOTES={
+1:["自身價格改變只沿著曲線移動；所得、替代品與互補品價格、投入成本才會讓曲線移動。","彈性 = %ΔQ ÷ %ΔP；|E| > 1 為有彈性，降價使總收入增加。中點法的分母用兩點平均。","租稅歸宿：較無彈性（曲線較陡）的一方負擔較多；彈性越大，無謂損失越大。","消費者剩餘 = 願付價格 − 市價，只算有買的人。","價格上限低於均衡造成短缺；價格下限高於均衡造成過剩；配額使國內價格上升。","兩條曲線同時移動時，只能確定價格或數量其中一個的方向。"],
+2:["獨占利潤極大：MR = MC；線性需求 P = a − bQ 的 MR = a − 2bQ。獨占只在需求有彈性的區段生產。","線性需求加固定 MC 時，從量稅只轉嫁一半給消費者；MC 遞增時轉嫁更少。","數量競爭（Cournot、Stackelberg）想先動；同質品價格競爭（Bertrand）會使 P = MC、利潤為 0。","Stackelberg（相同 MC、線性需求）：領導者產量是跟隨者的兩倍。","倒推法：先看最後一步的最適選擇；事後不划算的威脅是不可信威脅。","優勢策略：不論對方怎麼做都較好的策略；剪刀石頭布沒有純策略均衡。"],
+3:["Coase 定理：無交易成本時，不論產權給誰，談判結果都有效率；產權只影響利益分配。交易成本高時不成立。","Pigou 稅：在最適產量下，稅額等於那一點的邊際外部成本。","排放交易：均衡時各廠商邊際減量成本相等，等於許可價格。","公共財（非敵對、非排他）的邊際願付價格要垂直加總；免費不等於公共財。","逆選擇發生在交易前（隱藏資訊）；道德風險發生在交易後（隱藏行為）。"],
+4:["競爭勞動市場：最低工資高於均衡 → 失業；買方獨占：適度最低工資可同時提高工資與就業。","就業租 = 工作淨得 − 失業淨得；保留工資 = 剛好讓人願意工作的工資（CORE 教科書用語）。","工資下降：替代效果使人工作較少，所得效果使人工作較多。","搭便車：個人努力的私人報酬小於成本時，均衡是大家都不努力。","Pareto 效率不保證公平，也可能有很多個。"],
+5:["比較利益看機會成本，不看產量；絕對利益不影響貿易利得。","合併 PPF：要生產某物時，先讓機會成本最低的生產者做，不夠再依序加入。","曲線型 PPF 的機會成本會變；雙方邊際機會成本相等時合產最多。","貿易後的相對價格介於雙方機會成本之間。","Heckscher–Ohlin：國家出口密集使用其豐富要素的產品，豐富要素的所有者受益。"],
+6:["GDP = C + I + G + (X − M)；只算境內生產，不看國籍或所有權；買股票、移轉支付不計入。","實質變化 ≈ 名目變化 − 通膨率。","失業率 = 失業 ÷ 勞動力；勞參率 = 勞動力 ÷ 勞動年齡人口；怯志工作者開始找工作會使失業率上升。","70 法則：翻倍年數 ≈ 70 ÷ 年成長率（%）。","必背量級：全球 GDP 約 100 兆美元；美中兩國合計約占全球 40%。"],
+7:["財政政策：支出與稅；貨幣政策：利率、公開市場操作、準備率。減稅是財政政策。","自動穩定因子：不需新決策就自動調整的稅收與失業給付。","利率上升 → 資金流入 → 本幣升值 → 出口變貴；寬鬆則相反。","利率平價：高利率貨幣預期（或遠期）貶值，貶值幅度約等於利差。","需求面衰退：產出與物價同降；供給面衝擊：產出降、物價升（停滯性通膨）。","乘數 = 1 ÷ [1 − MPC × (1 − t)]；存款乘數 = 1 ÷ 法定準備率。"],
+8:["現值 PV = C ÷ (1 + r)^t；永續年金 PV = C ÷ r；成長永續年金 PV = C₁ ÷ (r − g)。","債券價格與利率反向；期限越長、票息越低，對利率越敏感；票息率高於殖利率時溢價。","實質報酬 = (1 + 名目) ÷ (1 + 通膨) − 1。","CAPM：預期報酬只補償系統性風險；相關係數小於 1 就有分散效果。","基本價值由預期利潤與風險決定；價格遠高於基本價值就是泡沫。","無套利定價：用可交易資產複製現金流，複製成本就是合理價值。"],
+9:["Gini 介於 0（完全平均）與 1（一人獨占）；Lorenz 曲線離對角線越遠，Gini 越大。","累進稅、定額補貼 → Gini 下降；定額稅、累退稅 → Gini 上升；比例稅不改變 Gini。","可支配所得 Gini 小於市場所得 Gini；兩者差距越大，重分配越多。","以家庭為單位的 Gini 通常小於以個人為單位。","量級：多數國家 0.25–0.5；全球個人所得約 0.6–0.7。"],
+10:["自然實驗：研究者沒有介入，外生事件造成近似隨機的分組（南北韓、各地罰款不同）。","田野實驗：研究者在真實環境中刻意分組；實驗室實驗則在控制環境中進行。","行為偏誤：沉沒成本謬誤、倖存者偏誤、稟賦效應、確認偏誤、承諾機制。","近年諾貝爾獎：2026 Hall、Woodford；2025 Mokyr、Aghion、Howitt；2024 Acemoglu、Johnson、Robinson；2023 Goldin；2022 Bernanke 等；2021 Card、Angrist、Imbens；2019 Banerjee、Duflo、Kremer。"],
+11:["及早開始儲蓄，複利與延後課稅效果最大；退休者重視穩定收入，終身年金風險最低。","平均稅率 = 總稅額 ÷ 所得，不等於最高級距的邊際稅率。","比較存款與債券要用稅後報酬；通膨對兩者影響相同。","浮動利率房貸在利率重設時有利率風險；借外幣有匯率風險。","機會成本：自己煮飯省下的錢 ÷ 花的時間 = 無差異時薪。"],
+12:["NPV > 0 才投資；年金現值 = 每期金額 × 年金因子。","回收期法只看多久回本，不看時間價值與回本後的現金流；殘值不影響回收期。","攸關成本：只算未來會變動的現金流；沉沒成本不算，機會成本要算（例如庫存的轉售價）。","總股東報酬 = (股利 + 價差) ÷ 期初股價。","預算有限且專案不可分割時，要比較各種組合的總 NPV，不能只看單一比率。"],
+13:["本幣升值 X%：1 單位本幣可換更多外幣，外幣收入換回的本幣變少（÷ 1.X，不是 × (1 − X)）。","國際費雪效果：遠期貶值的貨幣，其預期通膨與名目利率較高；實質利率相同。","外國通膨相對較高，對該外幣的需求下降。","交易、經濟、換算三種匯率風險；沒有海外子公司就沒有換算風險。","未來才收付外幣時，可用遠期合約鎖定匯率避險。"],
+14:["彈性預算依實際活動量調整；滾動預算每過一期就往後加一期。","非參與式預算的優點是省時；參與式預算提高士氣與接受度。","利息保障倍數 = 息前利潤 ÷ 利息費用。","業主投入資金：業主權益與資產同時增加（複式記帳的雙重影響）。","公部門的策略目標主要受政府整體政策影響。"],
+15:["保證遠高於無風險利率的報酬，是詐騙或龐氏騙局的典型警訊。","龐氏騙局：用新投資人的錢支付舊投資人的報酬。","區塊鏈難以竄改：改一個區塊要重算之後所有區塊，並掌握多數算力。"],
+};
+
+let noteT=1;
+function notesView(){
+  const groups=[["經濟學選擇題",[1,2,3,4,5,6,7,8,9,10]],["金融素養選擇題",[11,12,13,14,15]]];
+  const nav=groups.map(([g,ts])=>`<h2>${g}</h2><div class="chips">${ts.map(t=>chip("data-nt",t,TOPICS[t],t===noteT)).join("")}</div>`).join("");
+  const qs=Q.filter(q=>q.t===noteT).sort((a,b)=>a.y-b.y||a.n-b.n);
+  const rows=qs.map(q=>`<article class="nq"><div class="meta"><span class="tag yr">${q.y} ${q.b==="fl"?"FL":"Q"}${q.n}</span>${q.off?"":`<span class="tag">本題庫推導</span>`}</div>
+   <p class="nqs">${esc(stem(q))}</p>
+   <p class="nqa"><b>答 ${L[q.a]}</b>　${esc(opt(q,q.a))}</p>
+   <p class="nqe">${esc(q.e)}</p></article>`).join("");
+  return `<div class="grid"><aside class="side panel">${nav}<p class="count">右上角可切換題目語言；解析一律為中文。</p></aside>
+  <section><article class="card"><h2 style="margin:0 0 4px;font-size:24px">${TOPICS[noteT]}</h2><p class="count" style="margin:0 0 12px">共 ${qs.length} 題・${noteT>10?"金融素養選擇題":"經濟學選擇題"}</p>
+  <h3 style="margin:0 0 6px;font-size:16px">核心觀念</h3><ul class="core">${(NOTES[noteT]||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <div class="nav" style="margin:10px 0 6px"><span></span><button class="big" data-act="practiceTopic">練習這個主題（${qs.length} 題）</button></div>
+  <h3 style="margin:18px 0 6px;font-size:16px">歷屆題目、答案與解析</h3>${rows}</article></section></div>`;
+}
+function openView(){
+  const o=OQ.find(x=>x.id===openId),s=store.oq[o.id]||{},sc=oqScore(o);
+  const parts=o.parts.map((p,k)=>{const v=s[k]||{};return `<div class="part"><h3>(${String.fromCharCode(97+k)})<span>${p[0]} 分</span></h3>
+  <p class="q">${esc(zh()?p[2]:p[1])}</p>
+  <textarea data-ans="${k}" placeholder="${zh()?"在這裡寫下你的答案（正式比賽要用英文作答）":"Write your answer here"}">${esc(v.txt||"")}</textarea>
+  ${aiBox(o,p,k,v)}
+  ${v.show?`<div class="exp"><strong>參考解答與評分重點</strong><p>${esc(p[3])}</p></div><div class="prow"><label for="sc-${k}">自評分數</label><input id="sc-${k}" type="number" min="0" max="${p[0]}" step="1" data-sc="${k}" value="${v.sc??""}"><span class="count">/ ${p[0]}</span></div>`:`<div class="prow"><button class="ghost" data-reveal="${k}">看參考解答</button></div>`}</div>`}).join("");
+  return `<article class="card"><div class="meta"><span class="tag yr">${o.y} OQ${o.id.split("-")[1]}</span><span class="tag">${esc(o.k)}</span><span>自評 ${sc.got} / ${sc.tot}</span></div>
+  <h2 style="margin:0 0 10px;font-size:24px">${esc(zh()?o.tz:o.te)}</h2>
+  <div class="scen">${esc(zh()?o.sz:o.se)}</div>${parts}
+  <div class="nav"><button class="ghost" data-act="oqBack">回到題目列表</button><button class="ghost" data-act="oqClear">清除這題的作答</button></div></article>`;
+}
+function statsView(){
+  const tot=Object.keys(store.hist).filter(id=>byId[id]).length;let n=0,c=0;Object.values(store.hist).forEach(h=>{n+=h.n;c+=h.c});
+  const bars=Object.keys(TOPICS).map(Number).map(t=>{const qs=Q.filter(q=>q.t===t),done=qs.filter(q=>store.hist[q.id]),right=done.filter(q=>store.hist[q.id].last);return `<div class="bar"><span>${TOPICS[t]}</span><i><s style="width:${done.length?Math.round(right.length/done.length*100):0}%"></s></i><em>${right.length} / ${done.length}（共 ${qs.length}）</em></div>`}).join("");
+  return `<article class="card"><h2 style="margin:0;font-size:24px">我的進度</h2>
+  <div class="score"><div><b>${tot}</b><span>做過的選擇題（共 ${Q.length}）</span></div><div><b>${n?Math.round(c/n*100):0}%</b><span>累計答對率</span></div><div><b>${Object.values(store.wrong).filter(v=>!v.fixed).length}</b><span>待訂正錯題</span></div><div><b>${OQ.filter(o=>oqScore(o).done).length}</b><span>寫過的開放題（共 ${OQ.length}）</span></div></div>
+  <h2 style="font-size:15px">各主題：最近一次答對 / 做過</h2><div class="bars">${bars}</div>
+  <p class="note">進度只存在這台裝置的瀏覽器裡；換裝置或清除瀏覽資料後會重新開始。</p>
+  <div class="nav"><span></span><button class="ghost" data-act="reset">清除全部進度</button></div></article>`;
+}
+function intro(mock){
+  const B=BANKS[filt.b],qs=Q.filter(q=>q.b===filt.b),max=Math.max(...B.topics.map(t=>qs.filter(q=>q.t===t).length));
+  const counts=B.topics.map(t=>{const c=qs.filter(q=>q.t===t).length;return `<div class="bar"><span>${TOPICS[t]}</span><i><s style="width:${c/max*100}%"></s></i><em>${c} 題</em></div>`}).join("");
+  return `<div style="text-align:left"><h2 style="margin:0 0 4px;font-size:20px;color:var(--ink)">${B.name}：${qs.length} 題</h2><p style="margin:0 0 14px">${mock?`正式比賽答對 +4、答錯 −1、不答 0。這裡會隨機抽 ${B.mock} 題照同樣規則計分。`:filt.b==="eco"?"2022–2025 為官方答案，其他年份由題庫推導並在解析中註明；需要附圖的題目沒有收錄。":"2024、2025 年金融素養題，皆為官方答案；需要附圖的 1 題沒有收錄。"}</p><div class="bars">${counts}</div></div>`;
+}
+function render(){
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===view));
+  document.querySelectorAll("#lang span").forEach(s=>s.classList.toggle("on",s.dataset.l===store.lang));
+  if(!Q.length)return;
+  if(view==="notes"){app.innerHTML=notesView();return}
+  if(view==="keys"){app.innerHTML=document.getElementById(zh()?"keys":"keys-en").innerHTML;return}
+  if(view==="open"){app.innerHTML=openId?openView():openList();return}
+  if(sess&&!sess.end){const m=sess.kind==="mock"&&!sess.done;app.innerHTML=`<div class="grid"><div class="side panel"><h2>${{practice:"選擇題練習",redo:"錯題訂正",mock:"模擬考"}[sess.kind]}</h2><p>點上方圓圈可跳題。綠色答對、紅色答錯${m?"、藍色已作答":""}。</p><button class="ghost" style="width:100%" data-act="${m?"submit":"finish"}">${m?"提前交卷":"結束並看結果"}</button><p class="count">已作答 ${Object.keys(sess.picks).length} / ${sess.ids.length}</p></div>${qCard()}</div>`;return}
+  if(sess&&sess.end){app.innerHTML=resultView();return}
+  if(view==="practice")app.innerHTML=`<div class="grid">${setupPanel("選擇題練習","選題型、主題與年份，一題一頁，作答後立刻看解析。","開始練習","startPractice")}<section class="panel empty">${intro()}</section></div>`;
+  else if(view==="mock")app.innerHTML=`<div class="grid">${setupPanel("模擬考","從篩選範圍隨機抽題，比照正式計分，交卷後才公布答案。","","startMock")}<section class="panel empty">${intro(true)}</section></div>`;
+  else if(view==="wrong")app.innerHTML=wrongView();
+  else app.innerHTML=statsView();
+}
+function start(kind,ids){sess={kind,ids,i:0,picks:{},shown:{},hint:{},done:false,end:false,home:view};sessions[view]=sess;render();scrollTo(0,0)}
+document.getElementById("lang").addEventListener("click",()=>{store.lang=zh()?"en":"zh";save();render();I18N.set(store.lang)});
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.v===view&&sess&&sess.end){sess=null;delete sessions[view]}else{view=b.dataset.v;sess=sessions[view]||null}openId=null;render()});
+app.addEventListener("input",e=>{const t=e.target;if(!openId)return;const s=store.oq[openId]=store.oq[openId]||{};
+  if(t.dataset.ans!==undefined){const k=t.dataset.ans;s[k]=s[k]||{};s[k].txt=t.value;save();const ab=app.querySelector(`[data-ai="${k}"]`);if(ab&&!busy[openId+"/"+k])ab.disabled=t.value.trim().length<15}
+  if(t.dataset.sc!==undefined){const k=t.dataset.sc,max=+t.max;let v=t.value===""?"":Math.max(0,Math.min(max,Math.round(+t.value)));s[k]=s[k]||{};s[k].sc=v;save()}});
+app.addEventListener("change",e=>{if(e.target.dataset.sc!==undefined)render()});
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  if(b.dataset.bank){filt.b=b.dataset.bank;filt.t.clear();filt.y.clear();render();return}
+  if(b.dataset.ft){const v=+b.dataset.ft;filt.t.has(v)?filt.t.delete(v):filt.t.add(v);render();return}
+  if(b.dataset.fy){const v=+b.dataset.fy;filt.y.has(v)?filt.y.delete(v):filt.y.add(v);render();return}
+  if(b.dataset.o){filt.order=b.dataset.o;render();return}
+  if(b.dataset.fresh){filt.fresh=!filt.fresh;render();return}
+  if(b.dataset.nt){noteT=+b.dataset.nt;render();scrollTo(0,0);return}
+  if(b.dataset.oq){openId=b.dataset.oq;render();scrollTo(0,0);return}
+  if(b.dataset.ai!==undefined){runAI(+b.dataset.ai);return}
+  if(b.dataset.useai!==undefined){const s=store.oq[openId],k=b.dataset.useai;s[k].sc=s[k].fb.score;s[k].show=true;save();render();return}
+  if(b.dataset.reveal!==undefined){const s=store.oq[openId]=store.oq[openId]||{},k=b.dataset.reveal;s[k]=s[k]||{};s[k].show=true;save();render();return}
+  if(b.dataset.go!==undefined){sess.i=+b.dataset.go;render();return}
+  if(b.dataset.open){start("redo",[b.dataset.open]);return}
+  const q=sess&&!sess.end?byId[sess.ids[sess.i]]:null;
+  if(b.dataset.pick!==undefined){sess.picks[q.id]=+b.dataset.pick;render();return}
+  if(b.hasAttribute("data-hint")){sess.hint[q.id]=true;render();return}
+  if(b.hasAttribute("data-star")){store.star[q.id]=!store.star[q.id];save();render();return}
+  const a=b.dataset.act;
+  if(a==="startPractice"){let ids=pool().map(q=>q.id);if(filt.order==="rnd")ids=shuffle(ids);start("practice",ids)}
+  else if(a==="startMock"){start("mock",shuffle(pool().map(q=>q.id)).slice(0,BANKS[filt.b].mock))}
+  else if(a==="check"){sess.shown[q.id]=true;record(q,sess.picks[q.id]);render()}
+  else if(a==="next"){sess.i++;render();scrollTo(0,0)}
+  else if(a==="prev"){sess.i--;render()}
+  else if(a==="skip"){delete sess.picks[q.id];if(sess.i<sess.ids.length-1)sess.i++;render()}
+  else if(a==="submit"){sess.ids.forEach(id=>{const p=sess.picks[id];if(p===undefined)markWrong(id);else record(byId[id],p);sess.shown[id]=true});save();sess.done=true;sess.end=true;render();scrollTo(0,0)}
+  else if(a==="finish"){sess.end=true;render();scrollTo(0,0)}
+  else if(a==="review"){sess.end=false;sess.i=0;render()}
+  else if(a==="home"){sess=null;delete sessions[view];render()}
+  else if(a==="redoThese"){start("redo",sess.ids.filter(id=>sess.picks[id]!==byId[id].a))}
+  else if(a==="redoAll"){start("redo",Object.entries(store.wrong).filter(([id,v])=>!v.fixed&&byId[id]).sort((x,y)=>y[1].times-x[1].times).map(([id])=>id))}
+  else if(a==="redoStar"){start("redo",Object.keys(store.star).filter(id=>store.star[id]&&byId[id]))}
+  else if(a==="clearFixed"){Object.keys(store.wrong).forEach(id=>{if(store.wrong[id].fixed)delete store.wrong[id]});save();render()}
+  else if(a==="practiceTopic"){filt.b=noteT>10?"fl":"eco";filt.t=new Set([noteT]);filt.y.clear();filt.fresh=false;view="practice";start("practice",pool().map(q=>q.id))}
+  else if(a==="oqBack"){openId=null;render()}
+  else if(a==="oqClear"){if(b.dataset.sure){delete store.oq[openId];save();render()}else{b.dataset.sure="1";b.textContent="再按一次確認清除"}}
+  else if(a==="reset"){if(b.dataset.sure){store={hist:{},wrong:{},star:{},oq:{},lang:store.lang};save();render()}else{b.dataset.sure="1";b.textContent="再按一次確認清除"}}
+});
+render();
+if(window.claude&&window.claude.use)window.claude.use("sample").then(x=>{SAMPLE=x;render()}).catch(()=>{});
+I18N.start();I18N.set(store.lang);
+Promise.all([fetch("questions.json").then(r=>r.json()),fetch("open.json").then(r=>r.json())]).then(([d,o])=>{Q=d;Q.forEach(q=>byId[q.id]=q);OQ=o;render()}).catch(()=>{app.innerHTML='<p class="empty">題庫載入失敗，請重新整理頁面。</p>'});
+}
+
+</script>
+</body>
+</html>

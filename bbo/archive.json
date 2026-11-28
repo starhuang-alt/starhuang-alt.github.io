@@ -1,0 +1,338 @@
+[
+ {
+  "id": "bbo2024",
+  "lv": "bbo",
+  "sec": "bbo",
+  "t": "BBO 2024 英國生物奧林匹亞",
+  "src": "UKBC",
+  "m": 90,
+  "l": [
+   {
+    "n": "試卷（英文）",
+    "u": "https://ukbiologycompetitions.org/wp-content/uploads/2024/11/British-Biology-Olympiad-2024-Paper-1-and-2.pdf"
+   }
+  ],
+  "note": "兩卷各 45 分鐘，可用計算機，答錯不倒扣。官方不提供答案：寫完後查課本或和同學討論，把不確定的題號記在筆記。"
+ },
+ {
+  "id": "bbo2023",
+  "lv": "bbo",
+  "sec": "bbo",
+  "t": "BBO 2023 英國生物奧林匹亞",
+  "src": "UKBC",
+  "m": 90,
+  "l": [
+   {
+    "n": "試卷（英文）",
+    "u": "https://ukbiologycompetitions.org/wp-content/uploads/2023/08/British-Biology-Olympiad-2023-Paper-1-and-2.pdf"
+   }
+  ],
+  "note": "兩卷各 45 分鐘，可用計算機，答錯不倒扣。官方不提供答案：寫完後查課本或和同學討論，把不確定的題號記在筆記。"
+ },
+ {
+  "id": "bbo2022",
+  "lv": "bbo",
+  "sec": "bbo",
+  "t": "BBO 2022 英國生物奧林匹亞",
+  "src": "UKBC",
+  "m": 90,
+  "l": [
+   {
+    "n": "試卷（英文）",
+    "u": "https://ukbiologycompetitions.org/wp-content/uploads/2022/10/BBO2022.pdf"
+   }
+  ],
+  "note": "兩卷各 45 分鐘，可用計算機，答錯不倒扣。官方不提供答案：寫完後查課本或和同學討論，把不確定的題號記在筆記。"
+ },
+ {
+  "id": "bbo2021",
+  "lv": "bbo",
+  "sec": "bbo",
+  "t": "BBO 2021 英國生物奧林匹亞",
+  "src": "UKBC",
+  "m": 90,
+  "l": [
+   {
+    "n": "試卷（英文）",
+    "u": "https://ukbiologycompetitions.org/wp-content/uploads/2022/01/BBO-2021-online.pdf"
+   }
+  ],
+  "note": "兩卷各 45 分鐘，可用計算機，答錯不倒扣。官方不提供答案：寫完後查課本或和同學討論，把不確定的題號記在筆記。"
+ },
+ {
+  "id": "bbo2020",
+  "lv": "bbo",
+  "sec": "bbo",
+  "t": "BBO 2020 英國生物奧林匹亞",
+  "src": "UKBC",
+  "m": 90,
+  "l": [
+   {
+    "n": "試卷（英文）",
+    "u": "https://ukbiologycompetitions.org/wp-content/uploads/2021/02/BBO2020.pdf"
+   }
+  ],
+  "note": "兩卷各 45 分鐘，可用計算機，答錯不倒扣。官方不提供答案：寫完後查課本或和同學討論，把不確定的題號記在筆記。"
+ },
+ {
+  "id": "bbo2019",
+  "lv": "bbo",
+  "sec": "bbo",
+  "t": "BBO 2019 英國生物奧林匹亞",
+  "src": "UKBC",
+  "m": 90,
+  "l": [
+   {
+    "n": "試卷（英文）",
+    "u": "https://ukbiologycompetitions.org/wp-content/uploads/2021/02/BBO2019.pdf"
+   }
+  ],
+  "note": "兩卷各 45 分鐘，可用計算機，答錯不倒扣。官方不提供答案：寫完後查課本或和同學討論，把不確定的題號記在筆記。"
+ },
+ {
+  "id": "ibo2024",
+  "lv": "bc",
+  "sec": "ibo",
+  "t": "iBO 2024 中級生物奧林匹亞",
+  "src": "UKBC",
+  "m": 70,
+  "l": [
+   {
+    "n": "試卷（英文）",
+    "u": "https://ukbiologycompetitions.org/wp-content/uploads/2024/11/Intermediate-Biology-Olympiad-2024-2.pdf"
+   }
+  ],
+  "note": "高一程度（英國 Y12），國中生可當進階挑戰；大量是非題組與分類題。官方不提供答案。"
+ },
+ {
+  "id": "ibo2023",
+  "lv": "bc",
+  "sec": "ibo",
+  "t": "iBO 2023 中級生物奧林匹亞",
+  "src": "UKBC",
+  "m": 70,
+  "l": [
+   {
+    "n": "試卷（英文）",
+    "u": "https://ukbiologycompetitions.org/wp-content/uploads/2024/11/Intermediate-Biology-Olympiad-2023.pdf"
+   }
+  ],
+  "note": "高一程度（英國 Y12），國中生可當進階挑戰；大量是非題組與分類題。官方不提供答案。"
+ },
+ {
+  "id": "ibo2022",
+  "lv": "bc",
+  "sec": "ibo",
+  "t": "iBO 2022 中級生物奧林匹亞",
+  "src": "UKBC",
+  "m": 70,
+  "l": [
+   {
+    "n": "試卷（英文）",
+    "u": "https://ukbiologycompetitions.org/wp-content/uploads/2023/08/Intermediate-Biology-Olympiad-2022.pdf"
+   }
+  ],
+  "note": "高一程度（英國 Y12），國中生可當進階挑戰；大量是非題組與分類題。官方不提供答案。"
+ },
+ {
+  "id": "ibo2021",
+  "lv": "bc",
+  "sec": "ibo",
+  "t": "iBO 2021 中級生物奧林匹亞",
+  "src": "UKBC",
+  "m": 70,
+  "l": [
+   {
+    "n": "試卷（英文）",
+    "u": "https://ukbiologycompetitions.org/wp-content/uploads/2022/01/iBO-2021-online.pdf"
+   }
+  ],
+  "note": "高一程度（英國 Y12），國中生可當進階挑戰；大量是非題組與分類題。官方不提供答案。"
+ },
+ {
+  "id": "ibo2020",
+  "lv": "bc",
+  "sec": "ibo",
+  "t": "iBO 2020 中級生物奧林匹亞",
+  "src": "UKBC",
+  "m": 70,
+  "l": [
+   {
+    "n": "試卷（英文）",
+    "u": "https://ukbiologycompetitions.org/wp-content/uploads/2021/02/iBO2020.pdf"
+   }
+  ],
+  "note": "高一程度（英國 Y12），國中生可當進階挑戰；大量是非題組與分類題。官方不提供答案。"
+ },
+ {
+  "id": "bbopage",
+  "lv": "bc",
+  "sec": "info",
+  "t": "UKBC 官方：BBO／iBO／Biology Challenge 說明",
+  "src": "UKBC",
+  "m": 0,
+  "l": [
+   {
+    "n": "BBO",
+    "u": "https://ukbiologycompetitions.org/british-biology-olympiad/"
+   },
+   {
+    "n": "iBO",
+    "u": "https://ukbiologycompetitions.org/intermediate-biology-olympiad/"
+   },
+   {
+    "n": "Biology Challenge",
+    "u": "https://ukbiologycompetitions.org/biology-challenge/"
+   }
+  ],
+  "note": "報名、日期、資格以官網為準；只能由學校報名、在校內監考。Biology Challenge 沒有公開考古題，本站入門題組就是為它設計的。"
+ },
+ {
+  "id": "usabo",
+  "lv": "bbo",
+  "sec": "ext",
+  "t": "USABO 美國生物奧林匹亞歷屆初賽（附答案）",
+  "src": "biolympiads.com",
+  "m": 50,
+  "l": [
+   {
+    "n": "歷屆試卷與答案連結",
+    "u": "https://biolympiads.com/?p=374"
+   }
+  ],
+  "note": "50 題單選、50 分鐘，有官方答案可以對，適合補足 BBO 沒有答案的缺點。"
+ },
+ {
+  "id": "aso",
+  "lv": "bbo",
+  "sec": "ext",
+  "t": "澳洲生物奧林匹亞歷屆試題（附答案）",
+  "src": "ASI",
+  "m": 60,
+  "l": [
+   {
+    "n": "歷屆試題",
+    "u": "https://www.asi.edu.au/program/australian-science-olympiads/past-exams-with-answers/biology-olympiad-past-exams/"
+   }
+  ],
+  "note": "題型偏數據判讀，附答案。"
+ },
+ {
+  "id": "twbo",
+  "lv": "bc",
+  "sec": "tw",
+  "t": "中華民國生物奧林匹亞競賽（國內選拔，初賽每年 11 月）",
+  "src": "國教署・中山大學生物科學系",
+  "m": 0,
+  "l": [
+   {
+    "n": "官方網站",
+    "u": "https://tpmso.org/ibo/"
+   },
+   {
+    "n": "2026 第 37 屆初賽簡章",
+    "u": "https://www.ttsh.tp.edu.tw/wp-content/uploads/doc/g1141/2026年第37屆初賽報名簡章.pdf"
+   }
+  ],
+  "note": "國內選拔國手的正式管道：初賽 2 小時、錄取前 5%，再經複賽、選拔營、決選營。簡章寫明高級中等以下學校的中學生可由老師推薦、以學校團體報名。BBO 可以當作這條路的英文熱身。"
+ },
+ {
+  "id": "sec2014",
+  "lv": "bbo",
+  "sec": "tw",
+  "t": "IBO 2014 理論試題 A 卷・中文翻譯（附是非答案）",
+  "src": "科學教育月刊",
+  "m": 60,
+  "l": [
+   {
+    "n": "中文試題",
+    "u": "https://www.sec.ntnu.edu.tw/uploads/asset/data/62563fd4381784d09345ba26/5-P50-64-IBO-%E7%90%86%E8%AB%96%E9%A1%8C2014-I.pdf"
+   }
+  ],
+  "note": "國手團隊翻成中文的國際賽題，題型就是 BBO 也常用的是非題組，並附答案。適合先用中文熟悉題型。"
+ },
+ {
+  "id": "sec2013",
+  "lv": "bbo",
+  "sec": "tw",
+  "t": "IBO 2013 理論試題・中文翻譯（附答案）",
+  "src": "科學教育月刊",
+  "m": 60,
+  "l": [
+   {
+    "n": "A 卷（I）",
+    "u": "https://www.sec.ntnu.edu.tw/uploads/asset/data/62563ffd381784d09345ba7d/06-106011-2013%20IBO-%E7%90%86%E8%AB%96%E9%A1%8C(1)(%E6%9C%88%E5%88%8A).pdf"
+   },
+   {
+    "n": "B 卷（V）",
+    "u": "https://www.sec.ntnu.edu.tw/uploads/asset/data/62563ff0381784d09345ba61/56-64_106011-2013%20IBO-%E7%90%86%E8%AB%96%E9%A1%8C(V)(%E6%9C%88%E5%88%8A2).pdf"
+   }
+  ],
+  "note": "情境＋數據＋是非題組，和 BBO 風格最接近。"
+ },
+ {
+  "id": "sec2012",
+  "lv": "bbo",
+  "sec": "tw",
+  "t": "IBO 2011、2012 理論試題・中文翻譯",
+  "src": "科學教育月刊",
+  "m": 60,
+  "l": [
+   {
+    "n": "2012 A 卷",
+    "u": "https://www.sec.ntnu.edu.tw/uploads/asset/data/62564027381784d09345baf7/06-104037-2012%20IBO-%E7%90%86%E8%AB%96%E9%A1%8C(1)(%E6%9C%88%E5%88%8A).pdf"
+   },
+   {
+    "n": "2011 A 卷",
+    "u": "https://www.sec.ntnu.edu.tw/uploads/asset/data/62564032381784d09345bb1e/07-2011IBO-%E7%90%86%E8%AB%96%E9%A1%8C(1)(%E6%9C%88%E5%88%8A).pdf"
+   }
+  ],
+  "note": "單選題比例較高，適合複習細胞與分子生物。"
+ },
+ {
+  "id": "iboarc",
+  "lv": "bbo",
+  "sec": "intl",
+  "t": "IBO 國際生物奧林匹亞・官方試題庫",
+  "src": "IBO",
+  "m": 0,
+  "l": [
+   {
+    "n": "歷屆試題總覽",
+    "u": "https://www.ibo-info.org/en/info/papers.html"
+   },
+   {
+    "n": "IBO 2024 理論 B（英文）",
+    "u": "https://www.ibo-info.org/files/downloads/papers/2024%20Kazakhstan/IBO2024%20Theory%20B.pdf"
+   },
+   {
+    "n": "IBO 2015 理論解答",
+    "u": "https://www.ibo-info.org/files/downloads/papers/2015%20Denmark/IBO%202015_Theoretical%20Exams_Solutions%20key.pdf"
+   }
+  ],
+  "note": "BBO 是英國選拔 IBO 國手的第一關。國際賽理論卷約 100 題，多為是非題組，難度遠高於 BBO，挑一兩題感受即可。"
+ },
+ {
+  "id": "biolymp",
+  "lv": "bc",
+  "sec": "learn",
+  "t": "Biolympiads：準備生物奧林匹亞的方法與書單",
+  "src": "biolympiads.com",
+  "m": 0,
+  "l": [
+   {
+    "n": "如何準備",
+    "u": "https://biolympiads.com/how-to-prepare-for-biology-olympiad/"
+   },
+   {
+    "n": "讀書建議",
+    "u": "https://biolympiads.com/?p=527"
+   },
+   {
+    "n": "IBO 歷屆試題整理",
+    "u": "https://biolympiads.com/international-biology-olympiad-ibo-past-papers/"
+   }
+  ],
+  "note": "前生物奧林匹亞選手經營的網站：推薦自己整理筆記、讀大學教科書（如 Campbell Biology），也整理了各國考古題。"
+ }
+]

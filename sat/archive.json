@@ -1,0 +1,172 @@
+[
+ {
+  "id": "dates",
+  "sec": "info",
+  "t": "College Board：考試日期與報名截止",
+  "src": "College Board",
+  "l": [
+   {
+    "n": "日期與截止日",
+    "u": "https://satsuite.collegeboard.org/sat/dates-deadlines"
+   }
+  ],
+  "note": "國際考生和美國考生用同一份日期表。2026–27 年還有 12/5、2027 年 3/6、5/1、6/5 等場次，報名大約在考前兩週截止。",
+  "lv": "basic",
+  "m": 0
+ },
+ {
+  "id": "fees",
+  "sec": "info",
+  "t": "國際考生費用與台灣考場",
+  "src": "College Board",
+  "l": [
+   {
+    "n": "國際費用",
+    "u": "https://satsuite.collegeboard.org/digital/international-testing/fees"
+   },
+   {
+    "n": "國際考試規定",
+    "u": "https://satsuite.collegeboard.org/digital/digital-testing/international-policies"
+   }
+  ],
+  "note": "報名費 68 美元加國際費 43 美元，共 111 美元；部分考場另收 24 美元考場費（台北有幾個考場列在名單上）。考試在 Bluebook 應用程式上作答，要自備已安裝 Bluebook 的裝置。",
+  "lv": "basic",
+  "m": 0
+ },
+ {
+  "id": "domains",
+  "sec": "info",
+  "t": "SAT 考什麼：八個內容領域",
+  "src": "College Board",
+  "l": [
+   {
+    "n": "內容領域說明",
+    "u": "https://satsuite.collegeboard.org/practice/content-domains"
+   }
+  ],
+  "note": "閱讀與寫作四個領域（技巧與結構約 28%、資訊與觀點約 26%、標準英文慣例約 26%、表達觀點約 20%），數學四個領域。本站的練習題就依這八個領域分類。",
+  "lv": "basic",
+  "m": 0
+ },
+ {
+  "id": "bluebook",
+  "sec": "prac",
+  "t": "Bluebook 官方全長模考（數位、適性）",
+  "src": "College Board",
+  "l": [
+   {
+    "n": "Bluebook 模考說明",
+    "u": "https://satsuite.collegeboard.org/practice/practice-tests/bluebook"
+   },
+   {
+    "n": "My Practice 看成績與詳解",
+    "u": "https://mypractice.collegeboard.org/"
+   }
+  ],
+  "note": "和正式考試一樣的介面與適性設計，做完會給 400–1600 的分數，並可在 My Practice 看每題詳解。最接近正式考試的練習，考前至少做 2–3 份。",
+  "lv": "basic",
+  "m": 0
+ },
+ {
+  "id": "sqb",
+  "sec": "prac",
+  "t": "官方題庫（Student Question Bank／SAT Suite Question Bank）",
+  "src": "College Board",
+  "l": [
+   {
+    "n": "學生題庫說明",
+    "u": "https://satsuite.collegeboard.org/practice/student-question-bank"
+   },
+   {
+    "n": "題庫（教師版，公開）",
+    "u": "https://satsuitequestionbank.collegeboard.org/"
+   }
+  ],
+  "note": "數千題官方題目，可依科目、領域、技能、難度篩選，附解析。學生題庫要用 College Board 帳號登入 My Practice；做完 Bluebook 模考後，針對最弱的領域來這裡練。",
+  "lv": "basic",
+  "m": 0
+ },
+ {
+  "id": "khan",
+  "sec": "prac",
+  "t": "Khan Academy：Official Digital SAT Prep",
+  "src": "Khan Academy",
+  "l": [
+   {
+    "n": "Digital SAT 課程",
+    "u": "https://www.khanacademy.org/test-prep/digital-sat"
+   }
+  ],
+  "note": "College Board 合作的免費課程，有影片、練習題與提示，適合補觀念。",
+  "lv": "basic",
+  "m": 0
+ },
+ {
+  "id": "paper",
+  "sec": "prac",
+  "t": "紙本（非適性）練習卷",
+  "src": "College Board",
+  "l": [
+   {
+    "n": "紙本練習卷",
+    "u": "https://satsuite.collegeboard.org/digital/digital-practice-preparation/practice-tests/linear"
+   }
+  ],
+  "note": "可下載列印的 PDF，適合在紙上練習或給老師上課使用。官方提醒：紙本卷和數位卷不完全相同，正式考試以 Bluebook 為準。",
+  "lv": "basic",
+  "m": 0
+ },
+ {
+  "id": "desmos",
+  "sec": "prac",
+  "t": "Desmos 計算機（考試內建）",
+  "src": "Desmos",
+  "l": [
+   {
+    "n": "考試版計算機",
+    "u": "https://www.desmos.com/testing"
+   }
+  ],
+  "note": "數學整節都可以用內建的 Desmos 繪圖計算機。先熟悉用它畫圖找交點、解方程式，能省下很多時間。",
+  "lv": "basic",
+  "m": 0
+ },
+ {
+  "id": "qotd",
+  "sec": "learn",
+  "t": "每日一題（Question of the Day）與 Schoolhouse 免費家教",
+  "src": "College Board",
+  "l": [
+   {
+    "n": "每日一題",
+    "u": "https://qotd.collegeboard.org/"
+   },
+   {
+    "n": "Schoolhouse SAT Bootcamp",
+    "u": "https://schoolhouse.world/sat-bootcamp"
+   },
+   {
+    "n": "官方練習總覽",
+    "u": "https://satsuite.collegeboard.org/practice"
+   }
+  ],
+  "note": "時間不多時每天做一題；Schoolhouse.world 有免費的線上 SAT 小組家教。",
+  "lv": "basic",
+  "m": 0
+ },
+ {
+  "id": "research",
+  "sec": "learn",
+  "t": "研究：做官方模考能提高多少分？",
+  "src": "College Board",
+  "l": [
+   {
+    "n": "官方練習資源說明（PDF）",
+    "u": "https://satsuite.collegeboard.org/media/pdf/sats-free-official-practice-resources.pdf"
+   }
+  ],
+  "note": "College Board 研究：做過 1、2、3 份官方全長模考的學生，平均分別比沒做的同類學生高約 25、45、60 分。",
+  "lv": "basic",
+  "m": 0
+ }
+]

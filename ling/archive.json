@@ -1,0 +1,554 @@
+[
+ {
+  "id": "lingpuz1",
+  "lv": "basic",
+  "t": "第一屆語言解謎鐵人賽試題本（2023）",
+  "l": [
+   {
+    "n": "試題本",
+    "u": "https://lope.linguistics.ntu.edu.tw/ioltw/problems/lingpuz.pdf"
+   }
+  ],
+  "m": 90,
+  "note": "國中組團體賽題目，中英對照；適合 3–5 人一組練習。",
+  "src": "台灣語奧",
+  "sec": "book"
+ },
+ {
+  "id": "iolsample",
+  "lv": "basic",
+  "t": "IOL 國際語奧範例題本（依難度排列）",
+  "l": [
+   {
+    "n": "題目（英文）",
+    "u": "https://ioling.org/booklets/samples-revision2026.en.pdf"
+   },
+   {
+    "n": "解答（英文）",
+    "u": "https://ioling.org/booklets/samples-revision2026.solutions.en.pdf"
+   }
+  ],
+  "m": 60,
+  "note": "從 Easy 的前幾題開始，每次做 2–3 題。",
+  "src": "IOL",
+  "sec": "book"
+ },
+ {
+  "id": "uklo",
+  "lv": "basic",
+  "t": "UKLO 英國語奧歷屆題目（分級）",
+  "l": [
+   {
+    "n": "題目清單",
+    "u": "https://archives.uklo.org/?p=131"
+   }
+  ],
+  "m": 45,
+  "note": "由易到難：Breakthrough → Foundation → Intermediate → Advanced → Round 2；國中生從 Breakthrough、Foundation 開始。",
+  "src": "UKLO",
+  "sec": "book"
+ },
+ {
+  "id": "exp3",
+  "lv": "basic",
+  "t": "國手經驗談：語奧簡介與入門指南",
+  "l": [
+   {
+    "n": "文章",
+    "u": "https://lope.linguistics.ntu.edu.tw/ioltw/exp/exp_3.pdf"
+   }
+  ],
+  "m": 15,
+  "note": "台灣代表隊選手寫的入門建議，先讀這篇再開始寫題。",
+  "src": "台灣語奧",
+  "sec": "book"
+ },
+ {
+  "id": "tol2026",
+  "lv": "prelim",
+  "t": "2026 台灣語奧初賽（第一輪）",
+  "l": [
+   {
+    "n": "題目（中文）",
+    "u": "https://ioltw.github.io/problems/TOL2026_1st_round_zh.pdf"
+   },
+   {
+    "n": "題目（英文）",
+    "u": "https://ioltw.github.io/problems/TOL2026_1st_round_en.pdf"
+   },
+   {
+    "n": "解答（中文）",
+    "u": "https://ioltw.github.io/problems/TOL2026_1st_round_solutions_zh.pdf"
+   },
+   {
+    "n": "解答（英文）",
+    "u": "https://ioltw.github.io/problems/TOL2026_1st_round_solutions_en.pdf"
+   }
+  ],
+  "m": 150,
+  "note": "5 題。照正式時間計時，寫完再對解答。",
+  "src": "台灣語奧",
+  "sec": "past"
+ },
+ {
+  "id": "tol2025",
+  "lv": "prelim",
+  "t": "2025 台灣語奧初賽（第一輪）",
+  "l": [
+   {
+    "n": "題目（中文）",
+    "u": "https://ioltw.github.io/problems/TOL2025_1st_round_zh.pdf"
+   },
+   {
+    "n": "題目（英文）",
+    "u": "https://ioltw.github.io/problems/TOL2025_1st_round_en.pdf"
+   },
+   {
+    "n": "解答（中文）",
+    "u": "https://ioltw.github.io/problems/TOL2025_solutions_zh.pdf"
+   },
+   {
+    "n": "解答（英文）",
+    "u": "https://ioltw.github.io/problems/TOL2025_solutions_en.pdf"
+   }
+  ],
+  "m": 180,
+  "note": "5 題。照正式時間計時，寫完再對解答。",
+  "src": "台灣語奧",
+  "sec": "past"
+ },
+ {
+  "id": "tol2024",
+  "lv": "prelim",
+  "t": "2024 台灣語奧初賽（第一輪）",
+  "l": [
+   {
+    "n": "題目（中文）",
+    "u": "https://ioltw.github.io/problems/TOL2024_1st_round_zh.pdf"
+   },
+   {
+    "n": "題目（英文）",
+    "u": "https://ioltw.github.io/problems/TOL2024_1st_round_en.pdf"
+   },
+   {
+    "n": "解答（中文）",
+    "u": "https://ioltw.github.io/problems/TOL2024_solutions_zh.pdf"
+   },
+   {
+    "n": "解答（英文）",
+    "u": "https://ioltw.github.io/problems/TOL2024_solutions_en.pdf"
+   }
+  ],
+  "m": 180,
+  "note": "5 題。照正式時間計時，寫完再對解答。",
+  "src": "台灣語奧",
+  "sec": "past"
+ },
+ {
+  "id": "tol2023",
+  "lv": "prelim",
+  "t": "2023 台灣語奧初賽（第一輪）",
+  "l": [
+   {
+    "n": "題目（中文）",
+    "u": "https://ioltw.github.io/problems/TOL2023_1st_round_zh.pdf"
+   },
+   {
+    "n": "題目（英文）",
+    "u": "https://ioltw.github.io/problems/TOL2023_1st_round_en.pdf"
+   },
+   {
+    "n": "解答（中文）",
+    "u": "https://ioltw.github.io/problems/TOL2023_solutions_zh.pdf"
+   },
+   {
+    "n": "解答（英文）",
+    "u": "https://ioltw.github.io/problems/TOL2023_solutions_en.pdf"
+   }
+  ],
+  "m": 180,
+  "note": "5 題。照正式時間計時，寫完再對解答。",
+  "src": "台灣語奧",
+  "sec": "past"
+ },
+ {
+  "id": "tol2022",
+  "lv": "prelim",
+  "t": "2022 台灣語奧初賽（第一輪）",
+  "l": [
+   {
+    "n": "題目",
+    "u": "https://ioltw.github.io/problems/TOL2022_1st_round.pdf"
+   },
+   {
+    "n": "題目（修訂版）",
+    "u": "https://ioltw.github.io/problems/TOL2022_1st_round_revised.pdf"
+   },
+   {
+    "n": "解答",
+    "u": "https://ioltw.github.io/problems/TOL2022_solutions.pdf"
+   }
+  ],
+  "m": 180,
+  "note": "中英對照。",
+  "src": "台灣語奧",
+  "sec": "past"
+ },
+ {
+  "id": "tol2021",
+  "lv": "prelim",
+  "t": "2021 台灣語奧初賽（第一輪）",
+  "l": [
+   {
+    "n": "題目",
+    "u": "https://ioltw.github.io/problems/TOL2021_1st_round.pdf"
+   },
+   {
+    "n": "解答",
+    "u": "https://ioltw.github.io/problems/TOL2021_solutions.pdf"
+   }
+  ],
+  "m": 180,
+  "note": "中英對照。",
+  "src": "台灣語奧",
+  "sec": "past"
+ },
+ {
+  "id": "tol2020",
+  "lv": "prelim",
+  "t": "2020 台灣語奧初賽（第一輪）",
+  "l": [
+   {
+    "n": "題目",
+    "u": "https://ioltw.github.io/problems/TOL2020_1st_round.pdf"
+   },
+   {
+    "n": "解答",
+    "u": "https://ioltw.github.io/problems/TOL2020_solutions.pdf"
+   }
+  ],
+  "m": 180,
+  "note": "中英對照。",
+  "src": "台灣語奧",
+  "sec": "past"
+ },
+ {
+  "id": "tol2019",
+  "lv": "prelim",
+  "t": "2019 台灣語奧初賽（第一輪）",
+  "l": [
+   {
+    "n": "題目",
+    "u": "https://ioltw.github.io/problems/TOL2019_1st_round.pdf"
+   },
+   {
+    "n": "解答",
+    "u": "https://ioltw.github.io/problems/TOL2019_solutions.pdf"
+   }
+  ],
+  "m": 180,
+  "note": "中英對照。",
+  "src": "台灣語奧",
+  "sec": "past"
+ },
+ {
+  "id": "tol2018",
+  "lv": "prelim",
+  "t": "2018 台灣語奧初賽（第一輪）",
+  "l": [
+   {
+    "n": "題目",
+    "u": "https://ioltw.github.io/problems/TOL2018_1st_round.pdf"
+   },
+   {
+    "n": "解答",
+    "u": "https://ioltw.github.io/problems/TOL2018_solutions.pdf"
+   }
+  ],
+  "m": 180,
+  "note": "中英對照。",
+  "src": "台灣語奧",
+  "sec": "past"
+ },
+ {
+  "id": "tol2017",
+  "lv": "prelim",
+  "t": "2017 台灣語奧初賽",
+  "l": [
+   {
+    "n": "題目",
+    "u": "https://ioltw.github.io/problems/TOL2017_problemset.pdf"
+   }
+  ],
+  "m": 180,
+  "note": "只有題目，沒有公開解答。",
+  "src": "台灣語奧",
+  "sec": "past"
+ },
+ {
+  "id": "tol2016",
+  "lv": "prelim",
+  "t": "2016 台灣語奧初賽",
+  "l": [
+   {
+    "n": "題目",
+    "u": "https://ioltw.github.io/problems/TOL2016_problemset.pdf"
+   },
+   {
+    "n": "解答",
+    "u": "https://ioltw.github.io/problems/TOL2016_solutions.pdf"
+   }
+  ],
+  "m": 180,
+  "note": "第一屆選拔。",
+  "src": "台灣語奧",
+  "sec": "past"
+ },
+ {
+  "id": "tol2026r2",
+  "lv": "prelim",
+  "t": "2026 台灣語奧複賽（進階）",
+  "l": [
+   {
+    "n": "題目（中文）",
+    "u": "https://ioltw.github.io/problems/TOL2026_2nd_round_zh.pdf"
+   },
+   {
+    "n": "題目（英文）",
+    "u": "https://ioltw.github.io/problems/TOL2026_2nd_round_en.pdf"
+   },
+   {
+    "n": "解答（中文）",
+    "u": "https://ioltw.github.io/problems/TOL2026_2nd_round_solutions_zh.pdf"
+   },
+   {
+    "n": "解答（英文）",
+    "u": "https://ioltw.github.io/problems/TOL2026_2nd_round_solutions_en.pdf"
+   }
+  ],
+  "m": 240,
+  "note": "通過初賽後的程度，4 小時 5 題。",
+  "src": "台灣語奧",
+  "sec": "past"
+ },
+ {
+  "id": "hack21",
+  "lv": "prelim",
+  "t": "2021 語言分析黑客松（進階）",
+  "l": [
+   {
+    "n": "題目",
+    "u": "https://lope.linguistics.ntu.edu.tw/ioltw/linghacks21/LingHacks2021_problem.pdf"
+   },
+   {
+    "n": "解答",
+    "u": "https://lope.linguistics.ntu.edu.tw/ioltw/linghacks21/LingHacks2021_solution.pdf"
+   }
+  ],
+  "m": 120,
+  "note": "台灣語奧舉辦的長篇解題活動。",
+  "src": "台灣語奧",
+  "sec": "past"
+ },
+ {
+  "id": "iolall",
+  "lv": "prelim",
+  "t": "IOL 國際賽歷屆題目與解題簡報（進階）",
+  "l": [
+   {
+    "n": "歷屆題目",
+    "u": "https://ioling.org/problems/by_year/"
+   },
+   {
+    "n": "解題簡報",
+    "u": "https://ioling.org/problems/slides"
+   }
+  ],
+  "m": 360,
+  "note": "國際賽個人賽 5 題 6 小時，難度最高。",
+  "src": "IOL",
+  "sec": "past"
+ },
+ {
+  "id": "tolall",
+  "lv": "prelim",
+  "t": "台灣語奧官方歷屆試題頁",
+  "l": [
+   {
+    "n": "官方頁面",
+    "u": "https://ioltw.github.io/en/student/previous-problems"
+   }
+  ],
+  "m": 0,
+  "note": "所有年份與成績統計的官方入口。",
+  "src": "台灣語奧",
+  "sec": "past"
+ },
+ {
+  "id": "aplozt",
+  "lv": "prelim",
+  "sec": "zh",
+  "t": "APLO 亞太語奧題本・繁體中文版",
+  "src": "APLO",
+  "m": 300,
+  "l": [
+   {
+    "n": "2025 題目（繁中）",
+    "u": "https://aplo.asia/booklets/aplo-2025-prob.zh-tr.pdf"
+   },
+   {
+    "n": "2023 解答（英文）",
+    "u": "https://aplo.asia/booklets/aplo-2023-sol.en.pdf"
+   },
+   {
+    "n": "2019–2026 全部題本與解答",
+    "u": "https://aplo.asia/problems-by-year/"
+   }
+  ],
+  "note": "5 題、5 小時、要寫出推理說明，比初賽難一級。初賽後想挑戰複選的同學，先挑 1 題計時 60 分鐘。"
+ },
+ {
+  "id": "aplobest",
+  "lv": "prelim",
+  "sec": "zh",
+  "t": "APLO 優秀解答範例（含繁中示範）",
+  "src": "APLO",
+  "m": 0,
+  "l": [
+   {
+    "n": "優秀解答列表",
+    "u": "https://aplo.asia/best-solutions"
+   }
+  ],
+  "note": "看高分選手怎麼「寫出規則」：先列對應表、再寫規則、最後套用。2024 第 2 題 Wemba Wemba 有繁中示範解答。"
+ },
+ {
+  "id": "iolzt",
+  "lv": "prelim",
+  "sec": "zh",
+  "t": "IOL 國際語奧個人賽題本・繁體中文版",
+  "src": "IOL",
+  "m": 360,
+  "l": [
+   {
+    "n": "2025 個人賽（繁中）",
+    "u": "https://ioling.org/booklets/iol-2025-indiv-prob.zt.pdf"
+   },
+   {
+    "n": "2024 個人賽（繁中）",
+    "u": "https://ioling.org/booklets/iol-2024-indiv-prob.zt.pdf"
+   },
+   {
+    "n": "2023 團體賽（繁中）",
+    "u": "https://ioling.org/booklets/iol-2023-team-prob.zt.pdf"
+   },
+   {
+    "n": "歷屆解題簡報",
+    "u": "https://ioling.org/problems/slides"
+   }
+  ],
+  "note": "國際賽難度，當作「挑戰題」：一次只做一題，卡住就翻官方解題簡報。"
+ },
+ {
+  "id": "naclo",
+  "lv": "basic",
+  "sec": "ext",
+  "t": "NACLO 北美語奧題庫（附答對率）",
+  "src": "NACLO",
+  "m": 60,
+  "l": [
+   {
+    "n": "依年份題庫＋解答",
+    "u": "https://www.naclo.org/practice.php"
+   },
+   {
+    "n": "2017 第一輪試卷",
+    "u": "https://www.naclo.org/resources/problems/2017/NACLO2017ROUND1.pdf"
+   }
+  ],
+  "note": "題庫標有選手答對率：答對率高的當入門，低的當初賽衝刺。題目較短，適合 15–20 分鐘一題。"
+ },
+ {
+  "id": "ozclo",
+  "lv": "basic",
+  "sec": "ext",
+  "t": "OzCLO 澳洲語奧考古題與訓練資料",
+  "src": "OzCLO",
+  "m": 60,
+  "l": [
+   {
+    "n": "訓練資料頁",
+    "u": "https://ozclo.org.au/training-materials/"
+   }
+  ],
+  "note": "對象是 7–12 年級、4 人一組，很適合國中鐵人賽的團隊練習。"
+ },
+ {
+  "id": "ukloquick",
+  "lv": "basic",
+  "sec": "learn",
+  "t": "UKLO：五分鐘認識語言分析＋訓練教材",
+  "src": "UKLO",
+  "m": 0,
+  "l": [
+   {
+    "n": "快速入門",
+    "u": "https://archives.uklo.org/quick"
+   },
+   {
+    "n": "訓練教材",
+    "u": "https://archives.uklo.org/?p=428"
+   },
+   {
+    "n": "數字系統自學教材",
+    "u": "https://archives.uklo.org/?p=5851"
+   }
+  ],
+  "note": "數字系統教材從易到難示範解法，可接著做本站的「六進位」題。"
+ },
+ {
+  "id": "nacloguide",
+  "lv": "basic",
+  "sec": "learn",
+  "t": "NACLO 解題心法簡報",
+  "src": "NACLO",
+  "m": 0,
+  "l": [
+   {
+    "n": "How to succeed（PDF）",
+    "u": "https://www.naclo.org/resources/presentations/training.pdf"
+   }
+  ],
+  "note": "核心四句：每題都解得出來、細節很重要、用你已知的知識、不要放棄。"
+ },
+ {
+  "id": "neacsu",
+  "lv": "prelim",
+  "sec": "learn",
+  "t": "《Linguistics Olympiad: Training guide》免費電子書",
+  "src": "Language Science Press",
+  "m": 0,
+  "l": [
+   {
+    "n": "免費 PDF",
+    "u": "https://zenodo.org/records/10947862/files/420-neacsu-2024.pdf?download=1"
+   }
+  ],
+  "note": "依題型分章（文字系統、構詞、句法、數字…），附解法說明。英文，適合老師備課或程度好的學生。"
+ },
+ {
+  "id": "ioltwres",
+  "lv": "basic",
+  "sec": "learn",
+  "t": "台灣語奧：學習資源與國手經驗",
+  "src": "台灣語奧",
+  "m": 0,
+  "l": [
+   {
+    "n": "學習資源整理",
+    "u": "https://ioltw.github.io/en/student/learning-resources"
+   }
+  ],
+  "note": "國手寫的入門指南與詞素分析策略（中文），另有推薦書單。"
+ }
+]
