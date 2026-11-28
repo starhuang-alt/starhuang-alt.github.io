@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>練功房｜黃子欣</title>
+<style>
+:root{--ink:#1f2937;--mute:#5b6472;--line:#e3e7ec;--bg:#f7f6f2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+header{background:#1f2937;color:#fff;padding:56px 24px 48px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{margin:0 0 8px;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:.02em}
+header p{margin:0;color:#cbd5e1;max-width:720px}
+.lang{float:right;border:1px solid #64748b;border-radius:999px;background:none;color:#fff;padding:6px 14px;font:inherit;cursor:pointer}
+main{padding:40px 24px 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.band{height:10px}
+.body{padding:22px 22px 18px;flex:1;display:flex;flex-direction:column}
+.card h2{margin:0 0 4px;font-size:1.3rem}
+.en{color:var(--mute);font-size:.9rem;margin:0 0 12px}
+.card p.d{margin:0 0 14px;font-size:.95rem}
+ul.f{margin:0 0 18px;padding-left:1.1em;font-size:.9rem;color:var(--mute)}
+.btns{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.btns a{flex:1;white-space:nowrap;white-space:nowrap;text-align:center;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 12px;font-size:.92rem}
+.btns a.main{color:#fff}
+.btns a.alt{border:1.5px solid currentColor}
+.common{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.common h3{margin:0 0 8px}
+footer{color:var(--mute);font-size:.85rem;text-align:center;padding:0 24px 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<button class="lang" id="lang">English</button>
+<h1 data-zh="練功房" data-en="Practice Dojos">練功房</h1>
+<p data-zh="為康橋學生設計的競賽與升學考試練習網站。每個練功房都有分級練習與中文詳解、錯題本、考前重點、歷屆試題或官方資源、學習進度，以及一鍵下載的 PDF 學習紀錄。" data-en="Practice websites for student competitions and admissions tests. Every dojo has leveled practice with explanations, a mistake book, key points, past papers or official resources, progress tracking and a one-click PDF learning record.">為康橋學生設計的競賽與升學考試練習網站。每個練功房都有分級練習與中文詳解、錯題本、考前重點、歷屆試題或官方資源、學習進度，以及一鍵下載的 PDF 學習紀錄。</p>
+</div></header>
+<main><div class="wrap">
+<div class="grid" id="grid"></div>
+<section class="common">
+<h3 data-zh="每個練功房都有" data-en="Every dojo includes">每個練功房都有</h3>
+<p data-zh="分級練習（入門／衝刺）・作答後立即看詳解・錯題本與重做・考前重點整理・歷屆試題或官方資源連結與自評筆記・我的進度・PDF 學習紀錄・中文／English 介面切換。學習紀錄只存在學生自己的瀏覽器裡，不會上傳。" data-en="Leveled practice · instant explanations · mistake book with redo · key-point review · links to past papers or official resources with self-scoring notes · progress tracking · PDF learning record · 中文／English interface. Progress is stored only in each student's own browser and is never uploaded.">分級練習（入門／衝刺）・作答後立即看詳解・錯題本與重做・考前重點整理・歷屆試題或官方資源連結與自評筆記・我的進度・PDF 學習紀錄・中文／English 介面切換。學習紀錄只存在學生自己的瀏覽器裡，不會上傳。</p>
+</section>
+</div></main>
+<footer data-zh="設計：黃子欣老師（新北市康橋高級中學）・題目皆為原創，歷屆試題僅提供官方連結" data-en="Designed by 黃子欣 (Kang Chiao International School, New Taipei) · All questions are original; past papers are linked to their official sources">設計：黃子欣老師（新北市康橋高級中學）・題目皆為原創，歷屆試題僅提供官方連結</footer>
+<script>
+const S=[
+{dir:"ieo",c:"#1d4ed8",zh:"IEO 經濟練功房",en:"International Economics Olympiad",live:"https://claude.ai/artifact/HCqoefxUFEVgiARbLu6er2",
+ dzh:"國際經濟奧林匹亞的經濟學選擇題練習，涵蓋個體、總體、金融與商業。",den:"Economics multiple-choice practice for the IEO: micro, macro, finance and business.",
+ fzh:["237 題選擇題練習","10 道歷屆開放題與自評","AI 回饋"],fen:["237 multiple-choice questions","10 past open-ended problems with self-scoring","AI feedback"]},
+{dir:"ling",c:"#7c3aed",zh:"語奧解謎練功房",en:"Linguistics Olympiad",live:"https://claude.ai/artifact/6Rq4wXTGiJ5n9GsbFyXDbw",
+ dzh:"語言解謎鐵人賽與台灣語奧初賽的解謎練習，從規律觀察到挑戰題。",den:"Puzzle practice for junior linguistics contests and the Taiwan Linguistics Olympiad.",
+ fzh:["20 道解謎題（含挑戰題）","歷屆試題連結 28 項","解題步驟提示"],fen:["20 puzzles incl. challenge","28 past-paper links","Step-by-step hints"]},
+{dir:"bbo",c:"#15803d",zh:"BBO 生物練功房",en:"British Biology Olympiad",live:"https://claude.ai/artifact/8JxGpo64QEP57TaW6ZQefC",
+ dzh:"英國生物奧林匹亞的主題題組練習，搭配國內外資源整理。",den:"Topic-based practice sets for the British Biology Olympiad, with curated resources.",
+ fzh:["17 組主題題組、共 68 題","國內外資源 20 項","中英雙語介面"],fen:["17 topic sets, 68 questions","20 curated resources","Bilingual interface"]},
+{dir:"amc",c:"#b45309",zh:"AMC 10 練功房",en:"AMC 10 Mathematics",live:"https://claude.ai/artifact/1wmg7YuGvBoM8ALvmFJSZL",
+ dzh:"AMC 10 四大主題分級練習與限時模擬，幾何題附圖。",den:"Leveled AMC 10 practice in four topics, plus timed mocks; geometry questions come with figures.",
+ fzh:["61 題原創題、附幾何圖","15／25 題計時模擬","2000–2026 歷屆試題連結"],fen:["61 original problems with figures","15/25-question timed mocks","Past papers 2000–2026"]},
+{dir:"sat",c:"#0f5e63",zh:"SAT 練功房",en:"Digital SAT",live:"https://claude.ai/artifact/61pHWdtQ5HYx392Bemrfqc",
+ dzh:"數位 SAT 八大領域原創題、適性模組模擬、官方資源與 Bluebook 成績追蹤。",den:"Original questions in all eight digital SAT domains, adaptive module mocks, official resources and Bluebook score tracking.",
+ fzh:["100 題（含 24 題挑戰題）","中英文詳解","適性模組模擬"],fen:["100 questions incl. 24 challenge","Explanations in Chinese and English","Adaptive module mocks"]}
+];
+let L=localStorage.getItem("pf-lang")||"zh";
+function draw(){
+  document.getElementById("grid").innerHTML=S.map(s=>`<article class="card"><div class="band" style="background:${s.c}"></div><div class="body">
+  <h2>${L==="zh"?s.zh:s.en}</h2><p class="en">${L==="zh"?s.en:s.zh}</p><p class="d">${L==="zh"?s.dzh:s.den}</p>
+  <ul class="f">${(L==="zh"?s.fzh:s.fen).map(x=>`<li>${x}</li>`).join("")}</ul>
+  <div class="btns"><a class="main" style="background:${s.c}" href="../${s.dir}/">${L==="zh"?"開啟":"Open"}</a><a class="alt" style="color:${s.c}" href="${s.live}" target="_blank" rel="noopener">${L==="zh"?"線上版・含 AI":"Live · with AI"}</a></div></div></article>`).join("");
+  document.querySelectorAll("[data-zh]").forEach(e=>e.textContent=e.dataset[L]);
+  document.getElementById("lang").textContent=L==="zh"?"English":"中文";
+  document.documentElement.lang=L==="zh"?"zh-Hant":"en";
+}
+document.getElementById("lang").onclick=()=>{L=L==="zh"?"en":"zh";try{localStorage.setItem("pf-lang",L)}catch(e){}draw()};
+draw();
+</script>
+</body>
+</html>
