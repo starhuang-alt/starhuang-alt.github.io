@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自主學習：從題目到海報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 版面概念：方格筆記紙上的研究海報；結論先行，依時間順序走完四步，紅筆批註標出重點 */
+:root{
+  --paper:#F3F5F2;
+  --sheet:#FFFFFF;
+  --ink:#1A2433;
+  --muted:#5A6575;
+  --line:#D7DCD6;
+  --grid:rgba(36,78,120,.07);
+  --red:#C23B2E;
+  --hl:rgba(243,214,72,.75);
+  --ok:#2F7D5B;
+  --warn:#A8661A;
+  --chip:#E8ECE7;
+  --display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --hand:"LXGW WenKai TC","Kaiti TC","DFKai-SB",cursive;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#10151C;--sheet:#171F29;--ink:#E6E9ED;--muted:#9BA7B6;--line:#2A3543;
+    --grid:rgba(150,185,220,.06);--red:#FF7B6B;--hl:rgba(196,163,40,.45);--ok:#5CC79B;--warn:#E3A94E;--chip:#222C38;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10151C;--sheet:#171F29;--ink:#E6E9ED;--muted:#9BA7B6;--line:#2A3543;
+  --grid:rgba(150,185,220,.06);--red:#FF7B6B;--hl:rgba(196,163,40,.45);--ok:#5CC79B;--warn:#E3A94E;--chip:#222C38;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{
+  margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.75;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+.mark{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 2px}
+.pen{font-family:var(--hand);color:var(--red)}
+strong{font-weight:700}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
+
+/* nav：四個時間點 */
+nav.steps{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.steps .wrap{display:flex;gap:2px;align-items:center;height:56px;overflow-x:auto}
+nav.steps a{display:flex;gap:6px;align-items:baseline;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--muted);white-space:nowrap;font-weight:500;font-size:15px}
+nav.steps a b{font-family:var(--display);font-weight:900;color:var(--red)}
+nav.steps a:hover{background:var(--chip);color:var(--ink)}
+nav.steps .brand{margin-right:auto;font-weight:700;color:var(--ink);white-space:nowrap;padding-right:12px}
+
+/* hero：結論先行 */
+header.hero{padding:52px 0 36px}
+.eyebrow{font-size:14px;letter-spacing:.1em;color:var(--muted);font-weight:500}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,5.6vw,60px);line-height:1.18;margin:10px 0 16px;max-width:15em}
+.hero .lede{font-size:18px;color:var(--muted);max-width:36em}
+.tldr{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:c}
+.tldr li{list-style:none;background:var(--sheet);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:8px;padding:16px 18px}
+.tldr li b{display:block;font-size:18px;line-height:1.5;margin-bottom:4px}
+.tldr li b::before{counter-increment:c;content:"結論 " counter(c);display:block;font-family:var(--hand);color:var(--red);font-size:16px;font-weight:700}
+.tldr li span{color:var(--muted);font-size:15px}
+.tldr{padding:0;margin-bottom:0}
+.start{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.start .q{font-weight:700;margin-right:6px}
+.cta{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--sheet);color:var(--ink);padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:500}
+.cta:hover{background:var(--ink);color:var(--paper)}
+.cta b{font-family:var(--display);color:var(--red)}
+.cta:hover b{color:var(--hl)}
+
+/* why：數據說明為什麼要看 */
+.why{margin-top:36px;display:grid;grid-template-columns:1fr 1.3fr;gap:28px;align-items:center}
+.why h2{font-size:22px;line-height:1.5}
+.why p{color:var(--muted);margin-top:8px}
+.statbar{display:flex;height:40px;border-radius:6px;overflow:hidden;font-size:13px;font-weight:700;color:#fff}
+.statbar span{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.statlegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--muted)}
+.statlegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.cap{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 流程圖 */
+.map{margin-top:36px}
+.map h2{font-size:22px;margin-bottom:12px}
+.flowmap{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;position:relative}
+.node{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px 16px;position:relative;text-decoration:none;color:inherit;display:block}
+.node:hover{border-color:var(--ink)}
+.node:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:20px;height:2px;background:var(--ink)}
+.node:not(:last-child)::before{content:"";position:absolute;right:-25px;top:calc(50% - 5px);border:6px solid transparent;border-left:8px solid var(--ink);border-right:0}
+.node .when{font-size:13px;color:var(--muted)}
+.node .what{font-weight:700;font-size:17px;margin:2px 0 6px}
+.node .out{font-size:14px;border-top:1px dashed var(--line);padding-top:6px}
+.node .out::before{content:"產出　";font-family:var(--hand);color:var(--red);font-weight:700}
+html[lang="en"] .node .out::before{content:"Output: "}
+html[lang="en"] .tldr li b::before{content:"Conclusion " counter(c)}
+.lang-toggle{border:1px solid var(--ink);background:var(--sheet);color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:700;cursor:pointer;margin-left:6px;white-space:nowrap}
+@media (max-width:1640px){body.wb-open nav.steps .brand{display:none}}
+html[lang="en"]{--display:Georgia,"Times New Roman","Noto Serif TC",serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans TC",sans-serif}
+@media (max-width:600px){.wb-follow{display:none}}
+.lang-toggle:hover{background:var(--ink);color:var(--paper)}
+.node b.no{position:absolute;top:10px;right:12px;font-family:var(--display);color:var(--red);font-size:22px;line-height:1}
+.loop{margin-top:10px;display:flex;justify-content:flex-start;padding-left:calc(20% + 6px)}
+.loop span{font-size:14px;border:2px dashed var(--red);border-top:0;border-radius:0 0 10px 10px;padding:6px 14px;color:var(--red);font-family:var(--hand);width:calc(20% + 28px);text-align:center}
+
+/* sections */
+section.step{padding:60px 0 28px;border-top:2px solid var(--ink);margin-top:44px}
+.step-head{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.step-no{font-family:var(--display);font-weight:900;font-size:72px;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--red)}
+.step-head .when{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:.06em}
+.step-head h2{font-family:var(--display);font-weight:900;font-size:clamp(25px,3.4vw,36px);line-height:1.3;margin-top:2px}
+.keybox{margin:22px 0 4px;display:grid;grid-template-columns:auto 1fr;gap:14px;background:color-mix(in srgb,var(--hl) 30%,var(--sheet));border-left:5px solid var(--ink);border-radius:0 8px 8px 0;padding:14px 18px}
+.keybox .lab{font-weight:700;white-space:nowrap}
+.keybox p{max-width:46em}
+h3.block{font-size:21px;font-weight:700;margin:44px 0 6px;line-height:1.45}
+h3.block small{display:block;font-size:13px;color:var(--red);font-family:var(--hand);font-weight:700;letter-spacing:.04em}
+p.sub{color:var(--muted);margin-bottom:16px;font-size:15px;max-width:44em}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:22px}
+.bridge{margin:44px 0 0;padding:18px 0 0;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.bridge p{font-family:var(--hand);font-size:19px;color:var(--ink)}
+.bridge p .pen{font-size:19px}
+
+/* 表格 */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;min-width:820px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:.05em;background:color-mix(in srgb,var(--chip) 60%,var(--sheet));border-bottom:2px solid var(--ink)}
+tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:700;white-space:nowrap;font-size:16px}
+td .tpl{font-weight:500}
+td .tpl u{text-decoration:none;color:var(--red);border-bottom:2px dotted var(--red)}
+td.trap{color:var(--muted)}
+td.good{color:var(--ok)}
+table.log td,table.log th{font-variant-numeric:tabular-nums}
+table.log{min-width:720px}
+
+/* 改寫 */
+.rewrite{display:grid;gap:10px}
+.rw{display:grid;grid-template-columns:1fr auto 1.6fr;gap:14px;align-items:center;background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.rw .from{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.rw .arrow{font-family:var(--hand);color:var(--red);font-size:22px}
+.rw .to{font-weight:700}
+.rw .to small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+
+/* 檢查清單 */
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{width:20px;height:20px;margin-top:4px;accent-color:var(--red);flex:none}
+.check small{display:block;color:var(--muted);font-size:14px}
+.meter{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:2px solid var(--ink)}
+.meter .bar{flex:1;height:10px;background:var(--chip);border-radius:6px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.meter output{font-weight:700;white-space:nowrap}
+.verdict{margin-top:8px;font-family:var(--hand);color:var(--red);font-size:19px}
+
+/* 有序步驟 */
+ol.moments{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:m}
+ol.moments li{background:var(--sheet);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:6px;padding:12px 14px;font-size:15px}
+ol.moments li b{display:block;margin-bottom:2px}
+ol.moments li b::before{counter-increment:m;content:counter(m) "　";font-family:var(--display);color:var(--red);font-weight:900}
+.lost{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lost div{border:1px dashed var(--red);border-radius:8px;padding:12px 14px;font-size:15px;background:var(--sheet)}
+.lost b{display:block;color:var(--red)}
+
+/* 判斷流程圖 */
+.decide{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:0;align-items:stretch}
+.dnode{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px}
+.dnode b{display:block;font-size:16px}
+.dcol{display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative;padding:0 0 0 30px}
+.dcol::before{content:"";position:absolute;left:8px;top:25%;bottom:25%;border-left:2px solid var(--ink)}
+.dbranch{position:relative}
+.dbranch::before{content:"";position:absolute;left:-22px;top:50%;width:18px;border-top:2px solid var(--ink)}
+.dbranch .yes,.dbranch .no{font-family:var(--hand);font-weight:700;font-size:15px}
+.dbranch .yes{color:var(--ok)}
+.dbranch .no{color:var(--warn)}
+.droot{align-self:center;position:relative}
+.droot::after{content:"";position:absolute;right:-22px;top:50%;width:22px;border-top:2px solid var(--ink)}
+.dend{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
+.dend strong{color:var(--ink)}
+
+/* 問題卡 */
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--sheet);padding:7px 15px;border-radius:999px;cursor:pointer;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+.probs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.prob{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.prob.on{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.prob h4{margin:0;font-size:17px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.prob h4 span.n{font-family:var(--display);color:var(--red);font-weight:900}
+.kind{font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px}
+.kind.present{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.kind.research{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.prob .eg{font-size:15px;color:var(--muted)}
+.prob .eg b{color:var(--ink);font-weight:500}
+.prob .fix{font-size:15px}
+.prob .fix::before{content:attr(data-fixlabel) "　";font-family:var(--hand);color:var(--red);font-weight:700}
+.prob label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-top:auto;padding-top:6px;cursor:pointer}
+.prob label input{accent-color:var(--red);width:18px;height:18px}
+.todo{margin-top:16px}
+.todo ol{margin:8px 0 0;padding-left:1.4em}
+.todo li{margin:4px 0}
+
+/* 計算工具 */
+.calc{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.calc .fields{display:flex;gap:10px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+.field input,.field textarea{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:8px 10px;font-size:16px;color:var(--ink)}
+.calc .field input{width:92px;font-variant-numeric:tabular-nums}
+.calc-out{font-size:17px}
+.calc-out .right{font-weight:700;color:var(--ok)}
+.calc-out .wrong{color:var(--red);text-decoration:line-through}
+
+/* 海報解剖 */
+.anat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.poster{background:#FBFBF8;color:#1C2430;border-radius:4px;box-shadow:0 18px 40px -22px rgba(0,0,0,.5);padding:26px 24px 18px;font-family:var(--body);position:relative;display:flex;flex-direction:column;gap:12px}
+.poster .pt{font-weight:900;font-size:clamp(22px,3.2vw,34px);line-height:1.15;letter-spacing:-.01em}
+.poster .ps{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#4A5563;border-bottom:3px solid #1C2430;padding-bottom:8px}
+.poster .pk{font-weight:700;font-size:14px;line-height:1.5}
+.poster .pk em{font-style:normal;color:#B5452B}
+.poster .pq{font-size:11px;color:#6B7280}
+.poster .pa{font-weight:700;font-size:16px;margin-top:-6px}
+.poster .bars{display:grid;gap:6px;font-size:11px}
+.poster .bar-row{display:grid;grid-template-columns:62px 1fr;gap:6px;align-items:center}
+.poster .stack{display:flex;height:18px;border-radius:2px;overflow:hidden;font-size:10px;color:#fff;font-weight:700}
+.poster .stack span{display:flex;align-items:center;justify-content:center}
+.poster .lim{font-size:10.5px;color:#6B7280}
+.poster .pf{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:3px solid #1C2430;padding-top:8px;font-size:10.5px;line-height:1.5}
+.poster .pf b{display:block;font-size:11px}
+.pin{position:relative}
+.pin::after{content:attr(data-n);position:absolute;right:-12px;top:-4px;width:22px;height:22px;border-radius:50%;background:#C23B2E;color:#fff;font:700 12px/22px var(--body);text-align:center;box-shadow:0 0 0 3px #FBFBF8}
+.parts{display:grid;gap:10px}
+.part{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.part .dot{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.part b{display:block}
+.part p{font-size:15px;color:var(--muted)}
+.part p .pen{font-size:16px}
+.readorder{font-size:14px;color:var(--muted);margin-top:4px;padding-top:10px;border-top:1px dashed var(--line)}
+
+/* 草稿工具 */
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.form{display:grid;gap:12px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 12px 12px;margin:0;display:grid;gap:8px}
+.form legend{font-size:13px;color:var(--muted);padding:0 6px}
+.field textarea{resize:vertical;min-height:58px;line-height:1.6}
+.lint{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.lint span{font-size:13px;padding:3px 10px;border-radius:999px;font-weight:500}
+.lint .ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.lint .no{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.preview-col{position:sticky;top:72px}
+.poster.live .qa{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.poster.live .qa div{border-top:1px solid #D9DCD8;padding-top:6px}
+.poster.live .qa .pa{margin-top:0;font-size:14px;line-height:1.5}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{opacity:.88}
+.toast{font-size:14px;color:var(--ok);min-height:1.5em}
+
+/* 最後行動 */
+.final-cta{margin-top:44px;background:var(--ink);color:var(--paper);border-radius:12px;padding:26px 28px;display:grid;grid-template-columns:1fr 1.4fr;gap:24px;align-items:center}
+.final-cta h2{font-family:var(--display);font-weight:900;font-size:clamp(22px,3vw,30px);line-height:1.35}
+.final-cta ol{margin:0;padding-left:1.4em;display:grid;gap:6px}
+.final-cta ol b{color:var(--hl)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .final-cta ol b{color:#F3D648}}
+:root[data-theme="dark"] .final-cta ol b{color:#F3D648}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:48px}
+
+@media (max-width:860px){
+  .why,.anat,.builder,.calc,.final-cta{grid-template-columns:1fr}
+  .tldr,.lost{grid-template-columns:1fr}
+  .probs{grid-template-columns:1fr}
+  ol.moments{grid-template-columns:1fr 1fr}
+  .flowmap{grid-template-columns:1fr 1fr;gap:28px 28px}
+  .node:nth-child(2n)::after,.node:nth-child(2n)::before{display:none}
+  .loop{display:none}
+  .preview-col{position:static}
+  .rw{grid-template-columns:1fr}
+  .rw .arrow{transform:rotate(90deg);justify-self:start}
+  .decide{grid-template-columns:1fr;gap:12px}
+  .dcol{padding-left:22px}
+  .droot::after{display:none}
+}
+@media (max-width:420px){
+  ol.moments,.flowmap{grid-template-columns:1fr}
+  .node::after,.node::before{display:none}
+  .form .row{grid-template-columns:1fr}
+  .step-no{font-size:52px}
+  .poster.live .qa{grid-template-columns:1fr}
+}
+
+/* ===== 工作簿側欄 ===== */
+:root{--wbw:440px}
+.page{transition:margin-right .25s}
+@media (min-width:1180px){body.wb-open .page{margin-right:var(--wbw)}}
+.wb-btn{border:1px solid var(--red);background:var(--red);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;white-space:nowrap;margin-left:6px}
+.wb-btn:hover{opacity:.9}
+.fab{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;gap:10px;align-items:center;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:16px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);cursor:pointer}
+.fab .pct{background:rgba(255,255,255,.22);border-radius:999px;padding:1px 9px;font-size:14px;font-variant-numeric:tabular-nums}
+body.wb-open .fab{display:none}
+.wb{position:fixed;top:0;right:0;bottom:0;width:var(--wbw);max-width:100vw;z-index:40;background:var(--sheet);border-left:2px solid var(--ink);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s;box-shadow:-20px 0 40px -30px rgba(0,0,0,.5)}
+body.wb-open .wb{transform:none}
+.wb-head{padding:14px 18px 10px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.wb-title{display:flex;align-items:center;gap:10px}
+.wb-title h2{font-family:var(--display);font-size:22px;font-weight:900;margin-right:auto}
+.iconbtn{border:1px solid var(--line);background:var(--sheet);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:18px;line-height:1}
+.iconbtn:hover{border-color:var(--ink)}
+.wb-prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.wb-prog .bar{flex:1;height:8px;background:var(--chip);border-radius:6px;overflow:hidden}
+.wb-prog .bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.wb-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.wb-tab{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 2px 5px;cursor:pointer;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.3;position:relative}
+.wb-tab b{font-family:var(--display);color:var(--red);font-size:16px}
+.wb-tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wb-tab[aria-selected="true"] b{color:var(--hl)}
+.wb-tab .done{font-size:11px;color:var(--ok);font-weight:700;min-height:1.2em}
+.wb-tab[aria-selected="true"] .done{color:#9FE3C2}
+.wb-follow{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);cursor:pointer}
+.wb-follow input{accent-color:var(--red)}
+.wb-body{flex:1;overflow-y:auto;padding:16px 18px 24px}
+.wb-panel{display:none;flex-direction:column;gap:14px}
+.wb-panel.on{display:flex}
+.wb-panel .ph{font-weight:700;font-size:18px;line-height:1.45}
+.wb-panel .ph small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.wb-panel .field input,.wb-panel .field textarea,.wb-panel .field select{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:8px 10px;font-size:15px;color:var(--ink);width:100%}
+.wb-panel .field textarea{min-height:64px;resize:vertical;line-height:1.6}
+.wb-panel .field{font-size:13px}
+.hint{font-size:13px;color:var(--muted);background:var(--paper);border-radius:6px;padding:8px 10px;border-left:3px solid var(--red)}
+.hint b{color:var(--ink)}
+.mini-lint{display:flex;flex-wrap:wrap;gap:6px}
+.mini-lint span{font-size:12px;padding:2px 9px;border-radius:999px;font-weight:500}
+.mini-lint .ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.mini-lint .no{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.goal{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
+.goal .gi{font-family:var(--display);color:var(--red);font-weight:900;padding-top:6px}
+.goal .gf{display:grid;gap:6px}
+.goal input{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:7px 10px;font-size:15px;width:100%;color:var(--ink)}
+.wb .check{padding:7px 0;font-size:15px}
+.wb .check small{font-size:13px}
+.logrow{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:6px;background:var(--paper)}
+.logrow .lh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;white-space:nowrap}
+.logrow .lh input{min-width:0}
+.logrow .lh input{flex:1;border:1px solid var(--line);background:var(--sheet);border-radius:6px;padding:5px 8px;font-size:14px;font-weight:700;color:var(--ink)}
+.logrow .lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.logrow label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.logrow textarea{width:100%;min-width:0;border:1px solid var(--line);background:var(--sheet);border-radius:6px;padding:6px 8px;font-size:14px;resize:vertical;min-height:40px;color:var(--ink);line-height:1.5}
+.logrow .del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px}
+.logrow .del:hover{color:var(--red)}
+.addrow{border:1px dashed var(--ink);background:none;border-radius:8px;padding:8px;cursor:pointer;font-weight:500}
+.fixitem{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:6px}
+.fixitem.on{border-color:var(--red);box-shadow:inset 3px 0 0 var(--red)}
+.fixitem>label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:15px}
+.fixitem>label input{accent-color:var(--red);width:18px;height:18px;margin-top:4px;flex:none}
+.fixitem .more{display:none;gap:6px;padding-left:26px}
+.fixitem.on .more{display:grid}
+.fixitem select,.fixitem input[type=text]{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:6px 8px;font-size:14px;color:var(--ink);width:100%}
+.wb-foot{border-top:1px solid var(--line);padding:10px 18px;display:flex;justify-content:space-between;gap:8px;background:var(--sheet)}
+.steplist{display:grid;gap:8px}
+.steplist div{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:15px}
+.steplist b{font-family:var(--display);color:var(--red)}
+.steplist .st{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.steplist .st.full{color:var(--ok);font-weight:700}
+.steplist .miss{grid-column:2/4;font-size:13px;color:var(--red)}
+.outbtns{display:grid;gap:8px}
+.outbtns .btn{width:100%;text-align:left;padding:10px 14px}
+.outbtns .btn small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.danger{color:var(--red)!important;border-color:var(--red)!important}
+.inpage-fill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;border:1px solid var(--red);color:var(--red);background:var(--sheet);border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer;font-size:14px}
+.inpage-fill:hover{background:var(--red);color:#fff}
+.keybox .inpage-fill{grid-column:2;justify-self:start;margin-top:4px}
+/* 預覽視窗 */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,14,20,.6);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
+.modal.on{display:flex}
+.modal .doc{background:#fff;color:#1C2430;max-width:820px;width:100%;border-radius:8px;padding:32px 36px;position:relative}
+.modal .close{position:sticky;top:0;float:right;margin:-16px -20px 0 0}
+.doc h1{font-family:var(--display);font-size:28px;margin:0 0 4px}
+.doc h2{font-size:19px;margin:26px 0 8px;padding-bottom:4px;border-bottom:2px solid #1C2430}
+.doc p,.doc li{font-size:15px;line-height:1.7}
+.doc .meta{color:#5A6575;font-size:14px}
+.doc table{min-width:0;width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.doc th,.doc td{border:1px solid #D7DCD6;padding:6px 8px;text-align:left;vertical-align:top}
+.doc th{background:#F0F2EF;font-weight:700}
+.doc tbody tr:last-child td{border-bottom:1px solid #D7DCD6}
+.doc .empty{color:#A0A7B0}
+.doc .qbox{border-left:4px solid #C23B2E;padding:6px 12px;background:#FBF6E4;font-weight:700;margin:8px 0}
+@media (max-width:1179px){.wb{width:min(var(--wbw),100vw)}}
+@media (max-width:600px){.wb{width:100vw;border-left:0}.fab{right:12px;bottom:12px}}
+
+
+/* ===== 05 口說稿 ===== */
+.gap3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gapcard{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:16px 18px;position:relative}
+.gapcard .L{font-family:var(--display);font-weight:900;font-size:44px;line-height:1;color:var(--red)}
+.gapcard h4{margin:6px 0 4px;font-size:17px}
+.gapcard p{font-size:15px;color:var(--muted)}
+.gapcard p b{color:var(--ink);font-weight:500}
+.gapnote{margin-top:12px;font-size:15px}
+.sowhat{display:grid;gap:10px}
+.sw{display:grid;grid-template-columns:1fr auto 1.4fr;gap:14px;align-items:center;background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.sw .say{color:var(--muted)}
+.sw .so{font-family:var(--hand);color:var(--red);font-size:19px;white-space:nowrap}
+.sw .ans{font-weight:700}
+.sw .ans small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.timer{display:grid;gap:14px}
+.timer .tbar{display:flex;height:46px;border-radius:8px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.timer .seg{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--ink);background:var(--chip);transition:background .3s,color .3s;text-align:center;line-height:1.3;padding:0 4px}
+.timer .seg+.seg{border-left:2px solid var(--sheet)}
+.timer .seg.now{background:var(--red);color:#fff}
+.timer .needle{position:absolute;top:0;bottom:0;width:3px;background:var(--ink);left:0;transition:left .5s linear}
+.timer .trow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.timer .clock{font-family:var(--display);font-weight:900;font-size:40px;font-variant-numeric:tabular-nums;line-height:1;min-width:4.2ch}
+.timer .say-now{font-size:16px;flex:1;min-width:200px}
+.timer .say-now b{color:var(--red)}
+.timer select{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:7px 10px;color:var(--ink)}
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tips div{background:var(--sheet);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:6px;padding:12px 14px;font-size:15px}
+.tips b{display:block;margin-bottom:2px}
+.tips .say{display:block;margin-top:4px;font-family:var(--hand);color:var(--red)}
+.quote{margin-top:44px;background:var(--ink);color:var(--paper);border-radius:12px;padding:30px 32px;font-family:var(--display);font-weight:900;font-size:clamp(20px,2.8vw,28px);line-height:1.5;text-wrap:balance}
+.quote small{display:block;font-family:var(--body);font-weight:400;font-size:14px;opacity:.75;margin-top:10px}
+.audchips{display:flex;flex-wrap:wrap;gap:6px}
+.audchips label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;cursor:pointer;background:var(--paper)}
+.audchips input{accent-color:var(--red);width:auto!important;padding:0!important;margin:0}
+.audchips label{white-space:nowrap;flex-direction:row}
+.audchips label:has(input:checked){border-color:var(--red);color:var(--red);font-weight:700}
+.swrow{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:6px;background:var(--paper)}
+.swrow .lab{font-size:13px;color:var(--muted)}
+.swrow input{border:1px solid var(--line);background:var(--sheet);border-radius:6px;padding:7px 10px;font-size:14px;width:100%;color:var(--ink)}
+.swrow .so{font-family:var(--hand);color:var(--red);font-size:15px}
+.doc .script{border:1px solid #D7DCD6;border-radius:8px;padding:12px 16px;margin-top:8px}
+.doc .script h3{font-size:16px;margin:10px 0 4px;color:#C23B2E}
+.doc .script h3:first-child{margin-top:0}
+@media (max-width:860px){.gap3{grid-template-columns:1fr}.tips{grid-template-columns:1fr 1fr}.sw{grid-template-columns:1fr}.flowmap{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.tips{grid-template-columns:1fr}}
+
+/* ===== 收合、流程檢視、換機器 ===== */
+.step-body{display:none}
+section.step.open .step-body{display:block}
+section.step:not(.open){padding:26px 0 18px;margin-top:18px}
+section.step:not(.open) .keybox{margin-bottom:0}
+.step-head{grid-template-columns:auto 1fr auto}
+.step-head h2{cursor:pointer}
+.fold{align-self:center;border:1px solid var(--ink);background:var(--sheet);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.fold::after{content:"▾";transition:transform .2s}
+section.step.open .fold::after{transform:rotate(180deg)}
+.fold:hover{background:var(--ink);color:var(--paper)}
+.foldctl{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
+.foldctl .cta{padding:6px 14px;font-size:14px;cursor:pointer}
+.flow-btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;white-space:nowrap;margin-left:6px}
+.flow-btn:hover{opacity:.88}
+.sf{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin:18px 0 8px}
+.sf .n{border:2px solid #D7DCD6;border-radius:10px;padding:12px;position:relative;background:#fff;cursor:pointer;text-align:left;font:inherit;color:#1C2430}
+.sf .n:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:#5A6575;font-weight:700}
+.sf .n b{font-family:var(--display);font-size:22px;color:#C23B2E;display:block;line-height:1}
+.sf .n .nm{font-weight:700;font-size:15px;display:block;margin-top:4px}
+.sf .n .bar{display:block;height:6px;background:#E8ECE7;border-radius:4px;overflow:hidden;margin:8px 0 4px}
+.sf .n .bar i{display:block;height:100%;background:#C23B2E}
+.sf .n .st{display:block;font-size:12px;color:#5A6575;line-height:1.4}
+.sf .n.done{border-color:#2F7D5B;background:#EEF7F2}
+.sf .n.done .bar i{background:#2F7D5B}
+.sf .n.done .st{color:#2F7D5B;font-weight:700}
+.sf .n.now{border-color:#C23B2E;box-shadow:0 0 0 3px rgba(194,59,46,.18)}
+.sf .n.now .st{color:#C23B2E;font-weight:700}
+.nextbox{border-left:5px solid #C23B2E;background:#FBF6E4;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+.nextbox b{color:#C23B2E}
+.misslist{display:grid;gap:8px;margin-top:10px}
+.misslist div{border:1px solid #D7DCD6;border-radius:8px;padding:8px 12px;font-size:14px}
+.misslist div strong{display:inline-block;min-width:5.5em}
+.misslist .ok{color:#2F7D5B}
+.misslist .no{color:#C23B2E}
+.fv-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.fv-btns button{border:1px solid #1C2430;background:#1C2430;color:#fff;border-radius:6px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:500}
+.fv-btns button.gh{background:#fff;color:#1C2430}
+.movesteps{margin:0;padding-left:1.4em;font-size:14px;color:var(--muted);display:grid;gap:2px}
+.codein{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:8px 10px;font-size:13px;width:100%;color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.saved{font-size:13px;color:var(--muted)}
+@media (max-width:860px){.sf{grid-template-columns:1fr 1fr}.sf .n::after{display:none}.step-head{grid-template-columns:auto 1fr}.fold{grid-column:1/-1;justify-self:start}}
+@media (max-width:1640px){body.wb-open nav.steps .flow-btn{margin-left:auto}}
+
+/* ===== 一頁式海報 ===== */
+.imgslots{display:grid;gap:8px}
+.imgslot{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--paper)}
+.thumb{width:84px;height:64px;border:1px dashed var(--line);border-radius:6px;background:var(--sheet) center/contain no-repeat;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+.imgctl{display:flex;flex-wrap:wrap;gap:6px}
+.imgctl .btn{padding:5px 10px;font-size:13px}
+.imgctl .capin{flex:1 1 100%;border:1px solid var(--line);background:var(--sheet);border-radius:6px;padding:6px 8px;font-size:14px;color:var(--ink)}
+.posterbtns{margin-bottom:8px}
+.pv-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pv-box{position:relative;overflow:hidden;box-shadow:0 10px 30px -12px rgba(0,0,0,.45);border:1px solid #D7DCD6}
+.pv-box .sheet{transform-origin:top left;position:absolute;top:0;left:0}
+.pv-msg{font-size:14px;color:#2F7D5B;text-align:center}
+.pv-msg.no{color:#C23B2E;font-weight:700}
+.pv-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pv-btns button{border:1px solid #1C2430;background:#1C2430;color:#fff;border-radius:6px;padding:8px 14px;cursor:pointer;font:inherit}
+.pv-btns button.gh{background:#fff;color:#1C2430}
+</style>
+</head>
+<body>
+<div class="page">
+<nav aria-label="依進度跳到對應步驟" class="steps" data-en-aria-label="Jump to the step for your stage">
+<div class="wrap">
+<span class="brand" data-en="Self-Directed Learning: From Topic to Poster">自主學習：從題目到海報</span>
+<a data-en="&lt;b&gt;01&lt;/b&gt;Before" href="#idea"><b>01</b>開工前</a>
+<a data-en="&lt;b&gt;02&lt;/b&gt;During" href="#evidence"><b>02</b>進行中</a>
+<a data-en="&lt;b&gt;03&lt;/b&gt;Review" href="#revise"><b>03</b>交件前</a>
+<a data-en="&lt;b&gt;04&lt;/b&gt;Poster" href="#poster"><b>04</b>展出前</a>
+<a data-en="&lt;b&gt;05&lt;/b&gt;Present" href="#talk"><b>05</b>展示時</a>
+<button class="flow-btn" data-flow="1" data-t="flowBtn" type="button"></button><button class="wb-btn" data-en="✎ My Project" data-open="0" type="button">✎ 我的作品</button>
+<button class="lang-toggle" type="button">EN</button></div>
+</nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow" data-en="For students doing a 6-hour self-directed learning project">給正在做 6 小時自主學習的你</div>
+<h1 data-en='Half of your result is decided &lt;span class="mark"&gt;before you start&lt;/span&gt;.'>成果好不好，<span class="mark">開工前</span>就決定了一半。</h1>
+<p class="lede" data-en="Read the methods on the left and fill in your own project in “My Project” on the right. Finish all five steps and you can download a complete plan, log, poster text and presentation script to hand in or paste into your poster layout.">一邊看左邊的方法，一邊在右邊的「我的作品」填入你自己的內容。五步填完，就能下載一份完整的計畫、紀錄、海報文字與口說稿，交給老師或貼進海報排版。</p>
+<ol class="tldr">
+<li data-en="&lt;b&gt;Turn what you want to do into a question evidence can answer&lt;/b&gt;&lt;span&gt;A comparison, a number and fixed conditions are what make a conclusion possible in 6 hours.&lt;/span&gt;"><b>把想做的事，改寫成能用證據回答的問題</b><span>有比較對象、有數量、有固定條件，6 小時才做得出結論。</span></li>
+<li data-en="&lt;b&gt;Evidence can only be kept while you are doing the work&lt;/b&gt;&lt;span&gt;You can revise a poster many times, but what you didn’t photograph or write down can’t be recovered later.&lt;/span&gt;"><b>證據只能在做的當下留下來</b><span>海報可以改很多版，沒拍到、沒記到的，事後補不回來。</span></li>
+<li data-en="&lt;b&gt;Give the answer in the poster’s first line; state your limits honestly at the end&lt;/b&gt;&lt;span&gt;Readers should know what you found within 10 seconds, and how far your evidence goes.&lt;/span&gt;"><b>海報第一行就給答案，最後誠實寫限制</b><span>讀者 10 秒內要知道你發現了什麼，也要知道證據撐得到哪裡。</span></li>
+</ol>
+<div class="start">
+<span class="q" data-en="Which stage are you at?">你現在在哪個階段？</span>
+<a class="cta" data-en="&lt;b&gt;01&lt;/b&gt;No topic yet" data-go="0" href="#idea"><b>01</b>還沒有題目</a>
+<a class="cta" data-en="&lt;b&gt;02&lt;/b&gt;In progress" data-go="1" href="#evidence"><b>02</b>正在進行</a>
+<a class="cta" data-en="&lt;b&gt;03&lt;/b&gt;About to hand in" data-go="2" href="#revise"><b>03</b>準備交件</a>
+<a class="cta" data-en="&lt;b&gt;04&lt;/b&gt;Making the poster" data-go="3" href="#poster"><b>04</b>要做海報</a>
+<a class="cta" data-en="&lt;b&gt;05&lt;/b&gt;Getting ready to present" data-go="4" href="#talk"><b>05</b>準備上台</a>
+</div>
+<div class="why">
+<div>
+<h2 data-en="Why read this: 18 of 32 projects did not fully meet their goals">為什麼要看：32 件作品裡，有 18 件沒有完全達標</h2>
+<p data-en="For projects that fell short, the problem was &lt;strong&gt;mostly not ability&lt;/strong&gt;. It was tiny samples, uncontrolled variables and goals with no matching evidence. All of these can be prevented before you start.">沒達標的作品，問題<strong>多半不在能力</strong>，而是樣本太小、變因沒控制、目標沒有對應的證據。這些都能在開工前預防。</p>
+</div>
+<div>
+<div aria-label="32 件作品完成狀態：達標 14 件、部分達標 10 件、未達標但有分析原因 5 件、成果證據不足 3 件" class="statbar" data-en='&lt;span style="flex:14;background:#2F7D5B"&gt;Met 14&lt;/span&gt;
+&lt;span style="flex:10;background:#5E86B3"&gt;Partly 10&lt;/span&gt;
+&lt;span style="flex:5;background:#A8661A"&gt;Not met 5&lt;/span&gt;
+&lt;span style="flex:3;background:#C23B2E"&gt;3&lt;/span&gt;' data-en-aria-label="Status of 32 projects: 14 met, 10 partly met, 5 not met but causes analyzed, 3 without enough evidence" role="img">
+<span style="flex:14;background:#2F7D5B">達標 14</span>
+<span style="flex:10;background:#5E86B3">部分達標 10</span>
+<span style="flex:5;background:#A8661A">未達標 5</span>
+<span style="flex:3;background:#C23B2E">3</span>
+</div>
+<div class="statlegend" data-en='&lt;span&gt;&lt;i style="background:#2F7D5B"&gt;&lt;/i&gt;Met&lt;/span&gt;
+&lt;span&gt;&lt;i style="background:#5E86B3"&gt;&lt;/i&gt;Partly met&lt;/span&gt;
+&lt;span&gt;&lt;i style="background:#A8661A"&gt;&lt;/i&gt;Not met, but causes analyzed&lt;/span&gt;
+&lt;span&gt;&lt;i style="background:#C23B2E"&gt;&lt;/i&gt;Not enough evidence&lt;/span&gt;'>
+<span><i style="background:#2F7D5B"></i>達標</span>
+<span><i style="background:#5E86B3"></i>部分達標</span>
+<span><i style="background:#A8661A"></i>未達標，但有分析原因</span>
+<span><i style="background:#C23B2E"></i>成果證據不足</span>
+</div>
+<p class="cap" data-en="Judged from the original posters. Unit: projects.">依原版海報內容判斷，單位：件。</p>
+</div>
+</div>
+<div class="map">
+<h2 data-en="Five steps, in time order">五個步驟，依時間順序走完</h2><div class="foldctl"><button class="cta" data-t="unfoldAll" id="unfoldAll" type="button"></button><button class="cta" data-t="foldAll" id="foldAll" type="button"></button></div>
+<div class="flowmap">
+<a class="node" href="#idea"><b class="no">01</b><div class="when" data-en="Before you start">開工前</div><div class="what" data-en="Pick a topic, set criteria">想題目、訂標準</div><div class="out" data-en="Question and success criteria">問句與成功標準</div></a>
+<a class="node" href="#evidence"><b class="no">02</b><div class="when" data-en="During the work">進行中</div><div class="what" data-en="Keep evidence as you go">邊做邊留證據</div><div class="out" data-en="Raw record log">原始紀錄表</div></a>
+<a class="node" href="#revise"><b class="no">03</b><div class="when" data-en="Before handing in">交件前</div><div class="what" data-en="Check it yourself first">自己先檢查</div><div class="out" data-en="Revision list">修改清單</div></a>
+<a class="node" href="#poster"><b class="no">04</b><div class="when" data-en="Before the exhibition">展出前</div><div class="what" data-en="Poster with the conclusion first">結論先行做海報</div><div class="out" data-en="One-page poster">一頁海報</div></a>
+<a class="node" href="#talk"><b class="no">05</b><div class="when" data-en="At the exhibition">展示時</div><div class="what" data-en="Explain it to visitors">講給觀眾聽</div><div class="out" data-en="Presentation script">口說稿</div></a>
+</div>
+<div aria-hidden="true" class="loop" data-en="&lt;span&gt;Found a research problem? Go back to 02&lt;/span&gt;"><span>發現研究問題，回到 02 補做</span></div>
+</div>
+</div>
+</header>
+<main class="wrap">
+<!-- 01 -->
+<section class="step" data-step="0" id="idea">
+<div class="step-head">
+<div aria-hidden="true" class="step-no">01</div>
+<div>
+<div class="when" data-en="Before you start">開工前</div>
+<h2 data-en="Turn what you want to do into a question evidence can answer">把想做的事，改寫成能用證據回答的問題</h2>
+</div>
+<button aria-controls="body-idea" aria-expanded="false" class="fold" data-fold="idea" type="button"></button></div>
+<div class="keybox"><span class="lab" data-en="Key point">本節重點</span><p data-en='The subject doesn’t matter: games, cooking and pop idols can all work. What matters is deciding before you start: &lt;span class="mark"&gt;what will I use as proof?&lt;/span&gt;'>題材不是重點，遊戲、料理、偶像都能做好。關鍵是開工前就想清楚：<span class="mark">我要用什麼證明？</span></p><button class="inpage-fill" data-en="✎ Fill in step 01 in “My Project”" data-open="0" type="button">✎ 在「我的作品」填寫 01</button></div><div class="step-body" id="body-idea">
+<h3 class="block" data-en="&lt;small&gt;Step 1&lt;/small&gt;Identify the type: five kinds of project need five kinds of evidence"><small>步驟 1</small>先認類型：五種作品，需要五種不同的證據</h3>
+<p class="sub" data-en="Find the row closest to your topic, fill in its question pattern, and check that you can produce the required evidence.">找到最接近你題目的那一列，照著「適合的問法」填空，再確認自己準備得出「必備證據」。</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th data-en="Type" scope="col">類型</th><th data-en="Question pattern" scope="col">適合的問法</th><th data-en="Required evidence" scope="col">必備證據</th><th data-en="Project worth learning from" scope="col">值得學的作品</th><th data-en="Most common trap" scope="col">最常見的坑</th></tr></thead>
+<tbody>
+<tr><th data-en="Skill building" scope="row">技能習得</th><td data-en='&lt;span class="tpl"&gt;After practicing with &lt;u&gt;a method&lt;/u&gt;, can &lt;u&gt;a measure&lt;/u&gt; improve from &lt;u&gt;pre-test&lt;/u&gt; to &lt;u&gt;target&lt;/u&gt;?&lt;/span&gt;'><span class="tpl">用 <u>方法</u> 練習後，<u>指標</u> 能從 <u>前測</u> 進步到 <u>目標</u> 嗎？</span></td><td data-en="Equally hard pre- and post-tests, practice log, error analysis">同難度的前後測、練習紀錄、錯誤分析</td><td class="good" data-en="French pronunciation: 24 of 30 unseen words read right the first time; each of the 6 errors traced to a cause">法文發音：30 個沒學過的單字，24 個一次讀對，6 個逐一找出錯因</td><td class="trap" data-en="Pre- and post-tests of different difficulty; a goal with no score of your own">前後測難度不同；只寫目標，沒放自己的成績</td></tr>
+<tr><th data-en="Experiment" scope="row">實驗探究</th><td data-en='&lt;span class="tpl"&gt;When I change &lt;u&gt;one variable&lt;/u&gt;, how does &lt;u&gt;the result&lt;/u&gt; change, with everything else fixed?&lt;/span&gt;'><span class="tpl">改變 <u>一個變因</u> 時，<u>結果</u> 會怎麼變？其他條件固定。</span></td><td data-en="Variable table, at least 3 trials per group, raw data">變因表、每組至少 3 次、原始數據</td><td class="good" data-en="Stacked-ball bounce: after correcting with the measured restitution coefficient, predictions were off by only 3–6%">球球彈跳：用實測恢復係數修正後，預測只差 3–6%</td><td class="trap" data-en="Only one trial per group; other variables mixed in">每組只做一次；混入其他變因</td></tr>
+<tr><th data-en="Survey &amp; analysis" scope="row">調查分析</th><td data-en='&lt;span class="tpl"&gt;Within &lt;u&gt;this scope and period&lt;/u&gt;, what pattern does &lt;u&gt;the subject&lt;/u&gt; show?&lt;/span&gt;'><span class="tpl">在 <u>範圍與時間</u> 中，<u>對象</u> 有什麼規律？</span></td><td data-en="Sampling scope and dates, classification rules, denominator">取樣範圍與日期、分類標準、分母</td><td class="good" data-en="Pop songs: chorus chords of Spotify’s weekly top 10, converted to scale degrees and counted">流行歌：Spotify 週榜前十首，副歌和弦轉成級數統計</td><td class="trap" data-en="Visiting each site only once; denominator not stated">每個地點只去一次；分母沒交代</td></tr>
+<tr><th data-en="Making a product" scope="row">實作產品</th><td data-en='&lt;span class="tpl"&gt;Using &lt;u&gt;a tool&lt;/u&gt; to build &lt;u&gt;a product&lt;/u&gt;, what problems must I solve?&lt;/span&gt;'><span class="tpl">用 <u>工具</u> 做出 <u>成品</u>，要解決哪些問題？</span></td><td data-en="Progress and debugging log, screenshots or a link to the product">進度與除錯紀錄、成品截圖或連結</td><td class="good" data-en="Unity game: still stuck after 3 hours of debugging, so the mini-game was cut and the core delivered first">Unity 遊戲：除錯 3 小時仍無解，刪掉小遊戲，先交付核心功能</td><td class="trap" data-en="Showing only the result; time running out with no cut-off">只秀成品；時間失控又沒有止損</td></tr>
+<tr><th data-en="Planning &amp; design" scope="row">規劃設計</th><td data-en='&lt;span class="tpl"&gt;Under &lt;u&gt;these limits&lt;/u&gt;, what is the best way to plan &lt;u&gt;the plan&lt;/u&gt;?&lt;/span&gt;'><span class="tpl">在 <u>限制</u> 下，怎麼規劃 <u>計畫</u> 最好？</span></td><td data-en="Success criteria set in advance, option comparison table">事先訂好的成功標準、方案比較表</td><td class="good" data-en="Kyushu trip: 6 criteria set in advance, checked one by one at the end">九州自由行：原訂 6 項標準，結束時逐項對照</td><td class="trap" data-en="No success criteria, so nothing to check against at the end">沒有成功標準，結束時無從檢核</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="block" data-en="&lt;small&gt;Step 2&lt;/small&gt;Rewrite it: add a comparison, a number and fixed conditions"><small>步驟 2</small>再改寫：加上比較對象、數量、固定條件</h3>
+<p class="sub" data-en="The type gives you the question pattern. Now turn a vague wish into a question you can answer in 6 hours.">類型決定了問法。接著把模糊的願望，改成 6 小時內能回答的問題。</p>
+<div class="rewrite" id="rewrite"></div>
+<h3 class="block" data-en="&lt;small&gt;Step 3&lt;/small&gt;Final check: start only when all five are ticked"><small>步驟 3</small>最後檢查：五項全勾才開工</h3>
+<p class="sub" data-en="Any item you can’t tick is where your topic needs narrowing or more design. These ticks sync with “My Project”.">勾不起來的那一項，就是題目要縮小或補設計的地方。這裡和「我的作品」的勾選是同步的。</p>
+<div class="sheet">
+<div class="scope-list" data-scope=""></div>
+<div class="meter"><div class="bar"><i id="scopeBar"></i></div><output id="scopeOut">0 / 5</output></div>
+<div class="verdict" id="scopeVerdict"></div>
+</div>
+<div class="bridge">
+<p data-en='Topic set. For the next 6 hours &lt;span class="pen"&gt;there is only one priority: keep evidence&lt;/span&gt;.'>題目定了，接下來 6 小時的重點<span class="pen">只有一個：留下證據</span>。</p>
+<a class="cta" data-en="&lt;b&gt;02&lt;/b&gt;Next: start, and record as you go" data-go="1" href="#evidence"><b>02</b>下一步：開始做，邊做邊記錄</a>
+</div>
+</div></section>
+<!-- 02 -->
+<section class="step" data-step="1" id="evidence">
+<div class="step-head">
+<div aria-hidden="true" class="step-no">02</div>
+<div>
+<div class="when" data-en="During the work">進行中</div>
+<h2 data-en="Evidence can only be kept while you are doing the work">證據只能在做的當下留下來</h2>
+</div>
+<button aria-controls="body-evidence" aria-expanded="false" class="fold" data-fold="evidence" type="button"></button></div>
+<div class="keybox"><span class="lab" data-en="Key point">本節重點</span><p data-en='After each session write one line: time, what you did, the result, where you got stuck, where the evidence is. &lt;span class="mark"&gt;If you try to fill it in later, it’s usually gone.&lt;/span&gt;'>每做完一段就記一行：時間、做了什麼、結果、卡在哪、證據存在哪。<span class="mark">事後再補，通常已經補不回來。</span></p><button class="inpage-fill" data-en="✎ Record step 02 in “My Project”" data-open="1" type="button">✎ 在「我的作品」記錄 02</button></div><div class="step-body" id="body-evidence">
+<h3 class="block" data-en="&lt;small&gt;Lessons learned&lt;/small&gt;Two poster revisions later, these three projects still couldn’t show evidence"><small>前車之鑑</small>改了兩版海報，這三件作品還是補不出證據</h3>
+<div class="lost">
+<div data-en="&lt;b&gt;Speedrun challenge&lt;/b&gt;The poster showed only the world record, not the student’s own time."><b>速通挑戰</b>海報只放世界紀錄，沒有自己的通關時間。</div>
+<div data-en="&lt;b&gt;Chinese chess handbook&lt;/b&gt;Planned to test it in real games, but showed no win rate or match results."><b>象棋祕笈</b>寫了要實戰驗證，卻沒有任何勝率或比賽結果。</div>
+<div data-en="&lt;b&gt;Game completion&lt;/b&gt;Said screenshots of the achievement were saved, but none were on the poster."><b>遊戲通關</b>說有截圖留存成就，海報上卻沒有。</div>
+</div>
+<h3 class="block" data-en="&lt;small&gt;Five moments&lt;/small&gt;Always keep a record at these five moments"><small>五個時間點</small>這五個時刻，一定要留下紀錄</h3>
+<ol class="moments">
+<li data-en="&lt;b&gt;Before you start&lt;/b&gt;Write the plan and a success criterion for each goal"><b>開工前</b>寫下計畫，以及每個目標的成功標準</li>
+<li data-en="&lt;b&gt;Each session&lt;/b&gt;Take photos or screenshots; note the date and time"><b>每次操作</b>拍照或截圖，記下日期與時間</li>
+<li data-en="&lt;b&gt;Each data set&lt;/b&gt;Keep the raw record; a photo of handwritten notes counts"><b>每組數據</b>保留原始紀錄，手寫照片也算</li>
+<li data-en="&lt;b&gt;When stuck&lt;/b&gt;Note what happened, what you tried, and the result"><b>卡關時</b>記下現象、試過什麼、結果如何</li>
+<li data-en="&lt;b&gt;At the end&lt;/b&gt;Compare before and after; judge each goal met or not"><b>結束時</b>前後對照，逐項判定達成與否</li>
+</ol>
+<h3 class="block" data-en="&lt;small&gt;Log format&lt;/small&gt;Use one table for the whole process"><small>紀錄格式</small>用一張表記完整個過程</h3>
+<p class="sub" data-en="Here is an example. Each row is one block of time; the last column says where the evidence file is. Fill in your own log in step 02 of “My Project”.">以下是範例。每一列對應一段時間，最後一欄寫證據的檔名或位置。你的紀錄直接填在「我的作品」的 02。</p>
+<div class="tablewrap">
+<table class="log">
+<thead><tr><th data-en="Time" scope="col">時間</th><th data-en="What I did" scope="col">做了什麼</th><th data-en="Result / data" scope="col">結果／數據</th><th data-en="Problems &amp; fixes" scope="col">卡關與處理</th><th data-en="Evidence" scope="col">證據</th></tr></thead>
+<tbody>
+<tr><td data-en="Hour 1">第 1 小時</td><td data-en="Looked up kicking technique; wrote success criteria">查踢法，寫下成功標準</td><td data-en="Criterion: score at least 6 of 20 kicks">標準：20 球至少進 6 球</td><td>—</td><td data-en="Photo of plan">計畫書照片</td></tr>
+<tr><td data-en="Hour 2">第 2 小時</td><td data-en="Pre-test: 20 kicks from the same spot">前測：同位置踢 20 球</td><td data-en="12 curved, 3 scored">轉彎 12 球、進 3 球</td><td data-en="Most went high; noted it to ask the coach">多數偏高，先記下來問教練</td><td data-en="Videos 01–20">錄影 01–20</td></tr>
+<tr><td data-en="Hours 3–4">第 3–4 小時</td><td data-en="Practiced after adjusting the contact point">調整觸球點後練習</td><td data-en="Goals counted every 10 kicks">每 10 球記一次進球數</td><td data-en="Typhoon stopped practice; read and watched videos instead">颱風停練，改查資料與看影片</td><td data-en="Practice log">練習紀錄表</td></tr>
+<tr><td data-en="Hour 5">第 5 小時</td><td data-en="Post-test: 20 kicks, same spot and distance">後測：相同位置與距離踢 20 球</td><td data-en="8 curved and scored">轉彎且進球 8 球</td><td>—</td><td data-en="Videos 21–40">錄影 21–40</td></tr>
+<tr><td data-en="Hour 6">第 6 小時</td><td data-en="Compared before and after; judged the result">前後對照，判定達成</td><td data-en="3 → 8 goals, criterion met">3 → 8 球，達成標準</td><td>—</td><td data-en="Comparison table">對照表</td></tr>
+</tbody>
+</table>
+</div>
+<div class="bridge">
+<p data-en='Done? Before handing in, &lt;span class="pen"&gt;check it yourself with a red pen&lt;/span&gt;.'>做完了？交件前，<span class="pen">先自己拿紅筆檢查一次</span>。</p>
+<a class="cta" data-en="&lt;b&gt;03&lt;/b&gt;Next: self-check before handing in" data-go="2" href="#revise"><b>03</b>下一步：交件前自我檢查</a>
+</div>
+</div></section>
+<!-- 03 -->
+<section class="step" data-step="2" id="revise">
+<div class="step-head">
+<div aria-hidden="true" class="step-no">03</div>
+<div>
+<div class="when" data-en="Before handing in">交件前</div>
+<h2 data-en="Sort it out first: what a poster edit can fix, and what needs more work">先分清楚：哪些改海報就能修，哪些要補做</h2>
+</div>
+<button aria-controls="body-revise" aria-expanded="false" class="fold" data-fold="revise" type="button"></button></div>
+<div class="keybox"><span class="lab" data-en="Key point">本節重點</span><p data-en="Numbers, wording and charts are &lt;strong&gt;presentation problems&lt;/strong&gt; that a revision can fix. Samples, variables and missing evidence are &lt;strong&gt;research problems&lt;/strong&gt; that need more work; if there’s no time, state the limits honestly.">數字、說法、圖表是<strong>呈現問題</strong>，改版就能修；樣本、變因、缺漏的證據是<strong>研究問題</strong>，要補做，來不及就誠實寫出限制。</p><button class="inpage-fill" data-en="✎ Check step 03 in “My Project”" data-open="2" type="button">✎ 在「我的作品」檢查 03</button></div><div class="step-body" id="body-revise">
+<h3 class="block" data-en="&lt;small&gt;Decision flow&lt;/small&gt;When you find a problem, use this chart to decide what to do"><small>判斷流程</small>發現問題時，照這張圖決定怎麼處理</h3>
+<div aria-label="判斷流程：發現問題後，問改海報能不能修好。能，屬於呈現問題，直接改版。不能，屬於研究問題，有時間就補做，來不及就在海報寫出限制。" class="decide" data-en-aria-label="Decision flow: after finding a problem, ask whether editing the poster can fix it. If yes, it is a presentation problem: revise the poster. If no, it is a research problem: do more work if there is time, or state the limit on the poster if not." role="img">
+<div class="dnode droot" data-en="&lt;b&gt;Found a problem&lt;/b&gt;Ask: can editing the poster fix it?"><b>發現一個問題</b>問自己：改海報就能修好嗎？</div>
+<div class="dcol">
+<div class="dnode dbranch" data-en='&lt;span class="yes"&gt;Yes → presentation problem&lt;/span&gt;&lt;b&gt;Numbers, wording, charts, citations&lt;/b&gt;&lt;span class="dend"&gt;Action: &lt;strong&gt;revise the poster&lt;/strong&gt;&lt;/span&gt;'><span class="yes">能 → 呈現問題</span><b>數字、說法、圖表、引用</b><span class="dend">處理：<strong>直接改版</strong></span></div>
+<div class="dnode dbranch" data-en='&lt;span class="no"&gt;No → research problem&lt;/span&gt;&lt;b&gt;Samples, variables, pre/post-tests, missing evidence&lt;/b&gt;&lt;span class="dend"&gt;Next: is there still time?&lt;/span&gt;'><span class="no">不能 → 研究問題</span><b>樣本、變因、前後測、缺漏的證據</b><span class="dend">接著問：還有時間嗎？</span></div>
+</div>
+<div class="dcol">
+<div class="dnode dbranch" data-en='&lt;span class="yes"&gt;Time left&lt;/span&gt;&lt;b&gt;Go back to 02 and do more&lt;/b&gt;&lt;span class="dend"&gt;More trials, a control group, or the missing records&lt;/span&gt;'><span class="yes">有時間</span><b>回到 02 補做</b><span class="dend">多測幾次、補上對照組或紀錄</span></div>
+<div class="dnode dbranch" data-en='&lt;span class="no"&gt;No time&lt;/span&gt;&lt;b&gt;State the limit on the poster&lt;/b&gt;&lt;span class="dend"&gt;e.g. “Only 1 trial per group; results are tentative”&lt;/span&gt;'><span class="no">來不及</span><b>在海報寫出限制</b><span class="dend">例：「每組僅測 1 次，結果僅供參考」</span></div>
+</div>
+</div>
+<h3 class="block" data-en="&lt;small&gt;8 common problems&lt;/small&gt;Tick the ones your project has; your revision list builds below"><small>8 個常見問題</small>勾出你的作品也有的，下方自動整理成修改清單</h3>
+<div class="filter">
+<div aria-label="篩選問題類型" class="chips" data-en-aria-label="Filter problem type" id="probFilter" role="group"></div>
+</div>
+<div class="probs" id="probs"></div>
+<div aria-live="polite" class="sheet todo" id="todo"></div>
+<h3 class="block" data-en="&lt;small&gt;Tool&lt;/small&gt;Changes in a proportion are “percentage points”"><small>小工具</small>比例的增減，要寫「百分點」</h3>
+<p class="sub" data-en="Going from 20% to 83.3% is a rise of 63.3 &lt;strong&gt;percentage points&lt;/strong&gt;, not 63.3%. Enter your numbers to see the right wording.">從 20% 變成 83.3%，是增加 63.3 個<strong>百分點</strong>，不是增加 63.3%。輸入你的數字，看正確寫法。</p>
+<div class="sheet calc">
+<div class="fields">
+<label class="field" for="cN"><span data-en="Total">總數</span><input id="cN" min="1" type="number" value="30"/></label>
+<label class="field" for="cA"><span data-en="Before">學習前</span><input id="cA" min="0" type="number" value="6"/></label>
+<label class="field" for="cB"><span data-en="After">學習後</span><input id="cB" min="0" type="number" value="25"/></label>
+</div>
+<div aria-live="polite" class="calc-out" id="calcOut"></div>
+</div>
+<div class="bridge">
+<p data-en='Revision list done? &lt;span class="pen"&gt;Now you can lay out the poster&lt;/span&gt;.'>修改清單處理完，<span class="pen">就可以開始排海報了</span>。</p>
+<a class="cta" data-en="&lt;b&gt;04&lt;/b&gt;Next: make the poster" data-go="3" href="#poster"><b>04</b>下一步：製作海報</a>
+</div>
+</div></section>
+<!-- 04 -->
+<section class="step" data-step="3" id="poster">
+<div class="step-head">
+<div aria-hidden="true" class="step-no">04</div>
+<div>
+<div class="when" data-en="Before the exhibition">展出前</div>
+<h2 data-en="Give the answer in the poster’s first line; state your limits honestly at the end">海報第一行就給答案，最後誠實寫限制</h2>
+</div>
+<button aria-controls="body-poster" aria-expanded="false" class="fold" data-fold="poster" type="button"></button></div>
+<div class="keybox"><span class="lab" data-en="Key point">本節重點</span><p data-en='Exhibition visitors don’t start reading from your motivation. The order is: &lt;span class="mark"&gt;conclusion → evidence → limits → motivation and reflection&lt;/span&gt;.'>看展覽的人不會從動機讀起。順序是：<span class="mark">結論 → 證據 → 限制 → 動機與反思</span>。</p><button class="inpage-fill" data-en="✎ Write the poster (step 04) in “My Project”" data-open="3" type="button">✎ 在「我的作品」寫海報 04</button></div><div class="step-body" id="body-poster">
+<h3 class="block" data-en="&lt;small&gt;Layout&lt;/small&gt;Seven parts; top to bottom is the reader’s reading order"><small>版面結構</small>七個部位，由上而下就是讀者的閱讀順序</h3>
+<div class="anat">
+<div aria-label="海報範例" class="poster" data-en-aria-label="Poster example">
+<div class="pt pin" data-en="Remembering English Words Faster" data-n="1">快速提升英文單字記憶方法</div>
+<div class="ps pin" data-en="&lt;span&gt;Memory science and a test of it&lt;/span&gt;&lt;span&gt;○○ High School ○○○&lt;/span&gt;" data-n="2"><span>科學記憶原理與實測</span><span>○○高中 ○○○</span></div>
+<div class="pk pin" data-en="Roots + spaced repetition: after 6 hours, the share of 30 words I knew well rose from 20% to &lt;em&gt;83.3%&lt;/em&gt;." data-n="3">字根拆解＋間隔重複：6 小時後，30 個單字的熟練比例從 20% 提升到 <em>83.3%</em>。</div>
+<div class="pq pin" data-en="Did the method work?" data-n="4">方法有效嗎？</div>
+<div class="pa" data-en="Well-known words rose from 6 to 25">熟練單字從 6 字增加到 25 字</div>
+<div class="bars pin" data-n="5">
+<div class="bar-row"><span data-en="Before">學習前</span><div class="stack"><span style="flex:6;background:#2C5C9A">6</span><span style="flex:10;background:#8FAACB">10</span><span style="flex:14;background:#B5452B">14</span></div></div>
+<div class="bar-row"><span data-en="After">學習後</span><div class="stack"><span style="flex:25;background:#2C5C9A">25</span><span style="flex:4;background:#8FAACB">4</span><span style="flex:1;background:#B5452B"></span></div></div>
+</div>
+<div class="lim pin" data-en="Unit: words, 30 total. Well known, OK and unfamiliar are self-rated on a 3-point scale." data-n="6">單位：字，共 30 個。熟練、普通、生疏為自評三級分。</div>
+<div class="pq" data-en="Why do word roots help?">字根拆解為什麼有用？</div>
+<div class="pa" data-en="Rote spelling becomes understanding meaning">把死背字母變成理解字義脈絡</div>
+<div class="pf pin" data-n="7"><div data-en="&lt;b&gt;Motivation&lt;/b&gt;Lost points on tests because words didn’t stick."><b>學習動機</b>段考失分，主因是單字記不牢。</div><div data-en="&lt;b&gt;Shift in thinking&lt;/b&gt;Words have structure, like Chinese radicals."><b>觀念轉變</b>單字像部首，有構詞邏輯。</div><div data-en="&lt;b&gt;Next&lt;/b&gt;15 minutes a week adding to the card deck."><b>未來展望</b>每週 15 分鐘整理入卡庫。</div></div>
+</div>
+<div>
+<div class="parts" id="parts"></div>
+<p class="readorder" data-en="How to write headings: small heading as a question, large text as the answer. Someone who reads only the large text should still understand the whole project.">標題的寫法：小標用問句，大字直接寫答案。只讀大字的人，也能把整件作品讀懂。</p>
+</div>
+</div>
+<h3 class="block" data-en="&lt;small&gt;Live preview&lt;/small&gt;The poster text you write in “My Project” appears here"><small>即時預覽</small>你在「我的作品」寫的海報文字，會顯示在這裡</h3>
+<p class="sub" data-en="Grey example text fills anything you haven’t written yet. When the text is final, download it in “Export” and paste it into Canva or slide software.">還沒填的地方先用灰字範例代替。文字定稿後，到「輸出」下載，貼進 Canva 或簡報軟體排版。</p>
+<div class="builder" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
+<div aria-label="我的海報預覽" class="poster live" data-en-aria-label="My poster preview" id="live">
+<div class="pt" data-show="fTitle"></div>
+<div class="ps"><span data-show="fSub"></span><span data-show="fWho"></span></div>
+<div class="pk" data-show="fKey"></div>
+<div class="qa" id="pQA"></div>
+<div class="lim" data-show="fLim"></div>
+<div class="pf"><div data-en='&lt;b&gt;Motivation&lt;/b&gt;&lt;span data-show="fMot"&gt;&lt;/span&gt;'><b>動機</b><span data-show="fMot"></span></div><div data-en='&lt;b&gt;Reflection&lt;/b&gt;&lt;span data-show="fRef"&gt;&lt;/span&gt;'><b>反思</b><span data-show="fRef"></span></div><div data-en='&lt;b&gt;Next steps&lt;/b&gt;&lt;span data-show="fNext"&gt;&lt;/span&gt;'><b>未來展望</b><span data-show="fNext"></span></div></div>
+</div>
+<div>
+<p data-en="Automatic check" style="font-weight:700;margin-bottom:6px">自動檢查</p>
+<div class="lint lintbox" style="margin-top:0"></div>
+<button class="inpage-fill" data-en="✎ Edit poster text" data-open="3" type="button">✎ 修改海報文字</button>
+</div>
+</div>
+<div class="final-cta">
+<h2 data-en="Poster done? Three more things to do">海報完成後，還有三件事要做</h2>
+<ol>
+<li data-en="&lt;b&gt;Before printing&lt;/b&gt;Ask a classmate to read only the large text and check they can state your conclusion."><b>送印前</b>請一位同學只讀大字，確認他說得出你的結論。</li>
+<li data-en="&lt;b&gt;When handing in&lt;/b&gt;Download the full document from “Export” in “My Project” and hand it in with your original photos."><b>交件時</b>到「我的作品」的輸出，下載完整文件，連同原始照片交給老師。</li>
+<li data-en="&lt;b&gt;After the exhibition&lt;/b&gt;Add a last log row: if you did it again, which step would you change?"><b>展出後</b>在紀錄表最後一列寫下：如果重做一次，你會改哪一步。</li>
+</ol>
+</div>
+<div class="bridge">
+<p data-en='Poster printed. One last step: &lt;span class="pen"&gt;explain it to visitors&lt;/span&gt;.'>海報印好了，還差最後一步：<span class="pen">把它講給觀眾聽</span>。</p>
+<a class="cta" data-en="&lt;b&gt;05&lt;/b&gt;Next: build your presentation script" data-go="4" href="#talk"><b>05</b>下一步：建立口說稿</a>
+</div>
+</div></section>
+<!-- 05 -->
+<section class="step" data-step="4" id="talk">
+<div class="step-head">
+<div aria-hidden="true" class="step-no">05</div>
+<div>
+<div class="when" data-en="At the exhibition">展示時</div>
+<h2 data-en="After every part, ask the visitor’s question first: “So what?”">每講完一段，都先替觀眾問一句「所以呢？」</h2>
+</div>
+<button aria-controls="body-talk" aria-expanded="false" class="fold" data-fold="talk" type="button"></button></div>
+<div class="keybox"><span class="lab" data-en="Key point">本節重點</span><p data-en='Before you go on, get your &lt;span class="mark"&gt;G.A.P. clear: who should remember what&lt;/span&gt;. 5–8 minutes is short: one phenomenon, one principle, one everyday use.'>上場前先想清楚 <span class="mark">G.A.P.：要讓誰、記住哪一件事</span>。5–8 分鐘很短，只講一個現象、一個原理、一個生活應用。</p><button class="inpage-fill" data-en="✎ Write the script (step 05) in “My Project”" data-open="4" type="button">✎ 在「我的作品」寫口說稿 05</button></div><div class="step-body" id="body-talk">
+<h3 class="block" data-en="&lt;small&gt;What&lt;/small&gt;Who should learn what? Get your G.A.P. clear before you go on"><small>What</small>我要讓誰知道什麼？上場前先想清楚 G.A.P.</h3>
+<div class="gap3">
+<div class="gapcard"><div class="L">G</div><h4 data-en="Goal">Goal 目的</h4><p data-en="When visitors leave your booth, &lt;b&gt;what one thing&lt;/b&gt; should they remember? Pick only one.">觀眾離開攤位時，你希望他<b>記住哪一件事</b>？只能選一件。</p></div>
+<div class="gapcard"><div class="L">A</div><h4 data-en="Audience">Audience 觀眾</h4><p data-en="Visitors may be &lt;b&gt;primary school kids, parents or grandparents&lt;/b&gt;, not judges. Use fewer technical terms and more everyday examples. For young kids, crouch down and speak slowly.">來的人可能是<b>小學生、家長或阿公阿嬤</b>，不是評審。少用專有名詞，多用生活例子。對方年紀小，就蹲低一點、講慢一點。</p></div>
+<div class="gapcard"><div class="L">P</div><h4 data-en="Point">Point 重點</h4><p data-en="Cover only &lt;b&gt;one phenomenon, one principle and one everyday use&lt;/b&gt;. Don’t recite your whole report.">只講<b>一個現象、一個原理、一個生活應用</b>，不要把整份報告搬出來。</p></div>
+</div>
+<p class="gapnote" data-en='Get these three clear, and there won’t be a &lt;span class="mark"&gt;gap&lt;/span&gt; between what you say and what visitors want to hear.'>想清楚這三件事，你講的內容和觀眾想聽的才不會有<span class="mark">落差（Gap）</span>。</p>
+<h3 class="block" data-en="&lt;small&gt;So What&lt;/small&gt;After each sentence, answer “So what?”"><small>So What</small>講完一句，就接著回答「所以呢？」</h3>
+<p class="sub" data-en="There are two kinds of answer to “So what?”: connect it to the visitor’s life, or show them the evidence.">「所以呢？」的答案有兩種：連到觀眾的生活，或拿出證據給他看。</p>
+<div class="sowhat">
+<div class="sw"><div class="say" data-en="“Water has strong surface tension.”">「水的表面張力很大。」</div><div class="so" data-en="So what? →">所以呢？→</div><div class="ans" data-en="“That’s why water striders can stand on water. Try it: can you make a paper clip float?”&lt;small&gt;Connect to daily life, then let visitors try&lt;/small&gt;">「所以水黽可以站在水面上。你也來試試，看能不能讓迴紋針浮起來！」<small>連到生活，再請觀眾動手</small></div></div>
+<div class="sw"><div class="say" data-en="“We found group A worked better.”">「我們發現 A 組的效果比較好。」</div><div class="so" data-en="So what? →">所以呢？→</div><div class="ans" data-en="“Look at this chart: group A was higher than B all three times.”&lt;small&gt;Where’s the evidence? Show data or the effect, don’t just say it&lt;/small&gt;">「你看這張圖，A 組三次都比 B 組高。」<small>證據在哪裡？讓觀眾看到數據或現象，不要只用說的</small></div></div>
+</div>
+<h3 class="block" data-en="&lt;small&gt;Before you go on&lt;/small&gt;Plan these three things so you don’t panic"><small>上場前</small>先想好這三件事，臨場才不會慌</h3>
+<div class="gap3">
+<div class="gapcard"><h4 data-en="What will visitors ask?">觀眾會問什麼？</h4><p data-en="The most common are “&lt;b&gt;Why?&lt;/b&gt;” and “&lt;b&gt;Can I do this at home?&lt;/b&gt;”. Have a one-sentence answer ready.">最常見的是「<b>為什麼？</b>」和「<b>在家可以做嗎？</b>」。先準備好一句話的回答。</p></div>
+<div class="gapcard"><h4 data-en="Plan B if the demo fails">實驗失敗的 Plan B</h4><p data-en="Live demos often fail. Have &lt;b&gt;a video, photos or spare materials&lt;/b&gt; ready so you can keep going.">當場失敗很常見。準備好<b>影片、照片或備用材料</b>，失敗也能接著講。</p></div>
+<div class="gapcard"><h4 data-en="Safety">安全問題</h4><p data-en="Decide &lt;b&gt;what visitors must not touch&lt;/b&gt;, such as heat sources, blades or chemicals, and how you’ll keep them away.">先決定<b>哪些東西不能讓觀眾自己碰</b>，例如熱源、刀具、化學藥品，並想好怎麼擋。</p></div>
+</div>
+<h3 class="block" data-en="&lt;small&gt;Timing&lt;/small&gt;Split 5–8 minutes into three parts; about 1 minute each to open and close"><small>時間分配</small>5–8 分鐘分成三段，開場和結尾各約 1 分鐘</h3>
+<div class="tablewrap">
+<table style="min-width:560px">
+<thead><tr><th data-en="Part" scope="col">段落</th><th data-en="Time" scope="col">時間</th><th data-en="What to do" scope="col">做什麼</th><th data-en="Example line" scope="col">範例說法</th></tr></thead>
+<tbody>
+<tr><th data-en="Opening" scope="row">開場</th><td data-en="About 1 min">約 1 分鐘</td><td data-en="Hook people with a question or a surprising effect">用一個問題或一個驚奇的現象吸引人</td><td data-en="“What do you think will happen?”">「你猜會發生什麼事？」</td></tr>
+<tr><th data-en="Middle" scope="row">中段</th><td data-en="4–5 min">4–5 分鐘</td><td data-en="Demonstrate, let visitors try, and explain the principle as you go">示範並讓觀眾動手，邊做邊解釋原理</td><td data-en="“Your turn! Why do you think that happened?”">「換你試試看！你覺得為什麼會這樣？」</td></tr>
+<tr><th data-en="Closing" scope="row">結尾</th><td data-en="About 1 min">約 1 分鐘</td><td data-en="Wrap up in one sentence">用一句話收尾</td><td data-en="“So next time you see ○○, you’ll know it’s because of △△!”">「所以下次你看到○○，就知道是因為△△！」</td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="block" data-en="&lt;small&gt;Rehearsal tool&lt;/small&gt;Timed rehearsal: follow the cues until your timing is right"><small>排練工具</small>計時排練：看著提示，練到時間剛好</h3>
+<p class="sub" data-en="Choose a total length and press Start. The red block shows which part you should be on, along with the opening, middle and closing cues you wrote in “My Project”.">選好總長度後按開始，上方的紅色色塊會告訴你現在該講哪一段。中段開始時，會顯示你在「我的作品」寫好的開場、中段與結尾提示。</p>
+<div class="sheet timer" id="timer">
+<div aria-hidden="true" class="tbar"><div class="seg" data-en="Opening" data-seg="0" style="flex:1">開場</div><div class="seg" data-en="Middle: demo + hands-on" data-seg="1" style="flex:4">中段：示範＋動手</div><div class="seg" data-en="Closing" data-seg="2" style="flex:1">結尾</div><div class="needle" id="needle"></div></div>
+<div class="trow">
+<div aria-live="off" class="clock" id="clock">0:00</div>
+<div aria-live="polite" class="say-now" data-en="After you press “Start”, your current cue appears here." id="sayNow">按「開始」後，這裡會提示現在該講的內容。</div>
+</div>
+<div class="trow">
+<label data-en="Total length" for="tLen" style="font-size:14px;color:var(--muted)">總長度</label>
+<select id="tLen"><option data-en="5 minutes" value="5">5 分鐘</option><option data-en="6 minutes" selected="" value="6">6 分鐘</option><option data-en="7 minutes" value="7">7 分鐘</option><option data-en="8 minutes" value="8">8 分鐘</option></select>
+<button class="btn" data-en="Start" id="tStart" type="button">開始</button>
+<button class="btn ghost" data-en="Reset" id="tReset" type="button">重設</button>
+</div>
+</div>
+<h3 class="block" data-en="&lt;small&gt;Delivery&lt;/small&gt;Four quick reminders"><small>口條</small>四個小提醒</h3>
+<div class="tips">
+<div data-en="&lt;b&gt;Look at visitors&lt;/b&gt;Not just at your props or poster."><b>眼睛看觀眾</b>不要只盯著道具或海報。</div>
+<div data-en="&lt;b&gt;Ask questions&lt;/b&gt;Fewer long explanations; let visitors guess before you reveal."><b>多用問句</b>少用長篇說明，讓觀眾先猜再揭曉。</div>
+<div data-en='&lt;b&gt;Never say “Wrong”&lt;/b&gt;Catch the answer another way: &lt;span class="say"&gt;“So close! Let’s see.”&lt;/span&gt;'><b>答錯不說「錯了」</b>換個說法接住他：<span class="say">「很接近喔，我們來看看！」</span></div>
+<div data-en="&lt;b&gt;Plan your hand-offs&lt;/b&gt;Agree who covers which part and how you pass it on."><b>輪流講要先分工</b>先說好誰負責哪一段、怎麼交棒。</div>
+</div>
+<div class="quote" data-en="“If you don’t ask yourself ‘So what?’ first, visitors will answer by walking away.”&lt;small&gt;When your script is done, download the full document with the script from “Export” in “My Project”.&lt;/small&gt;">「如果你自己不先問『所以呢？』，觀眾就會用『走掉』來回答你。」<small>寫完口說稿後，到「我的作品」的輸出，下載包含口說稿的完整文件。</small></div>
+</div></section>
+</main>
+<footer>
+<div class="wrap" data-en="Examples are taken from high-school self-directed learning posters (original and revised versions) shared online by teachers; student names have been removed. Everything in “My Project” is stored only in this browser. Before switching computers, download a backup file in “Export”.">範例取自網路上教師分享的高中自主學習成果海報（含原版與改版），引用時已略去學生姓名。「我的作品」的內容只存在你這個瀏覽器裡；換電腦前，請先到「輸出」下載備份檔。</div>
+</footer>
+</div>
+<button aria-label="打開我的作品" class="fab" data-en='✎ My Project &lt;span class="pct" id="fabPct"&gt;0%&lt;/span&gt;' data-en-aria-label="Open My Project" data-open="-1" type="button">✎ 我的作品 <span class="pct" id="fabPct">0%</span></button>
+<!-- 工作簿 -->
+<aside aria-label="我的作品" class="wb" data-en-aria-label="My Project" id="wb">
+<div class="wb-head">
+<div class="wb-title">
+<h2 data-en="My Project">我的作品</h2>
+<label class="wb-follow" for="wbFollow"><input checked="" id="wbFollow" type="checkbox"/><span data-en="Follow the page">跟著頁面切換</span></label>
+<button class="lang-toggle iconbtn" style="width:auto;padding:0 10px;font-weight:700" type="button">EN</button><button aria-label="收起我的作品" class="iconbtn" data-en-aria-label="Close My Project" id="wbClose" type="button">×</button>
+</div>
+<div class="wb-prog"><span data-en="Overall">整體完成</span><div class="bar"><i id="totBar"></i></div><output id="totPct">0%</output></div>
+<div class="wb-tabs" id="wbTabs" role="tablist"></div>
+</div>
+<div class="wb-body" id="wbBody">
+<!-- P1 -->
+<div class="wb-panel" data-panel="0" role="tabpanel">
+<div class="ph" data-en="01 Before: write your topic and success criteria&lt;small&gt;Use the type table and rewrite examples on the left as you go.&lt;/small&gt;">01 開工前：寫下題目與成功標準<small>左邊頁面的類型表和改寫範例，可以邊看邊填。</small></div>
+<label class="field" for="w-type"><span data-en="Project type">我的作品類型</span><select data-k="type" id="w-type">
+<option data-en="Choose one" value="">請選擇</option><option data-en="Skill building">技能習得</option><option data-en="Experiment">實驗探究</option><option data-en="Survey &amp; analysis">調查分析</option><option data-en="Making a product">實作產品</option><option data-en="Planning &amp; design">規劃設計</option>
+</select>
+</label>
+<div class="hint" data-en="Choose a type to see a matching question pattern here." id="typeHint">選好類型後，這裡會顯示適合的問法。</div>
+<label class="field" for="w-idea"><span data-en="What I want to do (rough idea)">原本想做的事（隨意寫）</span><textarea data-en-placeholder="e.g. I want to memorize vocabulary faster" data-k="idea" id="w-idea" placeholder="例：我想背單字背得更快"></textarea></label>
+<label class="field" for="w-q"><span data-en="Rewritten research question (one sentence, ending in a question mark)">改寫後的研究問題（一句話，問號結尾）</span><textarea data-en-placeholder="e.g. If I learn 30 words using roots, will my score after 3 days beat 30 other words learned by rote?" data-k="q" id="w-q" placeholder="例：用字根拆解背 30 個字，隔 3 天測驗，答對率比死背的另外 30 個字高嗎？"></textarea></label>
+<div class="mini-lint" id="qLint"></div>
+<div class="ph" data-en="Success criteria: write “how I’ll prove it” for each goal" style="font-size:16px">成功標準：每個目標寫上「用什麼證明」</div>
+<div class="goal"><span class="gi">1</span><div class="gf"><input aria-label="目標 1" data-en-aria-label="Goal 1" data-en-placeholder="Goal: e.g. know at least 24 of 30 words well" data-k="g1" placeholder="目標：例：30 個字至少記熟 24 個"/><input aria-label="目標 1 的證明方式" data-en-aria-label="How goal 1 will be proven" data-en-placeholder="Proof: e.g. a test after 3 days and its score" data-k="p1" placeholder="證明：例：隔 3 天的測驗卷與成績"/></div></div>
+<div class="goal"><span class="gi">2</span><div class="gf"><input aria-label="目標 2" data-en-aria-label="Goal 2" data-en-placeholder="Goal" data-k="g2" placeholder="目標"/><input aria-label="目標 2 的證明方式" data-en-aria-label="How goal 2 will be proven" data-en-placeholder="Proof" data-k="p2" placeholder="證明"/></div></div>
+<div class="goal"><span class="gi">3</span><div class="gf"><input aria-label="目標 3" data-en-aria-label="Goal 3" data-en-placeholder="Goal (optional)" data-k="g3" placeholder="目標（可不填）"/><input aria-label="目標 3 的證明方式" data-en-aria-label="How goal 3 will be proven" data-en-placeholder="Proof" data-k="p3" placeholder="證明"/></div></div>
+<div class="ph" data-en="Pre-start self-check" style="font-size:16px">開工前自我檢查</div>
+<div class="scope-list" data-prefix="w" data-scope=""></div>
+</div>
+<!-- P2 -->
+<div class="wb-panel" data-panel="1" role="tabpanel">
+<div class="ph" data-en="02 During: add one row after each session&lt;small&gt;At least 3 rows. The last column says where the photos, screenshots or files are.&lt;/small&gt;">02 進行中：每做完一段就記一列<small>至少記 3 列。最後一欄寫照片、截圖或檔案在哪裡。</small></div>
+<div class="hint" data-en='Your success criteria: &lt;span id="goalEcho"&gt;(not filled in at 01 yet)&lt;/span&gt;'>你的成功標準：<span id="goalEcho">（還沒在 01 填寫）</span></div>
+<div id="logRows" style="display:grid;gap:10px"></div>
+<button class="addrow" data-en="+ Add a row" id="addRow" type="button">＋ 新增一列</button>
+<label class="field" for="w-result"><span data-en="At the end: check each success criterion. Did you meet it?">結束時：逐項對照成功標準，有沒有達成？</span><textarea data-en-placeholder="e.g. Goal 1 met (26/30); goal 2 not met, because…" data-k="result" id="w-result" placeholder="例：目標 1 達成（26/30）；目標 2 未達成，原因是……"></textarea></label>
+</div>
+<!-- P3 -->
+<div class="wb-panel" data-panel="2" role="tabpanel">
+<div class="ph" data-en="03 Review: tick the problems your project has&lt;small&gt;For each one, choose how you handled it and explain briefly. Syncs with the cards on the left.&lt;/small&gt;">03 交件前：勾出你的作品也有的問題<small>勾選後，選擇處理方式並簡單說明。和左邊的問題卡同步。</small></div>
+<div id="fixList" style="display:grid;gap:8px"></div>
+<label class="check" for="w-reviewed" style="border:0"><input data-k="reviewed" id="w-reviewed" type="checkbox"/><div data-en="I’ve checked all 8 items&lt;small&gt;Anything left unticked means my project doesn’t have that problem&lt;/small&gt;">我已經把 8 項都對照過了<small>沒有勾的項目，代表我的作品沒有這個問題</small></div></label>
+<label class="field" for="w-lim"><span data-en="Limitations note (carried to the poster)">限制註記（會帶到海報上）</span><textarea data-en-placeholder="e.g. Only 3 trials per group; texture was self-rated; causes from the literature were not tested." data-k="fLim" id="w-lim" placeholder="例：每組僅測 3 次；口感為自評；文獻提出的成因本實驗未驗證。"></textarea></label>
+</div>
+<!-- P4 -->
+<div class="wb-panel" data-panel="3" role="tabpanel">
+<div class="ph" data-en="04 Poster: poster text&lt;small&gt;The live preview on the left updates as you type.&lt;/small&gt;">04 展出前：海報文字<small>左邊頁面的「即時預覽」會跟著更新。</small></div>
+<div class="hint" data-en='Your research question: &lt;b id="qEcho"&gt;(not filled in at 01 yet)&lt;/b&gt;'>你的研究問題：<b id="qEcho">（還沒在 01 填寫）</b></div>
+<label class="field" for="w-fTitle"><span data-en="Title (short: about 8 words max)">大標題（16 字以內）</span><input data-k="fTitle" id="w-fTitle"/></label>
+<label class="field" for="w-fSub"><span data-en="Subtitle: what you did and how">副標：做了什麼、用什麼方法</span><input data-k="fSub" id="w-fSub"/></label>
+<label class="field" for="w-fWho"><span data-en="School and name">學校與姓名</span><input data-k="fWho" id="w-fWho"/></label>
+<label class="field" for="w-fKey"><span data-en="One-sentence conclusion (ideally with a number)">一句結論（最好有一個數字）</span><textarea data-k="fKey" id="w-fKey"></textarea></label>
+<div class="goal"><span class="gi">1</span><div class="gf"><input aria-label="問句小標 1" data-en-aria-label="Question heading 1" data-en-placeholder="Question heading, e.g. Did the method work?" data-k="q1" placeholder="問句小標，例：方法有效嗎？"/><input aria-label="答案 1" data-en-aria-label="Answer 1" data-en-placeholder="Answer heading, e.g. Well-known words rose from 6 to 25" data-k="a1" placeholder="答案式標題，例：熟練單字從 6 字增加到 25 字"/></div></div>
+<div class="goal"><span class="gi">2</span><div class="gf"><input aria-label="問句小標 2" data-en-aria-label="Question heading 2" data-en-placeholder="Question heading" data-k="q2" placeholder="問句小標"/><input aria-label="答案 2" data-en-aria-label="Answer 2" data-en-placeholder="Answer heading" data-k="a2" placeholder="答案式標題"/></div></div>
+<div class="goal"><span class="gi">3</span><div class="gf"><input aria-label="問句小標 3" data-en-aria-label="Question heading 3" data-en-placeholder="Question heading (optional)" data-k="q3" placeholder="問句小標（可不填）"/><input aria-label="答案 3" data-en-aria-label="Answer 3" data-en-placeholder="Answer heading" data-k="a3" placeholder="答案式標題"/></div></div>
+<label class="field" for="w-fLim2"><span data-en="Limitations note (synced with 03)">限制註記（和 03 同步）</span><textarea data-k="fLim" id="w-fLim2"></textarea></label>
+<label class="field" for="w-fMot"><span data-en="Motivation (one sentence)">動機（一句）</span><input data-k="fMot" id="w-fMot"/></label>
+<label class="field" for="w-fRef"><span data-en="Reflection (one sentence)">反思（一句）</span><input data-k="fRef" id="w-fRef"/></label>
+<label class="field" for="w-fNext"><span data-en="Next steps (one sentence)">未來展望（一句）</span><input data-k="fNext" id="w-fNext"/></label>
+<div class="lint lintbox"></div>
+<div class="ph" style="font-size:16px"><span data-t="imgH"></span><small data-t="imgSub"></small></div>
+<div class="imgslots">
+<div class="imgslot" data-slot="1"><div class="thumb" id="thumb1"></div><div class="imgctl"><label class="btn ghost" for="imgFile1" style="cursor:pointer"><span data-t="imgPick1"></span><input accept="image/*" data-slotfile="1" hidden="" id="imgFile1" type="file"/></label><button class="btn ghost" data-imgdel="1" type="button"><span data-t="imgDel"></span></button><input class="capin" data-k="cap1" data-t-aria="capPh" data-t-ph="capPh" type="text"/></div></div>
+<div class="imgslot" data-slot="2"><div class="thumb" id="thumb2"></div><div class="imgctl"><label class="btn ghost" for="imgFile2" style="cursor:pointer"><span data-t="imgPick2"></span><input accept="image/*" data-slotfile="2" hidden="" id="imgFile2" type="file"/></label><button class="btn ghost" data-imgdel="2" type="button"><span data-t="imgDel"></span></button><input class="capin" data-k="cap2" data-t-aria="capPh" data-t-ph="capPh" type="text"/></div></div>
+</div>
+<button class="btn" data-poster="preview" type="button"><span data-t="ppPreview"></span></button>
+<div class="ph" data-en="Final check before printing" style="font-size:16px">送印前最後檢查</div>
+<div id="finalList"></div>
+</div>
+<!-- P5 口說稿 -->
+<div class="wb-panel" data-panel="4" role="tabpanel">
+<div class="ph" data-en="05 Present: build your presentation script&lt;small&gt;Write your G.A.P. first, then the three-part script and the “So what?” lines.&lt;/small&gt;">05 展示時：建立口說稿<small>先寫 G.A.P.，再寫三段講稿和「所以呢？」。</small></div>
+<label class="field" for="w-tG"><span data-en="G Goal: what one thing should visitors remember when they leave?">G 目的：觀眾離開時，要記住哪一件事？</span><textarea data-en-placeholder="e.g. Quick-drying isn’t always easy to write with; it depends on what you care about." data-k="tG" id="w-tG" placeholder="例：寫字快乾不一定好寫，要看你最在意什麼。"></textarea></label>
+<div class="field"><span data-en="A Audience: who might come (choose any)">A 觀眾：可能會來的人（可複選）</span><div class="audchips" id="audChips"></div>
+</div>
+<label class="field" for="w-tA"><span data-en="How will I adjust the way I explain it?">我要怎麼調整說法？</span><input data-en-placeholder="e.g. Say “the skin of water” instead of “surface tension”; crouch down for little kids" data-k="tA" id="w-tA" placeholder="例：不說「表面張力」，改說「水的皮」；小朋友來就蹲下來講"/></label>
+<div class="ph" data-en="P Point: just three things" style="font-size:16px">P 重點：只講三件事</div>
+<div class="goal"><span class="gi">1</span><div class="gf"><input aria-label="一個現象" data-en-aria-label="One phenomenon" data-en-placeholder="One phenomenon: e.g. the three pens differed in drying time by over 1 second" data-k="tP1" placeholder="一個現象：例：三支筆寫完，乾的速度差了 1 秒以上"/></div></div>
+<div class="goal"><span class="gi">2</span><div class="gf"><input aria-label="一個原理" data-en-aria-label="One principle" data-en-placeholder="One principle: e.g. different solvents and pigments evaporate and soak into paper at different speeds" data-k="tP2" placeholder="一個原理：例：墨水的溶劑和顏料不同，蒸發和滲入紙的速度不同"/></div></div>
+<div class="goal"><span class="gi">3</span><div class="gf"><input aria-label="一個生活應用" data-en-aria-label="One everyday use" data-en-placeholder="One everyday use: e.g. left-handers and fast writers in exams smudge less with a quick-drying pen" data-k="tP3" placeholder="一個生活應用：例：左撇子或考試寫很快的人，選快乾的筆比較不會手髒"/></div></div>
+<div class="ph" data-en="Script: three parts" style="font-size:16px">講稿：三段</div>
+<label class="field" for="w-tOpen"><span data-en="Opening (about 1 min): a question or a surprising effect">開場（約 1 分鐘）：一個問題或驚奇的現象</span><textarea data-en-placeholder="e.g. Which of these three pens do you think stops smudging fastest?" data-k="tOpen" id="w-tOpen" placeholder="例：你猜這三支筆，哪一支寫完最快不會糊掉？"></textarea></label>
+<label class="field" for="w-tMid"><span data-en="Middle (4–5 min): demonstrate, let visitors try, explain the principle">中段（4–5 分鐘）：示範、讓觀眾動手、解釋原理</span><textarea data-en-placeholder="e.g. 1. Visitors draw a line with each pen 2. Count to 2 and press a tissue on it 3. See which transfers least, then explain why" data-k="tMid" id="w-tMid" placeholder="例：1. 請觀眾三支筆各畫一條線 2. 數到 2 秒用面紙壓一下 3. 看哪一條轉印最少，再說明原因" style="min-height:96px"></textarea></label>
+<label class="field" for="w-tEnd"><span data-en="Closing (about 1 min): wrap up in one sentence">結尾（約 1 分鐘）：一句話收尾</span><textarea data-en-placeholder="e.g. So next time you buy a pen, decide whether you care more about quick-drying or smooth writing!" data-k="tEnd" id="w-tEnd" placeholder="例：所以下次買筆，先想想你最在意快乾還是好寫！"></textarea></label>
+<div class="ph" data-en="Write at least two “So what?” pairs" style="font-size:16px">「所以呢？」至少寫兩組</div>
+<div id="swRows" style="display:grid;gap:8px"></div>
+<div class="ph" data-en="Preparation" style="font-size:16px">上場前準備</div>
+<div class="goal"><span class="gi">Q</span><div class="gf"><input aria-label="預想問題 1" data-en-aria-label="Expected question 1" data-en-placeholder="Visitors might ask: e.g. why do some pens skip?" data-k="tq1" placeholder="觀眾可能問：例：為什麼有的筆會斷水？"/><input aria-label="回答 1" data-en-aria-label="Answer 1" data-en-placeholder="My answer (a sentence or two)" data-k="ta1" placeholder="我的回答（一兩句）"/></div></div>
+<div class="goal"><span class="gi">Q</span><div class="gf"><input aria-label="預想問題 2" data-en-aria-label="Expected question 2" data-en-placeholder="Visitors might ask: e.g. can I do this at home?" data-k="tq2" placeholder="觀眾可能問：例：在家可以做嗎？"/><input aria-label="回答 2" data-en-aria-label="Answer 2" data-en-placeholder="My answer" data-k="ta2" placeholder="我的回答"/></div></div>
+<label class="field" for="w-tPlanB"><span data-en="Plan B: what if the demo fails?">Plan B：實驗當場失敗怎麼辦？</span><input data-en-placeholder="e.g. A video of the experiment and photos of the three trials saved on my phone" data-k="tPlanB" id="w-tPlanB" placeholder="例：手機裡存好實驗影片和三次數據的照片"/></label>
+<label class="field" for="w-tSafe"><span data-en="Safety: what must visitors not touch?">安全：哪些東西不能讓觀眾自己碰？</span><input data-en-placeholder="e.g. Nothing dangerous; pen caps are small, so keep them away from toddlers" data-k="tSafe" id="w-tSafe" placeholder="例：沒有危險物品；筆蓋小，注意幼童不要放進嘴巴"/></label>
+<label class="field" for="w-tRole"><span data-en="Who says what, and hand-offs (write “solo” if presenting alone)">分工與交棒（一個人講就寫「獨自」）</span><input data-en-placeholder="e.g. Ming opens and closes, Hua runs the demo; hand-off line: “Now ○○ will let you try it”" data-k="tRole" id="w-tRole" placeholder="例：小明開場與結尾，小華負責示範；交棒時說「接下來請○○帶大家試試」"/></label>
+<div class="mini-lint" id="talkLint"></div>
+<button class="btn ghost" data-en="Preview script" id="btnTalk" type="button">預覽口說稿</button>
+</div>
+<!-- P6 輸出 -->
+<div class="wb-panel" data-panel="5" role="tabpanel">
+<div class="ph" data-en="Export: download my complete project&lt;small&gt;Includes topic and success criteria, log, revision list, poster text and presentation script.&lt;/small&gt;">輸出：下載我的完整作品<small>包含題目與成功標準、過程紀錄、修改清單、海報文字與口說稿。</small></div>
+<div class="steplist" id="stepList"></div>
+<div class="outbtns posterbtns">
+<button class="btn" data-poster="preview" type="button"><span data-t="ppPreview"></span><small data-t="ppPreviewS"></small></button>
+<button class="btn ghost dl" data-fmt="poster" type="button"><span data-t="ppDl"></span><small data-t="ppDlS"></small></button>
+</div><div class="outbtns">
+<button class="btn" data-en="Preview full document&lt;small&gt;Open a one-page report to check for gaps&lt;/small&gt;" id="btnPreview" type="button">預覽完整文件<small>開啟一頁式報告，檢查有沒有漏填</small></button>
+<button class="btn ghost dl" data-en="Download full document (.html)&lt;small&gt;Opens in a browser or Word; ready to print&lt;/small&gt;" data-fmt="html" type="button">下載完整文件（.html）<small>用瀏覽器或 Word 開啟，可直接列印</small></button>
+<button class="btn ghost dl" data-en="Download text file (.md)&lt;small&gt;Plain text, easy to paste into other software&lt;/small&gt;" data-fmt="md" type="button">下載文字檔（.md）<small>純文字格式，方便貼進其他軟體</small></button>
+<button class="btn ghost" data-en="Copy all text&lt;small&gt;Paste into Canva, Google Docs or a message to your teacher&lt;/small&gt;" id="btnCopy" type="button">複製全部文字<small>貼到 Canva、Google 文件或傳給老師</small></button>
+</div>
+<div class="toast" id="outToast" role="status"></div>
+<div class="move" id="moveBox">
+<div class="ph" style="font-size:16px;margin-top:6px"><span data-t="moveH"></span><small data-t="moveSub"></small></div>
+<ol class="movesteps"><li data-t="moveS1"></li><li data-t="moveS2"></li><li data-t="moveS3"></li></ol>
+<div class="outbtns">
+<button class="btn" id="btnCode" type="button"><span data-t="copyCode"></span><small data-t="copyCodeS"></small></button>
+<button class="btn ghost dl" data-fmt="json" type="button"><span data-t="dlJson"></span><small data-t="dlJsonS"></small></button>
+</div>
+<div class="ph" style="font-size:16px;margin-top:10px"><span data-t="restoreH"></span><small data-t="restoreSub"></small></div>
+<textarea class="codein" data-t-aria="codePh" data-t-ph="codePh" id="codeIn" rows="3"></textarea>
+<div class="outbtns">
+<button class="btn" id="btnCodeLoad" type="button"><span data-t="loadCode"></span><small data-t="loadCodeS"></small></button>
+<label class="btn ghost" for="loadFile" style="cursor:pointer"><span data-t="loadF"></span><small data-t="loadFS"></small><input accept=".json,.txt,application/json,text/plain" hidden="" id="loadFile" type="file"/></label>
+<button class="btn ghost danger" id="btnClear" type="button"><span data-t="clear"></span><small data-t="clearS"></small></button>
+</div>
+<p class="saved" id="savedAt"></p>
+</div></div>
+</div>
+<div class="wb-foot">
+<button class="btn ghost" data-en="← Back" id="prevBtn" type="button">← 上一步</button>
+<button class="btn" data-en="Next →" id="nextBtn" type="button">下一步 →</button>
+</div>
+</aside>
+<div aria-label="完整文件預覽" aria-modal="true" class="modal" data-en-aria-label="Full document preview" id="modal" role="dialog">
+<div class="doc" id="docView"><button aria-label="關閉預覽" class="iconbtn close" data-en-aria-label="Close preview" id="modalClose" type="button">×</button><div id="docInner"></div></div>
+</div>
+</body>
+<script>
+/* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
+if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
+</script>
+<script>
+(function(){
+  var KEY='sdl-workbook-v1';
+  var LANG='zh';try{LANG=localStorage.getItem('sdl-lang')||'zh'}catch(e){}
+  if(LANG!=='en')LANG='zh';
+  function L(z,e){return LANG==='en'?e:z}
+  function P(pair){return pair==null?'':(typeof pair==='string'?pair:(LANG==='en'?pair[1]:pair[0]))}
+  function load(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):null}catch(e){return null}}
+  function save(){S._saved=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}var sa=document.getElementById('savedAt');if(sa)sa.textContent=savedText()}
+  var S=load()||{};
+  function norm(){S.scope=S.scope||[];S.probs=S.probs||[];S.final=S.final||[];S.aud=S.aud||[];S.log=S.log&&S.log.length?S.log:[{t:'',d:'',r:'',k:'',e:''}]}
+  norm();
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function v(k){return (S[k]||'').toString().trim()}
+  function el(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==='class')e.className=attrs[k];else e.setAttribute(k,attrs[k])}if(html!=null)e.innerHTML=html;return e}
+  function hourLabel(n){return L('第 '+n+' 小時','Hour '+n)}
+  if(!S.log[0].t&&!S.log[0].d)S.log[0].t=hourLabel(1);
+
+  /* ---------- 雙語資料 ---------- */
+  var TYPES=[['技能習得','Skill building'],['實驗探究','Experiment'],['調查分析','Survey & analysis'],['實作產品','Making a product'],['規劃設計','Planning & design']];
+  function typeName(z){for(var i=0;i<TYPES.length;i++)if(TYPES[i][0]===z)return P(TYPES[i]);return z}
+  var TYPEHINT={'技能習得':['用 <b>方法</b> 練習後，<b>指標</b> 能從 <b>前測</b> 進步到 <b>目標</b> 嗎？必備：同難度的前後測。','After practicing with <b>a method</b>, can <b>a measure</b> improve from <b>pre-test</b> to <b>target</b>? Required: equally hard pre- and post-tests.'],
+    '實驗探究':['改變 <b>一個變因</b> 時，<b>結果</b> 會怎麼變？其他條件固定。必備：變因表、每組至少 3 次。','When I change <b>one variable</b>, how does <b>the result</b> change, with everything else fixed? Required: a variable table and at least 3 trials per group.'],
+    '調查分析':['在 <b>範圍與時間</b> 中，<b>對象</b> 有什麼規律？必備：取樣範圍、日期與分母。','Within <b>this scope and period</b>, what pattern does <b>the subject</b> show? Required: sampling scope, dates and denominator.'],
+    '實作產品':['用 <b>工具</b> 做出 <b>成品</b>，要解決哪些問題？必備：進度與除錯紀錄、成品截圖。','Using <b>a tool</b> to build <b>a product</b>, what problems must I solve? Required: progress and debugging log, screenshots.'],
+    '規劃設計':['在 <b>限制</b> 下，怎麼規劃 <b>計畫</b> 最好？必備：事先訂好的成功標準。','Under <b>these limits</b>, what is the best way to plan <b>the plan</b>? Required: success criteria set in advance.']};
+  var SCOPE=[
+    [['問題能用一句話問完，句尾是問號','The question fits in one sentence ending in a question mark'],['如果要用「和」連接兩個問題，先挑一個','If you need “and” to join two questions, pick one']],
+    [['有前測、基準線或對照組','There is a pre-test, baseline or control group'],['沒有比較的起點，就說不出進步或差異','Without a starting point you can’t show progress or difference']],
+    [['需要的證據在 6 小時內收集得到','The evidence you need can be collected within 6 hours'],['需要等植物長大、等比賽日期的，要先確認時程','If you must wait for plants to grow or a match date, check the timeline first']],
+    [['知道哪些條件要固定，或至少會記錄下來','You know which conditions to keep fixed, or at least will record them'],['例如時間、場地、器材、題目難度','e.g. time, place, equipment, test difficulty']],
+    [['就算失敗，也能說出原因','Even if it fails, you can explain why'],['能分析失敗原因的作品，常常比順利達標的更有收穫','Projects that analyze their failures often learn more than ones that simply succeed']]
+  ];
+  var PROBS=[
+    {t:['樣本太小，結論太大','Tiny sample, oversized conclusion'],k:'research',eg:['準星樣式<b>各打一場</b>就說白十字最好；助眠曲只有<b>2 人、各 3 晚</b>，卻寫能重塑睡眠結構。','Crosshair styles were tested <b>one match each</b>, then white was declared best; a sleep-music project had <b>2 people, 3 nights each</b>, yet claimed to reshape sleep structure.'],fix:['能補做就多測幾次；不能補，就把結論改成「在這次的條件下觀察到……」，並寫出次數。','Run more trials if you can. If not, rewrite the conclusion as “Under these conditions we observed…” and state how many trials.']},
+    {t:['變因沒控制','Uncontrolled variables'],k:'research',eg:['東坡肉比較中，電鍋組先熬 <b>1.5 小時</b>，壓力鍋組只燉 <b>0.5 小時</b>，湯汁差異不一定來自鍋具。','In a braised-pork comparison, the rice-cooker batch simmered <b>1.5 hours</b> first but the pressure-cooker batch only <b>0.5 hours</b>, so the sauce difference may not come from the cooker.'],fix:['開工前列變因表：只改變一個，其他條件寫下固定值。','Make a variable table before you start: change only one thing and write down fixed values for the rest.']},
+    {t:['前後測不對等','Unequal pre- and post-tests'],k:'research',eg:['數獨的後測題目比較難，學完技巧反而<b>慢了 5 分鐘</b>，看不出技巧有沒有效。','The sudoku post-test puzzle was harder, so after learning techniques the student was <b>5 minutes slower</b>; it’s impossible to tell whether the techniques worked.'],fix:['前後測用同難度、同類型的題目，最好事先準備兩份等難度的題目。','Use tests of the same type and difficulty; ideally prepare two equally hard sets in advance.']},
+    {t:['目標寫了，成果沒交','Goal stated, result missing'],k:'research',eg:['速通海報只放世界紀錄，<b>沒有自己的通關時間</b>；象棋海報沒有任何實戰結果。','A speedrun poster showed only the world record, with <b>no time of the student’s own</b>; a Chinese chess poster had no game results at all.'],fix:['每個目標旁邊寫上「我要用什麼證明」，做的當下就截圖、記錄。','Next to every goal, write “how I’ll prove it”, and screenshot or record while you work.']},
+    {t:['把文獻當成自己的發現','Treating the literature as your own finding'],k:'present',eg:['土壤海報原本把犁底層、除草劑殘留寫成<b>成因</b>，其實都沒有驗證。','A soil poster first listed plow pan and herbicide residue as <b>causes</b>, though neither was tested.'],fix:['分開寫「我測到的」和「文獻說的」，後者標明「本實驗未驗證」。','Separate “what I measured” from “what the literature says”, and label the latter “not tested in this study”.']},
+    {t:['數字算錯或說法不精確','Wrong numbers or imprecise wording'],k:'present',eg:['20% → 83.3% 是增加 63.3 個<b>百分點</b>；105～150 ÷ 4.5 應為 23.3–33.3，海報卻寫 23.3–25.5。','20% → 83.3% is a rise of 63.3 <b>percentage points</b>; 105–150 ÷ 4.5 should be 23.3–33.3, but the poster said 23.3–25.5.'],fix:['每個數字都重算一次；比例的增減寫「百分點」；註明分母是多少。','Recalculate every number; write changes in proportions as “percentage points”; state the denominator.']},
+    {t:['科學概念畫錯','Science drawn wrong'],k:'present',eg:['香蕉球示意圖：球往右走、<b>順時針</b>旋轉，依 F ∝ ω × v 側向力應朝下，圖卻畫朝上，改了兩版都沒發現。','Curveball diagram: the ball moves right spinning <b>clockwise</b>, so by F ∝ ω × v the side force points down, but it was drawn up, and two revisions missed it.'],fix:['示意圖的方向、單位請老師或同學檢查；用公式或右手定則自己驗一次。','Ask a teacher or classmate to check directions and units in diagrams; verify with the formula or right-hand rule yourself.']},
+    {t:['忽略倫理與權利','Ignoring ethics and rights'],k:'present',eg:['爬蟲<b>偽裝瀏覽器標頭</b>繞過網站阻擋；訪談街友沒提到同意與匿名；粉絲網站使用他人的照片和音樂。','A web scraper <b>faked browser headers</b> to get past a site’s block; interviews with homeless people didn’t mention consent or anonymity; a fan site used others’ photos and music.'],fix:['查網站使用條款與 robots.txt；訪談先取得同意、不拍可辨識的臉；註明出處不等於取得授權。','Check a site’s terms and robots.txt; get consent before interviews and don’t photograph identifiable faces; crediting a source is not the same as having permission.']}
+  ];
+  var HOW=[['',''],['已改版修正','Fixed in a revision'],['已回到 02 補做','Went back to 02 and did more'],['來不及，已寫成限制','No time; stated as a limit'],['還沒處理','Not handled yet']];
+  var FINAL=[['每個數字都重算過一次，比例的增減寫成「百分點」','Every number recalculated; changes in proportions written as “percentage points”'],['每張圖表都有單位、次數和來源','Every chart shows units, number of trials and source'],['結論只說到證據撐得起的程度','The conclusion claims only what the evidence supports'],['文獻說的和自己測到的分開寫','Literature and my own measurements are written separately'],['示意圖的方向和符號請別人檢查過','Someone else has checked the directions and symbols in diagrams'],['使用他人的圖片、音樂、資料都有註明，並確認可以使用','Others’ images, music and data are credited and cleared for use'],['原始紀錄、筆記與照片另外保留，交件時一起交給老師','Raw records, notes and photos kept separately and handed in with the poster']];
+  var PH={fTitle:['比較三款水性筆的好寫程度','How Easy Are Three Gel Pens to Write With?'],fSub:['三款黑色水性筆的乾燥速度與書寫實測','Drying time and writing tests of three black gel pens'],fWho:['○○高中 ○○○','○○ High School ○○○'],fKey:['無印良品乾得最快（平均 2.08 秒）但會斷水；PILOT Juice 流暢又穩定。','MUJI dried fastest (2.08 s on average) but skipped; PILOT Juice was smooth and steady.'],
+    q1:['哪款墨水乾得最快？','Which ink dries fastest?'],a1:['無印良品平均約 2.08 秒','MUJI, about 2.08 s on average'],q2:['三款筆各有什麼特色？','What is each pen like?'],a2:['PILOT 流暢穩定，uni-ball 乾得最慢','PILOT is smooth; uni-ball dries slowest'],q3:['',''],a3:['',''],
+    fLim:['流暢度為自評；用手摸判斷是否乾燥，不夠客觀。','Smoothness was self-rated; dryness was judged by touch, which isn’t objective.'],fMot:['寫作業、考試都離不開筆。','We use pens for every assignment and exam.'],fRef:['只靠想的話，盲點會很多。','Thinking alone leaves a lot of blind spots.'],fNext:['用更多品牌、更客觀的方法比較。','Compare more brands with a more objective method.']};
+  var RW=[
+    [['我想變得更會玩特戰英豪','I want to get better at Valorant'],['同一把武器、同一張地圖，三種準星各打 5 場，爆頭率差多少？','With the same weapon and map, playing 5 matches with each of three crosshairs, how much does the headshot rate differ?'],['加上固定條件和重複次數','Add fixed conditions and repeats']],
+    [['我想學做東坡肉','I want to learn to cook braised pork'],['前置步驟和燉煮時間都相同，只換鍋具，電鍋和壓力鍋的口感差在哪？','With identical prep and cooking time and only the cooker changed, how does the texture differ between a rice cooker and a pressure cooker?'],['只改變一個變因','Change only one variable']],
+    [['我想背單字背得更快','I want to memorize vocabulary faster'],['用字根拆解背 30 個字，隔 3 天測驗，答對率比死背的另外 30 個字高嗎？','If I learn 30 words using roots and test after 3 days, will I score higher than on 30 other words learned by rote?'],['加入對照組和延遲測驗','Add a control group and a delayed test']],
+    [['我想提升象棋勝率','I want to win more at Chinese chess'],['學會 2 種開局後，和同一位對手下 10 盤，開局 10 步內失子的次數有變少嗎？','After learning 2 openings, over 10 games against the same opponent, do I lose fewer pieces in the first 10 moves?'],['把大目標縮成 6 小時看得到的指標','Shrink a big goal into a measure you can see in 6 hours']]
+  ];
+  var PARTS=[[['大標題','Title'],['就是題目本身，越短越好。','The topic itself; the shorter the better.'],['16 字以內','About 8 words max']],[['副標與作者','Subtitle and author'],['一句話說明做了什麼、用什麼方法。','One sentence on what you did and how.'],null],[['一句結論','One-sentence conclusion'],['讀者 10 秒內要知道的答案，最好有一個數字。','The answer readers should get in 10 seconds, ideally with a number.'],['整張海報最重要的一行','The most important line on the poster']],[['問句小標＋答案式標題','Question heading + answer heading'],['小標問「方法有效嗎？」，大字直接回答「熟練單字從 6 字增加到 25 字」。','The small heading asks “Did the method work?”; the large text answers “Well-known words rose from 6 to 25”.'],null],[['圖表','Chart'],['一張圖只講一件事，標出單位與次數。','One chart, one point; label units and number of trials.'],null],[['限制註記','Limitations note'],['小字寫出次數、自評、未驗證的部分。','Small print stating trials, self-ratings and anything untested.'],['誠實比好看重要','Honest beats pretty']],[['底欄','Footer'],['動機、反思、展望各一句，放在最下面。','One sentence each for motivation, reflection and next steps, at the bottom.'],null]];
+  var FILTERS=[['all',['全部 8 項','All 8']],['present',['呈現問題：改版就能修','Presentation: fix by revising']],['research',['研究問題：要補做或註明','Research: do more or state limits']]],curF='all';
+  var AUD=[['小學生','Primary kids'],['國中生','Junior high'],['高中生','Senior high'],['家長','Parents'],['阿公阿嬤','Grandparents'],['老師','Teachers']];
+  var TABN=[['開工前','Before'],['進行中','During'],['交件前','Review'],['展出前','Poster'],['展示時','Present'],['輸出','Export']];
+  var NAMES=TABN.slice(0,5);
+  var TXT={unfoldAll:['全部展開','Expand all'],foldAll:['全部收合','Collapse all'],flowBtn:['流程檢視','My progress'],
+    moveH:['換電腦：匯出與匯入進度','Switching computers: export and import'],moveSub:['內容只存在這個瀏覽器裡。換電腦前，用下面任一種方法帶走進度。','Your work is stored only in this browser. Before switching, take your progress with you using either method below.'],
+    moveS1:['按「複製進度碼」，貼到 E-mail 寄給自己，或貼進雲端硬碟的文件。','Press “Copy progress code” and paste it into an email to yourself or a doc in your cloud drive.'],
+    moveS2:['或按「下載進度檔」，把 .json 檔存到雲端硬碟或寄給自己。','Or press “Download progress file” and save the .json to your cloud drive or email it to yourself.'],
+    moveS3:['到新電腦打開這個網頁，用下方「匯入進度」貼上進度碼或選擇進度檔。','On the new computer, open this page and use “Import progress” below to paste the code or choose the file.'],
+    copyCode:['複製進度碼','Copy progress code'],copyCodeS:['一段文字，貼到 E-mail 或雲端文件即可保存','A block of text you can paste into email or a cloud doc'],
+    dlJson:['下載進度檔（.json）','Download progress file (.json)'],dlJsonS:['存到雲端硬碟，或當作 E-mail 附件','Save to your cloud drive or attach to an email'],
+    restoreH:['匯入進度','Import progress'],restoreSub:['匯入會取代這個瀏覽器目前的內容。','Importing replaces what is currently in this browser.'],
+    codePh:['在這裡貼上進度碼（以 SDL1: 開頭）','Paste your progress code here (starts with SDL1:)'],
+    loadCode:['用進度碼匯入','Import from code'],loadCodeS:['貼上後按這裡','Paste above, then press here'],
+    loadF:['選擇進度檔匯入','Import from file'],loadFS:['選擇先前下載的 .json 檔','Choose a .json you downloaded earlier'],
+    clear:['清空全部，重新開始','Clear everything and start over'],clearS:['按兩次才會清除','Press twice to clear'],
+    imgH:['海報圖片（選填，最多 2 張）','Poster images (optional, up to 2)'],imgSub:['放你的圖表或實驗照片。圖片只存在這台電腦，不會包含在進度碼裡。','Add your chart or experiment photo. Images stay on this computer and are not included in the progress code.'],
+    imgPick1:['選擇圖 1','Choose image 1'],imgPick2:['選擇圖 2','Choose image 2'],imgDel:['移除','Remove'],capPh:['圖說，例：三款筆各 3 次的乾燥時間（秒）','Caption, e.g. Drying time of three pens, 3 trials each (s)'],
+    ppPreview:['預覽一頁式海報','Preview one-page poster'],ppPreviewS:['A4 直式一頁，文字太多時會自動縮小','One A4 portrait page; text shrinks automatically if there is a lot'],
+    ppDl:['下載一頁式海報（.html）','Download one-page poster (.html)'],ppDlS:['用瀏覽器開啟，按列印 → 另存 PDF，就是一頁 A4','Open in a browser, then Print → Save as PDF for one A4 page']};
+  function applyT(){
+    document.querySelectorAll('[data-t]').forEach(function(e){var k=e.getAttribute('data-t');if(TXT[k])e.textContent=P(TXT[k])});
+    document.querySelectorAll('[data-t-ph]').forEach(function(e){e.placeholder=P(TXT[e.getAttribute('data-t-ph')])});
+    document.querySelectorAll('[data-t-aria]').forEach(function(e){e.setAttribute('aria-label',P(TXT[e.getAttribute('data-t-aria')]))});
+    document.querySelectorAll('section.step').forEach(function(sec){var b=sec.querySelector('.fold');if(b)b.textContent=sec.classList.contains('open')?L('收合','Collapse'):L('展開這一步','Open this step')});
+    var sa=document.getElementById('savedAt');if(sa)sa.textContent=savedText();
+  }
+  function savedText(){if(!S._saved)return '';var d=new Date(S._saved);return L('最後儲存：','Last saved: ')+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+
+  /* ---------- 收合 ---------- */
+  var SECIDS=['idea','evidence','revise','poster','talk'];
+  function setFold(sec,open){sec.classList.toggle('open',open);var b=sec.querySelector('.fold');if(b){b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?L('收合','Collapse'):L('展開這一步','Open this step')}}
+  function expand(id){var sec=document.getElementById(id);if(sec&&sec.classList.contains('step')&&!sec.classList.contains('open'))setFold(sec,true)}
+  document.addEventListener('click',function(e){
+    var f=e.target.closest('[data-fold]');if(f){var sec=document.getElementById(f.getAttribute('data-fold'));setFold(sec,!sec.classList.contains('open'));return}
+    var h=e.target.closest('section.step .step-head h2');if(h){var sc=h.closest('section.step');setFold(sc,!sc.classList.contains('open'));return}
+    var a=e.target.closest('a[href^="#"]');if(a){expand(a.getAttribute('href').slice(1))}
+    var g=e.target.closest('[data-go],[data-open]');if(g){var i=+(g.getAttribute('data-go')||g.getAttribute('data-open'));if(i>=0&&i<5)expand(SECIDS[i])}
+  },true);
+  document.getElementById('unfoldAll').addEventListener('click',function(){document.querySelectorAll('section.step').forEach(function(s){setFold(s,true)})});
+  document.getElementById('foldAll').addEventListener('click',function(){document.querySelectorAll('section.step').forEach(function(s){setFold(s,false)})});
+
+
+  /* ---------- 靜態文字切換 ---------- */
+  var ATTRS=['placeholder','aria-label','title'];
+  function applyStatic(){
+    applyT();
+    document.querySelectorAll('[data-en]').forEach(function(e){if(e.__zh==null)e.__zh=e.innerHTML;var t=LANG==='en'?e.getAttribute('data-en'):e.__zh;if(e.innerHTML!==t)e.innerHTML=t});
+    ATTRS.forEach(function(a){document.querySelectorAll('[data-en-'+a+']').forEach(function(e){if(e['__zh_'+a]==null)e['__zh_'+a]=e.getAttribute(a);e.setAttribute(a,LANG==='en'?e.getAttribute('data-en-'+a):e['__zh_'+a])})});
+    document.documentElement.lang=LANG==='en'?'en':'zh-Hant';
+    document.title=L('自主學習：從題目到海報','Self-Directed Learning: From Topic to Poster');
+    document.querySelectorAll('.lang-toggle').forEach(function(b){b.textContent=LANG==='en'?'中文':'EN';b.setAttribute('aria-label',LANG==='en'?'切換成中文':'Switch to English')});
+    ['fTitle','fSub','fWho','fKey','fMot','fRef','fNext'].forEach(function(k){document.querySelectorAll('.wb [data-k="'+k+'"]').forEach(function(e){e.placeholder=L('例：','e.g. ')+P(PH[k])})});
+  }
+
+  /* ---------- 可重建的動態內容 ---------- */
+  function buildDynamic(){
+    var rw=document.getElementById('rewrite');rw.innerHTML='';
+    RW.forEach(function(r){rw.appendChild(el('div',{class:'rw'},'<div class="from">'+P(r[0])+'</div><div class="arrow" aria-hidden="true">→</div><div class="to">'+P(r[1])+'<small>'+P(r[2])+'</small></div>'))});
+    document.querySelectorAll('[data-scope]').forEach(function(box){
+      var pre=box.getAttribute('data-prefix')||'p';box.innerHTML='';
+      SCOPE.forEach(function(s,i){box.appendChild(el('label',{class:'check',for:pre+'sc'+i},'<input type="checkbox" id="'+pre+'sc'+i+'" data-list="scope" data-i="'+i+'"><div>'+P(s[0])+'<small>'+P(s[1])+'</small></div>'))});
+    });
+    var pbx=document.getElementById('parts');pbx.innerHTML='';
+    PARTS.forEach(function(p,i){pbx.appendChild(el('div',{class:'part'},'<span class="dot">'+(i+1)+'</span><div><b>'+P(p[0])+'</b><p>'+P(p[1])+(p[2]?' <span class="pen">'+P(p[2])+'</span>':'')+'</p></div>'))});
+    var fBox=document.getElementById('probFilter');fBox.innerHTML='';
+    FILTERS.forEach(function(f){var b=el('button',{class:'chip',type:'button','aria-pressed':f[0]===curF?'true':'false'},P(f[1]));b.addEventListener('click',function(){curF=f[0];[].forEach.call(fBox.children,function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});renderProbs()});fBox.appendChild(b)});
+    var fixList=document.getElementById('fixList');fixList.innerHTML='';
+    PROBS.forEach(function(p,i){
+      var opts=HOW.map(function(h,j){return '<option value="'+j+'">'+(j?P(h):L('選擇處理方式','Choose an action'))+'</option>'}).join('');
+      fixList.appendChild(el('div',{class:'fixitem','data-pi':i},
+        '<label for="wpb'+i+'"><input type="checkbox" id="wpb'+i+'" data-list="probs" data-i="'+i+'"><span><b>'+P(p.t)+'</b> <span class="kind '+p.k+'">'+(p.k==='present'?L('呈現','Presentation'):L('研究','Research'))+'</span></span></label>'+
+        '<div class="more"><select aria-label="'+esc(P(p.t))+L(' 的處理方式',': action')+'" data-k="how'+i+'">'+opts+'</select><input type="text" aria-label="'+esc(P(p.t))+L(' 的說明',': note')+'" data-k="note'+i+'" placeholder="'+L('簡單說明，例：每組補測到 3 次','Brief note, e.g. added trials until each group had 3')+'"></div>'));
+    });
+    var finalList=document.getElementById('finalList');finalList.innerHTML='';
+    FINAL.forEach(function(f,i){finalList.appendChild(el('label',{class:'check',for:'wfc'+i},'<input type="checkbox" id="wfc'+i+'" data-list="final" data-i="'+i+'"><div>'+P(f)+'</div>'))});
+    var audBox=document.getElementById('audChips');audBox.innerHTML='';
+    AUD.forEach(function(a,i){audBox.appendChild(el('label',{for:'aud'+i},'<input type="checkbox" id="aud'+i+'" data-list="aud" data-i="'+i+'">'+P(a)))});
+    var swBox=document.getElementById('swRows');swBox.innerHTML='';
+    [1,2,3].forEach(function(n){swBox.appendChild(el('div',{class:'swrow'},'<span class="lab">'+L('第 '+n+' 組','Pair '+n)+(n===3?L('（可不填）',' (optional)'):'')+'</span><input aria-label="'+L('第 '+n+' 組：我說','Pair '+n+': I say')+'" data-k="sw'+n+'a" placeholder="'+L('我說：','I say: ')+(n===1?L('例：無印良品的墨水乾得最快。','e.g. MUJI ink dries fastest.'):'')+'"><span class="so">'+L('所以呢？→','So what? →')+'</span><input aria-label="'+L('第 '+n+' 組：所以呢','Pair '+n+': so what')+'" data-k="sw'+n+'b" placeholder="'+(n===1?L('例：所以考試寫很快的人，用它比較不會把字抹糊。來，你摸摸看！','e.g. So fast writers in exams smudge less with it. Here, touch it!'):L('連到生活，或拿出證據','Connect to daily life, or show the evidence'))+'">'))});
+    var sel=document.getElementById('w-type');sel.innerHTML='<option value="">'+L('請選擇','Choose one')+'</option>'+TYPES.map(function(t){return '<option value="'+t[0]+'">'+P(t)+'</option>'}).join('');
+    var tabs=document.getElementById('wbTabs');tabs.innerHTML='';
+    TABN.forEach(function(n,i){var b=el('button',{class:'wb-tab',type:'button',role:'tab','data-tab':i,'aria-selected':i===cur?'true':'false'},'<b>'+(i<5?'0'+(i+1):'⇩')+'</b>'+P(n)+(i<5?'<span class="done"></span>':''));b.addEventListener('click',function(){setTab(i,true)});tabs.appendChild(b)});
+    renderLog();renderProbs();
+  }
+
+  function renderProbs(){
+    var pBox=document.getElementById('probs');pBox.innerHTML='';
+    PROBS.forEach(function(p,i){
+      if(curF!=='all'&&p.k!==curF)return;
+      pBox.appendChild(el('article',{class:'prob','data-pi':i},
+        '<h4><span class="n">'+String(i+1).padStart(2,'0')+'</span>'+P(p.t)+'<span class="kind '+p.k+'">'+(p.k==='present'?L('呈現問題','Presentation'):L('研究問題','Research'))+'</span></h4>'+
+        '<p class="eg">'+P(p.eg)+'</p><p class="fix" data-fixlabel="'+L('怎麼修','Fix')+'">'+P(p.fix)+'</p>'+
+        '<label for="ppb'+i+'"><input type="checkbox" id="ppb'+i+'" data-list="probs" data-i="'+i+'">'+L('我的作品也有這個問題','My project has this problem')+'</label>'));
+    });
+    syncInputs();derived();
+  }
+
+  /* 紀錄表 */
+  var logBox=document.getElementById('logRows');
+  function renderLog(){
+    logBox.innerHTML='';
+    S.log.forEach(function(r,i){
+      var d=el('div',{class:'logrow'},
+        '<div class="lh"><span>'+L('列 ','Row ')+(i+1)+'</span><input aria-label="'+L('第 '+(i+1)+' 列的時間','Row '+(i+1)+' time')+'" data-log="'+i+'" data-c="t" placeholder="'+L('時間，例：第 2 小時、10/31 14:00','Time, e.g. Hour 2, 10/31 14:00')+'"><button class="del" type="button" data-del="'+i+'">'+L('刪除','Delete')+'</button></div>'+
+        '<div class="lg">'+
+        '<label>'+L('做了什麼','What I did')+'<textarea data-log="'+i+'" data-c="d" placeholder="'+L('例：前測，同位置踢 20 球','e.g. Pre-test: 20 kicks from the same spot')+'"></textarea></label>'+
+        '<label>'+L('結果／數據','Result / data')+'<textarea data-log="'+i+'" data-c="r" placeholder="'+L('例：轉彎 12 球、進 3 球','e.g. 12 curved, 3 scored')+'"></textarea></label>'+
+        '<label>'+L('卡關與處理','Problems & fixes')+'<textarea data-log="'+i+'" data-c="k" placeholder="'+L('沒有就寫 —','Write — if none')+'"></textarea></label>'+
+        '<label>'+L('證據在哪裡','Where the evidence is')+'<textarea data-log="'+i+'" data-c="e" placeholder="'+L('例：手機相簿 11/1 錄影','e.g. Phone album, 11/1 videos')+'"></textarea></label>'+
+        '</div>');
+      logBox.appendChild(d);
+      d.querySelectorAll('[data-log]').forEach(function(x){x.value=r[x.getAttribute('data-c')]||''});
+    });
+  }
+  document.getElementById('addRow').addEventListener('click',function(){S.log.push({t:hourLabel(S.log.length+1),d:'',r:'',k:'',e:''});save();renderLog();derived();var rows=logBox.querySelectorAll('.logrow');rows[rows.length-1].querySelector('textarea').focus()});
+  logBox.addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(!b)return;var i=+b.getAttribute('data-del');if(S.log.length<=1){S.log=[{t:'',d:'',r:'',k:'',e:''}]}else S.log.splice(i,1);save();renderLog();derived()});
+
+  /* ---- 綁定 ---- */
+  function syncInputs(except){
+    document.querySelectorAll('[data-k]').forEach(function(e){if(e===except)return;var k=e.getAttribute('data-k');if(e.type==='checkbox')e.checked=!!S[k];else if(e.value!==(S[k]||''))e.value=S[k]||''});
+    document.querySelectorAll('[data-list]').forEach(function(e){if(e===except)return;e.checked=!!S[e.getAttribute('data-list')][+e.getAttribute('data-i')]});
+  }
+  document.addEventListener('input',onEdit);document.addEventListener('change',onEdit);
+  function onEdit(e){
+    var t=e.target;
+    if(t.hasAttribute('data-k')){var k=t.getAttribute('data-k');S[k]=t.type==='checkbox'?t.checked:t.value}
+    else if(t.hasAttribute('data-list')){S[t.getAttribute('data-list')][+t.getAttribute('data-i')]=t.checked}
+    else if(t.hasAttribute('data-log')){S.log[+t.getAttribute('data-log')][t.getAttribute('data-c')]=t.value}
+    else return;
+    save();syncInputs(t);derived();
+  }
+
+  /* ---- 完成度 ---- */
+  function filledRows(){return S.log.filter(function(r){return (r.d||'').trim()&&(r.r||'').trim()})}
+  function stepStatus(){
+    var goals=[1,2,3].filter(function(n){return v('g'+n)&&v('p'+n)}).length;
+    var scopeN=S.scope.filter(Boolean).length;
+    var s1=[[!!v('type'),L('選擇作品類型','Choose a project type')],[/[？?]\s*$/.test(v('q')),L('寫下以問號結尾的研究問題','Write a research question ending in a question mark')],[goals>=1,L('至少一個目標與證明方式','At least one goal with how you’ll prove it')],[scopeN===5,L('開工檢查勾滿 5 項（目前 '+scopeN+'）','Tick all 5 pre-start checks (now '+scopeN+')')]];
+    var fr=filledRows(),ev=fr.filter(function(r){return (r.e||'').trim()}).length;
+    var s2=[[fr.length>=1,L('記錄第 1 列','Record row 1')],[fr.length>=3,L('至少 3 列有「做了什麼」和「結果」（目前 '+fr.length+'）','At least 3 rows with “what I did” and “result” (now '+fr.length+')')],[ev>=Math.max(1,fr.length),L('每一列都寫上證據位置','Evidence location in every row')],[!!v('result'),L('寫下成功標準的對照結果','Check results against the success criteria')]];
+    var picked=PROBS.map(function(_,i){return i}).filter(function(i){return S.probs[i]});
+    var handled=picked.every(function(i){var h=+S['how'+i]||0;return h>0&&h<4});
+    var s3=[[!!S.reviewed,L('把 8 項都對照過','Check all 8 items')],[handled,L('勾選的問題都選了處理方式（不是「還沒處理」）','Choose an action for every ticked problem (not “Not handled yet”)')],[!!v('fLim'),L('寫下限制註記','Write a limitations note')]];
+    var finN=S.final.filter(Boolean).length;
+    var s4=[[!!v('fTitle'),L('大標題','Title')],[!!v('fKey'),L('一句結論','One-sentence conclusion')],[!!(v('q1')&&v('a1')),L('至少一組問句與答案','At least one question and answer')],[!!(v('fMot')&&v('fRef')),L('動機與反思','Motivation and reflection')],[finN===7,L('送印前檢查勾滿 7 項（目前 '+finN+'）','Tick all 7 print checks (now '+finN+')')]];
+    var swN=[1,2,3].filter(function(n){return v('sw'+n+'a')&&v('sw'+n+'b')}).length;
+    var s5=[[!!v('tG'),L('G 目的','G Goal')],[S.aud.some(Boolean),L('A 觀眾','A Audience')],[!!(v('tP1')&&v('tP2')&&v('tP3')),L('P 三個重點','P Three points')],[!!(v('tOpen')&&v('tMid')&&v('tEnd')),L('開場、中段、結尾','Opening, middle and closing')],[swN>=2,L('至少兩組「所以呢？」（目前 '+swN+'）','At least two “So what?” pairs (now '+swN+')')],[!!(v('tq1')&&v('ta1')),L('至少一個預想問題與回答','At least one expected question and answer')],[!!(v('tPlanB')&&v('tSafe')),L('Plan B 與安全','Plan B and safety')]];
+    return [s1,s2,s3,s4,s5];
+  }
+  function pct(arr){return arr.filter(function(x){return x[0]}).length/arr.length}
+  function lintHTML(Ls){return Ls.map(function(x){return '<span class="'+(x[0]?'ok':'no')+'">'+(x[0]?'✓ ':'! ')+x[1]+'</span>'}).join('')}
+
+  /* ---- 衍生畫面 ---- */
+  function derived(){
+    var st=stepStatus(),all=[].concat(st[0],st[1],st[2],st[3],st[4]),tot=Math.round(pct(all)*100);
+    document.getElementById('totBar').style.width=tot+'%';document.getElementById('totPct').textContent=tot+'%';
+    var fp=document.getElementById('fabPct');if(fp)fp.textContent=tot+'%';
+    st.forEach(function(s,i){var d=document.querySelector('#wbTabs [data-tab="'+i+'"] .done');if(d)d.textContent=pct(s)===1?'✓':Math.round(pct(s)*100)+'%'});
+    var n=S.scope.filter(Boolean).length;
+    document.getElementById('scopeBar').style.width=(n/5*100)+'%';document.getElementById('scopeOut').textContent=n+' / 5';
+    document.getElementById('scopeVerdict').textContent=n===5?L('可以開工了！把成功標準寫進計畫，再前往 02。','Ready to start! Put your success criteria in the plan, then go to 02.'):n>=3?L('差一點。沒勾的那幾項，就是題目要縮小或補設計的地方。','Almost. The unticked items show where your topic needs narrowing or more design.'):L('先別急著開始，題目可能太大，回到步驟 2 再改寫一次。','Don’t start yet. The topic may be too big; go back to step 2 and rewrite it.');
+    document.getElementById('typeHint').innerHTML=TYPEHINT[S.type]?L('適合的問法：','Question pattern: ')+P(TYPEHINT[S.type]):L('選好類型後，這裡會顯示適合的問法。','Choose a type to see a matching question pattern here.');
+    var q=v('q'),QL=[[/[？?]$/.test(q),L('問號結尾','Ends with ?')],[/[0-9０-９一二三四五六七八九十兩]|\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/i.test(q),L('有數量','Has a number')],[q.length>0&&q.length<=(LANG==='en'?200:60),q.length>(LANG==='en'?200:60)?L('太長，試著縮短','Too long; shorten it'):L('一句話問完','One sentence')]];
+    document.getElementById('qLint').innerHTML=q?lintHTML(QL):'';
+    var notyet=L('（還沒在 01 填寫）','(not filled in at 01 yet)');
+    var gs=[1,2,3].filter(function(n){return v('g'+n)}).map(function(n){return n+'. '+esc(v('g'+n))+(v('p'+n)?L('（證明：',' (proof: ')+esc(v('p'+n))+L('）',')'):'')});
+    var ge=document.getElementById('goalEcho');if(ge)ge.innerHTML=gs.length?gs.join('<br>'):notyet;
+    var qe=document.getElementById('qEcho');if(qe)qe.textContent=q||notyet;
+    document.querySelectorAll('[data-pi]').forEach(function(c){c.classList.toggle('on',!!S.probs[+c.getAttribute('data-pi')])});
+    renderTodo();renderPreview();renderLint();renderStepList(st);renderTalkLint();
+  }
+  function renderTodo(){
+    var todo=document.getElementById('todo');
+    var picked=PROBS.map(function(p,i){return S.probs[i]?{p:p,i:i}:null}).filter(Boolean);
+    if(!picked.length){todo.innerHTML='<b>'+L('我的修改清單','My revision list')+'</b><p class="sub" style="margin:6px 0 0">'+L('還沒有勾選。對照上面的卡片，勾出你的作品也有的問題。','Nothing ticked yet. Compare with the cards above and tick the problems your project has.')+'</p>';return}
+    var pres=picked.filter(function(x){return x.p.k==='present'}),res=picked.filter(function(x){return x.p.k==='research'});
+    function li(x){var h=+S['how'+x.i]||0;return '<li><b>'+P(x.p.t)+'</b>'+L('：',': ')+P(x.p.fix)+(h?' <span class="kind '+(h<4?'present':'research')+'">'+P(HOW[h])+'</span>':'')+'</li>'}
+    var h='<b>'+L('我的修改清單（'+picked.length+' 項）','My revision list ('+picked.length+')')+'</b>';
+    if(pres.length)h+='<p style="margin-top:10px"><span class="kind present">'+L('先改這些','Fix these first')+'</span> '+L('改版就能修好','A revision can fix them')+'</p><ol>'+pres.map(li).join('')+'</ol>';
+    if(res.length)h+='<p style="margin-top:10px"><span class="kind research">'+L('再處理這些','Then handle these')+'</span> '+L('有時間就回到 02 補做；來不及，就在海報誠實寫出限制','If there’s time, go back to 02 and do more; if not, state the limits honestly on the poster')+'</p><ol>'+res.map(li).join('')+'</ol>';
+    todo.innerHTML=h;
+  }
+  function renderPreview(){
+    document.querySelectorAll('[data-show]').forEach(function(e){var k=e.getAttribute('data-show'),val=v(k);e.textContent=val||P(PH[k])||'';e.style.opacity=val?1:.4});
+    var qa=document.getElementById('pQA');qa.innerHTML='';
+    [1,2,3].forEach(function(n){var q=v('q'+n),a=v('a'+n),pq=P(PH['q'+n]),pa=P(PH['a'+n]);if(!q&&!a&&!pq)return;var d=el('div');var qe=el('div',{class:'pq'});qe.textContent=q||pq;qe.style.opacity=q?1:.4;var ae=el('div',{class:'pa'});ae.textContent=a||pa;ae.style.opacity=a?1:.4;d.appendChild(qe);d.appendChild(ae);qa.appendChild(d)});
+  }
+  function renderLint(){
+    var R=[],k=v('fKey'),t=v('fTitle'),en=LANG==='en',tMax=en?60:16,kMax=en?160:45;
+    R.push([t.length>0&&t.length<=tMax,!t?L('寫下大標題','Write a title'):t.length>tMax?L('標題 '+t.length+' 字，試著縮到 16 字內','Title is '+t.length+' characters; aim for 60 or fewer'):L('標題長度適中','Title length is fine')]);
+    R.push([/[0-9０-９]/.test(k),/[0-9０-９]/.test(k)?L('結論有數字','Conclusion has a number'):L('結論句加一個數字或具體結果','Add a number or concrete result to the conclusion')]);
+    R.push([k.length>0&&k.length<=kMax,!k?L('寫下一句結論','Write a one-sentence conclusion'):k.length>kMax?L('結論 '+k.length+' 字，太長了','Conclusion is '+k.length+' characters; too long'):L('結論 10 秒讀得完','Readable in 10 seconds')]);
+    var qs=[1,2,3].filter(function(n){return v('q'+n)});
+    var allQ=qs.length>0&&qs.every(function(n){return /[？?]$/.test(v('q'+n))});
+    R.push([allQ,allQ?L('小標都是問句','All headings are questions'):L('小標改成問句，結尾加「？」','Turn headings into questions ending in “?”')]);
+    var weakA=qs.length===0||qs.some(function(n){var a=v('a'+n);return a.length<(en?12:6)||/^(是|否|有|沒有|會|不會|yes|no)[。.!]?$/i.test(a)});
+    R.push([!weakA,weakA?L('答案要具體，不要只寫是或否','Make answers specific, not just yes or no'):L('答案具體','Answers are specific')]);
+    R.push([!!v('fLim'),v('fLim')?L('有寫限制','Limits stated'):L('補上限制註記','Add a limitations note')]);
+    var html=lintHTML(R);
+    document.querySelectorAll('.lintbox').forEach(function(b){b.innerHTML=html});
+  }
+  function renderTalkLint(){
+    var e=v('tEnd'),o=v('tOpen'),g=v('tG'),en=LANG==='en';
+    var R=[[/[？?]/.test(o),L('開場用問句','Opening is a question')],[/所以|\bso\b/i.test(e),L('結尾有「所以」','Closing has “so”')],[!/(?:原理|係數|變因|顯著|模組|參數|coefficient|variable|significan|parameter|module)/i.test(o+e),L('開場與結尾沒有專有名詞','No jargon in opening and closing')],[!!g&&g.length<=(en?120:40),g.length>(en?120:40)?L('目的太長，濃縮成一句','Goal is too long; boil it down to one sentence'):L('目的一句話說完','Goal fits in one sentence')]];
+    document.getElementById('talkLint').innerHTML=(o||e||g)?lintHTML(R):'';
+  }
+  function renderStepList(st){
+    document.getElementById('stepList').innerHTML=st.map(function(s,i){
+      var p=pct(s),miss=s.filter(function(x){return !x[0]}).map(function(x){return x[1]});
+      return '<div><b>0'+(i+1)+'</b><span>'+P(NAMES[i])+'</span><span class="st'+(p===1?' full':'')+'">'+(p===1?L('完成 ✓','Done ✓'):Math.round(p*100)+'%')+'</span>'+(miss.length?'<span class="miss">'+L('尚缺：','Missing: ')+miss.join(L('、','; '))+'</span>':'')+'</div>';
+    }).join('');
+  }
+
+  /* ---- 抽屜與分頁 ---- */
+  var cur=0;
+  function setTab(i,user){
+    cur=i;
+    [].forEach.call(document.getElementById('wbTabs').children,function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});
+    document.querySelectorAll('.wb-panel').forEach(function(p){p.classList.toggle('on',+p.getAttribute('data-panel')===i)});
+    document.getElementById('prevBtn').style.visibility=i===0?'hidden':'visible';
+    document.getElementById('nextBtn').textContent=i===4?L('前往輸出 →','Go to Export →'):i===5?L('回到 01','Back to 01'):L('下一步 →','Next →');
+    if(user)document.getElementById('wbBody').scrollTop=0;
+    try{localStorage.setItem(KEY+'-tab',i)}catch(e){}
+  }
+  function openWB(i){document.body.classList.add('wb-open');if(i>=0)setTab(i,true);try{localStorage.setItem(KEY+'-open','1')}catch(e){}}
+  function closeWB(){document.body.classList.remove('wb-open');try{localStorage.setItem(KEY+'-open','0')}catch(e){}}
+  document.addEventListener('click',function(e){
+    if(e.target.closest('.lang-toggle')){setLang(LANG==='en'?'zh':'en');return}
+    var o=e.target.closest('[data-open]');if(o){var i=+o.getAttribute('data-open');openWB(i);return}
+    var g=e.target.closest('[data-go]');if(g&&document.body.classList.contains('wb-open'))setTab(+g.getAttribute('data-go'),true);
+  });
+  document.getElementById('wbClose').addEventListener('click',closeWB);
+  document.getElementById('prevBtn').addEventListener('click',function(){if(cur>0){setTab(cur-1,true);scrollToStep(cur)}});
+  document.getElementById('nextBtn').addEventListener('click',function(){var n=cur===5?0:cur+1;setTab(n,true);scrollToStep(n)});
+  function scrollToStep(i){if(i>4)return;var sec=document.querySelector('[data-step="'+i+'"]');if(sec)setFold(sec,true);if(sec&&window.innerWidth>=1180){follow=false;sec.scrollIntoView({behavior:'smooth'});setTimeout(function(){follow=document.getElementById('wbFollow').checked},900)}}
+  var follow=true;
+  document.getElementById('wbFollow').addEventListener('change',function(e){follow=e.target.checked});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(ents){
+      if(!follow||cur===5||!document.body.classList.contains('wb-open'))return;
+      ents.forEach(function(en){if(en.isIntersecting){var i=+en.target.getAttribute('data-step');if(i!==cur)setTab(i,false)}});
+    },{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('[data-step]').forEach(function(s){io.observe(s)});
+  }
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(modal.classList.contains('on'))closeModal();}});
+
+  /* ---- 流程檢視 ---- */
+  function flowHTML(){
+    var st=stepStatus(),tot=Math.round(pct([].concat(st[0],st[1],st[2],st[3],st[4]))*100),next=-1;
+    st.forEach(function(s,i){if(next<0&&pct(s)<1)next=i});
+    var h='<h1>'+L('我的進度','My progress')+'</h1><p class="meta">'+L('整體完成 ','Overall ')+tot+'%'+(S._saved?'　'+savedText():'')+'</p>';
+    if(v('q'))h+='<div class="qbox">'+esc(v('q'))+'</div>';
+    h+='<div class="sf">'+st.map(function(s,i){var p=Math.round(pct(s)*100),cls=p===100?'done':i===next?'now':'';return '<button type="button" class="n '+cls+'" data-fv-go="'+i+'"><b>0'+(i+1)+'</b><span class="nm">'+P(NAMES[i])+'</span><span class="bar"><i style="width:'+p+'%"></i></span><span class="st">'+(p===100?L('完成 ✓','Done ✓'):i===next?L('目前在這一步 · ','You are here · ')+p+'%':p>0?p+'%':L('未開始','Not started'))+'</span></button>'}).join('')+'</div>';
+    if(next<0)h+='<div class="nextbox">'+L('<b>五個步驟都完成了！</b>到「輸出」下載完整文件，記得也匯出進度備份。','<b>All five steps are done!</b> Download the full document in “Export”, and export a progress backup too.')+'</div>';
+    else{var miss=st[next].filter(function(x){return !x[0]}).map(function(x){return x[1]});h+='<div class="nextbox">'+L('<b>下一步：</b>第 0'+(next+1)+' 步「'+P(NAMES[next])+'」，還缺 '+miss.length+' 項：','<b>Next:</b> step 0'+(next+1)+' “'+P(NAMES[next])+'”, '+miss.length+' item(s) left: ')+esc(miss.join(L('、','; ')))+'</div>'}
+    h+='<div class="misslist">'+st.map(function(s,i){return '<div><strong>0'+(i+1)+' '+P(NAMES[i])+'</strong> '+s.map(function(x){return '<span class="'+(x[0]?'ok':'no')+'">'+(x[0]?'✓':'○')+' '+esc(x[1])+'</span>'}).join('　')+'</div>'}).join('')+'</div>';
+    h+='<div class="fv-btns">'+(next>=0?'<button type="button" data-fv-go="'+next+'">'+L('前往下一步 →','Go to next step →')+'</button>':'')+'<button type="button" class="gh" data-fv-go="5">'+L('匯出進度（換電腦用）','Export progress (for switching computers)')+'</button></div>';
+    return h;
+  }
+  function openFlow(){document.getElementById('docInner').innerHTML=flowHTML();modal.classList.add('on');document.getElementById('modalClose').focus()}
+  document.addEventListener('click',function(e){
+    if(e.target.closest('[data-flow]')){openFlow();return}
+    var g=e.target.closest('[data-fv-go]');if(g){var i=+g.getAttribute('data-fv-go');closeModal();openWB(i);if(i<5){expand(SECIDS[i]);scrollToStep(i)}else{setTimeout(function(){var m=document.getElementById('moveBox');if(m)m.scrollIntoView({block:'start'})},50)}}
+  });
+
+  /* ---- 百分點工具 ---- */
+  function calc(){
+    var N=+document.getElementById('cN').value,A=+document.getElementById('cA').value,B=+document.getElementById('cB').value,o=document.getElementById('calcOut');
+    if(!(N>0)||A<0||B<0||A>N||B>N){o.innerHTML=L('請確認數字：學習前後的數量都要介於 0 和總數之間。','Check your numbers: “before” and “after” must be between 0 and the total.');return}
+    var pa=A/N*100,pb=B/N*100,pp=pb-pa,rel=A>0?(B-A)/A*100:null,up=pp>=0;
+    function f(x){return (Math.round(x*10)/10).toFixed(1)}
+    o.innerHTML=L('比例：','Proportion: ')+f(pa)+'% → '+f(pb)+'%<br><span class="right">'+L('正確寫法：'+(up?'增加 ':'減少 ')+f(Math.abs(pp))+' 個百分點','Correct: '+(up?'up ':'down ')+f(Math.abs(pp))+' percentage points')+'</span><br><span class="wrong">'+L((up?'增加 ':'減少 ')+f(Math.abs(pp))+'%',(up?'up ':'down ')+f(Math.abs(pp))+'%')+'</span>　'+L('← 常見錯誤','← common mistake')+'<br>'+(rel!==null?L('如果要寫相對變化：數量'+(rel>=0?'增加':'減少')+'了 '+f(Math.abs(rel))+'%（從 '+A+' 到 '+B+'）','For a relative change: the count went '+(rel>=0?'up':'down')+' '+f(Math.abs(rel))+'% (from '+A+' to '+B+')'):L('學習前為 0，無法計算相對變化','“Before” is 0, so a relative change can’t be calculated'));
+  }
+  ['cN','cA','cB'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+
+  /* ---- 輸出 ---- */
+  function or(x){return x||L('（未填）','(blank)')}
+  function docModel(){
+    var goals=[1,2,3].filter(function(n){return v('g'+n)||v('p'+n)}).map(function(n){return [v('g'+n),v('p'+n)]});
+    var rows=S.log.filter(function(r){return (r.t||r.d||r.r||r.k||r.e||'').trim()});
+    var picked=PROBS.map(function(p,i){return S.probs[i]?{t:P(p.t),k:p.k==='present'?L('呈現問題','Presentation'):L('研究問題','Research'),h:P(HOW[+S['how'+i]||0])||L('未選擇','Not chosen'),n:v('note'+i)}:null}).filter(Boolean);
+    return {title:v('fTitle')||v('q')||L('我的自主學習','My Self-Directed Learning Project'),who:v('fWho'),type:typeName(v('type')),idea:v('idea'),q:v('q'),goals:goals,scope:S.scope.filter(Boolean).length,rows:rows,result:v('result'),
+      picked:picked,reviewed:!!S.reviewed,lim:v('fLim'),poster:{t:v('fTitle'),s:v('fSub'),w:v('fWho'),k:v('fKey'),qa:[1,2,3].filter(function(n){return v('q'+n)||v('a'+n)}).map(function(n){return [v('q'+n),v('a'+n)]}),m:v('fMot'),r:v('fRef'),x:v('fNext')},
+      final:S.final.filter(Boolean).length,
+      talk:{g:v('tG'),aud:AUD.filter(function(_,i){return S.aud[i]}).map(P).join(L('、',', ')),a:v('tA'),p:[v('tP1'),v('tP2'),v('tP3')],open:v('tOpen'),mid:v('tMid'),end:v('tEnd'),
+        sw:[1,2,3].filter(function(n){return v('sw'+n+'a')||v('sw'+n+'b')}).map(function(n){return [v('sw'+n+'a'),v('sw'+n+'b')]}),
+        qa:[1,2].filter(function(n){return v('tq'+n)||v('ta'+n)}).map(function(n){return [v('tq'+n),v('ta'+n)]}),planB:v('tPlanB'),safe:v('tSafe'),role:v('tRole')}};
+  }
+  function today(){var d=new Date();return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()}
+  var C=function(){return LANG==='en'?': ':'：'};
+  function toMD(){
+    var m=docModel(),R=[],c=function(s){return String(s||'').replace(/\|/g,'／').replace(/\n/g,' ')},k=C();
+    R.push('# '+m.title,'',(m.who?m.who+'　':'')+L('整理日期','Date')+k+today(),'');
+    R.push('## '+L('01 題目與成功標準','01 Topic and success criteria'),'','- '+L('作品類型','Project type')+k+or(m.type),'- '+L('原本想做的事','Original idea')+k+or(m.idea),'- '+L('研究問題','Research question')+k+'**'+or(m.q)+'**','- '+L('開工前自我檢查','Pre-start self-check')+k+m.scope+' / 5','');
+    R.push('| # | '+L('目標','Goal')+' | '+L('用什麼證明','How it will be proven')+' |','|---|---|---|');
+    if(m.goals.length)m.goals.forEach(function(g,i){R.push('| '+(i+1)+' | '+c(g[0])+' | '+c(g[1])+' |')});else R.push('| — | '+or('')+' | |');
+    R.push('','## '+L('02 過程紀錄','02 Process log'),'','| '+[L('時間','Time'),L('做了什麼','What I did'),L('結果／數據','Result / data'),L('卡關與處理','Problems & fixes'),L('證據','Evidence')].join(' | ')+' |','|---|---|---|---|---|');
+    if(m.rows.length)m.rows.forEach(function(r){R.push('| '+[r.t,r.d,r.r,r.k,r.e].map(c).join(' | ')+' |')});else R.push('| '+or('')+' | | | | |');
+    R.push('','**'+L('成功標準對照','Checked against success criteria')+k+'**'+or(m.result),'');
+    R.push('## '+L('03 交件前修正','03 Pre-submission review'),'',m.reviewed?L('已對照 8 項常見問題。','Checked against all 8 common problems.'):L('（尚未完整對照 8 項常見問題）','(Not yet checked against all 8 common problems)'),'');
+    if(m.picked.length)m.picked.forEach(function(p){R.push('- '+p.t+L('（',' (')+p.k+L('）',')')+k+p.h+(p.n?L('，','; ')+p.n:''))});else R.push('- '+L('沒有勾選任何問題','No problems ticked'));
+    R.push('','**'+L('限制註記','Limitations')+k+'**'+or(m.lim),'');
+    var Q=m.poster;
+    R.push('## '+L('04 海報文字','04 Poster text'),'','**'+L('大標題','Title')+k+'**'+or(Q.t),'**'+L('副標','Subtitle')+k+'**'+or(Q.s),'**'+L('作者','Author')+k+'**'+or(Q.w),'','> '+or(Q.k),'');
+    Q.qa.forEach(function(x){R.push('- '+or(x[0]),'  **'+or(x[1])+'**')});
+    R.push('','**'+L('限制','Limitations')+k+'**'+or(m.lim),'**'+L('動機','Motivation')+k+'**'+or(Q.m),'**'+L('反思','Reflection')+k+'**'+or(Q.r),'**'+L('未來展望','Next steps')+k+'**'+or(Q.x),'',L('送印前檢查','Print checks')+k+m.final+' / 7');
+    R.push('',talkMD());
+    return R.join('\n');
+  }
+  function talkMD(){
+    var T=docModel().talk,R=[],k=C();
+    R.push('## '+L('05 口說稿（5–8 分鐘）','05 Presentation script (5–8 min)'),'','- **'+L('G 目的','G Goal')+k+'**'+or(T.g),'- **'+L('A 觀眾','A Audience')+k+'**'+or(T.aud)+(T.a?L('；','; ')+T.a:''),'- **'+L('P 重點','P Points')+k+'**'+L('現象','Phenomenon')+k+or(T.p[0])+L('；','; ')+L('原理','Principle')+k+or(T.p[1])+L('；','; ')+L('生活應用','Everyday use')+k+or(T.p[2]),'');
+    R.push('### '+L('開場（約 1 分鐘）','Opening (about 1 min)'),or(T.open),'','### '+L('中段（4–5 分鐘）','Middle (4–5 min)'),or(T.mid),'');
+    if(T.sw.length){R.push('**'+L('「所以呢？」','“So what?”')+'**');T.sw.forEach(function(x){R.push('- '+or(x[0])+L(' → 所以呢？ → ',' → So what? → ')+or(x[1]))});R.push('')}
+    R.push('### '+L('結尾（約 1 分鐘）','Closing (about 1 min)'),or(T.end),'','### '+L('上場前準備','Preparation'));
+    T.qa.forEach(function(x){R.push('- '+L('觀眾可能問','Visitors might ask')+k+or(x[0])+'　'+L('我的回答','My answer')+k+or(x[1]))});
+    R.push('- **Plan B'+k+'**'+or(T.planB),'- **'+L('安全','Safety')+k+'**'+or(T.safe),'- **'+L('分工與交棒','Roles and hand-offs')+k+'**'+or(T.role));
+    return R.join('\n');
+  }
+  function e2(s){return s?esc(s).replace(/\n/g,'<br>'):'<span class="empty">'+L('（未填）','(blank)')+'</span>'}
+  function talkHTML(){
+    var T=docModel().talk,k=C(),h='<h2>'+L('05 口說稿（5–8 分鐘）','05 Presentation script (5–8 min)')+'</h2>';
+    h+='<table><tbody><tr><th style="width:120px">'+L('G 目的','G Goal')+'</th><td>'+e2(T.g)+'</td></tr><tr><th>'+L('A 觀眾','A Audience')+'</th><td>'+e2(T.aud)+(T.a?L('；','; ')+esc(T.a):'')+'</td></tr><tr><th>'+L('P 重點','P Points')+'</th><td>'+L('現象','Phenomenon')+k+e2(T.p[0])+'<br>'+L('原理','Principle')+k+e2(T.p[1])+'<br>'+L('生活應用','Everyday use')+k+e2(T.p[2])+'</td></tr></tbody></table>';
+    h+='<div class="script"><h3>'+L('開場（約 1 分鐘）','Opening (about 1 min)')+'</h3><p>'+e2(T.open)+'</p><h3>'+L('中段（4–5 分鐘）','Middle (4–5 min)')+'</h3><p>'+e2(T.mid)+'</p>';
+    if(T.sw.length)h+='<p><b>'+L('「所以呢？」','“So what?”')+'</b></p><ul>'+T.sw.map(function(x){return '<li>'+e2(x[0])+' → <b>'+L('所以呢？','So what?')+'</b> → '+e2(x[1])+'</li>'}).join('')+'</ul>';
+    h+='<h3>'+L('結尾（約 1 分鐘）','Closing (about 1 min)')+'</h3><p><b>'+e2(T.end)+'</b></p></div>';
+    h+='<p><b>'+L('上場前準備','Preparation')+'</b></p><ul>'+T.qa.map(function(x){return '<li>'+L('觀眾可能問','Visitors might ask')+k+e2(x[0])+'<br>'+L('我的回答','My answer')+k+e2(x[1])+'</li>'}).join('')+'<li>Plan B'+k+e2(T.planB)+'</li><li>'+L('安全','Safety')+k+e2(T.safe)+'</li><li>'+L('分工與交棒','Roles and hand-offs')+k+e2(T.role)+'</li></ul>';
+    return h;
+  }
+  function toHTMLInner(){
+    var m=docModel(),k=C(),h='';
+    h+='<h1>'+esc(m.title)+'</h1><p class="meta">'+(m.who?esc(m.who)+'　':'')+L('整理日期','Date')+k+today()+'</p>';
+    h+='<h2>'+L('01 題目與成功標準','01 Topic and success criteria')+'</h2><p>'+L('作品類型','Project type')+k+e2(m.type)+'</p><p>'+L('原本想做的事','Original idea')+k+e2(m.idea)+'</p><div class="qbox">'+e2(m.q)+'</div><p>'+L('開工前自我檢查','Pre-start self-check')+k+m.scope+' / 5</p>';
+    h+='<table><thead><tr><th>#</th><th>'+L('目標','Goal')+'</th><th>'+L('用什麼證明','How it will be proven')+'</th></tr></thead><tbody>'+(m.goals.length?m.goals.map(function(g,i){return '<tr><td>'+(i+1)+'</td><td>'+e2(g[0])+'</td><td>'+e2(g[1])+'</td></tr>'}).join(''):'<tr><td colspan="3">'+e2('')+'</td></tr>')+'</tbody></table>';
+    h+='<h2>'+L('02 過程紀錄','02 Process log')+'</h2><table><thead><tr><th>'+[L('時間','Time'),L('做了什麼','What I did'),L('結果／數據','Result / data'),L('卡關與處理','Problems & fixes'),L('證據','Evidence')].join('</th><th>')+'</th></tr></thead><tbody>'+(m.rows.length?m.rows.map(function(r){return '<tr>'+[r.t,r.d,r.r,r.k,r.e].map(function(x){return '<td>'+e2((x||'').trim())+'</td>'}).join('')+'</tr>'}).join(''):'<tr><td colspan="5">'+e2('')+'</td></tr>')+'</tbody></table>';
+    h+='<p><b>'+L('成功標準對照','Checked against success criteria')+k+'</b>'+e2(m.result)+'</p>';
+    h+='<h2>'+L('03 交件前修正','03 Pre-submission review')+'</h2><p>'+(m.reviewed?L('已對照 8 項常見問題。','Checked against all 8 common problems.'):'<span class="empty">'+L('尚未完整對照 8 項常見問題','Not yet checked against all 8 common problems')+'</span>')+'</p>';
+    h+=m.picked.length?'<table><thead><tr><th>'+L('問題','Problem')+'</th><th>'+L('類型','Type')+'</th><th>'+L('處理方式','Action')+'</th><th>'+L('說明','Note')+'</th></tr></thead><tbody>'+m.picked.map(function(p){return '<tr><td>'+esc(p.t)+'</td><td>'+p.k+'</td><td>'+esc(p.h)+'</td><td>'+e2(p.n)+'</td></tr>'}).join('')+'</tbody></table>':'<p>'+L('沒有勾選任何問題。','No problems ticked.')+'</p>';
+    h+='<p><b>'+L('限制註記','Limitations')+k+'</b>'+e2(m.lim)+'</p>';
+    var Q=m.poster;
+    h+='<h2>'+L('04 海報文字','04 Poster text')+'</h2><p><b>'+L('大標題','Title')+k+'</b>'+e2(Q.t)+'</p><p><b>'+L('副標','Subtitle')+k+'</b>'+e2(Q.s)+'　<b>'+L('作者','Author')+k+'</b>'+e2(Q.w)+'</p><div class="qbox">'+e2(Q.k)+'</div>';
+    h+=Q.qa.length?'<table><thead><tr><th>'+L('問句小標','Question heading')+'</th><th>'+L('答案式標題','Answer heading')+'</th></tr></thead><tbody>'+Q.qa.map(function(x){return '<tr><td>'+e2(x[0])+'</td><td><b>'+e2(x[1])+'</b></td></tr>'}).join('')+'</tbody></table>':'<p class="empty">'+L('（尚未填寫證據區塊）','(Evidence section not filled in yet)')+'</p>';
+    h+='<p><b>'+L('動機','Motivation')+k+'</b>'+e2(Q.m)+'</p><p><b>'+L('反思','Reflection')+k+'</b>'+e2(Q.r)+'</p><p><b>'+L('未來展望','Next steps')+k+'</b>'+e2(Q.x)+'</p><p class="meta">'+L('送印前檢查','Print checks')+k+m.final+' / 7</p>';
+    h+=talkHTML();
+    return h;
+  }
+  function toHTMLFile(){
+    return '<!DOCTYPE html><html lang="'+(LANG==='en'?'en':'zh-Hant')+'"><head><meta charset="utf-8"><title>'+esc(docModel().title)+'</title><style>body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#1C2430;max-width:820px;margin:32px auto;padding:0 24px;line-height:1.7}h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:26px 0 8px;padding-bottom:4px;border-bottom:2px solid #1C2430}.meta{color:#5A6575;font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}th,td{border:1px solid #CCD2CC;padding:6px 8px;text-align:left;vertical-align:top}th{background:#F0F2EF}.empty{color:#A0A7B0}.qbox{border-left:4px solid #C23B2E;padding:6px 12px;background:#FBF6E4;font-weight:700;margin:8px 0}.script{border:1px solid #CCD2CC;border-radius:8px;padding:12px 16px;margin-top:8px}.script h3{font-size:16px;margin:10px 0 4px;color:#C23B2E}@media print{body{margin:0}}</style></head><body>'+toHTMLInner()+'</body></html>';
+  }
+  var modal=document.getElementById('modal');
+  function closeModal(){modal.classList.remove('on')}
+  document.getElementById('btnPreview').addEventListener('click',function(){document.getElementById('docInner').innerHTML=toHTMLInner();modal.classList.add('on');document.getElementById('modalClose').focus()});
+  document.getElementById('btnTalk').addEventListener('click',function(){document.getElementById('docInner').innerHTML='<h1>'+esc(docModel().title)+'</h1><p class="meta">'+L('口說稿預覽','Script preview')+'</p>'+talkHTML();modal.classList.add('on');document.getElementById('modalClose').focus()});
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
+  function toast(m){var t=document.getElementById('outToast');t.textContent=m;clearTimeout(toast._t);toast._t=setTimeout(function(){t.textContent=''},3500)}
+  function fname(ext){var n=(v('fTitle')||L('自主學習','self-directed-learning')).replace(/[\\/:*?"<>|]/g,'').slice(0,40);return n+(ext==='json'?L('_進度檔','_progress'):'')+'.'+ext}
+  var dl=null;
+  document.querySelectorAll('.dl').forEach(function(b){b.style.display='none'});
+  if(window.claude&&window.claude.use){window.claude.use('downloads').then(function(d){dl=d;if(d)document.querySelectorAll('.dl').forEach(function(b){b.style.display=''})}).catch(function(){})}
+  document.querySelectorAll('.dl').forEach(function(b){b.addEventListener('click',function(){
+    var cant=L('無法下載，請改用「複製全部文字」。','Can’t download here; use “Copy all text” instead.');
+    if(!dl){toast(cant);return}
+    var f=b.getAttribute('data-fmt'),data=f==='md'?toMD():f==='html'?toHTMLFile():f==='poster'?posterFile():JSON.stringify(S,null,2);
+    var fn=f==='poster'?fname('html').replace(/\.html$/,L('_一頁海報','_poster')+'.html'):fname(f);dl.save({filename:fn,data:data}).then(function(){toast(L('已下載 ','Downloaded ')+fn)},function(err){var c=err&&err.code;toast(c==='declined'?L('已取消下載。','Download cancelled.'):c==='rate_limited'?L('下載視窗已開啟，請稍候再試。','A download prompt is already open; try again shortly.'):cant)});
+  })});
+  document.getElementById('btnCopy').addEventListener('click',function(){
+    var text=toMD();
+    function fallback(){var ta=el('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);toast(ok?L('已複製全部文字','All text copied'):L('無法自動複製，請按「預覽完整文件」後手動選取。','Couldn’t copy automatically; open “Preview full document” and select the text.'))}
+    try{navigator.clipboard.writeText(text).then(function(){toast(L('已複製全部文字','All text copied'))},fallback)}catch(e){fallback()}
+  });
+  document.getElementById('loadFile').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0];if(!f)return;
+    var r=new FileReader();r.onload=function(){try{restore(fromText(r.result),f.name)}catch(x){toast(L('這個檔案不是有效的進度檔，請選擇先前下載的 .json。','That isn’t a valid progress file. Choose a .json you downloaded earlier.'))}e.target.value=''};r.readAsText(f);
+  });
+  function toCode(){return 'SDL1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+  function fromText(t){t=(t||'').trim();if(!t)throw 0;if(t.charAt(0)==='{')return JSON.parse(t);var m=/SDL1:([A-Za-z0-9+\/=\s]+)/.exec(t);if(!m)throw 0;return JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s+/g,'')))))}
+  function restore(d,src){if(!d||typeof d!=='object'||Array.isArray(d))throw 0;S=d;norm();save();renderLog();syncInputs();derived();toast(L('已匯入進度','Progress imported')+(src?L('：',': ')+src:'')+L('。','.'))}
+  document.getElementById('btnCode').addEventListener('click',function(){
+    var text=toCode();
+    function fallback(){var ta=document.getElementById('codeIn');ta.value=text;ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}toast(ok?L('已複製進度碼，貼到 E-mail 或雲端文件保存。','Progress code copied. Paste it into an email or cloud doc.'):L('無法自動複製：進度碼已放在下方框內，請全選後複製。','Couldn’t copy automatically: the code is in the box below; select all and copy it.'))}
+    try{navigator.clipboard.writeText(text).then(function(){toast(L('已複製進度碼，貼到 E-mail 或雲端文件保存。','Progress code copied. Paste it into an email or cloud doc.'))},fallback)}catch(e){fallback()}
+  });
+  var loadArm=false;
+  document.getElementById('btnCodeLoad').addEventListener('click',function(){
+    var t=document.getElementById('codeIn').value;var d;
+    try{d=fromText(t)}catch(x){toast(L('讀不到進度碼。請貼上完整內容（以 SDL1: 開頭）。','Couldn’t read that code. Paste the whole thing (it starts with SDL1:).'));return}
+    var b=this;if(!loadArm&&S._saved&&(v('q')||filledRows().length)){loadArm=true;b.firstChild.textContent=L('會取代目前內容，再按一次確認','This replaces your current work; press again to confirm');setTimeout(function(){loadArm=false;applyT()},5000);return}
+    loadArm=false;applyT();restore(d,L('進度碼','progress code'));document.getElementById('codeIn').value='';
+  });
+
+  function clearLabel(){return P(TXT.clear)}
+  document.getElementById('btnClear').addEventListener('click',function(){
+    var b=this;if(!clearArm){clearArm=true;b.firstChild.textContent=L('確定清空？再按一次','Sure? Press again to clear');setTimeout(function(){clearArm=false;b.firstChild.textContent=clearLabel()},4000);return}
+    S={};norm();S.log[0].t=hourLabel(1);save();renderLog();syncInputs();derived();clearArm=false;b.firstChild.textContent=clearLabel();toast(L('已清空，可以重新開始。','Cleared. You can start over.'));
+  });
+
+  /* ---- 一頁式海報 ---- */
+  var IMGKEY='sdl-poster-img',IMG={};try{IMG=JSON.parse(localStorage.getItem(IMGKEY)||'{}')||{}}catch(e){IMG={}}
+  function saveImg(){try{localStorage.setItem(IMGKEY,JSON.stringify(IMG));return true}catch(e){return false}}
+  function renderThumbs(){[1,2].forEach(function(n){var t=document.getElementById('thumb'+n);if(!t)return;if(IMG['i'+n]){t.style.backgroundImage='url('+IMG['i'+n]+')';t.textContent=''}else{t.style.backgroundImage='';t.textContent=L('無圖片','No image')}})}
+  function shrink(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var M=1400,w=im.width,h=im.height,k=Math.min(1,M/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.86))};im.onerror=function(){cb(null)};im.src=r.result};r.readAsDataURL(file)}
+  document.addEventListener('change',function(e){var t=e.target;if(!t.hasAttribute||!t.hasAttribute('data-slotfile'))return;var n=t.getAttribute('data-slotfile'),f=t.files&&t.files[0];if(!f)return;
+    shrink(f,function(u){if(!u){toast(L('這個檔案無法讀取成圖片。','That file couldn’t be read as an image.'));return}var old=IMG['i'+n];IMG['i'+n]=u;if(!saveImg()){IMG['i'+n]=old;toast(L('圖片太大，存不下來，請換一張較小的圖。','The image is too large to store; try a smaller one.'));return}renderThumbs()});t.value=''});
+  document.addEventListener('click',function(e){var d=e.target.closest('[data-imgdel]');if(!d)return;delete IMG['i'+d.getAttribute('data-imgdel')];saveImg();renderThumbs()});
+
+  var PP_CSS='.pp .sheet{width:210mm;height:296.5mm;background:#fff;color:#1C2430;box-sizing:border-box;padding:13mm 13mm 10mm;display:flex;flex-direction:column;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;position:relative;overflow:hidden}'+
+   '.pp .content{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:1em;font-size:15px;line-height:1.5}'+
+   '.pp .tt{font-size:2.6em;font-weight:900;line-height:1.15;letter-spacing:-.01em;margin:0}'+
+   '.pp .sb{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap;font-size:1em;color:#4A5563;border-bottom:4px solid #1C2430;padding-bottom:.45em}'+
+   '.pp .ky{font-size:1.3em;font-weight:700;line-height:1.5;background:#FBF6E4;border-left:6px solid #C23B2E;padding:.55em .8em}'+
+   '.pp .figs{display:grid;gap:.9em}.pp .figs.two{grid-template-columns:1fr 1fr}'+
+   '.pp figure{margin:0;display:flex;flex-direction:column;gap:.3em}.pp figure img{width:100%;height:16em;object-fit:contain;background:#F6F7F5;border:1px solid #E1E4E0}.pp .figs.two figure img{height:13em}'+
+   '.pp figcaption{font-size:.82em;color:#5A6575}'+
+   '.pp .qa{display:grid;grid-template-columns:1fr 1fr;gap:.9em 1.4em}.pp .qa.one{grid-template-columns:1fr}'+
+   '.pp .qa div{border-top:2px solid #D7DCD6;padding-top:.45em}.pp .qa .q{font-size:.85em;color:#6B7280}.pp .qa .a{font-size:1.25em;font-weight:700;line-height:1.4}'+
+   '.pp .lm{font-size:.82em;color:#5A6575;border:1px dashed #C9CEC8;padding:.45em .7em;border-radius:4px}'+
+   '.pp .ft{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1em;border-top:4px solid #1C2430;padding-top:.6em;font-size:.88em}.pp .ft b{display:block;font-size:.95em;margin-bottom:.15em}'+
+   '.pp .empty{color:#B0B6BD}';
+  function ppFit(root){var c=root.querySelector(".content");if(!c)return {pct:100,over:false};
+    function ov(){return c.scrollHeight>c.clientHeight+1}
+    var ims=[].slice.call(c.querySelectorAll("img"));ims.forEach(function(i){i.style.height=""});
+    var f=15;c.style.fontSize=f+"px";
+    while(ov()&&f>7.5){f-=0.25;c.style.fontSize=f+"px"}
+    if(!ov()){while(!ov()&&f<19){f+=0.25;c.style.fontSize=f+"px"}if(ov()){f-=0.25;c.style.fontSize=f+"px"}}
+    if(!ov()&&ims.length){var h=ims[0].offsetHeight,mx=ims.length>1?420:520;while(!ov()&&h<mx){h+=8;ims.forEach(function(i){i.style.height=h+"px"})}if(ov()){h-=8;ims.forEach(function(i){i.style.height=h+"px"})}}
+    return {pct:Math.round(f/15*100),over:ov()}}
+  var PP_FIT=ppFit.toString();
+  function posterSheet(){
+    var k=L('：',': '),ph=function(x,z,e2){return x?esc(x):'<span class="empty">'+L(z,e2)+'</span>'};
+    var qa=[1,2,3].filter(function(n){return v('q'+n)||v('a'+n)});
+    var imgs=[1,2].filter(function(n){return IMG['i'+n]});
+    var h='<div class="sheet"><div class="content">';
+    h+='<h1 class="tt">'+ph(v('fTitle'),'（大標題）','(Title)')+'</h1>';
+    h+='<div class="sb"><span>'+ph(v('fSub'),'（副標）','(Subtitle)')+'</span><span>'+esc(v('fWho'))+'</span></div>';
+    h+='<div class="ky">'+ph(v('fKey'),'（一句結論）','(One-sentence conclusion)')+'</div>';
+    if(imgs.length)h+='<div class="figs'+(imgs.length===2?' two':'')+'">'+imgs.map(function(n){return '<figure><img alt="'+esc(v('cap'+n)||L('海報圖片','Poster image'))+'" src="'+IMG['i'+n]+'">'+(v('cap'+n)?'<figcaption>'+esc(v('cap'+n))+'</figcaption>':'')+'</figure>'}).join('')+'</div>';
+    if(qa.length)h+='<div class="qa'+(qa.length===1?' one':'')+'">'+qa.map(function(n){return '<div><div class="q">'+ph(v('q'+n),'（問句小標）','(Question)')+'</div><div class="a">'+ph(v('a'+n),'（答案）','(Answer)')+'</div></div>'}).join('')+'</div>';
+    if(v('fLim'))h+='<div class="lm"><b>'+L('研究限制','Limitations')+k+'</b>'+esc(v('fLim'))+'</div>';
+    h+='<div class="ft"><div><b>'+L('動機','Motivation')+'</b>'+ph(v('fMot'),'（未填）','(blank)')+'</div><div><b>'+L('反思','Reflection')+'</b>'+ph(v('fRef'),'（未填）','(blank)')+'</div><div><b>'+L('未來展望','Next steps')+'</b>'+ph(v('fNext'),'（未填）','(blank)')+'</div></div>';
+    return h+'</div></div>';
+  }
+  function posterFile(){
+    var title=esc(v('fTitle')||L('我的海報','My poster'));
+    return '<!DOCTYPE html><html lang="'+(LANG==='en'?'en':'zh-Hant')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><style>'+
+      '@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0}body{background:#E6E9EC;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 0}'+PP_CSS+
+      '.bar{font:14px system-ui,sans-serif;color:#1C2430;background:#fff;border:1px solid #D7DCD6;border-radius:8px;padding:8px 14px;max-width:210mm}.bar.no{color:#C23B2E;border-color:#C23B2E;font-weight:700}'+
+      '.pp{box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}@media print{body{background:#fff;padding:0;display:block}.bar{display:none}.pp{box-shadow:none}}</style></head><body>'+
+      '<div class="bar" id="bar">'+L('按 Ctrl+P（Mac：⌘+P）→ 目的地選「另存為 PDF」→ 紙張 A4、邊界「無」，就能存成一頁海報。','Press Ctrl+P (Mac: ⌘+P) → choose “Save as PDF” → paper A4, margins “None” to save a one-page poster.')+'</div>'+
+      '<div class="pp">'+posterSheet()+'</div><scr'+'ipt>'+PP_FIT+';function go(){var r=ppFit(document.querySelector(".pp"));if(r.over){var b=document.getElementById("bar");b.className="bar no";b.textContent='+JSON.stringify(L('內容太多，縮到最小字仍放不下一頁，請精簡文字或移除一張圖片。','Too much content: even at the smallest size it won’t fit on one page. Shorten the text or remove an image.'))+'}}'+
+      'var ims=[].slice.call(document.images);Promise.all(ims.map(function(i){return i.complete?0:new Promise(function(r){i.onload=i.onerror=r})})).then(function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(go)});</scr'+'ipt></body></html>';
+  }
+  var ppLast=null;
+  function openPoster(){
+    var di=document.getElementById('docInner');
+    di.innerHTML='<h1>'+L('一頁式海報預覽','One-page poster preview')+'</h1><style>'+PP_CSS+'</style><div class="pv-wrap"><div class="pv-box" id="pvBox"><div class="pp" id="pvPP">'+posterSheet()+'</div></div><p class="pv-msg" id="pvMsg"></p><div class="pv-btns"><button type="button" id="pvDl">'+L('下載這張海報（.html）','Download this poster (.html)')+'</button><button type="button" class="gh" id="pvEdit">'+L('回去修改文字','Edit the text')+'</button></div></div>';
+    modal.classList.add('on');
+    var pp=document.getElementById('pvPP'),sheet=pp.querySelector('.sheet'),box=document.getElementById('pvBox');
+    function layout(){var W=sheet.offsetWidth,H=sheet.offsetHeight,avail=Math.min(di.clientWidth-8,620),k=Math.min(1,avail/W);sheet.style.transform='scale('+k+')';box.style.width=(W*k)+'px';box.style.height=(H*k)+'px';
+      var r=ppFit(pp);ppLast=r;var m=document.getElementById('pvMsg');
+      m.className='pv-msg'+(r.over?' no':'');m.textContent=(r.over?L('內容太多：縮到最小字仍放不下一頁。請精簡文字，或移除一張圖片。','Too much content: even at the smallest size it won’t fit. Shorten the text or remove an image.'):r.pct<100?L('內容較多，已自動把字縮小到 '+r.pct+'%，仍是一頁 A4。','Lots of content: text shrunk to '+r.pct+'% to stay on one A4 page.'):L('剛好一頁 A4。內容不多，字和圖片已自動放大填滿版面。','Fits one A4 page. Text and images were enlarged to fill the page.'))+(IMG.i1||IMG.i2?'':L(' 建議在 04 加入一張圖表或照片，版面會更完整。',' Tip: add a chart or photo in step 04 to fill the layout.'))}
+    var ims=[].slice.call(pp.querySelectorAll('img'));Promise.all(ims.map(function(i){return i.complete?0:new Promise(function(r){i.onload=i.onerror=r})})).then(layout);layout();
+    document.getElementById('pvDl').addEventListener('click',function(){var b=document.querySelector('.dl[data-fmt="poster"]');if(b&&b.style.display!=='none')b.click();else toast(L('這個檢視方式無法下載。','Can’t download in this view.'))});
+    document.getElementById('pvEdit').addEventListener('click',function(){closeModal();openWB(3);expand('poster')});
+  }
+  document.addEventListener('click',function(e){if(e.target.closest('[data-poster="preview"]'))openPoster()});
+
+  /* ---- 排練計時 ---- */
+  var tSec=0,tRun=null;
+  function tTotal(){return +document.getElementById('tLen').value*60}
+  function bounds(){var T=tTotal();return [60,T-60,T]}
+  function fmt(x){x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
+  function startLabel(){return tRun?L('暫停','Pause'):tSec>0?L('繼續','Resume'):L('開始','Start')}
+  function tRender(){
+    var T=tTotal(),b=bounds(),seg=tSec<b[0]?0:tSec<b[1]?1:2,over=tSec>=T;
+    document.getElementById('clock').textContent=fmt(tSec);
+    document.getElementById('clock').style.color=over?'var(--red)':'';
+    document.getElementById('needle').style.left=Math.min(100,tSec/T*100)+'%';
+    document.getElementById('tStart').textContent=startLabel();
+    document.querySelectorAll('#timer .seg').forEach(function(s){s.classList.toggle('now',tRun!==null&&+s.getAttribute('data-seg')===seg&&!over)});
+    var segs=document.querySelectorAll('#timer .seg');segs[0].style.flex='1';segs[1].style.flex=String((T-120)/60);segs[2].style.flex='1';
+    if(!tRun&&tSec===0){document.getElementById('sayNow').textContent=L('按「開始」後，這裡會提示現在該講的內容。','After you press “Start”, your current cue appears here.');return}
+    var left=L('（剩 ',' ('),rt=L('）：','left): ');
+    var cue=over?L('<b>時間到！</b>用結尾那一句收尾，謝謝觀眾。','<b>Time’s up!</b> Close with your final sentence and thank your visitors.'):seg===0?'<b>'+L('開場','Opening')+'</b>'+left+fmt(b[0]-tSec)+rt+esc(v('tOpen')||L('用一個問題或驚奇的現象吸引人','Hook people with a question or a surprising effect')):seg===1?'<b>'+L('中段','Middle')+'</b>'+left+fmt(b[1]-tSec)+rt+esc(v('tMid')||L('示範並讓觀眾動手，邊做邊解釋原理','Demonstrate, let visitors try, and explain as you go')):'<b>'+L('結尾','Closing')+'</b>'+left+fmt(T-tSec)+rt+esc(v('tEnd')||L('用一句「所以下次你看到○○，就知道是因為△△！」收尾','Close with “So next time you see ○○, you’ll know it’s because of △△!”'));
+    document.getElementById('sayNow').innerHTML=cue;
+  }
+  document.getElementById('tStart').addEventListener('click',function(){
+    if(tRun){clearInterval(tRun);tRun=null;tRender();return}
+    tRun=setInterval(function(){tSec++;tRender();if(tSec>=tTotal()+30){clearInterval(tRun);tRun=null;tRender()}},1000);tRender();
+  });
+  document.getElementById('tReset').addEventListener('click',function(){if(tRun)clearInterval(tRun);tRun=null;tSec=0;tRender()});
+  document.getElementById('tLen').addEventListener('change',tRender);
+
+  /* ---- 語言切換 ---- */
+  function setLang(l){
+    LANG=l;try{localStorage.setItem('sdl-lang',l)}catch(e){}
+    S.log.forEach(function(r){var m=/^第 (\d+) 小時$/.exec(r.t||'')||/^Hour (\d+)$/.exec(r.t||'');if(m)r.t=hourLabel(m[1])});save();
+    applyStatic();buildDynamic();syncInputs();derived();calc();tRender();setTab(cur,false);renderThumbs();
+    if(modal.classList.contains('on'))closeModal();
+  }
+
+  /* ---- 啟動 ---- */
+  var savedTab=0;try{savedTab=+(localStorage.getItem(KEY+'-tab')||0)}catch(e){}
+  cur=isNaN(savedTab)?0:savedTab;
+  applyStatic();buildDynamic();syncInputs();derived();calc();tRender();setTab(cur,false);renderThumbs();
+  var wasOpen=null;try{wasOpen=localStorage.getItem(KEY+'-open')}catch(e){}
+  if(wasOpen==='1'||(wasOpen===null&&window.innerWidth>=1180))document.body.classList.add('wb-open');
+})();
+</script>
+</body>
+</html>

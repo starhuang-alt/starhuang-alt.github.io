@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科展立題教練</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 實驗紀錄本：方格紙底、墨水藍主色、螢光黃標註；左欄輸入、右欄四個指導步驟 */
+  --paper:#f6f7f4; --card:#ffffff; --ink:#1b2430; --muted:#5b6673; --line:#d9ded8;
+  --accent:#1f5c8a; --accent-soft:#e3edf5; --mark:#f6d55c; --mark-soft:#fdf3c8;
+  --ok:#2e7d4f; --warn:#b26a00; --bad:#b23a3a;
+  --grid:rgba(31,92,138,.06);
+  --f-display:"Noto Serif TC","Songti TC",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#12171d; --card:#1a2129; --ink:#e6eaee; --muted:#9aa6b2; --line:#2c3640;
+  --accent:#7db4e0; --accent-soft:#1d3346; --mark:#e9c64a; --mark-soft:#3a3218;
+  --ok:#6cc391; --warn:#e3a54a; --bad:#e57e7e; --grid:rgba(125,180,224,.05); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#12171d; --card:#1a2129; --ink:#e6eaee; --muted:#9aa6b2; --line:#2c3640;
+  --accent:#7db4e0; --accent-soft:#1d3346; --mark:#e9c64a; --mark-soft:#3a3218;
+  --ok:#6cc391; --warn:#e3a54a; --bad:#e57e7e; --grid:rgba(125,180,224,.05); color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:15px/1.7 var(--f-body)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
+a{color:var(--accent)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 60px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:2px solid var(--ink);margin-bottom:22px}
+header.top h1{font-size:30px;font-weight:800}
+header.top p{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.chain{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px}
+.chain span{border:1px solid var(--line);background:var(--card);padding:2px 9px;border-radius:3px}
+.chain b{font-family:var(--f-mono);color:var(--accent);margin-right:4px}
+.layout{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:22px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+aside.panel{position:sticky;top:12px}
+@media (max-width:900px){aside.panel{position:static}}
+label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 4px}
+label small{font-weight:400;color:var(--muted)}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:8px 10px}
+textarea{resize:vertical;min-height:64px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:4px;padding:9px 14px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+.example-tag{display:inline-block;background:var(--mark-soft);border:1px dashed var(--warn);color:var(--warn);font-size:12px;padding:1px 8px;border-radius:3px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:-1px;position:relative;z-index:1}
+nav.tabs button{border:1px solid var(--line);border-bottom:none;background:var(--paper);padding:8px 14px;border-radius:6px 6px 0 0;cursor:pointer;font-weight:500}
+nav.tabs button b{font-family:var(--f-mono);color:var(--accent);margin-right:6px}
+nav.tabs button[aria-selected="true"]{background:var(--card);font-weight:700}
+section.view{display:none}
+section.view.on{display:block}
+.view>.panel{border-top-left-radius:0}
+.lead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:12px}
+.lead h2{font-size:21px}
+.note{background:var(--mark-soft);border-left:4px solid var(--mark);padding:9px 12px;font-size:13.5px;border-radius:0 4px 4px 0;margin:10px 0}
+.note.blue{background:var(--accent-soft);border-left-color:var(--accent)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.stat{border:1px solid var(--line);border-radius:4px;padding:6px 12px;background:var(--paper);font-size:13px}
+.stat b{font-family:var(--f-mono);font-size:18px;margin-right:4px;font-variant-numeric:tabular-nums}
+.work{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:4px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+.work.sA{border-left-color:var(--bad)} .work.sB{border-left-color:var(--warn)} .work.sC{border-left-color:var(--ok)}
+.work h3{font-size:16px;font-family:var(--f-body);font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:3px;padding:0 7px;background:var(--paper);white-space:nowrap}
+.chip.award{background:var(--mark-soft);border-color:var(--mark)}
+.chip.sim{font-family:var(--f-mono)}
+.work dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0;font-size:13.5px}
+.work dt{color:var(--muted);white-space:nowrap}
+.work dd{margin:0}
+.why{font-size:12.5px;color:var(--accent);margin-top:4px}
+.lineage{border:1px solid var(--accent);background:var(--accent-soft);border-radius:4px;padding:12px 14px;margin-bottom:12px}
+.lineage .arrow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;font-size:13.5px;margin:8px 0}
+@media (max-width:560px){.lineage .arrow{grid-template-columns:1fr}}
+.lineage .arrow div{background:var(--card);border-radius:4px;padding:8px}
+.kw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+@media (max-width:640px){.kw{grid-template-columns:1fr}}
+.kw div{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--paper);font-size:13.5px}
+.kw b{display:block;font-size:12px;color:var(--muted)}
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.dir{border:1px solid var(--line);border-radius:6px;padding:14px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.dir h3{font-size:16px}
+.dir .xy{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font-size:13.5px}
+.dir .xy span:nth-child(odd){font-family:var(--f-mono);color:var(--accent);font-weight:500}
+.ladder{display:flex;gap:3px;margin:4px 0}
+.ladder i{flex:1;height:8px;background:var(--line);border-radius:2px}
+.ladder i.on{background:var(--accent)}
+.small{font-size:12.5px;color:var(--muted)}
+.layer{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 14px}
+@media (max-width:640px){.layer{grid-template-columns:repeat(2,1fr)}}
+.layer div{border:1px solid var(--line);border-radius:4px;padding:8px;font-size:12.5px;background:var(--paper)}
+.layer div b{display:block;font-size:14px}
+.layer div.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--accent)}
+.qs{counter-reset:q;list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.qs li{counter-increment:q;border:1px solid var(--line);border-radius:4px;padding:8px 12px 8px 40px;position:relative;background:var(--paper);font-size:14px}
+.qs li::before{content:counter(q);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font:500 12px/22px var(--f-mono);text-align:center}
+.chat{border:1px solid var(--line);border-radius:6px;margin-top:18px;background:var(--paper)}
+.chat .log{max-height:460px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:9px 12px;border-radius:6px;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.msg.u{align-self:flex-end;background:var(--accent);color:#fff}
+.msg.a{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+.chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chat form textarea{min-height:44px;flex:1}
+.five{display:grid;gap:10px}
+.box{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:4px;padding:10px;background:var(--card)}
+.box .n{font:800 22px/1 var(--f-display);color:var(--accent);text-align:center;padding-top:4px}
+.box label{margin:0 0 2px}
+.box p{margin:0 0 6px;font-size:12.5px;color:var(--muted)}
+.check{display:grid;gap:6px}
+.check label{display:grid;grid-template-columns:22px 1fr;gap:8px;font-weight:400;font-size:14px;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);cursor:pointer}
+.check input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent)}
+.meter{display:flex;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap}
+.meter .bar{flex:1;min-width:160px;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.pill{font-weight:700;border-radius:20px;padding:2px 12px;font-size:13px}
+.pill.go{background:var(--ok);color:#fff} .pill.stop{background:var(--warn);color:#fff}
+details{border:1px solid var(--line);border-radius:4px;background:var(--card);padding:8px 12px;margin-top:12px}
+summary{cursor:pointer;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{white-space:nowrap;color:var(--muted);font-weight:500}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media (max-width:700px){.weeks{grid-template-columns:repeat(2,1fr)}}
+.weeks div{border-top:4px solid var(--accent);background:var(--card);border-radius:0 0 4px 4px;padding:10px;font-size:13px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.weeks b{display:block;font-family:var(--f-mono);color:var(--accent)}
+.status{font-size:13px;color:var(--muted);margin:8px 0}
+.status.err{color:var(--bad)}
+.spinner{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-1px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}.meter .bar i{transition:none}}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:4px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fchip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:3px 12px;font-size:13px;cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ref{border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin-bottom:8px;background:var(--card)}
+.ref h4{margin:0;font-size:15px}
+.ref .sub{font-size:12.5px;color:var(--muted);margin:2px 0}
+.src{font-size:12px;font-weight:700;border-radius:3px;padding:0 7px;color:#fff}
+.src.T{background:#1f5c8a}.src.J{background:#b23a3a}.src.K{background:#2e6f62}.src.I{background:#6a4fb3}.src.W{background:#8a5a00}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12.5px;margin-top:4px}
+.addlit{border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:3px;padding:1px 8px;font-size:12.5px;cursor:pointer}
+.addlit[aria-pressed="true"]{background:var(--accent);color:#fff}
+.litrow{border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:10px;background:var(--card)}
+.litrow .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+@media (max-width:760px){.litrow .g3{grid-template-columns:1fr}}
+.litrow label{margin:0 0 2px;font-size:12.5px}
+.litrow textarea{min-height:70px;font-size:13.5px}
+.empty{color:var(--muted);font-size:14px;padding:12px;border:1px dashed var(--line);border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>科展立題教練</h1>
+      <p>把你的題目輸入左邊。這裡會比對第 63–66 屆全國科展 279 件得獎作品，以及台灣、日本、韓國、ISEF 題目庫近 1.9 萬件作品，幫你整理文獻比較表、討論可以往哪裡推進，最後用五格立題法和檢核表把問題寫清楚。</p>
+    </div>
+    <div class="chain" aria-label="證據鏈五環">
+      <span><b>1</b>可驗證的問題</span><span><b>2</b>公平的比較</span><span><b>3</b>可靠的資料</span><span><b>4</b>機制／模型</span><span><b>5</b>外部驗證</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="panel" aria-label="輸入你的題目">
+      <h2 style="font-size:19px">我的科展題目</h2>
+      <p class="hint" id="exampleNote"><span class="example-tag">範例</span> 下面先放了一個示範題目，換成你自己的再按「比對前例」。</p>
+      <label>組別</label>
+      <div class="seg" role="group" aria-label="組別">
+        <button type="button" id="g-jh" aria-pressed="true" data-g="國中">國中</button>
+        <button type="button" id="g-sh" aria-pressed="false" data-g="高中">高中</button>
+      </div>
+      <label for="f-topic">題目或想法 <small>暫定題目、一句話都可以</small></label>
+      <textarea id="f-topic" rows="2"></textarea>
+      <label for="f-obs">① 我觀察到什麼？ <small>用生活語言寫就好</small></label>
+      <textarea id="f-obs" rows="3"></textarea>
+      <label for="f-want">② 我最想知道 <small>可以先空著</small></label>
+      <input type="text" id="f-want">
+      <label for="f-new">③ 我覺得「新的」在哪裡 <small>可以先空著</small></label>
+      <input type="text" id="f-new">
+      <label for="f-res">可用資源與限制 <small>時間、器材、安全</small></label>
+      <input type="text" id="f-res">
+      <div class="btnrow">
+        <button class="btn" type="button" id="b-match">比對前例</button>
+        <button class="btn ghost" type="button" id="b-ai">和 AI 討論方向</button>
+      </div>
+      <p class="hint">不要先找器材，先把問題寫清楚。輸入內容只存在你這台電腦的瀏覽器裡。</p>
+      <button class="btn ghost" type="button" id="b-clear" style="margin-top:6px;padding:5px 10px;font-size:13px">清空，輸入我自己的題目</button>
+    </aside>
+
+    <main>
+      <nav class="tabs" role="tablist" aria-label="指導步驟">
+        <button role="tab" id="t-prior" aria-selected="true" data-v="v-prior"><b>01</b>前例比對</button>
+        <button role="tab" id="t-lit" aria-selected="false" data-v="v-lit"><b>02</b>文獻比較表 <span id="litCount" class="chip sim">0</span></button>
+        <button role="tab" id="t-dir" aria-selected="false" data-v="v-dir"><b>03</b>討論方向</button>
+        <button role="tab" id="t-five" aria-selected="false" data-v="v-five"><b>04</b>五格立題</button>
+        <button role="tab" id="t-check" aria-selected="false" data-v="v-check"><b>05</b>立題檢核</button>
+      </nav>
+
+      <!-- 01 前例比對 -->
+      <section class="view on" id="v-prior" role="tabpanel">
+        <div class="panel">
+          <div class="lead"><h2>前人已經做到哪裡？</h2><span class="small" id="matchFor"></span></div>
+          <div class="note">查前例是立題的第一步。找到相似作品是好事：可以學他們怎麼量、知道坑在哪，再找出「他們還沒回答的問題」。</div>
+          <div class="stats" id="stats"></div>
+          <div id="lineageBox"></div>
+          <div id="matches"></div>
+          <h3 style="font-size:17px;margin:22px 0 4px">題目庫參考文獻</h3>
+          <p class="small" style="margin:0 0 8px">台灣全國科展與國際科展（1974–2025）、日本中小學科展、韓國全國科展、ISEF，共 <span id="refTotal">18,974</span> 件。看到相關的，按「加入文獻比較表」，再打開原作 PDF 讀方法和結論。</p>
+          <div class="chips" id="refFilters" role="group" aria-label="篩選題目庫">
+            <button type="button" class="fchip" data-src="T" aria-pressed="true">台灣</button>
+            <button type="button" class="fchip" data-src="J" aria-pressed="true">日本</button>
+            <button type="button" class="fchip" data-src="K" aria-pressed="true">韓國</button>
+            <button type="button" class="fchip" data-src="I" aria-pressed="true">ISEF</button>
+            <button type="button" class="fchip" id="sameLv" aria-pressed="false">只看同學制</button>
+          </div>
+          <div id="refs"><div class="empty">題目庫載入中…</div></div>
+          <button class="btn ghost" type="button" id="refMore" hidden style="margin-top:4px">再顯示 10 件</button>
+          <p class="small" style="margin-top:10px">想自己用篩選器慢慢找：<a href="../tw-fair/" target="_blank" rel="noopener">台灣題目庫</a>｜<a href="../jp-fair/" target="_blank" rel="noopener">日本理科</a>｜<a href="../kr-fair/" target="_blank" rel="noopener">韓國</a>｜<a href="../isef/" target="_blank" rel="noopener">ISEF 國際</a>｜<a href="../jp-inquiry/" target="_blank" rel="noopener">日本文科</a></p>
+          <details>
+            <summary>怎麼讀相似性 A／B／C？資料涵蓋哪些科別？</summary>
+            <p><b style="color:var(--bad)">A</b>：歷屆有清楚的同現象／同技術路線前例。<b style="color:var(--warn)">B</b>：同題群或方法脈絡相近。<b style="color:var(--ok)">C</b>：用題名與關鍵詞檢索沒有確認明顯前例。</p>
+            <p><b>C 不等於「沒有人做過」</b>，只代表這份整理沒查到。正式立題一定要打開科教館的作品說明書全文，再查論文、專利和地方科展。</p>
+            <p>資料範圍：第 63–66 屆（2023–2026）國中物理科、國中生活與應用科學科(一)(二)(三)、高中物理與天文學科、高中工程學科(一)(二)。化學、生物、地科、數學等科別的作品不在這份資料裡，請另外到科教館查。下方的比對是用題名字詞自動算的，只能當起點。</p>
+          </details>
+          <h3 style="font-size:16px;margin-top:18px">接下來自己查：建議檢索順序</h3>
+          <ol style="font-size:14px;margin:6px 0 0;padding-left:22px">
+            <li>到 <a href="https://twsf.ntsec.gov.tw/" target="_blank" rel="noopener">科教館科展資訊管理系統</a> 查歷屆題名（至少用 3 組關鍵詞：現象名／材料名／方法名）</li>
+            <li>打開相似作品的摘要和說明書，看他們的變因、量測方法、結論與限制</li>
+            <li>查 Google Scholar、學位論文、專利</li>
+            <li>查地方科展（各縣市）、旺宏科學獎、中學生小論文</li>
+            <li>用一句話寫出：前人做了 A，我們改做 B，所以能回答 C</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 文獻比較表 -->
+      <section class="view" id="v-lit" role="tabpanel">
+        <div class="panel">
+          <div class="lead"><h2>文獻比較表</h2>
+            <div class="btnrow" style="margin:0">
+              <button class="btn ghost" type="button" id="b-readtips">請 AI 給閱讀重點</button>
+              <button class="btn" type="button" id="b-copylit">複製比較表</button>
+            </div>
+          </div>
+          <div class="note">把比較表當作第一份研究紀錄，不是報告最後才補的參考資料。每一件都要打開原作 PDF 讀過再填：題名只能讓你知道「可能相關」，讀了才知道他們真正做了什麼。</div>
+          <div id="readState" class="status"></div>
+          <div id="litRows"></div>
+          <p class="small">建議放 5–10 件。填好後，「討論方向」和「五格立題」都會參考這張表。</p>
+        </div>
+      </section>
+
+      <!-- 02 討論方向 -->
+      <section class="view" id="v-dir" role="tabpanel">
+        <div class="panel">
+          <div class="lead"><h2>可以往哪裡推進？</h2><button class="btn" type="button" id="b-ai2">產生討論方向</button></div>
+          <div id="aiState" class="status"></div>
+          <div id="aiOut">
+            <div class="empty">按「產生討論方向」，AI 會讀你的題目和比對到的前例，判斷你現在在哪一層、提出 3 個可推進的方向，並問你 6 個關鍵問題。它不會替你決定題目，選哪一個、怎麼改，由你決定。</div>
+          </div>
+          <h3 style="font-size:16px;margin-top:20px">把題目做深的六階推進梯</h3>
+          <p class="small">新穎性不是「有或沒有」，而是在哪一階。越往上，越需要證據支持。</p>
+          <table>
+            <tr><th>階</th><th>推進方式</th><th>要問自己</th></tr>
+            <tr><td>1</td><td>換對象／材料</td><td>只換材料通常不夠；新的材料會讓哪個量改變？</td></tr>
+            <tr><td>2</td><td>換／細化變因</td><td>一次只動 1–2 個關鍵條件，其他控制住了嗎？</td></tr>
+            <tr><td>3</td><td>換量測方法</td><td>高速攝影、Tracker、感測器能讓你看到前人看不到的量嗎？</td></tr>
+            <tr><td>4</td><td>提出機制／模型</td><td>不只說「哪個最好」，能解釋「為什麼」嗎？</td></tr>
+            <tr><td>5</td><td>做失效邊界／外部驗證</td><td>在什麼條件下規律不再成立？換場景還成立嗎？</td></tr>
+            <tr><td>6</td><td>建立閉環／決策價值</td><td>測 → 判斷 → 回饋 → 改善，能形成完整循環嗎？</td></tr>
+          </table>
+          <div class="chat" id="chat" hidden>
+            <div class="log" id="log" aria-live="polite"></div>
+            <form id="chatForm">
+              <label for="chatIn" class="small" style="position:absolute;left:-9999px">繼續追問</label>
+              <textarea id="chatIn" placeholder="繼續問，例如：方向 2 的 Y 要怎麼量？我們只有手機可以拍。"></textarea>
+              <button class="btn" type="submit" id="chatSend">送出</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 五格立題 -->
+      <section class="view" id="v-five" role="tabpanel">
+        <div class="panel">
+          <div class="lead"><h2>五格立題法：一張紙就能做</h2>
+            <div class="btnrow" style="margin:0">
+              <button class="btn ghost" type="button" id="b-draft">請 AI 給草稿提示</button>
+              <button class="btn" type="button" id="b-copy">複製五格內容</button>
+            </div>
+          </div>
+          <div class="note blue">限制條件先寫：時間、器材、安全、樣本、倫理。好的立題，是在限制裡仍能問出有意義的問題。AI 的草稿只是提示，請一定改寫成你自己的話。</div>
+          <div id="draftState" class="status"></div>
+          <div class="five">
+            <div class="box"><div class="n">1</div><div><label for="b1">現象／需求</label><p>我看到什麼？使用者遇到什麼困難？</p><textarea id="b1"></textarea></div></div>
+            <div class="box"><div class="n">2</div><div><label for="b2">前人已知</label><p>歷屆科展／文獻已回答什麼？寫出作品屆次與編號。</p><textarea id="b2"></textarea></div></div>
+            <div class="box"><div class="n">3</div><div><label for="b3">尋找缺口</label><p>還不知道什麼？哪裡測量不夠？</p><textarea id="b3"></textarea></div></div>
+            <div class="box"><div class="n">4</div><div><label for="b4">可驗證問題</label><p>X 改變時，Y 如何變？我預測什麼？</p><textarea id="b4"></textarea></div></div>
+            <div class="box"><div class="n">5</div><div><label for="b5">迷你實驗</label><p>一週內最小能做的對照／量測是什麼？</p><textarea id="b5"></textarea></div></div>
+          </div>
+          <h3 style="font-size:16px;margin-top:18px">物理題縮題模板</h3>
+          <table>
+            <tr><th>現象</th><td>我觀察到什麼反常或穩定的規律？</td></tr>
+            <tr><th>Y 反應量</th><td>我要精準量哪一個結果？單位是什麼？</td></tr>
+            <tr><th>X 擾動</th><td>一次只改哪個關鍵條件？</td></tr>
+            <tr><th>尺度／模型</th><td>哪些能量、力、時間尺度或無因次量可以解釋？</td></tr>
+            <tr><th>失效邊界</th><td>在哪些條件下規律不再成立？</td></tr>
+          </table>
+          <p class="small">例：不寫「研究水滴」，而寫「表面異質尺度改變時，液滴的接觸狀態與臨界如何變化？」</p>
+        </div>
+      </section>
+
+      <!-- 04 立題檢核 -->
+      <section class="view" id="v-check" role="tabpanel">
+        <div class="panel">
+          <div class="lead"><h2>立題檢核 8 問</h2><span class="small">8 問中能清楚回答 6 問，再開始擴張題目</span></div>
+          <div class="check" id="checks"></div>
+          <div class="meter"><strong id="cnt" style="font-family:var(--f-mono);font-size:20px">0 / 8</strong><div class="bar"><i id="bar"></i></div><span class="pill stop" id="verdict">先縮題</span></div>
+          <details>
+            <summary>完整 12 項立題／預試檢核表</summary>
+            <table id="full12"></table>
+          </details>
+          <details>
+            <summary>先停下來的 6 個警訊</summary>
+            <ul style="font-size:14px;margin:8px 0;padding-left:20px">
+              <li>一次改很多變因，最後不知道誰造成差異</li>
+              <li>只有「最佳值」，沒有機制或誤差解釋</li>
+              <li>沒有對照組或比較基準，卻說「更好」</li>
+              <li>AI 只報準確率，不看資料切分與失敗案例</li>
+              <li>裝置大多是大人設計製作，自己說不清楚為什麼這樣做</li>
+              <li>涉及人體、動物、微生物、電氣或化學風險，卻沒有安全與倫理規劃</li>
+            </ul>
+          </details>
+          <h3 style="font-size:16px;margin-top:18px">接下來 4 週</h3>
+          <div class="weeks">
+            <div><b>Week 1</b>題目考古<br>找 5–10 件歷屆作品或文獻，畫「已知—未知—缺口」表。</div>
+            <div><b>Week 2</b>最小實驗<br>只做 1 個 X、1 個 Y，確認量測可重複、誤差可接受。</div>
+            <div><b>Week 3</b>模型與對照<br>補對照組，提出一個可以被推翻的假說。</div>
+            <div><b>Week 4</b>擴張或砍題<br>看資料決定：加一個關鍵變因，或縮回更穩的問題。</div>
+          </div>
+          <p class="small" style="margin-top:10px">每週都保留原始資料、失敗照片和決策理由，它們是「我真的做過」最好的證據。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
+if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
+</script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem("kz_"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("kz_"+k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("on"),1800);}
+
+const EXAMPLE={g:"國中",topic:"咖啡乾掉後杯底的深色圈圈",obs:"打翻的咖啡乾掉以後，邊緣一圈顏色特別深，中間反而很淡。奶茶乾掉好像就沒那麼明顯。",want:"為什麼顏色會集中在邊緣？",new:"",res:"約 3 個月，有手機、放大鏡、電子秤，學校有顯微鏡"};
+let state=store.get("form")||Object.assign({example:true},EXAMPLE);
+let DATA={works:[],lineage:[]};
+let lastMatches=[];
+
+/* ---------- 表單 ---------- */
+const F={topic:"#f-topic",obs:"#f-obs",want:"#f-want",new:"#f-new",res:"#f-res"};
+function fillForm(){for(const k in F)$(F[k]).value=state[k]||"";setGroup(state.g||"國中");$("#exampleNote").hidden=!state.example;}
+function readForm(){for(const k in F)state[k]=$(F[k]).value.trim();store.set("form",state);}
+function setGroup(g){state.g=g;document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===g?"true":"false"));}
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{setGroup(b.dataset.g);readForm();}));
+for(const k in F)$(F[k]).addEventListener("input",()=>{if(state.example){state.example=false;$("#exampleNote").hidden=true;}readForm();});
+$("#b-clear").addEventListener("click",()=>{state={g:state.g||"國中",example:false};fillForm();readForm();$("#f-topic").focus();});
+
+/* ---------- 前例比對 ---------- */
+const THEMES=[
+ ["流體／液滴／界面",["水滴","液滴","潤濕","表面張力","流體","漩渦","渦","射流","泡泡","氣泡","咖啡","沉積","乾掉","黏度","流速","水流","排水","雨","噴","濺","馬拉高尼","毛細","油"]],
+ ["振動／波動／聲學",["擺","振動","共振","聲","音","波","頻率","弦","喇叭","鼓","噪音"]],
+ ["AI／影像／資料智慧",["AI","人工智慧","辨識","影像","機器學習","模型訓練","YOLO","深度學習","數據","資料"]],
+ ["永續材料／循環經濟",["廢","回收","再利用","殼","生物炭","炭","稻","咖啡渣","香灰","環保","可分解","塑膠","循環"]],
+ ["能源／節能／發電",["發電","太陽能","節能","電池","風力","熱能","廢熱","儲能","能源"]],
+ ["光學／成像／光譜",["光","折射","反射","透鏡","顏色","光譜","偏振","雷射","影子","色"]],
+ ["電磁／電學／半導體",["磁","電路","電阻","電容","電壓","靜電","摩擦起電","線圈","馬達"]],
+ ["力學／運動／結構",["力","摩擦","碰撞","結構","橋","拋","軌跡","運動","重心","彈","滾","承重","耐重"]],
+ ["生物／微生物／農業",["細菌","微生物","植物","種子","菌","發芽","昆蟲","農","土壤","黴"]],
+ ["環境／水質／污染治理",["水質","汙染","污染","吸附","重金屬","過濾","淨化","空氣","PM2.5","微塑膠"]],
+ ["食品／日常化學",["食品","茶","醋","保存","發酵","烹調","酸鹼","鹽","糖","奶"]],
+ ["安全／交通／防災",["交通","行人","防災","地震","安全","車禍","路口","併線","車道"]],
+ ["醫療／健康／輔具",["輔具","醫療","健康","視障","聽損","復健","姿勢","長者"]],
+ ["機器人／控制／機電整合",["機器人","Arduino","控制","自動","感測器","IoT","無人機","機械手"]],
+ ["生活問題／產品設計",["生活","改良","設計","裝置","收納","雨傘","衣架"]]
+];
+function grams(s){
+  s=String(s||"").toLowerCase();const out=new Set();
+  const latin=s.match(/[a-z0-9.]+/g)||[];latin.forEach(w=>{if(w.length>1)out.add(w)});
+  const cjk=s.replace(/[^一-鿿]/g," ").split(/\s+/).filter(Boolean);
+  cjk.forEach(seg=>{for(let i=0;i<seg.length-1;i++){const bg=seg.slice(i,i+2);if(!/[的了是在和與及之我們你他有也就都把被對為很這那嗎呢吧個]/.test(bg))out.add(bg);}});
+  return out;
+}
+const STOP=new Set(["探討","研究","影響","之研","的影","因素","應用","設計","分析","對於","製作","不同","我們","為什","什麼","如何","觀察","一個","比較","以及","現象","效果"]);
+let IDF={};
+function buildIndex(){
+  const df={};DATA.works.forEach(w=>{w._g=grams(w.題);w._g.forEach(g=>df[g]=(df[g]||0)+1);});
+  const N=DATA.works.length;for(const g in df)IDF[g]=Math.log((N+1)/(df[g]+.5));
+}
+function guessThemes(text){
+  const hits=[];THEMES.forEach(([name,kws])=>{const n=kws.filter(k=>text.toLowerCase().includes(k.toLowerCase())).length;if(n)hits.push([name,n]);});
+  return hits.sort((a,b)=>b[1]-a[1]).map(h=>h[0]);
+}
+function match(){
+  const text=[state.topic,state.obs,state.want,state.new].join(" ");
+  const q=[...grams(text)].filter(g=>!STOP.has(g));
+  const themes=guessThemes(text);
+  const scored=DATA.works.map(w=>{
+    let s=0;const hitWords=[];
+    q.forEach(g=>{if(w._g.has(g)){s+=IDF[g]||1;hitWords.push(g);}});
+    const ti=themes.indexOf(w.群);if(ti===0)s+=2.2;else if(ti>0)s+=1.2;
+    if(w.組===state.g)s+=.3;
+    return {w,s,hitWords};
+  }).filter(x=>x.s>1.4).sort((a,b)=>b.s-a.s);
+  return {list:scored,themes};
+}
+function workCard(x,i){
+  const w=x.w;const why=[];
+  if(x.hitWords.length)why.push("題名相同字詞："+x.hitWords.slice(0,6).join("、"));
+  return `<article class="work s${esc(w.似)}">
+    <h3>${esc(w.題)}</h3>
+    <div class="meta"><span class="chip">第${esc(w.屆)}屆 ${esc(w.組)}</span><span class="chip">${esc(w.科)}</span><span class="chip">${esc(w.號)}</span><span class="chip award">${esc(w.獎)}</span><span class="chip">${esc(w.群)}</span><span class="chip">${esc(w.屬)}</span><span class="chip sim">相似性 ${esc(w.似)}</span></div>
+    <dl>
+      ${w.似!=="C"?`<dt>題群脈絡</dt><dd>${esc(w.脈)}</dd>`:""}
+      <dt>推進方向</dt><dd>${esc(w.新)}</dd>
+      <dt>指導提醒</dt><dd>${esc(w.提)}</dd>
+    </dl>
+    <div class="acts"><button type="button" class="addlit" data-key="W${esc(w.屆)}-${esc(w.號)}" aria-pressed="${litHas("W"+w.屆+"-"+w.號)}">${litHas("W"+w.屆+"-"+w.號)?"已加入比較表":"加入文獻比較表"}</button><a href="${esc(w.源)}" target="_blank" rel="noopener">到科教館查原作</a><span class="why" style="margin:0">${esc(why.join("｜"))}</span></div>
+  </article>`;
+}
+function renderMatches(){
+  readForm();
+  const {list,themes}=match();lastMatches=list;
+  $("#matchFor").textContent=state.topic?("比對：「"+state.topic+"」"):"";
+  const top=list.slice(0,8);
+  const cntA=top.filter(x=>x.w.似==="A").length,cntB=top.filter(x=>x.w.似==="B").length;
+  $("#stats").innerHTML=`<div class="stat"><b>${list.length}</b>件題名有關聯</div><div class="stat"><b>${top.length}</b>件列在下方</div><div class="stat">可能的議題群：${themes.length?esc(themes.slice(0,3).join("、")):"未判斷出，請多寫一些關鍵字"}</div>`+(cntA+cntB?`<div class="stat">其中 <b>${cntA+cntB}</b>件屬於已成形的題群（A/B）</div>`:"");
+  // 題目譜系
+  const text=[state.topic,state.obs].join(" ");const tg=grams(text);
+  const lin=DATA.lineage.map(l=>{const g=grams(l.群+l.前+l.後);let s=0;tg.forEach(x=>{if(g.has(x)&&!STOP.has(x))s+=IDF[x]||1});if(themes[0]&&(l.群+l.前+l.後).includes(themes[0].split("／")[0]))s+=1;return {l,s};}).filter(x=>x.s>2.5).sort((a,b)=>b.s-a.s)[0];
+  $("#lineageBox").innerHTML=lin?`<div class="lineage"><strong>相關題目譜系：${esc(lin.l.群)}</strong>
+    <div class="arrow"><div><span class="small">較早／前例</span><br>${esc(lin.l.前)}</div><span aria-hidden="true">→</span><div><span class="small">後作／近作</span><br>${esc(lin.l.後)}</div></div>
+    <div style="font-size:13.5px"><b>怎麼升級的：</b>${esc(lin.l.判)}<br><b>給你的提醒：</b>${esc(lin.l.教)}</div></div>`:"";
+  if(REFS.length)renderRefs();
+  $("#matches").innerHTML=top.length?top.map(workCard).join(""):`<div class="empty">這份資料裡沒有找到題名相近的得獎作品。可能是你的題目屬於化學、生物、地科等不在資料裡的科別，或是用字不同。請換幾個關鍵詞（現象名、材料名、方法名）再試，也一定要到科教館自己查。</div>`;
+}
+$("#b-match").addEventListener("click",()=>{renderMatches();showTab("v-prior");});
+
+/* ---------- 題目庫參考文獻 ---------- */
+let REFS=[],REFIDF={},refList=[],refShown=10;
+const SRCN={T:"台灣",J:"日本",K:"韓國",I:"ISEF",W:"全國科展63–66"};
+const LVN={H:"高中",J:"國中",E:"國小"};
+const refFilter={src:new Set(["T","J","K","I"]),same:false};
+function buildRefIndex(){
+  const df={};REFS.forEach(r=>{r._g=grams(r[1]+" "+r[7]+(r[0]==="K"?" "+r[2]:""));r._g.forEach(g=>df[g]=(df[g]||0)+1);});
+  const N=REFS.length;for(const g in df)REFIDF[g]=Math.log((N+1)/(df[g]+.5));
+}
+function refLink(r){
+  if(r[0]==="T")return r[8]?[["作品 PDF","https://www.ntsec.edu.tw/article/FileAtt.ashx?id="+r[8]]]:[];
+  if(r[0]==="J"){const [pdf,id]=r[8].split("|");const a=[];if(pdf)a.push(["原文 PDF",pdf]);a.push(["原始頁面","https://sec-db.cf.ocha.ac.jp/search/detail.php?num="+id]);return a;}
+  if(r[0]==="K")return [["官方頁面","https://www.science.go.kr/mps/1079/bbs/423/moveBbsNttDetail.do?nttSn="+r[8]]];
+  if(r[0]==="I")return [["官方摘要","https://abstracts.societyforscience.org/Home/FullAbstract?projectId="+r[8]]];
+  return [];
+}
+function refLabel(r){return `${SRCN[r[0]]} ${r[3]} ${r[6]}`.trim();}
+function refKey(r){return "R"+r[0]+r[8].split("|").pop()+"-"+r[3];}
+function matchRefs(){
+  const text=[state.topic,state.obs,state.want,state.new].join(" ");
+  const q=[...grams(text)].filter(g=>!STOP.has(g));
+  const lv=state.g==="高中"?"H":"J";
+  const res=[];
+  for(const r of REFS){
+    if(!refFilter.src.has(r[0]))continue;
+    if(refFilter.same&&r[4]!==lv)continue;
+    let s=0;const hw=[];
+    for(const g of q){if(r._g.has(g)){s+=REFIDF[g]||1;hw.push(g);}}
+    if(hw.length<2&&s<5)continue;
+    s*=0.55+0.45*Math.min(hw.length,4);
+    if(r[4]===lv)s+=.4;
+    if(r[3]>=2015)s+=.3;
+    res.push({r,s,hw});
+  }
+  return res.sort((a,b)=>b.s-a.s);
+}
+function refCard(x){
+  const r=x.r,k=refKey(r),on=litHas(k);
+  return `<article class="ref"><div class="meta"><span class="src ${r[0]}">${SRCN[r[0]]}</span><span class="chip">${r[3]}</span>${r[4]?`<span class="chip">${LVN[r[4]]||r[4]}</span>`:""}${r[5]?`<span class="chip">${esc(r[5])}</span>`:""}<span class="chip award">${esc(r[6])}</span></div>
+    <h4>${esc(r[1])}</h4>${r[2]?`<p class="sub">${esc(r[2].length>140?r[2].slice(0,140)+"…":r[2])}</p>`:""}${r[7]?`<p class="sub">關鍵詞：${esc(r[7])}</p>`:""}
+    <div class="acts"><button type="button" class="addlit" data-key="${esc(k)}" aria-pressed="${on}">${on?"已加入比較表":"加入文獻比較表"}</button>${refLink(r).map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join("")}<span class="why" style="margin:0">相同字詞：${esc(x.hw.slice(0,6).join("、"))}</span></div></article>`;
+}
+function renderRefs(keep){
+  refList=matchRefs();if(!keep)refShown=10;
+  $("#refs").innerHTML=refList.length?refList.slice(0,refShown).map(refCard).join(""):`<div class="empty">題目庫裡沒有找到題名相近的作品。試著在左邊多寫幾個關鍵字（現象、材料、方法），或放寬上面的篩選。</div>`;
+  $("#refMore").hidden=refList.length<=refShown;
+}
+$("#refMore").addEventListener("click",()=>{refShown+=10;renderRefs(true);});
+document.querySelectorAll("#refFilters [data-src]").forEach(b=>b.addEventListener("click",()=>{const s=b.dataset.src;if(refFilter.src.has(s)){if(refFilter.src.size>1)refFilter.src.delete(s);}else refFilter.src.add(s);document.querySelectorAll("#refFilters [data-src]").forEach(x=>x.setAttribute("aria-pressed",refFilter.src.has(x.dataset.src)));renderRefs();}));
+$("#sameLv").addEventListener("click",()=>{refFilter.same=!refFilter.same;$("#sameLv").setAttribute("aria-pressed",refFilter.same);renderRefs();});
+
+/* ---------- 文獻比較表 ---------- */
+let LIT=store.get("lit")||[];
+function litHas(k){return LIT.some(x=>x.key===k);}
+function findByKey(k){
+  if(k[0]==="W"){const [ji,no]=k.slice(1).split("-");const w=DATA.works.find(w=>String(w.屆)===ji&&w.號===no);if(w)return {key:k,src:"W",title:w.題,label:`全國科展 第${w.屆}屆 ${w.組}${w.科} ${w.號} ${w.獎}`,links:[["科教館",w.源]]};}
+  const hit=refList.find(x=>refKey(x.r)===k)||(REFS.length?{r:REFS.find(r=>refKey(r)===k)}:null);
+  if(hit&&hit.r){const r=hit.r;return {key:k,src:r[0],title:r[1],label:refLabel(r)+(r[4]?" "+(LVN[r[4]]||""):"")+(r[5]?" "+r[5]:""),links:refLink(r)};}
+  return null;
+}
+function saveLit(){store.set("lit",LIT);$("#litCount").textContent=LIT.length;}
+function toggleLit(k,btn){
+  if(litHas(k)){LIT=LIT.filter(x=>x.key!==k);}
+  else{if(LIT.length>=12){toast("比較表最多 12 件，先刪掉不相關的");return;}const it=findByKey(k);if(!it)return;LIT.push(Object.assign(it,{known:"",gap:"",diff:""}));toast("已加入文獻比較表（共 "+LIT.length+" 件）");}
+  saveLit();renderLit();
+  document.querySelectorAll(`.addlit:not(.rm)[data-key="${CSS.escape(k)}"]`).forEach(b=>{const on=litHas(k);b.setAttribute("aria-pressed",on);b.textContent=on?"已加入比較表":"加入文獻比較表";});
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".addlit");if(b)toggleLit(b.dataset.key,b);});
+function renderLit(){
+  $("#litCount").textContent=LIT.length;
+  $("#litRows").innerHTML=LIT.length?LIT.map((x,i)=>`<div class="litrow" data-i="${i}">
+    <div class="meta"><span class="src ${esc(x.src)}">${esc(SRCN[x.src]||"")}</span><span class="small">${esc(x.label)}</span><span style="margin-left:auto;display:flex;gap:10px;font-size:12.5px">${(x.links||[]).map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join("")}<button type="button" class="addlit rm" data-key="${esc(x.key)}" aria-pressed="false">移除</button></span></div>
+    <h4 style="margin:2px 0 0;font-size:15.5px">${i+1}. ${esc(x.title)}</h4>
+    ${x.tip?`<div class="note blue" style="margin:8px 0 0;font-size:13px"><b>閱讀重點：</b>${esc(x.tip)}</div>`:""}
+    <div class="g3">
+      <div><label for="lk${i}">他們做了什麼、發現什麼（已知）</label><textarea id="lk${i}" data-f="known" placeholder="變因、量測方法、主要結論">${esc(x.known)}</textarea></div>
+      <div><label for="lg${i}">還沒回答的、限制（缺口）</label><textarea id="lg${i}" data-f="gap" placeholder="作者寫的限制、未來工作、量測不夠的地方">${esc(x.gap)}</textarea></div>
+      <div><label for="ld${i}">我可以怎麼不同</label><textarea id="ld${i}" data-f="diff" placeholder="換反應量？換量測方法？補機制或失效邊界？">${esc(x.diff)}</textarea></div>
+    </div></div>`).join(""):`<div class="empty">還沒有加入作品。到「前例比對」按「加入文獻比較表」。</div>`;
+  $("#litRows").querySelectorAll("textarea").forEach(t=>t.addEventListener("input",()=>{const i=+t.closest(".litrow").dataset.i;LIT[i][t.dataset.f]=t.value;store.set("lit",LIT);}));
+}
+function litText(){return LIT.map((x,i)=>`${i+1}. 〈${x.title}〉（${x.label}）\n   已知：${x.known||"（未填）"}\n   缺口：${x.gap||"（未填）"}\n   我可以怎麼不同：${x.diff||"（未填）"}`).join("\n");}
+$("#b-copylit").addEventListener("click",async()=>{readForm();const t=`【文獻比較表】${state.topic||""}\n`+litText()+"\n\n連結：\n"+LIT.map((x,i)=>`${i+1}. ${(x.links||[]).map(l=>l[1]).join(" ")}`).join("\n");try{await navigator.clipboard.writeText(t);toast("已複製比較表");}catch(e){toast("瀏覽器不允許複製");}});
+$("#b-readtips").addEventListener("click",async()=>{
+  if(aiBusy)return;if(!LIT.length){$("#readState").className="status err";$("#readState").textContent="先加入幾件作品。";return;}
+  const sample=await getSample();if(!sample){$("#readState").className="status err";$("#readState").textContent="這個檢視無法使用 AI。";return;}
+  readForm();aiBusy=true;$("#b-readtips").disabled=true;$("#readState").className="status";$("#readState").innerHTML='<span class="spinner"></span> 正在想每一件該讀哪裡…';
+  const prompt=`你是科展立題教練。學生的題目：${state.topic}；觀察：${state.obs}。學生把下面幾件前人作品放進文獻比較表，但你只看得到題名，看不到內容。請針對每一件，告訴學生打開原作時要特別找哪 2–3 件事（例如他們控制了哪些變因、怎麼量某個量、結論在什麼條件下成立），讓學生能填「已知／缺口／我可以怎麼不同」。不可猜測或聲稱作品的內容與結果。每件 60 字內，臺灣繁體中文。
+${LIT.map((x,i)=>`${i+1}. 〈${x.title}〉${x.label}`).join("\n")}
+只輸出 JSON：{"tips":["第1件","第2件",...]}`;
+  try{let res;try{res=await sample.json(prompt,{modelTier:"default",cache:false});}catch(e){if(e&&e.code)throw e;const r=await sample(prompt,{modelTier:"default",cache:false});res=JSON.parse((r.text.match(/\{[\s\S]*\}/)||["{}"])[0]);}
+    (res.tips||[]).forEach((t,i)=>{if(LIT[i])LIT[i].tip=t;});saveLit();renderLit();$("#readState").textContent="閱讀重點放在每一件的標題下方。";}
+  catch(e){$("#readState").className="status err";$("#readState").textContent=e&&e.code==="rate_limited"?"太頻繁了，請稍等再試。":"沒有成功，請再按一次。";}
+  finally{aiBusy=false;$("#b-readtips").disabled=false;}
+});
+
+/* ---------- 分頁 ---------- */
+function showTab(id){document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===id?"true":"false"));document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id===id));}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.v)));
+
+/* ---------- AI ---------- */
+let samplePromise=null;
+function getSample(){
+  if(!samplePromise)samplePromise=(async()=>{
+    for(let i=0;i<30&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
+    if(!(window.claude&&window.claude.use))return null;
+    try{return await window.claude.use("sample");}catch(e){return null;}
+  })();
+  return samplePromise;
+}
+const FRAME=`你是國中／高中科展的立題教練，對象是學生本人。依據「科展指導教師初階培訓研習」的框架指導：
+- 證據鏈：可驗證的問題 → 公平的比較（對照、控制）→ 可靠的資料（重複、誤差）→ 機制／模型 → 外部驗證（失效條件、換場景）。
+- 研究屬性四層：1 現象量化、2 機制探究、3 應用最佳化、4 系統整合。好科展不一定要到第4層。
+- 新穎性推進梯：1 換對象/材料、2 換/細化變因、3 換量測方法、4 提出機制/模型、5 失效邊界/外部驗證、6 閉環/決策價值。
+- 題目不必完全新，研究問題要更深；換材料不夠，換「可測反應量」更有效；「換變因」只是起點，機制才是深度。
+- 把「哪個最好」改寫成「關係、機制、限制」。一次只推進1–2個核心變因。
+- 工程題：功能→性能(KPI)→基準比較→失效條件→場域驗證；功能動詞階梯 偵測→分類→預測→決策→回饋。
+- AI題最低合格線：baseline、資料切分、錯誤分析、拿掉模組比較、真實場域、成本。
+- 永續/循環材料題：要補物性、機制、耐久失效、與商材比較、成本或能耗，「廢物再利用」不等於創新。
+- 安全倫理：涉及人體、脊椎動物、微生物、化學品、高電壓或雷射要先查規則。
+- 學生主體：你提供選項與追問，不替學生決定題目、不代寫研究，鼓勵學生用自己的話。
+規則：只能引用下方「候選前例」「題目庫參考文獻候選」「學生的文獻比較表」中出現的作品（寫來源、年份或屆次編號），你只看得到題名，不可聲稱知道它們的內容或結果，不可捏造其他作品、論文或數據；清單外的文獻請改給檢索關鍵詞，提醒學生自己到科教館與 Google Scholar 查。「相似性C」不代表沒人做過。全部用臺灣繁體中文，語氣親切、具體、適合${"{G}"}學生。`;
+function contextBlock(){
+  const cands=lastMatches.slice(0,18).map(x=>{const w=x.w;return `- 第${w.屆}屆${w.組}${w.科} ${w.號}〈${w.題}〉${w.獎}｜議題群:${w.群}｜屬性:${w.屬}｜相似性:${w.似}｜判讀:${w.新}`}).join("\n")||"（沒有比對到相近作品）";
+  const refs=refList.slice(0,12).map(x=>{const r=x.r;return `- [${SRCN[r[0]]}] ${r[3]} ${r[6]}${r[4]?" "+(LVN[r[4]]||""):""}${r[5]?" "+r[5]:""}〈${r[1]}〉${r[7]?"｜關鍵詞:"+r[7]:""}`}).join("\n")||"（沒有比對到）";
+  const lit=LIT.length?litText():"（學生還沒建立）";
+  return `學生組別：${state.g}
+題目或想法：${state.topic||"（未填）"}
+我觀察到：${state.obs||"（未填）"}
+我最想知道：${state.want||"（未填）"}
+我覺得新的在：${state.new||"（未填）"}
+可用資源與限制：${state.res||"（未填）"}
+
+候選前例（第63–66屆全國科展得獎作品，依題名自動比對，可能有不相關的，請你判斷）：
+${cands}
+
+題目庫參考文獻候選（台灣全國/國際科展、日本、韓國、ISEF 得獎作品，依題名自動比對，可能有不相關的）：
+${refs}
+
+學生的文獻比較表（學生自己讀原作後填的筆記，最重要）：
+${lit}`;
+}
+const DIR_FORMAT=`只輸出一個 JSON 物件，不要其他文字，格式：
+{"layer":1到4的整數,"layer_reason":"為什麼判斷在這一層，一句話",
+"rewrite":"把學生的想法改寫成「X改變時，Y如何變？」形式的可驗證問題（一句）",
+"related":[{"id":"來源與年份或屆次編號，例如 全國科展66屆051812、日本 2021","title":"作品名","relation":"和學生題目的關係、它已經回答了什麼，一句"}]（0到4件，只放真正相關的，沒有就空陣列）,
+"directions":[{"title":"方向名稱（短）","X":"自變因（1–2個）","Y":"反應量，含單位或量法","control":"要控制的條件","ladder":1到6的整數,"novelty":"和前例相比新在哪，一句","mini":"一週內可做的迷你實驗","risk":"最可能卡住的地方或安全提醒"}]（剛好3個，由淺到深）,
+"diff_template":"前人做了___，我們改做___，所以能回答___。（用學生題目填一個示範，但留給學生修改）",
+"keywords":{"phenomenon":["現象名/原理名"],"material":["材料或對象"],"method":["量測方法"]},
+"questions":["6個同儕追問，針對這個題目具體化：Y是什麼怎麼量、最重要的X、前人做到哪、對照組、什麼結果會推翻預期、4–8週最可能失敗在哪"],
+"warning":"這個題目最需要注意的一個陷阱（一句）"}`;
+let chatMsgs=[];let aiBusy=false;
+async function runDirections(){
+  if(aiBusy)return;readForm();
+  if(!state.topic&&!state.obs){showTab("v-dir");$("#aiState").className="status err";$("#aiState").textContent="先在左邊寫下題目或觀察到的現象。";return;}
+  renderMatches();showTab("v-dir");
+  const sample=await getSample();
+  if(!sample){$("#aiState").className="status err";$("#aiState").textContent="這個檢視無法使用 AI 討論。前例比對、五格立題和檢核表仍可正常使用。";return;}
+  aiBusy=true;$("#b-ai2").disabled=true;$("#b-ai").disabled=true;
+  $("#aiState").className="status";$("#aiState").innerHTML='<span class="spinner"></span> AI 正在讀你的題目和前例，約需 20–40 秒…';
+  const prompt=FRAME.replace("{G}",state.g)+"\n\n"+contextBlock()+"\n\n"+DIR_FORMAT;
+  try{
+    let res;
+    try{res=await sample.json(prompt,{modelTier:"default",cache:false});}
+    catch(e){if(e&&e.code)throw e;const r=await sample(prompt,{modelTier:"default",cache:false});res=JSON.parse((r.text.match(/\{[\s\S]*\}/)||["{}"])[0]);}
+    renderDirections(res);store.set("dirs",res);
+    $("#aiState").textContent="";
+    chatMsgs=[{role:"user",content:FRAME.replace("{G}",state.g)+"\n\n"+contextBlock()+"\n\n請先給我討論方向。"},{role:"assistant",content:JSON.stringify(res)}];
+    $("#chat").hidden=false;$("#log").innerHTML='<div class="msg a">方向列在上面了。想深入哪一個、器材不夠、或不知道 Y 怎麼量，都可以直接問我。</div>';
+  }catch(e){
+    $("#aiState").className="status err";
+    $("#aiState").textContent=e&&e.code==="not_granted"?"沒有取得 AI 使用權限。其他功能仍可使用。":e&&e.code==="rate_limited"?"使用太頻繁，請等一兩分鐘再按一次。":"AI 回覆時出了問題，請再按一次「產生討論方向」。";
+  }finally{aiBusy=false;$("#b-ai2").disabled=false;$("#b-ai").disabled=false;}
+}
+const LAYERS=[["現象量化","看見、記錄、找規律"],["機制探究","改變X，解釋Y為何改變"],["應用最佳化","更有效、更穩、更省"],["系統整合","感知→判斷→回饋"]];
+function renderDirections(r){
+  if(!r||!r.directions){$("#aiOut").innerHTML='<div class="empty">AI 的回覆格式不完整，請再按一次。</div>';return;}
+  const L=Math.min(4,Math.max(1,parseInt(r.layer)||1));
+  const lad=n=>{n=Math.min(6,Math.max(1,parseInt(n)||1));return `<div class="ladder" aria-label="推進梯第${n}階">${[1,2,3,4,5,6].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div><span class="small">推進梯第 ${n} 階</span>`;};
+  const kw=r.keywords||{};const list=a=>(Array.isArray(a)?a:[]).map(esc).join("、")||"—";
+  $("#aiOut").innerHTML=`
+   <h3 style="font-size:16px">你現在在哪一層</h3>
+   <div class="layer">${LAYERS.map((l,i)=>`<div class="${i+1===L?"on":""}"><b>${i+1} ${l[0]}</b>${l[1]}</div>`).join("")}</div>
+   <p style="margin:0 0 6px;font-size:14px">${esc(r.layer_reason)}</p>
+   <div class="note blue"><b>改寫成可驗證問題：</b>${esc(r.rewrite)}</div>
+   ${(r.related&&r.related.length)?`<h3 style="font-size:16px;margin-top:14px">AI 認為最相關的前例</h3><ul style="font-size:14px;padding-left:20px;margin:6px 0">${r.related.map(x=>`<li><b>${esc(x.id)}〈${esc(x.title)}〉</b>：${esc(x.relation)}</li>`).join("")}</ul>`:""}
+   <h3 style="font-size:16px;margin:14px 0 8px">三個可推進的方向（由淺到深）</h3>
+   <div class="dirs">${r.directions.map((d,i)=>`<div class="dir"><h3>方向 ${i+1}｜${esc(d.title)}</h3>${lad(d.ladder)}
+     <div class="xy"><span>X</span><span>${esc(d.X)}</span><span>Y</span><span>${esc(d.Y)}</span><span>控制</span><span>${esc(d.control)}</span></div>
+     <div style="font-size:13.5px"><b>新在哪：</b>${esc(d.novelty)}</div>
+     <div style="font-size:13.5px"><b>一週迷你實驗：</b>${esc(d.mini)}</div>
+     <div style="font-size:13.5px;color:var(--warn)"><b>注意：</b>${esc(d.risk)}</div>
+     <button class="btn ghost" type="button" data-pick="${i}" style="margin-top:auto;padding:5px 10px;font-size:13px">用這個方向寫五格立題</button></div>`).join("")}</div>
+   <h3 style="font-size:16px;margin-top:16px">和前例的差異，一句話</h3>
+   <div class="note">${esc(r.diff_template)}</div>
+   <h3 style="font-size:16px">自己去查的關鍵詞</h3>
+   <div class="kw"><div><b>現象名／原理名</b>${list(kw.phenomenon)}</div><div><b>材料或對象</b>${list(kw.material)}</div><div><b>量測方法</b>${list(kw.method)}</div></div>
+   <h3 style="font-size:16px">同儕追問：試著回答這 6 題</h3>
+   <ol class="qs">${(r.questions||[]).map(q=>`<li>${esc(q)}</li>`).join("")}</ol>
+   ${r.warning?`<div class="note" style="border-left-color:var(--bad)"><b>最需要注意：</b>${esc(r.warning)}</div>`:""}`;
+  $("#aiOut").querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>{pickDir(r,+b.dataset.pick);}));
+}
+function pickDir(r,i){
+  const d=r.directions[i];state.pick=i;store.set("form",state);
+  if(!$("#b1").value)$("#b1").value=state.obs||"";
+  if(!$("#b2").value&&LIT.some(x=>x.known))$("#b2").value=LIT.filter(x=>x.known).map(x=>`〈${x.title}〉（${x.label}）：${x.known}`).join("\n");
+  if(!$("#b2").value&&r.related&&r.related.length)$("#b2").value=r.related.map(x=>`${x.id}〈${x.title}〉：${x.relation}`).join("\n");
+  if(!$("#b3").value)$("#b3").value=d.novelty||"";
+  if(!$("#b4").value)$("#b4").value=`X：${d.X}\nY：${d.Y}\n控制：${d.control}\n我預測：`;
+  if(!$("#b5").value)$("#b5").value=d.mini||"";
+  saveFive();showTab("v-five");toast("已把方向 "+(i+1)+" 帶入空白的格子，請改成自己的話");
+}
+$("#b-ai").addEventListener("click",runDirections);
+$("#b-ai2").addEventListener("click",runDirections);
+
+/* 追問 */
+function md(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^#+\s*(.+)$/gm,"<b>$1</b>");}
+$("#chatForm").addEventListener("submit",async ev=>{
+  ev.preventDefault();const q=$("#chatIn").value.trim();if(!q||aiBusy)return;
+  const sample=await getSample();if(!sample)return;
+  aiBusy=true;$("#chatSend").disabled=true;$("#chatIn").value="";
+  const log=$("#log");log.insertAdjacentHTML("beforeend",`<div class="msg u">${esc(q)}</div>`);
+  const a=document.createElement("div");a.className="msg a";a.innerHTML='<span class="spinner"></span>';log.appendChild(a);log.scrollTop=log.scrollHeight;
+  chatMsgs.push({role:"user",content:q+"\n\n（請用一般文字回答，簡潔具體，最多約250字；多用追問引導我自己想，不要替我決定。）"});
+  try{
+    const r=await sample(chatMsgs,{modelTier:"default",cache:false,onText:({text})=>{a.innerHTML=md(text);log.scrollTop=log.scrollHeight;}});
+    a.innerHTML=md(r.text);chatMsgs.push({role:"assistant",content:r.text});
+  }catch(e){a.textContent=e&&e.code==="rate_limited"?"太頻繁了，請稍等再問。":"這次沒有成功回覆，請再送一次。";chatMsgs.pop();}
+  finally{aiBusy=false;$("#chatSend").disabled=false;}
+});
+$("#chatIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("#chatForm").requestSubmit();}});
+
+/* ---------- 五格 ---------- */
+const BOX=["b1","b2","b3","b4","b5"];const BOXN=["現象／需求","前人已知","尋找缺口","可驗證問題","迷你實驗"];
+function saveFive(){store.set("five",BOX.map(id=>$("#"+id).value));}
+(store.get("five")||[]).forEach((v,i)=>{if(BOX[i])$("#"+BOX[i]).value=v||"";});
+BOX.forEach(id=>$("#"+id).addEventListener("input",saveFive));
+$("#b-copy").addEventListener("click",async()=>{
+  readForm();const t=`【科展五格立題】${state.topic||""}（${state.g}）\n`+BOX.map((id,i)=>`${i+1}. ${BOXN[i]}\n${$("#"+id).value||"（未填）"}`).join("\n\n");
+  try{await navigator.clipboard.writeText(t);toast("已複製，可以貼到學習單或研究日誌");}catch(e){toast("瀏覽器不允許複製，請手動選取文字");}
+});
+$("#b-draft").addEventListener("click",async()=>{
+  if(aiBusy)return;readForm();
+  if(!state.topic&&!state.obs){$("#draftState").className="status err";$("#draftState").textContent="先在左邊寫下題目或觀察到的現象。";return;}
+  if(!lastMatches.length)renderMatches();
+  const sample=await getSample();
+  if(!sample){$("#draftState").className="status err";$("#draftState").textContent="這個檢視無法使用 AI。";return;}
+  aiBusy=true;$("#b-draft").disabled=true;$("#draftState").className="status";$("#draftState").innerHTML='<span class="spinner"></span> 正在產生每一格的提示…';
+  const cur=BOX.map((id,i)=>`${i+1}.${BOXN[i]}：${$("#"+id).value||"（空）"}`).join("\n");
+  const prompt=FRAME.replace("{G}",state.g)+"\n\n"+contextBlock()+"\n\n學生目前的五格立題：\n"+cur+`\n\n請針對每一格給「提示」：已經寫了的，指出哪裡要更具體或有什麼問題；空的，給一個起頭的引導問題加一個簡短示範句（標明是示範）。只輸出 JSON：{"tips":["第1格提示","第2格","第3格","第4格","第5格"]}`;
+  try{
+    let res;try{res=await sample.json(prompt,{modelTier:"default",cache:false});}catch(e){if(e&&e.code)throw e;const r=await sample(prompt,{modelTier:"default",cache:false});res=JSON.parse((r.text.match(/\{[\s\S]*\}/)||["{}"])[0]);}
+    const tips=(res&&res.tips)||[];
+    document.querySelectorAll(".box").forEach((b,i)=>{let t=b.querySelector(".tip");if(!t){t=document.createElement("div");t.className="note blue tip";t.style.margin="6px 0 0";b.lastElementChild.appendChild(t);}t.innerHTML="<b>AI 提示：</b>"+esc(tips[i]||"—");});
+    $("#draftState").textContent="提示放在每一格下方。改寫時請用自己的話。";
+  }catch(e){$("#draftState").className="status err";$("#draftState").textContent=e&&e.code==="rate_limited"?"太頻繁了，請稍等再試。":"沒有成功產生提示，請再按一次。";}
+  finally{aiBusy=false;$("#b-draft").disabled=false;}
+});
+
+/* ---------- 檢核 ---------- */
+const EIGHT=["我能用 1 句話說清楚研究問題","X 與 Y 是可量測、可控制、可重複的","我已找過歷屆同題群，知道最接近的前作","我能說出「和前作相比，多知道了什麼」","我有對照組／比較基準，也規劃了足夠的重複次數","結論不只回答「哪個最好」，還能解釋原因","我已想過失效條件、誤差、安全與倫理","我能指出哪些決定是自己做的、我的貢獻在哪"];
+const TWELVE=[["問題來源","能用1–2句說明「我觀察到什麼不尋常？」","先保留生活語言，不急著科學化。"],["可驗證問題","能寫成「X改變時，Y如何變？」或「哪個機制能解釋Y？」","避免題目只有「探討…的影響」卻沒有核心反應量。"],["前例檢索","至少用3組關鍵詞查：現象名／材料名／方法名","把相似作品當教材，不是當敵人。"],["差異一句話","能說出「前人做A，我們多做/改做B，所以能回答C」","這一句通常就是新穎性。"],["自變因/應變因","自變因1–2個；應變因可量測、有單位、可重複","變因太多會讓研究失焦。"],["對照與基準","有控制組、既有方法或商用品可比較","工程題沒有基準很難說「更好」。"],["量測品質","解析度、校正、取樣頻率、誤差來源已確認","先做小型預試，找量測瓶頸。"],["重複與統計","規劃重複次數、誤差棒與適當統計","不要到最後才想統計。"],["機制/模型","除了比較大小，有理論、模型或機制可以解釋","得獎題常從「現象→機制」再前進一步。"],["失敗條件","何時會失效？邊界條件是什麼？","知道限制往往比展示成功更像研究。"],["安全/倫理","是否涉及人體、脊椎動物、微生物、化學品、高電壓/雷射","先查規則再做，避免研究完成卻不能送展。"],["學生主體","能親自說明每個設計選擇、數據處理與修改歷程","研究日誌是最好的證據。"]];
+const ck=store.get("checks")||[];
+$("#checks").innerHTML=EIGHT.map((t,i)=>`<label for="c${i}"><input type="checkbox" id="c${i}" ${ck[i]?"checked":""}><span>${esc(t)}</span></label>`).join("");
+$("#full12").innerHTML="<tr><th>#</th><th>階段</th><th>自我提問</th><th>指導提示</th></tr>"+TWELVE.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+function updCheck(){const v=EIGHT.map((_,i)=>$("#c"+i).checked);store.set("checks",v);const n=v.filter(Boolean).length;$("#cnt").textContent=n+" / 8";$("#bar").style.width=(n/8*100)+"%";const ok=n>=6;$("#verdict").className="pill "+(ok?"go":"stop");$("#verdict").textContent=ok?"可以開始擴張題目":"先縮題，把答不出來的補起來";}
+EIGHT.forEach((_,i)=>$("#c"+i).addEventListener("change",updCheck));updCheck();
+
+/* ---------- 啟動 ---------- */
+fillForm();
+renderLit();
+fetch("data/works.json").then(r=>r.json()).then(d=>{DATA=d;buildIndex();renderMatches();
+  fetch("data/refs.json").then(r=>r.json()).then(R=>{REFS=R;$("#refTotal").textContent=R.length.toLocaleString();buildRefIndex();renderRefs();}).catch(()=>{$("#refs").innerHTML='<div class="empty">題目庫沒有載入成功，請重新整理頁面。</div>';});const saved=store.get("dirs");if(saved&&!state.example)renderDirections(saved);}).catch(()=>{$("#matches").innerHTML='<div class="empty">作品資料沒有載入成功，請重新整理頁面。</div>';});
+getSample().then(s=>{if(!s){["#b-ai","#b-ai2","#b-draft"].forEach(id=>{$(id).disabled=true;$(id).title="這個檢視無法使用 AI";});}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>這樣教我就懂 得獎作品庫</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: same dossier as the ISEF 題目庫 — header with group switch, fact strip, trends, rubric, filterable shelf of winner cards, usage guide. */
+:root{
+  --paper:#f7f5f0; --card:#ffffff; --ink:#1d1b17; --muted:#625c52; --line:#e0dbd0;
+  --accent:#b4531f; --accent-soft:#f7e6da; --gold:#a8730d; --gold-soft:#f8eed8;
+  --PHYS:#2f5fb8; --BIO:#3f8f3a; --CHEM:#c26a1a; --ENV:#1f8a7a; --FOOD:#c0392b; --ENG:#6d5bb5; --SOC:#7a6a4f; --EARTH:#2b86b5;
+  --f-display:"Noto Serif TC","Songti TC",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#16130f; --card:#211d18; --ink:#ece6dc; --muted:#a59d90; --line:#352f27;
+  --accent:#f0915a; --accent-soft:#3d2618; --gold:#e2b14f; --gold-soft:#3a2f16;
+  --PHYS:#82a9ef; --BIO:#7cc476; --CHEM:#eaa364; --ENV:#62c8b6; --FOOD:#ef8577; --ENG:#ad9cf0; --SOC:#c9b893; --EARTH:#6cc0ea; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#16130f; --card:#211d18; --ink:#ece6dc; --muted:#a59d90; --line:#352f27;
+  --accent:#f0915a; --accent-soft:#3d2618; --gold:#e2b14f; --gold-soft:#3a2f16;
+  --PHYS:#82a9ef; --BIO:#7cc476; --CHEM:#eaa364; --ENV:#62c8b6; --FOOD:#ef8577; --ENG:#ad9cf0; --SOC:#c9b893; --EARTH:#6cc0ea; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.25}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--accent)}
+header{padding-block:40px 28px;border-bottom:1px solid var(--line)}
+header .wrap{display:grid;gap:14px}
+h1{font-size:clamp(28px,5vw,44px);font-weight:900}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{max-width:66ch;color:var(--muted);margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:6px}
+.stat b{font-family:var(--f-mono);font-size:24px;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.levels{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:3px;gap:2px;justify-self:start;max-width:100%}
+.levels button{font:inherit;font-size:15px;font-weight:500;border:0;border-radius:7px;padding:6px 14px;background:transparent;color:var(--muted);cursor:pointer}
+.levels button[aria-pressed="true"]{background:var(--accent);color:var(--card)}
+section{padding-block:32px}
+h2{font-size:24px;font-weight:700;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:66ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fact{background:var(--card);padding:16px}
+.fact b{display:block;font-size:15px;margin-bottom:4px}
+.fact p{margin:0;font-size:14px;color:var(--muted)}
+.findings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
+@media (max-width:820px){.findings{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:14px}
+.bar .track{height:14px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar .fill{display:block;height:100%;border-radius:3px}
+.bar .n{font-family:var(--f-mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.legend{font-size:12px;color:var(--muted);margin-top:10px}
+.insights{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.insights li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:10px}
+.insights .k{font-family:var(--f-mono);font-size:13px;color:var(--accent);padding-top:2px}
+.insights b{display:block}
+.insights p{margin:0;color:var(--muted);font-size:14px}
+.rubric{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.rb{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.rb h3{font-family:var(--f-body);font-size:16px;margin-bottom:10px}
+.rb .bar{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em}
+.rb .bar span:first-child{font-size:13.5px;line-height:1.35}
+.rb .note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.tip{border-left:3px solid var(--accent);padding:4px 0 4px 12px}
+.tip b{display:block;font-size:15px}
+.tip p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.tip q{quotes:"「" "」";color:var(--ink)}
+.tools{display:grid;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:12px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.search{display:flex;gap:10px;flex-wrap:wrap}
+.search input{flex:1 1 260px;min-width:0;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.search select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips .lab{font-size:12px;color:var(--muted);margin-right:4px;letter-spacing:.04em}
+.chip{font:inherit;font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:focus-visible,.search input:focus-visible,.search select:focus-visible,.more:focus-visible,.levels button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.count{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px}
+@media (max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.card.top{border-color:var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.tag{padding:1px 8px;border-radius:4px;color:#fff;font-weight:500}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:#16130f}}
+:root[data-theme="dark"] .tag{color:#16130f}
+.rg{padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+.aw{padding:1px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+.card.top .aw{background:var(--gold-soft);color:var(--gold)}
+.spb{padding:1px 8px;border-radius:4px;border:1px dashed var(--gold);color:var(--gold)}
+.yr{font-family:var(--f-mono);color:var(--muted);margin-left:auto}
+.zh{font-size:16.5px;font-weight:700;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.tgs{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--muted)}
+.ft{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.ft .pt{color:var(--accent)}
+.ft a{text-decoration:none;font-weight:500;margin-left:auto}
+.ft a:hover{text-decoration:underline}
+.empty{padding:40px 0;color:var(--muted);text-align:center}
+.more{display:block;margin:20px auto 0;font:inherit;padding:10px 24px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.guide div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.guide h3{margin:0 0 6px;font-size:16px;font-family:var(--f-body)}
+.guide p{margin:0;font-size:14px;color:var(--muted)}
+footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer p{margin:4px 0;max-width:80ch}
+.sitenav{border-bottom:1px solid var(--line);background:var(--card)}.sitenav ul{max-width:1120px;margin:0 auto;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:14px}.sitenav .nm{color:var(--muted);font-size:13px}.sitenav a{color:var(--accent);text-decoration:none}.sitenav a:hover{text-decoration:underline}.sitenav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.sitenav ul+ul{border-top:1px dashed var(--line)}.sitenav [aria-current]{color:var(--ink);font-weight:700}
+</style>
+
+<nav class="sitenav" aria-label="題目庫"><ul><li class="nm">科展題目庫</li><li><a href="../jp-fair/" target="_blank" rel="noopener">日本理科 ↗</a></li><li><a href="../jp-inquiry/" target="_blank" rel="noopener">日本文科 ↗</a></li><li><a href="../isef/" target="_blank" rel="noopener">ISEF 國際 ↗</a></li><li><a href="../kr-fair/" target="_blank" rel="noopener">韓國 ↗</a></li><li><a href="../tw-fair/" target="_blank" rel="noopener">台灣 ↗</a></li><li><span aria-current="page">這樣教我就懂</span></li></ul><ul><li class="nm">分組資料庫</li><li><a href="../db-elem/" target="_blank" rel="noopener">國小組 ↗</a></li><li><a href="../db-jh/" target="_blank" rel="noopener">國中組 ↗</a></li><li><a href="../db-sh/" target="_blank" rel="noopener">普高組 ↗</a></li><li><a href="../db-voc/" target="_blank" rel="noopener">技高組 ↗</a></li><li><a href="../db-teacher/" target="_blank" rel="noopener">教師組 ↗</a></li><li><a href="../db-univ/" target="_blank" rel="noopener">大專社會組 ↗</a></li></ul></nav>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">科展題目庫 · 科學探究競賽篇</div>
+    <h1>「這樣教我就懂」得獎作品 <em id="h-n">0</em> 件</h1>
+    <p class="lede">「科學探究競賽－這樣教我就懂」由國立高雄師範大學等單位主辦，2014 年開辦，2026 年已是第 13 屆。和一般科展不同，它要你從生活中找問題、做完探究，再用一份短報告加一支 3–5 分鐘的影片「把別人教懂」。這裡收錄 2022–2026 年官方公布的各組得獎作品，可以依組別、領域、獎項與主題篩選。</p>
+    <div class="levels" id="levels" role="group" aria-label="切換組別"></div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>認識這個競賽</h2>
+      <p class="sub">報名隊伍連續 6 年破千隊，是國內參與人數最多的科學探究類競賽之一。</p>
+      <div class="facts">
+        <div class="fact"><b>規模</b><p>2026 年 1,240 隊報名、1,162 隊繳件，參賽者 3,874 人；海外 70 隊來自中國大陸、澳門、越南、馬來西亞與緬甸。</p></div>
+        <div class="fact"><b>六個組別</b><p>國小（中高年級）、國中、普高、技高（含五專前三年）、教師、大專／社會。可以跨校組隊，也鼓勵跨國組隊。</p></div>
+        <div class="fact"><b>作品形式</b><p>官方範本報告最多 6 頁（含封面，轉 PDF 上傳），加一支 3–5 分鐘、橫式 1080p 的 mp4 影片，由學生親自講解。</p></div>
+        <div class="fact"><b>2026 新規則</b><p>作品要說明 AI 的使用範圍，並依使用比例與合理性納入評分；新增「華立創新探究團體獎」與「奇鋐永續獎」。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>數據看趨勢</h2>
+      <p class="sub" id="trend-sub"></p>
+      <div class="findings">
+        <div>
+          <div class="bars" id="bars"></div>
+          <div class="legend">領域由題目內容歸類，與官方報名時選的學科不一定相同。</div>
+        </div>
+        <ul class="insights" id="insights"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>評審怎麼給分</h2>
+      <p class="sub">以下是 2024 年國中、普高組簡章的配分（技高組略有不同，每年可能微調，參賽前請看當年簡章）。最大的特色是：影片與口頭說明加起來占三成。</p>
+      <div class="rubric">
+        <div class="rb"><h3>初賽（書面＋影片）</h3><div class="bars" id="rb1"></div><p class="note">影片分六個細項，各 5%。沒有影片，影片分數最多只拿 30%。</p></div>
+        <div class="rb"><h3>決賽（現場報告）</h3><div class="bars" id="rb2"></div><p class="note">每組前 6 名進決賽：10 分鐘報告＋5 分鐘問答，3 位評審評分。</p></div>
+      </div>
+      <div class="tips">
+        <div class="tip"><b>標題：主標吸睛，副標說變因</b><p>例如<q>「浮」光掠「影」-由水黽的腳下光影，探討表面張力對微小物體漂浮的重要性</q>。前半句讓人想看，後半句讓評審一眼知道你在測什麼。</p></div>
+        <div class="tip"><b>題目：小而具體，從生活出發</b><p>冠軍題目常是一個日常疑問：<q>大蒜為什麼會變色</q>、<q>放了半天的甘蔗汁還能喝嗎</q>。不必大，但要能做實驗、拿出數據。</p></div>
+        <div class="tip"><b>影片：要能把人教懂</b><p>競賽名稱就是標準。用自己的話、配實驗畫面講清楚「問題 → 方法 → 數據 → 結論」，比堆特效重要。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>找題目</h2>
+      <p class="sub">可以搜尋題目或學校，例如「咖啡」「摺」「明華」「康橋」。卡片下方標示這個標題用了哪些技巧。</p>
+      <div class="tools">
+        <div class="search">
+          <input id="q" type="search" placeholder="搜尋題目或學校…" aria-label="搜尋題目">
+          <select id="sort" aria-label="排序">
+            <option value="new">最新年份優先</option>
+            <option value="award">獎項高低優先</option>
+            <option value="old">最早年份優先</option>
+          </select>
+        </div>
+        <div class="chips" id="f-sub"><span class="lab">領域</span></div>
+        <div class="chips" id="f-aw"><span class="lab">獎項</span></div>
+        <div class="chips" id="f-yr"><span class="lab">年份</span></div>
+        <div class="chips" id="f-tg"><span class="lab">主題</span></div>
+        <div class="chips" id="f-pt"><span class="lab">標題</span></div>
+        <div class="count" id="count"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <button class="more" id="more" type="button">顯示更多</button>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>怎麼用這份作品庫</h2>
+      <div class="guide">
+        <div><h3>當成科展的暖身</h3><p>這個比賽題目可以很生活、篇幅短，很適合第一次做探究的學生。先在這裡練完一輪「問題、變因、數據、結論」，再挑一題深化成正式科展。</p></div>
+        <div><h3>研究明華國中</h3><p>搜尋「明華」：14 件得獎，2023–2026 年連續四年拿下國中組第一名。題目多是仿生或結構設計（三浦摺疊、蛤蜊防溢器）與食品（大蒜、鹽麴），值得拆解他們怎麼選題。</p></div>
+        <div><h3>看康橋的紀錄</h3><p>搜尋「康橋」可以找到 4 件：2022 年〈五秒見真假〉、2024 年〈酵傲啡因〉與〈可以吃的電池？〉、2025 年〈搶救活水槽大作戰〉。</p></div>
+        <div><h3>練習改標題</h3><p>用「標題」篩選看雙關字、副標題、問句三種寫法，讓學生替自己的題目各寫一版，再比較哪一版最能讓人一眼看懂要研究什麼。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>資料來源：科學探究競賽官方網站得獎名單（2022、2023、2024 年）、國網中心公告之 2025 年得獎名單、2026 年決賽新聞稿與報導（yam 蕃薯藤新聞、新頭殼、風傳媒）。2022–2023 年官方名單只列到優選；2026 年完整名單官網連結無法讀取，目前只收錄報導中有題目的 10 件，之後可再補齊。</p>
+    <p>2022 年組別為「高中職組」與「海洋科學組」，此處歸入普高檢視；2025 年起獎項改為金、銀、銅獎。領域與主題由題目文字歸類，僅供篩選參考。本頁只列學校，不收錄學生與指導老師姓名。</p>
+  </div>
+</footer>
+
+<script>
+const DATA = [{"y":2022,"g":"A","zh":"食品包裝裡的小物品","sc":"台北市士林區三玉國小","f":"FOOD","t":0,"aw":"第一名","tg":["foo"],"p":0},{"y":2022,"g":"A","zh":"廚師免嗽、地球免驚:石化塑膠Out!-環保PLA廚濾膜自製與堆肥降解實驗","sc":"台北市北投區私立薇閣小學","f":"ENV","t":1,"aw":"第二名","tg":["env"],"p":2},{"y":2022,"g":"A","zh":"自製涼感凝膠","sc":"高雄市新興區信義國小","f":"CHEM","t":2,"aw":"第三名","tg":[],"p":0},{"y":2022,"g":"A","zh":"遇見小時「鱟」","sc":"國立嘉義大學附設實驗國民小學","f":"BIO","t":3,"aw":"優選","tg":["sea"],"p":1},{"y":2022,"g":"A","zh":"吃很多糖會不會增加牙菌斑和蛀牙","sc":"台北市大安區仁愛國小","f":"FOOD","t":3,"aw":"優選","tg":["mic","foo","daily"],"p":0},{"y":2022,"g":"A","zh":"進擊的磁鐵-不同磁排產生的磁力大小探討","sc":"高雄市左營區新莊國小","f":"PHYS","t":3,"aw":"優選","tg":["ene","mec"],"p":2},{"y":2022,"g":"B","zh":"香蕉假莖結構的探究及在生活應用上的創作","sc":"佛光山普門高級中學(含附中)","f":"BIO","t":0,"aw":"第一名","tg":["pla"],"p":0},{"y":2022,"g":"B","zh":"「浮」光掠「影」-由水黽的腳下光影，探討表面張力對微小物體漂浮的重要性","sc":"高雄市立明華國民中學","f":"PHYS","t":1,"aw":"第二名","tg":["mec","flu"],"p":3},{"y":2022,"g":"B","zh":"三浦摺疊~探討摺數與負重量之關係~","sc":"高雄市立明華國民中學","f":"ENG","t":2,"aw":"第三名","tg":["mec"],"p":2},{"y":2022,"g":"B","zh":"隨「蟋」所欲－以蟋蟀探討昆蟲的方向偏好和慣用前腳","sc":"高雄市立國昌國民中學","f":"BIO","t":3,"aw":"優選","tg":["ins","mec"],"p":3},{"y":2022,"g":"B","zh":"五秒見真假-細菌大作戰","sc":"新北市私立康橋高級中學(含附中小)","f":"FOOD","t":3,"aw":"優選","tg":["mic"],"p":2},{"y":2022,"g":"B","zh":"水位變化對蝌蚪生長及變態之影響","sc":"台北市私立幼華高級中學(含附中)","f":"BIO","t":3,"aw":"優選","tg":["ins","flu"],"p":0},{"y":2022,"g":"H","zh":"凡走過必「瘤顎」痕跡——羅傑瘤顎蟻的足跡及行走行為研究","sc":"國立新竹科學園區實驗高級中等學校(含附中小)","f":"BIO","t":0,"aw":"第一名","tg":["ins"],"p":3},{"y":2022,"g":"H","zh":"廚房裡的化學-探究簡易防火材質製作","sc":"高雄市立楠梓高級中學","f":"CHEM","t":1,"aw":"第二名","tg":[],"p":2},{"y":2022,"g":"H","zh":"一月的天空－水火箭的液氣黃金比","sc":"台北市立和平高級中學(含附中)","f":"PHYS","t":2,"aw":"第三名","tg":["mec","flu"],"p":2},{"y":2022,"g":"H","zh":"｢光｣陰｢人染｣－金屬媒染劑與染布曝曬的關係","sc":"國立新竹科學園區實驗高級中等學校(含附中小)","f":"CHEM","t":3,"aw":"優選","tg":["col"],"p":3},{"y":2022,"g":"H","zh":"投石器的射擊距離探討","sc":"國立竹南高級中學","f":"PHYS","t":3,"aw":"優選","tg":["mec"],"p":0},{"y":2022,"g":"H","zh":"落「紙」繽紛","sc":"新北市立錦和高級中學(含附中)","f":"PHYS","t":3,"aw":"優選","tg":[],"p":1},{"y":2022,"g":"O","zh":"點蠟你的夏威夷-熱點火山與島鏈的形成","sc":"台中市私立新民高級中學(含附中)","f":"EARTH","t":0,"aw":"第一名","tg":[],"p":2},{"y":2022,"g":"O","zh":"冷暖自『製』-溫差發電的原理","sc":"台中市私立新民高級中學(含附中)","f":"ENV","t":1,"aw":"第二名","tg":["ene"],"p":3},{"y":2022,"g":"O","zh":"水母透視眼","sc":"高雄市立林園高級中學(含附中)、國立鳳新高級中學","f":"BIO","t":2,"aw":"第三名","tg":["sea"],"p":0},{"y":2022,"g":"O","zh":"用「愛」發電-鹽差能應用","sc":"高雄市立新莊高級中學","f":"ENV","t":3,"aw":"優選","tg":["sea","ene"],"p":3},{"y":2022,"g":"O","zh":"從人工鮭魚卵 看分子料理 對海洋生態的影響","sc":"國立斗六高級中學","f":"ENV","t":3,"aw":"優選","tg":["sea"],"p":0},{"y":2022,"g":"O","zh":"利用人工智慧分析土地使用對藻華現象的可能成因","sc":"新竹縣國立竹東高級中學","f":"EARTH","t":3,"aw":"優選","tg":["sea","ai"],"p":0},{"y":2022,"g":"T","zh":"飛翔的種子","sc":"新竹縣立關西高級中學、桃園市立壽山高級中學","f":"BIO","t":0,"aw":"第一名","tg":["pla","mec"],"p":0},{"y":2022,"g":"T","zh":"「酒」「氣」熏天的酵母菌－探討影響酵母菌發酵作用生成產物(氣體、酒精)之效率的因素","sc":"國立屏北高級中學、屏東縣立屏東市屏東女中","f":"BIO","t":1,"aw":"第二名","tg":["mic"],"p":3},{"y":2022,"g":"T","zh":"我比牛頓還快","sc":"台北市立和平高級中學(含附中)","f":"PHYS","t":2,"aw":"第三名","tg":[],"p":0},{"y":2022,"g":"T","zh":"賈伐尼vs伏打","sc":"高雄市新興區新興國小、國立高雄師範大學","f":"PHYS","t":3,"aw":"優選","tg":["ene"],"p":0},{"y":2022,"g":"T","zh":"「葉」來「葉」有趣","sc":"國立彰化師範大學、國立中央大學","f":"BIO","t":3,"aw":"優選","tg":["pla"],"p":1},{"y":2022,"g":"T","zh":"COVID19、DNA、mRNA程式設計與繪圖","sc":"國立台灣師範大學附屬高級中學","f":"ENG","t":3,"aw":"優選","tg":["ai"],"p":0},{"y":2022,"g":"S","zh":"天花板為何掛著玻璃片?","sc":"安策性能設計公司","f":"PHYS","t":0,"aw":"第一名","tg":["daily"],"p":4},{"y":2022,"g":"S","zh":"塑膠「微」機真的懂?","sc":"社會大眾","f":"ENV","t":1,"aw":"第二名","tg":["env"],"p":5},{"y":2022,"g":"S","zh":"用視覺觀察的(顏色)<有溫度也有情感?！>","sc":"國立臺北科技大學","f":"SOC","t":2,"aw":"第三名","tg":["col","psy"],"p":4},{"y":2022,"g":"S","zh":"蟲蟲救地球","sc":"國立屏東大學","f":"ENV","t":3,"aw":"優選","tg":["ins"],"p":0},{"y":2022,"g":"S","zh":"蝌蝌，你是誰？？","sc":"社會大眾","f":"BIO","t":3,"aw":"優選","tg":[],"p":4},{"y":2022,"g":"S","zh":"優「氧」化？優「養」化？","sc":"中原大學","f":"ENV","t":3,"aw":"優選","tg":[],"p":5},{"y":2023,"g":"A","zh":"菁出於藍-大菁草與青黛粉.藍染之探究","sc":"國立嘉義大學附設實驗國民小學","f":"CHEM","t":0,"aw":"第一名","tg":["pla","col"],"p":2},{"y":2023,"g":"A","zh":"飲料大軍大戰牙齒王國","sc":"台中市私立葳格國際學校(含附中小)","f":"FOOD","t":1,"aw":"第二名","tg":["foo","daily"],"p":0},{"y":2023,"g":"A","zh":"下雪了！天氣瓶","sc":"臺北市立大學附設實驗國民小學","f":"CHEM","t":2,"aw":"第三名","tg":[],"p":0},{"y":2023,"g":"A","zh":"「翼」較高下～製作仿翅葫蘆種子飛行的迷你滑翔翼","sc":"高雄市左營區福山國小","f":"PHYS","t":3,"aw":"優選","tg":["pla","mec"],"p":3},{"y":2023,"g":"A","zh":"椪出幸福~椪糖","sc":"高雄市左營區福山國小","f":"FOOD","t":3,"aw":"優選","tg":["foo"],"p":2},{"y":2023,"g":"A","zh":"箭好就收","sc":"國立屏東大學附設實驗國民小學","f":"PHYS","t":3,"aw":"優選","tg":[],"p":0},{"y":2023,"g":"B","zh":"大蒜變色龍~探討影響蒜頭變色的原因及營養變化情形","sc":"高雄市立明華國民中學","f":"FOOD","t":0,"aw":"第一名","tg":["foo","col"],"p":2},{"y":2023,"g":"B","zh":"「蓋」厲害~模擬蛤蜊開合方式製作新式防溢器","sc":"高雄市立明華國民中學","f":"ENG","t":1,"aw":"第二名","tg":[],"p":3},{"y":2023,"g":"B","zh":"省了水，就很「黏」～ 探討皇宮菜在不同種植條件下的黏性與營養價值比較","sc":"高雄市立明華國民中學","f":"BIO","t":2,"aw":"第三名","tg":["pla"],"p":3},{"y":2023,"g":"B","zh":"紙柱擎天","sc":"高雄市立明華國民中學","f":"ENG","t":3,"aw":"優選","tg":["mec"],"p":0},{"y":2023,"g":"B","zh":"申冤吐「氣」球-氣球洩氣的秘密","sc":"新北市立海山高級中學(含附中)","f":"PHYS","t":3,"aw":"優選","tg":[],"p":3},{"y":2023,"g":"B","zh":"柴魚片的舞步","sc":"台北市立介壽國民中學","f":"PHYS","t":3,"aw":"優選","tg":["foo"],"p":0},{"y":2023,"g":"C","zh":"臺灣仙后水母捕食黏液中卡西體的發現","sc":"國立新竹科學園區實驗高級中等學校(含附中小)","f":"BIO","t":0,"aw":"第一名","tg":["sea","foo"],"p":0},{"y":2023,"g":"C","zh":"布贏剪刀？海扁蟲的捕蟹行為","sc":"國立新竹科學園區實驗高級中等學校(含附中小)","f":"BIO","t":1,"aw":"第二名","tg":["ins","sea"],"p":4},{"y":2023,"g":"C","zh":"蚯蚓箱中的清道夫——疣跳蟲食新鮮死亡蚯蚓現象探討","sc":"國立新竹科學園區實驗高級中等學校(含附中小)","f":"BIO","t":2,"aw":"第三名","tg":["ins","foo","psy"],"p":2},{"y":2023,"g":"C","zh":"驚嚇的「萊電裡」_靜電與水溶液作用之研析","sc":"台南市私立興國高級中學(含附中)","f":"PHYS","t":3,"aw":"優選","tg":["ene"],"p":3},{"y":2023,"g":"C","zh":"[血]會說話?!從犯罪現場認識血跡噴濺學","sc":"台北市私立再興高級中學(含附中)","f":"PHYS","t":3,"aw":"優選","tg":[],"p":5},{"y":2023,"g":"C","zh":"利用紫洋蔥表皮細胞探討殺菌原理--細胞滲透作用","sc":"台北市私立延平高級中學(含附中)","f":"BIO","t":3,"aw":"優選","tg":["mic"],"p":2},{"y":2023,"g":"D","zh":"好馬只吃羽毛球","sc":"國立嘉義高級工業職業學校","f":"ENV","t":0,"aw":"第一名","tg":[],"p":0},{"y":2023,"g":"D","zh":"守護地球-食品廢棄物再利用：逗陣來做豆渣天貝薯","sc":"國立旗山高級農工職業學校","f":"FOOD","t":1,"aw":"第二名","tg":["mic","foo","env"],"p":2},{"y":2023,"g":"D","zh":"「皂」出甜點千變萬「化」","sc":"國立旗山高級農工職業學校","f":"CHEM","t":2,"aw":"第三名","tg":["foo"],"p":1},{"y":2023,"g":"D","zh":"探討降落傘面積對降落速度的影響，並尋找實現最慢降落速度的設計方案","sc":"國立草屯高級商工職業學校、新北市立光復高級中學(含附中)、國立斗六高級中學","f":"PHYS","t":3,"aw":"優選","tg":["mec"],"p":0},{"y":2023,"g":"T","zh":"「演化」，「史」","sc":"國立關西高級中學、桃園市立壽山高級中學","f":"BIO","t":0,"aw":"第一名","tg":[],"p":1},{"y":2023,"g":"T","zh":"汽水真有氣-影響碳酸溶液釋出二氧化碳速率的因子","sc":"台北市立第一女子高級中學","f":"CHEM","t":1,"aw":"第二名","tg":["foo","env","che"],"p":2},{"y":2023,"g":"T","zh":"光影隨形","sc":"高雄市立陽明國民中學","f":"PHYS","t":2,"aw":"第三名","tg":[],"p":0},{"y":2023,"g":"T","zh":"「城市」中的「程式」— 有形的程式設計積木","sc":"國立高雄師範大學","f":"ENG","t":3,"aw":"優選","tg":["ai"],"p":3},{"y":2023,"g":"T","zh":"SDGs融入校園附近水域環境踏查與保育～美麗的吳郭魚","sc":"苗栗縣頭份市后庄國小","f":"ENV","t":3,"aw":"優選","tg":["sea","env"],"p":2},{"y":2023,"g":"T","zh":"鎂的冒泡的鹽水動力車","sc":"臺中市立臺中女子高級中等學校","f":"CHEM","t":3,"aw":"優選","tg":["che"],"p":0},{"y":2023,"g":"S","zh":"你被短影片抖音化了嗎？從心理學看你為何逃不出短影音魔咒","sc":"國立中正大學","f":"SOC","t":0,"aw":"第一名","tg":["snd","psy"],"p":4},{"y":2023,"g":"S","zh":"現代人「略」讀能力? What's the \"F\" ?","sc":"國立中山大學","f":"SOC","t":1,"aw":"第二名","tg":["mec"],"p":5},{"y":2023,"g":"S","zh":"魔力棒球","sc":"國立中山大學","f":"PHYS","t":2,"aw":"第三名","tg":["mec"],"p":0},{"y":2023,"g":"S","zh":"社群時代的文明病！？你不知道的「容貌焦慮症」","sc":"國立中正大學","f":"SOC","t":3,"aw":"優選","tg":["psy"],"p":5},{"y":2023,"g":"S","zh":"邊緣也沒關係—你的衣服可以很懂你","sc":"國立屏東大學","f":"ENG","t":3,"aw":"優選","tg":["daily"],"p":2},{"y":2023,"g":"S","zh":"死亡好可怕，但我們不怕？","sc":"國立中正大學","f":"SOC","t":3,"aw":"優選","tg":["psy"],"p":4},{"y":2024,"g":"A","zh":"龜龜的綠色憂傷","sc":"台北市中山區長安國小","f":"BIO","t":0,"aw":"第一名","tg":["col"],"p":0},{"y":2024,"g":"A","zh":"蘇丹紅是蝦米? 食品添加色素食安問題之探究","sc":"國立嘉義大學附設實驗國民小學","f":"FOOD","t":1,"aw":"第二名","tg":["sea","foo","col"],"p":4},{"y":2024,"g":"A","zh":"研究!!!金屬探測智能車","sc":"嘉義市西區世賢國小","f":"ENG","t":2,"aw":"第三名","tg":["ai"],"p":0},{"y":2024,"g":"A","zh":"彈「紙」神功","sc":"桃園市平鎮區義興國小","f":"PHYS","t":3,"aw":"優選","tg":["mec"],"p":1},{"y":2024,"g":"A","zh":"打破慣「力」","sc":"高雄市左營區新莊國小","f":"PHYS","t":3,"aw":"優選","tg":["mec"],"p":1},{"y":2024,"g":"A","zh":"打造健康飲品","sc":"台北市北投區文化國小","f":"FOOD","t":3,"aw":"優選","tg":["foo"],"p":0},{"y":2024,"g":"A","zh":"咖啡渣小英雄食品黴菌退散","sc":"高雄市鳳山區中正國小","f":"FOOD","t":4,"aw":"佳作","tg":["mic","foo"],"p":0},{"y":2024,"g":"A","zh":"「茶」今之古-用歷史和科學調出一杯超級泡沫紅茶","sc":"國立臺中教育大學附設實驗國民小學","f":"FOOD","t":4,"aw":"佳作","tg":["foo","flu"],"p":3},{"y":2024,"g":"A","zh":"小皮蛋們冰淇淋大挑戰","sc":"桃園市桃園區建國國小","f":"FOOD","t":4,"aw":"佳作","tg":["foo"],"p":0},{"y":2024,"g":"A","zh":"發酵吧，酵母菌!","sc":"國立臺中教育大學附設實驗國民小學、台中市北屯區私立明道普霖斯頓雙語小學","f":"BIO","t":4,"aw":"佳作","tg":["mic"],"p":0},{"y":2024,"g":"A","zh":"吹啊吹,吹出綠色能源","sc":"桃園市私立新興高級中學(含附中小)","f":"ENV","t":4,"aw":"佳作","tg":["col","ene"],"p":0},{"y":2024,"g":"A","zh":"彈合容易-自製彈力球配方","sc":"金門縣金湖鎮柏村國小","f":"CHEM","t":4,"aw":"佳作","tg":["mec"],"p":2},{"y":2024,"g":"A","zh":"再生紙春聯之研發","sc":"新北市新店區中正國小","f":"ENV","t":4,"aw":"佳作","tg":["env"],"p":0},{"y":2024,"g":"A","zh":"小心!揍到「鐵板」~脹流性流體的特性探討","sc":"高雄市三民區陽明國小","f":"PHYS","t":4,"aw":"佳作","tg":["flu"],"p":3},{"y":2024,"g":"B","zh":"摺摺稱奇—探討三浦方塊的隔熱效果","sc":"高雄市立明華國民中學","f":"ENG","t":0,"aw":"第一名","tg":["mec"],"p":2},{"y":2024,"g":"B","zh":"漂白水中的白襯衫變粉之謎","sc":"台北市私立華興高級中等學校(含附中)","f":"CHEM","t":1,"aw":"第二名","tg":["col","che"],"p":0},{"y":2024,"g":"B","zh":"「塑」說你的辛「酸」","sc":"新北市私立金陵女中(含附中)","f":"CHEM","t":2,"aw":"第三名","tg":["env","che"],"p":1},{"y":2024,"g":"B","zh":"酵傲啡因—探討酵母菌在降解臺灣水源污染扮演的角色","sc":"新北市私立康橋高級中學(含附中小)","f":"ENV","t":3,"aw":"優選","tg":["mic","col","env"],"p":2},{"y":2024,"g":"B","zh":"水結「冰」清－水結冰探討海水淡化的可能性","sc":"新北市立海山高級中學(含附中)","f":"ENV","t":3,"aw":"優選","tg":["sea"],"p":3},{"y":2024,"g":"B","zh":"生活裡的科學:色素跑跑卡丁車","sc":"新北市立中平國民中學","f":"CHEM","t":3,"aw":"優選","tg":["col"],"p":2},{"y":2024,"g":"B","zh":"「噪」去叨位？~探討以氣球進行低頻噪音減噪的可能性","sc":"高雄市立明華國民中學","f":"PHYS","t":4,"aw":"佳作","tg":["snd"],"p":7},{"y":2024,"g":"B","zh":"永續綠能水質清淨機","sc":"高雄市立明華國民中學","f":"ENV","t":4,"aw":"佳作","sp":"海科館獎","tg":["env"],"p":0},{"y":2024,"g":"B","zh":"花[汁]招展--花青素在酸鹼溶液中的變色情形","sc":"高雄市立美濃國民中學","f":"CHEM","t":4,"aw":"佳作","tg":["col","che"],"p":3},{"y":2024,"g":"B","zh":"旋轉之力-漩渦在自然與科技中的應用","sc":"桃園市立仁和國民中學","f":"PHYS","t":4,"aw":"佳作","tg":["mec","flu"],"p":2},{"y":2024,"g":"C","zh":"莱纳斯稀土厂在镧系元素精矿生产过程中所产生的放射性废物对自然环境的影响","sc":"馬來西亞巴生興華中學","f":"ENV","t":0,"aw":"第一名","tg":[],"p":0},{"y":2024,"g":"C","zh":"一「炭」就「淨」","sc":"新竹縣國立竹東高級中學","f":"ENV","t":1,"aw":"第二名","tg":["env"],"p":1},{"y":2024,"g":"C","zh":"數位生物實驗室：研製酵母實驗之即時觀測儀器","sc":"台北市立成功高級中學、台北市立第一女子高級中學","f":"ENG","t":2,"aw":"第三名","tg":["mic","ai"],"p":2},{"y":2024,"g":"C","zh":"「過」度美白小偵探：平「釩」人也可以對抗黑魔法","sc":"台南市私立瀛海高級中學(含附中)","f":"CHEM","t":3,"aw":"優選","tg":["che","daily"],"p":3},{"y":2024,"g":"C","zh":"探究影響黑枸杞中花青素穩定性的因素","sc":"澳門培正中學","f":"CHEM","t":3,"aw":"優選","tg":["col"],"p":0},{"y":2024,"g":"C","zh":"影像分析消波塊之護岸效果","sc":"台北市私立華興高級中等學校(含附中)","f":"EARTH","t":3,"aw":"優選","tg":["sea","ai"],"p":0},{"y":2024,"g":"C","zh":"穿戴式裝置的彎曲運動能量收集","sc":"亞太美國學校","f":"ENG","t":4,"aw":"佳作","tg":[],"p":0},{"y":2024,"g":"C","zh":"可以吃的電池 ? —探究食用電池之電極和鹽橋對電壓之影響","sc":"新北市私立康橋高級中學(含附中小)","f":"CHEM","t":4,"aw":"佳作","tg":["foo","ene"],"p":6},{"y":2024,"g":"C","zh":"發光桿菌屬的發光特性研究與其在水質檢測的應用","sc":"馬來西亞巴生興華中學","f":"BIO","t":4,"aw":"佳作","tg":["mic","che"],"p":0},{"y":2024,"g":"C","zh":"潮間帶生物也有生理時鐘？蜈蚣櫛蛇尾的活躍時間分析","sc":"國立新竹科學園區實驗高級中等學校(含附中小)","f":"BIO","t":4,"aw":"佳作","tg":["ins","sea"],"p":4},{"y":2024,"g":"C","zh":"『啡 』你莫屬，咖啡的分段成分分析","sc":"國立新竹科學園區實驗高級中等學校(含附中小)","f":"CHEM","t":4,"aw":"佳作","tg":["foo"],"p":1},{"y":2024,"g":"D","zh":"飛機起飛角度的探討","sc":"高雄市私立大榮高級中學(含附中小)、高雄市立三民高級家事商業職業學校","f":"PHYS","t":0,"aw":"第一名","tg":["mec"],"p":0},{"y":2024,"g":"D","zh":"「磷」漓盡致，溶磷菌微生物肥料開發","sc":"國立旗山高級農工職業學校","f":"BIO","t":1,"aw":"第二名","tg":["mic"],"p":1},{"y":2024,"g":"D","zh":"沒「油」你不行－超級抗旱的台灣油芒","sc":"高雄市立中正高級工業職業學校","f":"BIO","t":2,"aw":"第三名","tg":["pla"],"p":3},{"y":2024,"g":"D","zh":"用口罩來防護烹調時產生的懸浮微粒","sc":"台北市立內湖高級工業職業學校","f":"ENV","t":3,"aw":"優選","tg":["env","daily"],"p":0},{"y":2024,"g":"D","zh":"利用廢棄玻璃製作LTB透光環保磚(Light Transmitting Green Brick)","sc":"高雄市立中正高級工業職業學校","f":"ENV","t":3,"aw":"優選","tg":["env"],"p":0},{"y":2024,"g":"D","zh":"到底是誰的問題?","sc":"國立虎尾科技大學(五專部)","f":"ENG","t":3,"aw":"優選","tg":[],"p":4},{"y":2024,"g":"D","zh":"擁抱環保新生活，利用玉米莖打造廢棄物再利用的奇蹟","sc":"國立旗山高級農工職業學校","f":"ENV","t":4,"aw":"佳作","tg":["pla","env"],"p":0},{"y":2024,"g":"D","zh":"以回收材料製備環保止洩膠水","sc":"高雄市立中正高級工業職業學校、國立高雄師範大學附屬高級中學(含附中小)","f":"ENV","t":4,"aw":"佳作","tg":["env"],"p":0},{"y":2024,"g":"D","zh":"『鐵』定沒問題─探討強配位基、金屬離子對二氮菲定量亞鐵離子的影響","sc":"高雄市立中正高級工業職業學校、國立高雄師範大學附屬高級中學(含附中小)","f":"CHEM","t":4,"aw":"佳作","tg":["che"],"p":1},{"y":2024,"g":"T","zh":"電從哪裡來-影響磁生電的因子","sc":"高雄市鼓山區龍華國小","f":"PHYS","t":0,"aw":"第一名","tg":["ene"],"p":2},{"y":2024,"g":"T","zh":"「波」的大冒險!數位融入的科學探究課程","sc":"新北市立柑園國民中學、新北市立三多國民中學","f":"PHYS","t":1,"aw":"第二名","tg":["ai"],"p":1},{"y":2024,"g":"T","zh":"石化迷宮與油脂樂園","sc":"高雄市私立大榮高級中學(含附中小)","f":"CHEM","t":2,"aw":"第三名","tg":[],"p":0},{"y":2024,"g":"T","zh":"\"摩\"出\"相對論\"","sc":"桃園市立壽山高級中學","f":"PHYS","t":3,"aw":"優選","tg":["mec"],"p":1},{"y":2024,"g":"T","zh":"大象的含碘牙膏","sc":"台中市立台中女子高級中等學校、國立臺灣大學","f":"CHEM","t":3,"aw":"優選","tg":["che","daily"],"p":0},{"y":2024,"g":"T","zh":"是「碳」還是「嘆」？！一次搞懂樹木碳匯及碳議題","sc":"台北市立松山高級工農職業學校","f":"ENV","t":3,"aw":"優選","tg":["env"],"p":5},{"y":2024,"g":"T","zh":"磁鐵現形記","sc":"台中市立台中女子高級中等學校、國立臺灣師範大學","f":"PHYS","t":4,"aw":"佳作","tg":["ene"],"p":0},{"y":2024,"g":"T","zh":"與機器人共舞:凱比有 \"AI\"愛","sc":"臺北市立大學附設實驗國民小學","f":"ENG","t":4,"aw":"佳作","tg":["ai"],"p":3},{"y":2024,"g":"T","zh":"保護濕地也避免中暑-探討溫度與濕度之間的關係","sc":"新北市新莊區民安國小","f":"EARTH","t":4,"aw":"佳作","tg":[],"p":2},{"y":2024,"g":"T","zh":"植物之美-植化素分析與植物型態移印染","sc":"台北市立第一女子高級中學","f":"CHEM","t":4,"aw":"佳作","tg":["pla","col"],"p":2},{"y":2024,"g":"S","zh":"咦？怎麼會有透明的「瓢蟲」？ ——大黑星龜金花蟲成長紀錄","sc":"自由業者","f":"BIO","t":0,"aw":"第一名","tg":["ins"],"p":7},{"y":2024,"g":"S","zh":"藍鯨，「鯨」為天人。","sc":"國立屏東大學","f":"BIO","t":1,"aw":"第二名","tg":["sea"],"p":1},{"y":2024,"g":"S","zh":"哇！那「視」真的嗎？","sc":"國立高雄師範大學","f":"SOC","t":2,"aw":"第三名","tg":[],"p":5},{"y":2024,"g":"S","zh":"地震帶上的寶島：打造安全家園，耐震建築技術解析","sc":"九魚數位藝術有限公司","f":"EARTH","t":3,"aw":"優選","tg":[],"p":2},{"y":2024,"g":"S","zh":"碰過蒜頭就能輕鬆將蛋黃捏起？","sc":"國立臺北科技大學","f":"FOOD","t":3,"aw":"優選","tg":["foo"],"p":4},{"y":2024,"g":"S","zh":"長髮公主的超強「髮」力","sc":"高雄醫學大學","f":"PHYS","t":3,"aw":"優選","tg":["mec","daily"],"p":1},{"y":2024,"g":"S","zh":"你們知道販賣機為什麼能夠精確地找零嗎？","sc":"創藝天時科技股份有限公司","f":"ENG","t":4,"aw":"佳作","tg":["daily"],"p":4},{"y":2024,"g":"S","zh":"戀愛心理學：人類為何對愛情充滿渴望與追求？","sc":"國立臺北科技大學","f":"SOC","t":4,"aw":"佳作","tg":["psy"],"p":6},{"y":2024,"g":"S","zh":"恐龍世界比我們想的還要繽紛","sc":"國立臺北科技大學","f":"BIO","t":4,"aw":"佳作","tg":[],"p":0},{"y":2024,"g":"S","zh":"震後，水不請自來","sc":"國立中山大學","f":"EARTH","t":4,"aw":"佳作","tg":[],"p":0},{"y":2024,"g":"S","zh":"修蛋幾累，殼以再利用","sc":"實踐大學","f":"ENV","t":4,"aw":"佳作","tg":["foo","env"],"p":0},{"y":2024,"g":"S","zh":"音符的治癒魔法-用音樂療癒失智長者","sc":"國立中山大學","f":"SOC","t":4,"aw":"佳作","tg":["snd","psy"],"p":2},{"y":2024,"g":"S","zh":"現實中的\"ZONE\"狀態——心流","sc":"國立臺北科技大學","f":"SOC","t":4,"aw":"佳作","tg":["psy"],"p":3},{"y":2024,"g":"X","zh":"彈珠變寶石","sc":"越南胡志明市臺灣學校","f":"PHYS","t":5,"aw":"探究精神獎","tg":["mec"],"p":0},{"y":2024,"g":"X","zh":"停車場waiter讓你不再wait","sc":"台中市私立明道高級中學(含附中)","f":"ENG","t":5,"aw":"國網中心獎","tg":[],"p":0},{"y":2024,"g":"X","zh":"客製化的天氣瓶","sc":"台北市私立華興高級中等學校(含附中)","f":"CHEM","t":5,"aw":"科教館獎","tg":[],"p":0},{"y":2024,"g":"C","zh":"傳統信仰的健康儀式-測空品做好香","sc":"國立苗栗高級中學","f":"ENV","t":5,"aw":"科博館獎","tg":[],"p":2},{"y":2024,"g":"C","zh":"大自然的分子料理","sc":"國立苗栗高級中學","f":"FOOD","t":5,"aw":"科工館獎","tg":[],"p":0},{"y":2025,"g":"A","zh":"酸溜溜的挑戰：pH 探秘！光合作用助水草還原酸水","sc":"台北市大安區建安國小、台北市大安國小、國立臺北教育大學附設實驗國民小學","f":"BIO","t":0,"aw":"金獎","sp":"海生館獎","tg":["pla","che"],"p":2},{"y":2025,"g":"A","zh":"阿嬤的魔法鍋","sc":"台中市潭子區私立華盛頓雙語小學","f":"PHYS","t":1,"aw":"銀獎","tg":["foo"],"p":0},{"y":2025,"g":"A","zh":"爆米花大變身：保麗龍退散！","sc":"台南市中西區成功國小、台南市中西區永福國小","f":"ENV","t":1,"aw":"銀獎","tg":["foo","env"],"p":2},{"y":2025,"g":"A","zh":"冬天碗盤難清洗?破解低溫油污的秘密！","sc":"台南市北區文元國小","f":"CHEM","t":2,"aw":"銅獎","tg":["env","daily"],"p":4},{"y":2025,"g":"A","zh":"輪下無憂，穩步前行","sc":"高雄市左營區福山國小","f":"ENG","t":2,"aw":"銅獎","tg":["mec"],"p":0},{"y":2025,"g":"A","zh":"校園出現神祕黑斑?！沉積物背後的真相","sc":"台南市北區文元國小","f":"EARTH","t":2,"aw":"銅獎","tg":[],"p":4},{"y":2025,"g":"A","zh":"隔空取碳,碳鎖大地-探究人工固碳之碳礦化","sc":"國立嘉義大學附設實驗國民小學","f":"ENV","t":3,"aw":"優選","sp":"科工館獎","tg":["env"],"p":2},{"y":2025,"g":"A","zh":"看我愛玉十二變","sc":"台北市南港區東新國小","f":"FOOD","t":3,"aw":"優選","tg":["pla","foo"],"p":0},{"y":2025,"g":"A","zh":"吸管大作戰:誰能挺過飲料的考驗?","sc":"台北市內湖區碧湖國小","f":"ENV","t":3,"aw":"優選","tg":["foo","daily"],"p":6},{"y":2025,"g":"A","zh":"揭開螺旋槳直升機的秘密","sc":"新北市板橋區新埔國小","f":"PHYS","t":3,"aw":"優選","sp":"微科學影片獎","tg":["mec"],"p":0},{"y":2025,"g":"A","zh":"唸唸有『磁』","sc":"國立屏東大學附設實驗國民小學","f":"PHYS","t":4,"aw":"佳作","tg":["ene"],"p":1},{"y":2025,"g":"A","zh":"積木滑行比賽：摩擦力是推手還是絆腳石？","sc":"台北市北投區文化國小","f":"PHYS","t":4,"aw":"佳作","tg":["mec"],"p":6},{"y":2025,"g":"A","zh":"毛細現象~液體在固體縫隙中移動的奧秘","sc":"高雄市三民區正興國小","f":"PHYS","t":4,"aw":"佳作","tg":["flu"],"p":2},{"y":2025,"g":"A","zh":"洗滌方式的選擇~不同洗滌方式對塑膠纖維排放的影響","sc":"高雄市三民區正興國小","f":"ENV","t":4,"aw":"佳作","tg":["env","daily"],"p":2},{"y":2025,"g":"A","zh":"珠圓玉潤－在地食材粉圓研究","sc":"台南市中西區成功國小","f":"FOOD","t":4,"aw":"佳作","tg":["foo"],"p":2},{"y":2025,"g":"A","zh":"下雨天，用過的雨傘怎麼處理比較容易乾呢?","sc":"台北市大同區永樂國小","f":"PHYS","t":4,"aw":"佳作","tg":["daily"],"p":4},{"y":2025,"g":"A","zh":"能用水溝蓋發電嗎?","sc":"台中市豐原區翁子國小","f":"ENV","t":4,"aw":"佳作","tg":["ene"],"p":4},{"y":2025,"g":"A","zh":"「聚」少成多，以管窺「音」","sc":"高雄市左營區福山國小","f":"PHYS","t":4,"aw":"佳作","tg":["snd"],"p":1},{"y":2025,"g":"A","zh":"科學探險家-懸崖勒馬!!","sc":"桃園市平鎮區義興國小","f":"PHYS","t":4,"aw":"佳作","tg":[],"p":2},{"y":2025,"g":"B","zh":"槌之有道 ~ 一場從減震設計到手腕保護的探究","sc":"高雄市立明華國民中學","f":"ENG","t":0,"aw":"金獎","tg":["mec"],"p":2},{"y":2025,"g":"B","zh":"從折斷到入口--義大利麵彎曲與口感的實驗分析","sc":"高雄市立明華國民中學","f":"FOOD","t":1,"aw":"銀獎","tg":["foo","mec"],"p":2},{"y":2025,"g":"B","zh":"水落瓶空—探討水流與空氣的關係","sc":"新北市立海山高級中學(含附中)","f":"PHYS","t":1,"aw":"銀獎","tg":["env","flu"],"p":2},{"y":2025,"g":"B","zh":"找回「沼」致鏽蝕的金屬本色！","sc":"高雄市立陽明國民中學","f":"CHEM","t":2,"aw":"銅獎","tg":["col","che"],"p":1},{"y":2025,"g":"B","zh":"蕃茄甜不甜?數據來發言—從鹽水浮沉、色彩與密度找答案","sc":"高雄市立明華國民中學","f":"FOOD","t":2,"aw":"銅獎","tg":["foo","col"],"p":6},{"y":2025,"g":"B","zh":"愈健康，愈多泡！探討氣泡水加咖啡的泡沫產生可能原因與抗氧化關聯","sc":"高雄市立明華國民中學","f":"FOOD","t":2,"aw":"銅獎","tg":["foo","flu","che"],"p":0},{"y":2025,"g":"B","zh":"音訊全無－聲音頻率及隔音材質的研究探討","sc":"新北市立林口國民中學","f":"PHYS","t":3,"aw":"優選","tg":["snd"],"p":2},{"y":2025,"g":"B","zh":"是誰決定了我們的命運?-鬼腳圖的命中注定","sc":"高雄市立美濃國民中學","f":"ENG","t":3,"aw":"優選","tg":["mec"],"p":6},{"y":2025,"g":"B","zh":"正多邊形炮口與空氣炮空氣環的關係研究","sc":"台南市立建興國中","f":"PHYS","t":3,"aw":"優選","tg":["env","mec"],"p":0},{"y":2025,"g":"B","zh":"搶救活水槽大作戰","sc":"新北市私立康橋高級中學(含附中小)","f":"ENV","t":3,"aw":"優選","tg":["daily"],"p":0},{"y":2025,"g":"B","zh":"寶特瓶燈亮度、廣度、夜間照明之研究","sc":"台北市私立復興實驗高級中學(含附中)","f":"PHYS","t":4,"aw":"佳作","tg":["daily"],"p":0},{"y":2025,"g":"B","zh":"『線』上吃播主！線蟲『肥』滋滋的土壤美食之旅","sc":"新北市私立竹林高級中學(含附中)","f":"BIO","t":4,"aw":"佳作","tg":["ins","foo"],"p":1},{"y":2025,"g":"B","zh":"「鐵心發熱」-探討暖暖包發熱的效能","sc":"台南市立永康國民中學、台南市立復興國民中學","f":"CHEM","t":4,"aw":"佳作","tg":["daily"],"p":3},{"y":2025,"g":"B","zh":"蝶豆花彩虹晶球~蝶豆花與海藻酸鈉的創意","sc":"台南市立學甲國中","f":"CHEM","t":4,"aw":"佳作","tg":["sea","pla","col","che"],"p":2},{"y":2025,"g":"C","zh":"Bubbleology: The Starch Effect","sc":"東莞台商子弟學校","f":"CHEM","t":0,"aw":"金獎","tg":[],"p":2},{"y":2025,"g":"C","zh":"就這樣「紫」-建立簡易水楊酸定量法應用於市售洗面乳","sc":"新竹縣國立竹東高級中學","f":"CHEM","t":1,"aw":"銀獎","tg":["col","che","daily"],"p":3},{"y":2025,"g":"C","zh":"從蟑螂的食性與生理變化尋找有效的滅蟑方法","sc":"雲林縣私立正心高級中學(含附中)","f":"BIO","t":1,"aw":"銀獎","tg":["ins","foo"],"p":0},{"y":2025,"g":"C","zh":"力不從鋅-水中鋅離子濃度對多齒米蝦肌肉能力之探討","sc":"國立新竹科學園區實驗高級中等學校(含附中小)","f":"BIO","t":2,"aw":"銅獎","tg":["ins","sea","foo","mec","che"],"p":2},{"y":2025,"g":"C","zh":"聚乳酸 Bang 不見!——改質二氧化鈦催化聚乳酸(PLA)分解","sc":"國立台南第一高級中學","f":"ENV","t":2,"aw":"銅獎","tg":["env","che"],"p":2},{"y":2025,"g":"C","zh":"「螅」「習」相關—綠水螅的習慣化與營養條件","sc":"國立新竹科學園區實驗高級中等學校(含附中小)","f":"BIO","t":2,"aw":"銅獎","tg":["ins","mec"],"p":3},{"y":2025,"g":"C","zh":"「聲」歷其境：探討號角角度與聲音頻率對音量的影響","sc":"台北市立中山女子高級中學","f":"PHYS","t":3,"aw":"優選","tg":["snd"],"p":3},{"y":2025,"g":"C","zh":"褶皺裡的小跟班-寄生褶皺的成長與依附","sc":"台中市私立新民高級中學(含附中)","f":"BIO","t":3,"aw":"優選","tg":[],"p":2},{"y":2025,"g":"C","zh":"這樣測我才懂：誰偷走了我們的清新空氣","sc":"馬來西亞巴生興華中學","f":"ENV","t":3,"aw":"優選","tg":["env"],"p":2},{"y":2025,"g":"C","zh":"見證科學的水花—液體性質、落下條件與液體回彈高度的關係","sc":"高雄市立高雄高級中學","f":"PHYS","t":3,"aw":"優選","tg":["mec","flu"],"p":2},{"y":2025,"g":"C","zh":"一條橡皮筋的拉扯日記","sc":"桃園市立平鎮高級中學","f":"PHYS","t":4,"aw":"佳作","tg":["mec"],"p":0},{"y":2025,"g":"C","zh":"蝦咪哇蛤（ㄍㄜ）","sc":"國立新竹科學園區實驗高級中等學校(含附中小)","f":"BIO","t":4,"aw":"佳作","tg":["sea"],"p":0},{"y":2025,"g":"C","zh":"氧化鎂與矽酸鈣不同比例混合對二氧化碳吸收效率的影響","sc":"國立台南第一高級中學","f":"ENV","t":4,"aw":"佳作","tg":["env","che"],"p":0},{"y":2025,"g":"C","zh":"看得見的聲音-自製頻譜分析網頁，探索聲音的頻率組成","sc":"桃園市立觀音高級中學(含附中)","f":"ENG","t":4,"aw":"佳作","tg":["snd","ai"],"p":2},{"y":2025,"g":"C","zh":"布袋蓮對錳離子吸附速率之研究與應用","sc":"國立南科國際實驗高級中學(含附中小)","f":"ENV","t":4,"aw":"佳作","tg":["pla","che"],"p":0},{"y":2025,"g":"C","zh":"百葉窗斜向對室內溫度影響之研究","sc":"居鑾中華中學","f":"PHYS","t":4,"aw":"佳作","tg":["pla","daily"],"p":0},{"y":2025,"g":"C","zh":"萃情人生","sc":"台中市立豐原高級中學","f":"CHEM","t":4,"aw":"佳作","tg":[],"p":0},{"y":2025,"g":"D","zh":"探討 TDS 與咖啡粉細度對咖啡風味的影響研究","sc":"高雄市立三民高級家事商業職業學校","f":"FOOD","t":0,"aw":"金獎","tg":["foo"],"p":0},{"y":2025,"g":"D","zh":"靜電真好玩","sc":"國立新竹高級商業職業學校、台北市立大安高級工業職業學校、非學校型態實驗教育、新竹市私立光復高級中學(含附中)","f":"PHYS","t":1,"aw":"銀獎","tg":["ene"],"p":0},{"y":2025,"g":"D","zh":"減碳有感 永續不難","sc":"國立臺南大學附屬高級中學","f":"ENV","t":1,"aw":"銀獎","tg":["env"],"p":0},{"y":2025,"g":"D","zh":"玉見純粹-無毒廣告顏料與黏土的綠色之旅","sc":"臺中市立沙鹿工業高級中學","f":"CHEM","t":2,"aw":"銅獎","tg":["col"],"p":2},{"y":2025,"g":"D","zh":"「藍」到只有你-天然還原劑進行藍染可行性探究","sc":"高雄市立中正高級工業職業學校","f":"CHEM","t":2,"aw":"銅獎","tg":["col"],"p":3},{"y":2025,"g":"D","zh":"銅化世界-截然不銅的色彩","sc":"高雄市立中正高級工業職業學校","f":"CHEM","t":2,"aw":"銅獎","tg":["col","che"],"p":2},{"y":2025,"g":"D","zh":"免揉麵包製程水合時間對麵筋生成質量與麵包組織的影響","sc":"高雄市立三民高級家事商業職業學校","f":"FOOD","t":3,"aw":"優選","tg":["foo"],"p":0},{"y":2025,"g":"D","zh":"時間暫停現象!?原來原因是這樣","sc":"國立臺南大學附屬高級中學","f":"PHYS","t":3,"aw":"優選","tg":[],"p":4},{"y":2025,"g":"D","zh":"紙要一點醣-幾丁聚醣薄膜對紙張強度之研究","sc":"高雄市立高雄高級工業職業學校","f":"CHEM","t":3,"aw":"優選","tg":[],"p":2},{"y":2025,"g":"D","zh":"建築柱體設計對結構抗震與力學行為之影響評估","sc":"國立臺南大學附屬高級中學","f":"ENG","t":3,"aw":"優選","tg":["mec"],"p":0},{"y":2025,"g":"D","zh":"流動電源","sc":"國立虎尾科技大學","f":"ENG","t":4,"aw":"佳作","tg":["ene"],"p":0},{"y":2025,"g":"D","zh":"探討加熱火力強度對咖啡豆一爆時間、烘焙度及密度的影響","sc":"高雄市立三民高級家事商業職業學校","f":"FOOD","t":4,"aw":"佳作","tg":["foo","mec"],"p":0},{"y":2025,"g":"D","zh":"煥「蛋」新生，「啡」比尋常","sc":"國立嘉義高級家事職業學校","f":"FOOD","t":4,"aw":"佳作","tg":["foo"],"p":1},{"y":2025,"g":"D","zh":"「蝦」米！米果竟然這「墨」好吃！？","sc":"國立嘉義高級家事職業學校","f":"FOOD","t":4,"aw":"佳作","tg":["sea","foo"],"p":5},{"y":2025,"g":"D","zh":"偵測警示輔助方向燈裝置","sc":"高雄市立中正高級工業職業學校","f":"ENG","t":4,"aw":"佳作","tg":["ai"],"p":0},{"y":2025,"g":"T","zh":"時驗室","sc":"台北市私立華興高級中等學校(含附中)","f":"PHYS","t":0,"aw":"金獎","tg":[],"p":0},{"y":2025,"g":"T","zh":"一公升光明","sc":"臺北市濯亞國際學院實驗教育機構","f":"ENV","t":1,"aw":"銀獎","tg":[],"p":0},{"y":2025,"g":"T","zh":"走訪旗津海岸","sc":"高雄市立陽明國民中學","f":"EARTH","t":1,"aw":"銀獎","tg":["sea"],"p":0},{"y":2025,"g":"T","zh":"解密星空：認識星星的真相","sc":"台南市北區文元國小","f":"EARTH","t":2,"aw":"銅獎","tg":[],"p":2},{"y":2025,"g":"T","zh":"「理想」不理想？「升」氣","sc":"國立溪湖高級中學、桃園市立大溪高級中學","f":"CHEM","t":2,"aw":"銅獎","tg":[],"p":5},{"y":2025,"g":"T","zh":"小小生物設計師~生物為什麼長成我們現在看到的樣子","sc":"新北市蘆洲區仁愛國小","f":"BIO","t":2,"aw":"銅獎","sp":"科博館獎","tg":[],"p":2},{"y":2025,"g":"T","zh":"AI 輔助探究與實作-彈力球製作與恢復係數的測量","sc":"國立屏東高級中學","f":"PHYS","t":3,"aw":"優選","tg":["mec","ai"],"p":2},{"y":2025,"g":"T","zh":"你的衣櫃「渴」了嗎？時尚與水的關係大揭密！","sc":"國立東華大學","f":"ENV","t":3,"aw":"優選","tg":["daily"],"p":5},{"y":2025,"g":"T","zh":"骨頭大探索","sc":"新北市三芝區橫山國小","f":"BIO","t":3,"aw":"優選","tg":[],"p":0},{"y":2025,"g":"T","zh":"AI 決策家","sc":"臺北市立大學附設實驗國民小學","f":"ENG","t":3,"aw":"優選","tg":["ai"],"p":0},{"y":2025,"g":"T","zh":"臺南口味到底有多甜？從糖度地圖看南北口味差異","sc":"國立臺灣師範大學","f":"FOOD","t":4,"aw":"佳作","tg":["foo"],"p":4},{"y":2025,"g":"T","zh":"我的電池沒電了---探討電池檢測器、電池電動勢與內電阻","sc":"台中市立台中女子高級中等學校","f":"PHYS","t":4,"aw":"佳作","tg":["ene","che"],"p":2},{"y":2025,"g":"T","zh":"點子實驗室之彩虹漸層畫","sc":"台北市內湖區麗湖國小","f":"CHEM","t":4,"aw":"佳作","tg":["col"],"p":0},{"y":2025,"g":"T","zh":"《蝶豆花變色事件簿》—一場關於酸鹼與色彩的跨科追蹤！","sc":"台中市立豐原高級中學","f":"CHEM","t":4,"aw":"佳作","tg":["pla","col","che"],"p":3},{"y":2025,"g":"T","zh":"誰鳥你阿","sc":"國立政治大學","f":"BIO","t":4,"aw":"佳作","tg":[],"p":0},{"y":2025,"g":"S","zh":"火鍋中的科學探秘：牛奶鍋為何總是率先沸騰？","sc":"國立高雄師範大學","f":"FOOD","t":0,"aw":"金獎","tg":["foo","flu"],"p":6},{"y":2025,"g":"S","zh":"透翅天蛾不透翅?","sc":"社會人士","f":"BIO","t":1,"aw":"銀獎","tg":["ins"],"p":4},{"y":2025,"g":"S","zh":"鯊魚皮膚的緊緻秘密","sc":"社會人士","f":"BIO","t":1,"aw":"銀獎","tg":["sea"],"p":0},{"y":2025,"g":"S","zh":"修「氮」幾勒!你真的懂空氣嗎?","sc":"社會人士","f":"CHEM","t":2,"aw":"銅獎","tg":["env"],"p":5},{"y":2025,"g":"S","zh":"快速剝殼小技巧——影響水煮蛋殼剝下速率的因素","sc":"國立中山大學","f":"FOOD","t":2,"aw":"銅獎","tg":["foo"],"p":2},{"y":2025,"g":"S","zh":"蟑螂斷頭也能活？它的“生命力”比你想的還強！","sc":"國立中山大學","f":"BIO","t":2,"aw":"銅獎","tg":["ins","mec"],"p":4},{"y":2025,"g":"S","zh":"魔鏡啊魔鏡，誰是最美的人？揭開容貌焦慮的心理與神經機制","sc":"國立臺灣師範大學","f":"SOC","t":3,"aw":"優選","tg":["psy"],"p":4},{"y":2025,"g":"S","zh":"為什麼熱水倒水聲比冷水低沉？ 聲學中的溫度秘密","sc":"國立屏東大學","f":"PHYS","t":3,"aw":"優選","tg":["snd"],"p":4},{"y":2025,"g":"S","zh":"為什麼容易被玻璃渣刮傷，糖果渣卻沒事呢？","sc":"國立臺北科技大學","f":"PHYS","t":3,"aw":"優選","tg":["foo"],"p":4},{"y":2025,"g":"S","zh":"鹽與冰的相遇","sc":"國立屏東大學","f":"CHEM","t":3,"aw":"優選","tg":[],"p":0},{"y":2025,"g":"S","zh":"為什麼我們總是明天再做？—拖延症的科學解析","sc":"國立中山大學","f":"SOC","t":4,"aw":"佳作","tg":["psy"],"p":6},{"y":2025,"g":"S","zh":"哈欠會傳染？","sc":"南臺科技大學","f":"SOC","t":4,"aw":"佳作","tg":["col","psy"],"p":4},{"y":2025,"g":"S","zh":"獵奇實驗｢飛蛾實驗｣-蛹裡的秘密","sc":"國立臺北科技大學","f":"BIO","t":4,"aw":"佳作","tg":["ins","mec"],"p":3},{"y":2025,"g":"S","zh":"克服拖延症，你需要的不是意志力，而是理解與方法","sc":"國立中山大學","f":"SOC","t":4,"aw":"佳作","tg":["mec","psy"],"p":0},{"y":2025,"g":"S","zh":"人工智慧怎麼懂人話？我們真的知道它「在想什麼」嗎？","sc":"國立臺北科技大學","f":"ENG","t":4,"aw":"佳作","tg":["ai"],"p":5},{"y":2025,"g":"S","zh":"如果一隻蚊子吸了喝醉酒的人的血，牠會醉嗎","sc":"南臺科技大學","f":"BIO","t":4,"aw":"佳作","tg":["ins"],"p":0},{"y":2025,"g":"S","zh":"原來程式是這樣！","sc":"國立臺北科技大學","f":"ENG","t":4,"aw":"佳作","tg":["ai"],"p":0},{"y":2025,"g":"S","zh":"通知聲如何劫持杏仁核？設計師早已洞悉你的焦慮反應","sc":"國立臺北科技大學","f":"SOC","t":4,"aw":"佳作","tg":["snd","psy"],"p":4},{"y":2025,"g":"S","zh":"蛤？鳳梨也能製衣？解開臺灣鳳梨纖維的永續之謎","sc":"國立屏東大學","f":"ENV","t":4,"aw":"佳作","tg":["pla","env","daily"],"p":4},{"y":2025,"g":"X","zh":"「鱟」來才知道","sc":"國立嘉義大學附設實驗國民小學、國立南科國際實驗高級中學(含附中小)","f":"BIO","t":5,"aw":"海科館獎","tg":["sea"],"p":1},{"y":2025,"g":"X","zh":"唉呦喂啊 ! 泡水書急救站 - 泡水書本處理方法之探究","sc":"國立南科國際實驗高級中學(含附中小)","f":"PHYS","t":5,"aw":"科教館獎","tg":["daily"],"p":2},{"y":2025,"g":"B","zh":"AI 傷口檢測與照護系統","sc":"臺北市立明德國民中學","f":"ENG","t":5,"aw":"國網中心獎","tg":["che","ai"],"p":0},{"y":2026,"g":"A","zh":"噪音退退退 還我安靜好睡眠","sc":"華東臺商子女學校","f":"PHYS","t":0,"aw":"金獎","tg":["snd"],"p":0},{"y":2026,"g":"A","zh":"黏黏大作戰-探討不同處理方式對秋葵黏液的影響","sc":"高雄市新莊國小、屏東縣私立崇華國小","f":"FOOD","t":1,"aw":"銀獎","tg":["pla"],"p":2},{"y":2026,"g":"B","zh":"鹽對了，肉鮮嫩~探討不同鹽度對鹽麴影響及醃肉應用","sc":"高雄市立明華國民中學","f":"FOOD","t":0,"aw":"金獎","tg":["mic","foo"],"p":2},{"y":2026,"g":"C","zh":"「藍」不住的變化-探討以自製鉬藍試紙方法檢測市售雙氧水濃度可行性","sc":"國立竹東高級中學","f":"CHEM","t":0,"aw":"金獎","tg":["col","che"],"p":3},{"y":2026,"g":"C","zh":"素優格嗎？破解植物奶優格發酵的密碼","sc":"高雄市立正義高級中學","f":"FOOD","t":2,"aw":"銅獎","tg":["pla","mic"],"p":4},{"y":2026,"g":"D","zh":"鱗機應變 鱗轉新生","sc":"國立嘉義高級家事職業學校","f":"ENV","t":0,"aw":"金獎","tg":[],"p":0},{"y":2026,"g":"D","zh":"加果皮更濃郁？蘋果發酵甜度與酒精生成的動力學分析","sc":"高雄市立三民高級家事商業職業學校","f":"FOOD","t":1,"aw":"銀獎","tg":["mic"],"p":4},{"y":2026,"g":"T","zh":"食品添加物的初級魔法","sc":"新北市立仁愛國小","f":"FOOD","t":0,"aw":"金獎","tg":["foo"],"p":0},{"y":2026,"g":"T","zh":"機不可失，力在其中","sc":"","f":"PHYS","t":5,"aw":"科教館獎","tg":["mec"],"p":0},{"y":2026,"g":"S","zh":"「這杯放了半天的甘蔗汁，還能安心喝嗎？」—預測微生物學如何解讀其中的風險變化","sc":"國立臺灣大學","f":"FOOD","t":0,"aw":"金獎","tg":["mic","foo"],"p":7}];
+const SUB = {PHYS:"物理",BIO:"生物",CHEM:"化學",ENV:"環境永續",FOOD:"食品飲食",ENG:"工程資訊",SOC:"心理社會",EARTH:"地科天文"};
+const GN = {A:"國小組",B:"國中組",C:"普高組",D:"技高組",H:"高中職組",O:"海洋科學組",T:"教師組",S:"大專社會組",X:"跨組特別獎"};
+const LV = [["all","全部",null],["A","國小","A"],["B","國中","B"],["C","普高","CHO"],["D","技高","D"],["T","教師","T"],["S","大專社會","S"]];
+const AW = [["0","第一名・金獎",t=>t===0],["1","第二名・銀獎",t=>t===1],["2","第三名・銅獎",t=>t===2],["3","優選",t=>t===3],["4","佳作",t=>t===4],["5","特別獎",(t,d)=>t===5||!!d.sp]];
+const YR = [2026,2025,2024,2023,2022].map(y=>[String(y),String(y),d=>d===y]);
+const TGL = [["foo","食物・飲料"],["mec","力學・飛行"],["env","回收・汙染・減碳"],["col","顏色・染色"],["che","化學反應・檢測"],["daily","居家生活"],["sea","海洋・水生"],["pla","植物"],["ins","昆蟲・小動物"],["mic","微生物・發酵"],["ai","AI・程式・數位"],["ene","能源・電"],["psy","心理・行為"],["flu","水・流體"],["snd","聲音・噪音"]];
+const PT = [["1","「雙關字」"],["2","主標＋副標"],["4","問句"]];
+const URL = {2022:"https://sciexplore2022.colife.org.tw/winner.php",2023:"https://sciexplore2023.colife.org.tw/winner.php",2024:"https://sciexplore2024.colife.org.tw/winner",2025:"https://www.nchc.org.tw/UploadImage/MessageItem/638858429705461972.pdf",2026:"https://n.yam.com/Article/20260616457707"};
+const RB1 = [["選題（含生活關聯）",5],["理論與方法正確完整",30],["步驟、測試、數據分析與解釋",25],["應用與推廣",10],["影片表現",30]];
+const RB2 = [["題目或專題形成過程",10],["探究歷程或製作原理",20],["表達（文字、圖像、教學影片）",30],["應用與推廣",10],["簡報與問答",30]];
+const INS = {
+ all:[["明華國中四連霸","國中組 2023–2026 年連續四年拿下第一名／金獎，2026 年更包辦國中組金、銀、銅。收錄的得獎作品共 14 件，是所有學校中最多的。"],
+      ["題目從廚房與生活來","「食物・飲料」是最常見的主題（43 件）。2026 年六組金獎中有 3 件和食品有關：鹽麴醃肉、食品添加物、放了半天的甘蔗汁。"],
+      ["標題愛玩文字","245 件正式獎項中，96 件（39%）用主標加副標，65 件（27%）用「」標出雙關字，例如〈「塑」說你的辛「酸」〉。"],
+      ["說得清楚占三成","初賽影片占 30%，決賽簡報與問答也占 30%。題目不必艱深，但要能讓評審和觀眾聽懂。"]],
+ A:[["物理與食品最多","國小組 47 件中物理 15 件、食品 12 件：彈力、磁力、摩擦力，以及飲料、蛀牙、冰淇淋這類孩子每天碰到的東西。"],
+    ["冠軍都是一個生活疑問","歷年第一名：〈食品包裝裡的小物品〉、藍染、〈龜龜的綠色憂傷〉、用水草還原酸水、〈噪音退退退〉，都從身邊的觀察出發。"],
+    ["前三名標題很直白","17 件前三名沒有一件用「」雙關字；直接說要做什麼，或用一個問句就夠了。"],
+    ["小學也能做環保題","塑膠纖維、保麗龍、人工固碳、水溝蓋發電都出現在得獎名單，SDGs 議題在國小組越來越常見。"]],
+ B:[["明華一校占三分之一","國中組 38 件中，明華國中就有 14 件，其次是康橋與海山各 3 件。"],
+    ["最愛用副標題","65% 的國中組作品用主標加副標，是各組最高。後半句通常以「探討……」寫出變因。"],
+    ["結構與仿生是強項","三浦摺疊、蛤蜊防溢器、紙柱、減震槌，用簡單材料做設計再測負重或效果，是國中組常見的得獎路線。"],
+    ["康橋連續入選","2022 年〈五秒見真假〉、2024 年〈酵傲啡因〉、2025 年〈搶救活水槽大作戰〉都拿下優選。"]],
+ C:[["生物觀察拿冠軍","普高組（含 2022 年高中職與海洋組）生物 13 件最多。實驗高中靠長期觀察瘤顎蟻、水母、海扁蟲，2022、2023 年連拿第一。"],
+    ["自製檢測方法","竹東高中兩度以「自製簡易定量法」得獎：2025 年檢測洗面乳的水楊酸，2026 年用自製鉬藍試紙測雙氧水，拿下金獎。"],
+    ["海外隊伍很強","馬來西亞巴生興華中學 2024 年拿下第一名，東莞台商子弟學校 2025 年以英文題目〈Bubbleology〉奪金。"],
+    ["康橋也有作品","2024 年〈可以吃的電池？〉獲普高組佳作，探究食用電池的電極與鹽橋。"]],
+ D:[["題目跟著科系走","三民家商做咖啡、麵包、蘋果發酵；中正高工做化學與材料；旗山農工做溶磷菌與農業廢棄物；嘉義家職做米果與魚鱗。"],
+    ["廢棄物再利用最常見","豆渣、玉米莖、廢玻璃、蛋殼、咖啡渣、魚鱗……「把廢料變成產品」是技高組的主流題型。"],
+    ["食品與環境各 7 件","技高組 30 件中食品與環境永續各占 7 件，比例高於其他組。"],
+    ["第一名重實作","〈好馬只吃羽毛球〉、〈飛機起飛角度的探討〉、咖啡 TDS 研究、〈鱗機應變 鱗轉新生〉，都有明確的成品或量測。"]],
+ T:[["教師作品多是課程","〈「波」的大冒險！數位融入的科學探究課程〉、〈AI 輔助探究與實作〉等，把探究活動設計成可以帶全班做的課。"],
+    ["AI 主題最多的一組","教師組有 6 件作品與 AI、程式或數位工具有關，是各組最多。"],
+    ["跨校合作常見","39 件中有 9 件是跨校或與大學合作完成。"],
+    ["獎金最高","2024 年教師組第一名獎金 18,000 元，優選 12,000 元，都比學生組高。"]],
+ S:[["心理學題目最多","大專社會組 45 件中有 14 件屬心理社會：短影音、容貌焦慮、拖延症、心流。"],
+    ["最愛用問句","60% 的標題是問句，例如〈牛奶鍋為何總是率先沸騰？〉，前三名的比例更高。"],
+    ["大學整班參賽","北科大 10 件、中山大學 8 件、屏東大學 6 件，常是通識或科普課程帶學生參加。"],
+    ["社會人士也能得獎","自由業者以〈透明的「瓢蟲」？〉拿下 2024 年第一名，2025 年兩件銀獎也來自社會人士。"]]
+};
+const state = {lv:"all",q:"",sub:null,aw:null,yr:null,tg:null,pt:null,sort:"new",shown:24};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inLv = d => { const g = LV.find(l=>l[0]===state.lv)[2]; return !g || g.includes(d.g); };
+const bar = (l,n,max,c) => `<div class="bar"><span>${l}</span><span class="track"><span class="fill" style="width:${n/max*100}%;background:${c}"></span></span><span class="n">${n}${c.includes("accent")?"%":""}</span></div>`;
+
+LV.forEach(([k,label])=>{
+  const b=document.createElement("button"); b.type="button"; b.textContent=label; b.dataset.v=k;
+  b.onclick=()=>{state.lv=k; state.sub=null; state.shown=24; summary(); render();};
+  $("levels").appendChild(b);
+});
+function chips(el, items, key){
+  el.querySelectorAll(".chip").forEach(c=>c.remove());
+  items.forEach(([v,label])=>{
+    const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=label; b.dataset.v=v;
+    b.setAttribute("aria-pressed",String(state[key]===v));
+    b.onclick=()=>{state[key]=state[key]===v?null:v; state.shown=24;
+      el.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.v===state[key]))); render();};
+    el.appendChild(b);
+  });
+}
+function summary(){
+  document.querySelectorAll("#levels button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===state.lv)));
+  const D = DATA.filter(inLv);
+  const schools = new Set(D.flatMap(d=>d.sc.split("、")).filter(Boolean));
+  $("stats").innerHTML = [[D.length,"件得獎作品"],["2022–2026","收錄年份"],[D.filter(d=>d.t===0).length,"件第一名／金獎"],[schools.size,"所學校與單位"]]
+    .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  const nm = state.lv==="all"?"各組":LV.find(l=>l[0]===state.lv)[1]+"組";
+  $("trend-sub").textContent = `${nm}得獎作品都在研究什麼？從 ${D.length} 件作品整理出幾個觀察。`;
+  const sc = {}; D.forEach(d=>sc[d.f]=(sc[d.f]||0)+1);
+  const maxS = Math.max(...Object.values(sc));
+  $("bars").innerHTML = Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(([k,n])=>bar(SUB[k],n,maxS,`var(--${k})`)).join("");
+  $("insights").innerHTML = INS[state.lv].map(([b,p],i)=>`<li><span class="k">0${i+1}</span><div><b>${b}</b><p>${p}</p></div></li>`).join("");
+  chips($("f-sub"), Object.keys(SUB).filter(k=>sc[k]).map(k=>[k,`${SUB[k]} ${sc[k]}`]), "sub");
+}
+$("rb1").innerHTML = RB1.map(([l,n])=>bar(l,n,30,"var(--accent)")).join("");
+$("rb2").innerHTML = RB2.map(([l,n])=>bar(l,n,30,"var(--accent)")).join("");
+chips($("f-aw"), AW.map(a=>[a[0],a[1]]), "aw");
+chips($("f-yr"), YR.map(a=>[a[0],a[1]]), "yr");
+chips($("f-tg"), TGL.map(([k,l])=>[k,`${l} ${DATA.filter(d=>d.tg.includes(k)).length}`]), "tg");
+chips($("f-pt"), PT, "pt");
+$("q").addEventListener("input",e=>{state.q=e.target.value.trim().toLowerCase();state.shown=24;render();});
+$("sort").addEventListener("change",e=>{state.sort=e.target.value;render();});
+$("more").onclick=()=>{state.shown+=24;render();};
+function filtered(){
+  const terms = state.q.split(/\s+/).filter(Boolean);
+  const aw = AW.find(a=>a[0]===state.aw), yr = YR.find(a=>a[0]===state.yr);
+  let r = DATA.filter(d=>inLv(d)&&(!state.sub||d.f===state.sub)&&(!aw||aw[2](d.t,d))&&(!yr||yr[2](d.y))&&
+    (!state.tg||d.tg.includes(state.tg))&&(!state.pt||(d.p&+state.pt))&&
+    terms.every(t=>(d.zh+" "+d.sc+" "+GN[d.g]+" "+(d.sp||"")+" "+d.aw).toLowerCase().includes(t)));
+  const cmp = {new:(a,b)=>b.y-a.y||a.t-b.t, old:(a,b)=>a.y-b.y||a.t-b.t, award:(a,b)=>a.t-b.t||b.y-a.y}[state.sort];
+  return r.sort(cmp);
+}
+const TGN = Object.fromEntries(TGL);
+function render(){
+  const r = filtered();
+  $("count").textContent = `共 ${r.length} 件符合`;
+  $("grid").innerHTML = r.length ? r.slice(0,state.shown).map(d=>{
+    const pt = PT.filter(([v])=>d.p&+v).map(p=>p[1]).join("＋");
+    return `<article class="card${d.t===0?" top":""}">
+      <div class="meta"><span class="tag" style="background:var(--${d.f})">${SUB[d.f]}</span><span class="rg">${GN[d.g]}</span><span class="aw">${esc(d.aw)}</span>${d.sp?`<span class="spb">${esc(d.sp)}</span>`:""}<span class="yr">${d.y}</span></div>
+      <p class="zh">${esc(d.zh)}</p>
+      ${d.tg.length?`<div class="tgs">${d.tg.map(t=>"#"+TGN[t]).join(" ")}</div>`:""}
+      <div class="ft"><span>${esc(d.sc||"學校未公布")}</span>${pt?`<span class="pt">標題：${pt}</span>`:""}
+        <a href="${URL[d.y]}" target="_blank" rel="noopener">名單來源 ↗</a></div>
+    </article>`}).join("") : `<div class="empty">沒有符合的作品，試著減少篩選條件或換個關鍵字。</div>`;
+  $("more").hidden = r.length <= state.shown;
+}
+$("h-n").textContent = DATA.length;
+summary(); render();
+</script>
+
+</body></html>

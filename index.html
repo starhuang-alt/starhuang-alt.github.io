@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>練功房作品集｜黃子欣</title>
+<title>教學作品集｜黃子欣</title>
 <style>
 :root{--ink:#1f2937;--mute:#5b6472;--line:#e3e7ec;--bg:#f7f6f2}
 *{box-sizing:border-box}
@@ -28,50 +28,70 @@ ul.f{margin:0 0 18px;padding-left:1.1em;font-size:.9rem;color:var(--mute)}
 .btns a.alt{border:1.5px solid currentColor}
 .common{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
 .common h3{margin:0 0 8px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.jump a{padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.92rem}
+.sec{margin-bottom:44px}.sh{font-size:1.5rem;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.sh span{font-size:.8rem;background:#1f2937;color:#fff;border-radius:999px;padding:2px 10px}
+.sd{margin:0 0 18px;color:var(--mute)}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.subs a{font-size:.85rem;padding:4px 10px;border-radius:8px;background:#f0f9ff;color:#0369a1;text-decoration:none;border:1px solid #bae6fd}
+.note{font-size:.82rem;color:var(--mute);margin:0 0 12px}
 footer{color:var(--mute);font-size:.85rem;text-align:center;padding:0 24px 40px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <button class="lang" id="lang">English</button>
-<h1 data-zh="練功房作品集" data-en="Practice Dojo Portfolio">練功房作品集</h1>
-<p data-zh="為康橋學生設計的競賽與升學考試練習網站。每個練功房都有分級練習與中文詳解、錯題本、考前重點、歷屆試題或官方資源、學習進度，以及一鍵下載的 PDF 學習紀錄。" data-en="Practice websites for student competitions and admissions tests. Every dojo has leveled practice with explanations, a mistake book, key points, past papers or official resources, progress tracking and a one-click PDF learning record.">為康橋學生設計的競賽與升學考試練習網站。每個練功房都有分級練習與中文詳解、錯題本、考前重點、歷屆試題或官方資源、學習進度，以及一鍵下載的 PDF 學習紀錄。</p>
+<h1 data-zh="教學作品集" data-en="Teaching Portfolio">教學作品集</h1>
+<p data-zh="為康橋學生設計的學習網站：競賽練功房、科展與探究資料庫、會考與升學指引，以及專題課程引導頁。學生的作答與填寫內容只存在自己的瀏覽器裡，不會上傳。" data-en="Learning websites for students: competition practice dojos, science fair and inquiry databases, exam and admissions guides, and project course pages. Students's answers stay in their own browser and are never uploaded.">為康橋學生設計的學習網站：競賽練功房、科展與探究資料庫、會考與升學指引，以及專題課程引導頁。學生的作答與填寫內容只存在自己的瀏覽器裡，不會上傳。</p>
 </div></header>
 <main><div class="wrap">
-<div class="grid" id="grid"></div>
-<section class="common">
-<h3 data-zh="每個練功房都有" data-en="Every dojo includes">每個練功房都有</h3>
-<p data-zh="分級練習（入門／衝刺）・作答後立即看詳解・錯題本與重做・考前重點整理・歷屆試題或官方資源連結與自評筆記・我的進度・PDF 學習紀錄・中文／English 介面切換。學習紀錄只存在學生自己的瀏覽器裡，不會上傳。" data-en="Leveled practice · instant explanations · mistake book with redo · key-point review · links to past papers or official resources with self-scoring notes · progress tracking · PDF learning record · 中文／English interface. Progress is stored only in each student's own browser and is never uploaded.">分級練習（入門／衝刺）・作答後立即看詳解・錯題本與重做・考前重點整理・歷屆試題或官方資源連結與自評筆記・我的進度・PDF 學習紀錄・中文／English 介面切換。學習紀錄只存在學生自己的瀏覽器裡，不會上傳。</p>
-</section>
+<nav class="jump" id="nav"></nav><div id="grid"></div>
+
 </div></main>
-<footer data-zh="設計：黃子欣老師（新北市康橋高級中學）・題目皆為原創，歷屆試題僅提供官方連結" data-en="Designed by 黃子欣 (Kang Chiao International School, New Taipei) · All questions are original; past papers are linked to their official sources">設計：黃子欣老師（新北市康橋高級中學）・題目皆為原創，歷屆試題僅提供官方連結</footer>
+<footer data-zh="設計：黃子欣老師（新北市康橋高級中學）・練功房題目皆為原創，歷屆試題與各資料庫作品皆連回原始來源" data-en="Designed by 黃子欣 (Kang Chiao International School, New Taipei) · Dojo questions are original; past papers and database entries link back to their sources">設計：黃子欣老師（新北市康橋高級中學）・練功房題目皆為原創，歷屆試題與各資料庫作品皆連回原始來源</footer>
 <script>
-const S=[
-{dir:"ieo",c:"#1d4ed8",zh:"IEO 經濟練功房",en:"International Economics Olympiad",live:"https://claude.ai/artifact/HCqoefxUFEVgiARbLu6er2",
- dzh:"國際經濟奧林匹亞的經濟學選擇題練習，涵蓋個體、總體、金融與商業。",den:"Economics multiple-choice practice for the IEO: micro, macro, finance and business.",
- fzh:["237 題選擇題練習","10 道歷屆開放題與自評","AI 回饋"],fen:["237 multiple-choice questions","10 past open-ended problems with self-scoring","AI feedback"]},
-{dir:"ling",c:"#7c3aed",zh:"語奧解謎練功房",en:"Linguistics Olympiad",live:"https://claude.ai/artifact/6Rq4wXTGiJ5n9GsbFyXDbw",
- dzh:"語言解謎鐵人賽與台灣語奧初賽的解謎練習，從規律觀察到挑戰題。",den:"Puzzle practice for junior linguistics contests and the Taiwan Linguistics Olympiad.",
- fzh:["20 道解謎題（含挑戰題）","歷屆試題連結 28 項","解題步驟提示"],fen:["20 puzzles incl. challenge","28 past-paper links","Step-by-step hints"]},
-{dir:"bbo",c:"#15803d",zh:"BBO 生物練功房",en:"British Biology Olympiad",live:"https://claude.ai/artifact/8JxGpo64QEP57TaW6ZQefC",
- dzh:"英國生物奧林匹亞的主題題組練習，搭配國內外資源整理。",den:"Topic-based practice sets for the British Biology Olympiad, with curated resources.",
- fzh:["17 組主題題組、共 68 題","國內外資源 20 項","中英雙語介面"],fen:["17 topic sets, 68 questions","20 curated resources","Bilingual interface"]},
-{dir:"amc",c:"#b45309",zh:"AMC 10 練功房",en:"AMC 10 Mathematics",live:"https://claude.ai/artifact/1wmg7YuGvBoM8ALvmFJSZL",
- dzh:"AMC 10 四大主題分級練習與限時模擬，幾何題附圖。",den:"Leveled AMC 10 practice in four topics, plus timed mocks; geometry questions come with figures.",
- fzh:["61 題原創題、附幾何圖","15／25 題計時模擬","2000–2026 歷屆試題連結"],fen:["61 original problems with figures","15/25-question timed mocks","Past papers 2000–2026"]},
-{dir:"sat",c:"#0f5e63",zh:"SAT 練功房",en:"Digital SAT",live:"https://claude.ai/artifact/61pHWdtQ5HYx392Bemrfqc",
- dzh:"數位 SAT 八大領域原創題、適性模組模擬、官方資源與 Bluebook 成績追蹤。",den:"Original questions in all eight digital SAT domains, adaptive module mocks, official resources and Bluebook score tracking.",
- fzh:["100 題（含 24 題挑戰題）","中英文詳解","適性模組模擬"],fen:["100 questions incl. 24 challenge","Explanations in Chinese and English","Adaptive module mocks"]}
+const SEC=[
+{zh:"競賽練功房",en:"Competition dojos",dzh:"分級練習、錯題本、考前重點、歷屆試題與 PDF 學習紀錄。",den:"Leveled practice, mistake book, key points, past papers and PDF records.",items:[
+{dir:"ieo",c:"#1d4ed8",zh:"IEO 經濟練功房",en:"International Economics Olympiad",live:"https://claude.ai/artifact/HCqoefxUFEVgiARbLu6er2",dzh:"國際經濟奧林匹亞的經濟學選擇題練習，涵蓋個體、總體、金融與商業。",den:"Economics multiple-choice practice for the IEO: micro, macro, finance and business.",fzh:["237 題選擇題練習","10 道歷屆開放題與自評","AI 回饋"],fen:["237 multiple-choice questions","10 past open-ended problems with self-scoring","AI feedback"]},
+{dir:"ling",c:"#7c3aed",zh:"語奧解謎練功房",en:"Linguistics Olympiad",live:"https://claude.ai/artifact/6Rq4wXTGiJ5n9GsbFyXDbw",dzh:"語言解謎鐵人賽與台灣語奧初賽的解謎練習，從規律觀察到挑戰題。",den:"Puzzle practice for junior linguistics contests and the Taiwan Linguistics Olympiad.",fzh:["20 道解謎題（含挑戰題）","歷屆試題連結 28 項","解題步驟提示"],fen:["20 puzzles incl. challenge","28 past-paper links","Step-by-step hints"]},
+{dir:"bbo",c:"#15803d",zh:"BBO 生物練功房",en:"British Biology Olympiad",live:"https://claude.ai/artifact/8JxGpo64QEP57TaW6ZQefC",dzh:"英國生物奧林匹亞的主題題組練習，搭配國內外資源整理。",den:"Topic-based practice sets for the British Biology Olympiad, with curated resources.",fzh:["17 組主題題組、共 68 題","國內外資源 20 項","中英雙語介面"],fen:["17 topic sets, 68 questions","20 curated resources","Bilingual interface"]},
+{dir:"amc",c:"#b45309",zh:"AMC 10 練功房",en:"AMC 10 Mathematics",live:"https://claude.ai/artifact/1wmg7YuGvBoM8ALvmFJSZL",dzh:"AMC 10 四大主題分級練習與限時模擬，幾何題附圖。",den:"Leveled AMC 10 practice in four topics, plus timed mocks; geometry questions come with figures.",fzh:["61 題原創題、附幾何圖","15／25 題計時模擬","2000–2026 歷屆試題連結"],fen:["61 original problems with figures","15/25-question timed mocks","Past papers 2000–2026"]},
+{dir:"sat",c:"#0f5e63",zh:"SAT 練功房",en:"Digital SAT",live:"https://claude.ai/artifact/61pHWdtQ5HYx392Bemrfqc",dzh:"數位 SAT 八大領域原創題、適性模組模擬、官方資源與 Bluebook 成績追蹤。",den:"Original questions in all eight digital SAT domains, adaptive module mocks, official resources and Bluebook score tracking.",fzh:["100 題（含 24 題挑戰題）","中英文詳解","適性模組模擬"],fen:["100 questions incl. 24 challenge","Explanations in Chinese and English","Adaptive module mocks"]}]},
+{zh:"科展與探究",en:"Science fairs and inquiry",dzh:"幫學生找題目、看前人作品、把題目修成可做的研究。",den:"Help students find topics, study past projects and shape a workable research question.",items:[
+{dir:"coach",c:"#be123c",zh:"科展立題教練",en:"Science fair topic coach",live:"https://claude.ai/artifact/Cv2Cbb5Txk9b1sdDa9gJbG",dzh:"從興趣到可驗證的研究問題，一步步引導立題，並對照歷屆科展作品。",den:"Guides students step by step from an interest to a testable research question, with past fair projects for reference.",fzh:["立題步驟引導","歷屆作品對照","AI 提問回饋"],fen:["Step-by-step topic guidance","Past projects for comparison","AI feedback"]},
+{dir:"tw-fair",c:"#0369a1",zh:"台灣科展題目庫",en:"Taiwan science fair topics",dzh:"全國中小學科展歷屆作品題目，可依學制、科別、年份篩選。",den:"Past National Science Fair project titles, filterable by level, subject and year.",fzh:["依學制、科別、年份篩選","連到原作品頁"],fen:["Filter by level, subject, year","Links to original entries"]},
+{dir:"isef",c:"#0369a1",zh:"ISEF 國際科展題目庫",en:"ISEF project topics",dzh:"國際科技展覽會（ISEF）作品題目，附中文翻譯。",den:"Regeneron ISEF project titles with Chinese translations.",fzh:["題目中譯","連到官方摘要"],fen:["Titles translated into Chinese","Links to official abstracts"]},
+{dir:"jp-fair",c:"#0369a1",zh:"日本中小學科展題目庫",en:"Japan school science fair topics",dzh:"日本中小學理科研究作品題目，譯成繁體中文。",den:"Japanese school science research titles, translated into Traditional Chinese.",fzh:["題目中譯","依學制與領域篩選"],fen:["Titles translated into Chinese","Filter by level and field"]},
+{dir:"kr-fair",c:"#0369a1",zh:"韓國全國科展題目庫",en:"Korea national science fair topics",dzh:"1,013 件韓國全國科學展覽會得獎作品，題目譯成繁體中文。",den:"1,013 award-winning Korean national science fair projects, titles translated into Traditional Chinese.",fzh:["1,013 件得獎作品","依學制、領域、獎項、年份篩選"],fen:["1,013 award winners","Filter by level, field, award, year"]},
+{dir:"jp-inquiry",c:"#0369a1",zh:"日本文科探究題目庫",en:"Japan humanities inquiry topics",dzh:"499 件日本中小學文科探究作品（圖書館調查學習競賽、地歷甲子園）。",den:"499 Japanese humanities inquiry projects from library research and geography-history contests.",fzh:["499 件作品","題目中譯"],fen:["499 projects","Titles translated into Chinese"]},
+{dir:"ieyi",c:"#0369a1",zh:"IEYI 發明展資料庫",en:"IEYI invention exhibition",dzh:"世界青少年發明展的作品資料，找發明類題目的靈感。",den:"Projects from the International Exhibition for Young Inventors, for invention ideas.",fzh:["發明類作品","附原始資料連結"],fen:["Invention projects","Links to sources"]},
+{dir:"contest-db",c:"#0369a1",zh:"科學競賽．作品資料庫",en:"Science contest project database",dzh:"「這樣教我就懂」科學競賽的作品總覽，可再進入各組資料庫：",den:"Overview of the \u201c這樣教我就懂\u201d science contest, with a database for each division:",fzh:[],fen:[],sub:[["db-elem","國小組","Elementary"],["db-jh","國中組","Junior high"],["db-sh","普高組","Senior high"],["db-voc","技高組","Vocational"],["db-univ","大專社會組","University & public"],["db-teacher","教師組","Teachers"],["db-award","得獎作品庫","Award winners"]]}]},
+{zh:"升學與會考",en:"Exams and admissions",dzh:"會考複習、升學管道與海外申請。",den:"National exam review, education pathways and applying abroad.",items:[
+{dir:null,c:"#9333ea",zh:"會考升級地圖",en:"CAP exam level-up map",live:"https://claude.ai/artifact/JKPYxNuvA2Ztuesu7gxUMV",dzh:"國文、英語、數學、社會、自然五科，111–115 年會考題目依減 C／增 A／A++ 分層複習。",den:"Five-subject review of 2022–2026 CAP exam questions, tiered by target level.",fzh:["五科 111–115 年會考題","依等級分層","老師檢核"],fen:["Five subjects, 2022–2026","Tiered by target level","Teacher checking"],note:"題目圖檔較多，只在 Claude 上提供",noteEn:"Image-heavy; available on Claude only"},
+{dir:"island",c:"#9333ea",zh:"升學島",en:"Pathways island",dzh:"互動 3D 島嶼地圖：台灣國小到大學與海外升學管道、興趣與職業探索、學習歷程與 GPA 計算。",den:"Interactive 3D island of Taiwan and overseas education pathways, career exploration, learning portfolios and GPA.",fzh:["3D 互動地圖","升學管道與時程","GPA 計算"],fen:["3D interactive map","Pathways and timelines","GPA calculator"]},
+{dir:"terminal",c:"#9333ea",zh:"康橋啟程航廈",en:"KCIS departure terminal",dzh:"給國際部學生的海外升學航廈：各國申請航線、截止日、申請資料清單。",den:"Overseas application guide for international-section students: routes by country, deadlines and document checklists.",fzh:["各國申請流程","截止日查詢","申請資料清單"],fen:["Application routes by country","Deadlines","Document checklists"]}]},
+{zh:"課程網頁",en:"Course pages",dzh:"專題與自主學習課程的學生引導頁，可匯出 Word。",den:"Student guides for project and self-directed learning courses, with Word export.",items:[
+{dir:"sdl",c:"#ca8a04",zh:"自主學習：從題目到海報",en:"Self-directed learning: topic to poster",dzh:"高中自主學習從發想題目、修改到做海報的引導，附學長姐作品改版範例。",den:"Guides high schoolers from choosing a topic to revising and making a poster, with before-and-after examples.",fzh:["題目發想與修改","海報範例","匯出 Word"],fen:["Topic ideas and revision","Poster examples","Word export"]},
+{dir:"qingshan",c:"#ca8a04",zh:"青山Time 計畫書工作坊",en:"Qingshan Time proposal workshop",dzh:"小學部五、六年級自主探究計畫書寫作引導，邊填邊看範例。",den:"Proposal-writing guide for grade 5–6 self-directed inquiry, with examples beside each field.",fzh:["填寫面板","範例對照","匯出 Word"],fen:["Fill-in panel","Examples alongside","Word export"]},
+{dir:"g7",c:"#ca8a04",zh:"G7 專題工作坊",en:"G7 research proposal workshop",dzh:"七年級小組完成第一份研究計畫書：選議題、提問、設計方法。",den:"Seventh-grade teams write their first research proposal: issue, question and method.",fzh:["小組分工","逐步填寫","匯出 Word"],fen:["Team roles","Step-by-step","Word export"]}]}
 ];
 let L=localStorage.getItem("pf-lang")||"zh";
-function draw(){
-  document.getElementById("grid").innerHTML=S.map(s=>`<article class="card"><div class="band" style="background:${s.c}"></div><div class="body">
-  <h2>${L==="zh"?s.zh:s.en}</h2><p class="en">${L==="zh"?s.en:s.zh}</p><p class="d">${L==="zh"?s.dzh:s.den}</p>
-  <ul class="f">${(L==="zh"?s.fzh:s.fen).map(x=>`<li>${x}</li>`).join("")}</ul>
-  <div class="btns"><a class="main" style="background:${s.c}" href="${s.dir}/">${L==="zh"?"開啟":"Open"}</a><a class="alt" style="color:${s.c}" href="${s.live}" target="_blank" rel="noopener">${L==="zh"?"線上版・含 AI":"Live · with AI"}</a></div></div></article>`).join("");
+function card(s){const z=L==="zh";
+  const sub=s.sub?`<div class="subs">${s.sub.map(x=>`<a href="${x[0]}/">${z?x[1]:x[2]}</a>`).join("")}</div>`:"";
+  const btns=[];
+  if(s.dir)btns.push(`<a class="main" style="background:${s.c}" href="${s.dir}/">${z?"開啟":"Open"}</a>`);
+  if(s.live)btns.push(`<a class="${s.dir?"alt":"main"}" style="${s.dir?"color:"+s.c:"background:"+s.c}" href="${s.live}" target="_blank" rel="noopener">${s.dir?(z?"線上版・含 AI":"Live · with AI"):(z?"在 Claude 開啟":"Open on Claude")}</a>`);
+  return `<article class="card"><div class="band" style="background:${s.c}"></div><div class="body">
+  <h2>${z?s.zh:s.en}</h2><p class="en">${z?s.en:s.zh}</p><p class="d">${z?s.dzh:s.den}</p>
+  ${(z?s.fzh:s.fen).length?`<ul class="f">${(z?s.fzh:s.fen).map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${sub}
+  ${s.note?`<p class="note">${z?s.note:s.noteEn}</p>`:""}
+  <div class="btns">${btns.join("")}</div></div></article>`}
+function draw(){const z=L==="zh";
+  document.getElementById("nav").innerHTML=SEC.map((x,i)=>`<a href="#s${i}">${z?x.zh:x.en}</a>`).join("");
+  document.getElementById("grid").innerHTML=SEC.map((x,i)=>`<section class="sec" id="s${i}"><h2 class="sh">${z?x.zh:x.en}<span>${x.items.length}</span></h2><p class="sd">${z?x.dzh:x.den}</p><div class="grid">${x.items.map(card).join("")}</div></section>`).join("");
   document.querySelectorAll("[data-zh]").forEach(e=>e.textContent=e.dataset[L]);
-  document.getElementById("lang").textContent=L==="zh"?"English":"中文";
-  document.documentElement.lang=L==="zh"?"zh-Hant":"en";
+  document.getElementById("lang").textContent=z?"English":"中文";
+  document.documentElement.lang=z?"zh-Hant":"en";
 }
 document.getElementById("lang").onclick=()=>{L=L==="zh"?"en":"zh";try{localStorage.setItem("pf-lang",L)}catch(e){}draw()};
 draw();

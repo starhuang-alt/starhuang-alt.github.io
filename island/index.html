@@ -1,0 +1,1667 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>升學島</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: full-bleed 3D archipelago on the left, an index rail on the right, floating paper cards over the map. */
+:root{
+  --bg:#dfe8e4;
+  --paper:#fcf8f2;
+  --paper-2:#f4ede3;
+  --ink:#1f1b17;
+  --muted:#6f655b;
+  --line:#e7ddd0;
+  --accent:#c9562c;
+  --accent-soft:#f7e2d6;
+  --chip-e:#b8892a;
+  --k1:#c9562c;--k2:#b8892a;--k3:#3a7d84;--k4:#7b5aa8;
+  --glass:rgba(252,248,242,.86);
+  --shadow:0 10px 30px rgba(60,40,20,.14),0 2px 6px rgba(60,40,20,.08);
+  --f-display:"Archivo","Noto Sans TC",system-ui,sans-serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-num:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141a20;--paper:#211e1b;--paper-2:#2a2622;--ink:#f3ede5;--muted:#a99e92;--line:#3a332d;
+  --accent:#ec8459;--accent-soft:#3b281e;--chip-e:#d9ae55;--k1:#ec8459;--k2:#d9ae55;--k3:#6db8bf;--k4:#ae92dc;--glass:rgba(33,30,27,.86);
+  --shadow:0 10px 30px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141a20;--paper:#211e1b;--paper-2:#2a2622;--ink:#f3ede5;--muted:#a99e92;--line:#3a332d;
+  --accent:#ec8459;--accent-soft:#3b281e;--chip-e:#d9ae55;--k1:#ec8459;--k2:#d9ae55;--k3:#6db8bf;--k4:#ae92dc;--glass:rgba(33,30,27,.86);
+  --shadow:0 10px 30px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);color-scheme:dark}
+
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.6;overflow:hidden;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:100%}
+.map{position:relative;overflow:hidden;min-width:0}
+#gl{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);padding:24px;text-align:center}
+
+/* ---------- brand + toolbar ---------- */
+.hud-tl{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:10px;z-index:5;max-width:calc(100% - 32px)}
+.brand{display:flex;align-items:center;gap:16px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;padding:12px 18px;box-shadow:var(--shadow);width:max-content;max-width:100%}
+.brand .mark{font-family:var(--f-display);font-weight:900;font-size:30px;line-height:.88;letter-spacing:-.02em;color:var(--accent);text-transform:uppercase}
+.brand .name{display:flex;flex-direction:column;gap:2px}
+.brand .name b{font-size:20px;font-weight:900;letter-spacing:.12em}
+.brand .name span{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.brand .name span i{font-style:normal;font-family:var(--f-mono);color:var(--accent);font-weight:700;margin-right:6px}
+.toolbar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.toolbar::-webkit-scrollbar{display:none}
+.tgroup{display:flex;align-items:center;gap:2px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:5px;box-shadow:var(--shadow);flex:none}
+.tbtn{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:44px;height:44px;justify-content:center;border-radius:999px;font-size:10.5px;color:var(--muted);padding:0 6px}
+.tbtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tbtn.icon-only{min-width:38px;height:38px}
+.tbtn:hover{color:var(--ink);background:var(--paper-2)}
+.tbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.hud-tr{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;display:flex;gap:8px;z-index:5}
+.pill{display:flex;align-items:center;gap:6px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:8px 12px;box-shadow:var(--shadow);font-size:13px;font-weight:500}
+.pill.only-m{display:none}
+
+/* ---------- pins ---------- */
+.pins{position:absolute;inset:0;pointer-events:none;z-index:2}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;white-space:nowrap;background:var(--paper);border-radius:999px;padding:5px 12px 5px 10px;box-shadow:var(--shadow);font-size:13px;font-weight:700;transition:box-shadow .2s,background .2s;will-change:transform}
+.pin small{font-family:var(--f-mono);font-size:11px;color:var(--accent);font-weight:700}
+.pin.sub{font-size:11.5px;padding:3px 10px 3px 8px;font-weight:500}
+.pin.on{background:var(--ink);color:var(--paper)}
+.pin.on small{color:var(--paper)}
+.pins.hide-names .pin{display:none}
+.mk{position:absolute;left:0;top:0;pointer-events:auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--accent);border:1.5px solid var(--accent);font-family:var(--f-mono);font-size:11px;font-weight:700;box-shadow:var(--shadow)}
+.mk.on{background:var(--accent);color:var(--paper)}
+.mk .tip{position:absolute;left:30px;top:50%;transform:translateY(-50%);background:var(--accent);color:var(--paper);font-family:var(--f-body);font-size:12px;padding:2px 9px;border-radius:999px;white-space:nowrap;display:none}
+.mk:hover .tip,.mk.on .tip{display:block}
+.bl{position:absolute;left:0;top:0;pointer-events:auto;font-size:11.5px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:2px 8px;white-space:nowrap;font-weight:700}
+.bl.x{border-style:dashed}
+.bl.on{background:var(--accent);color:var(--paper)}
+
+/* ---------- detail card ---------- */
+.card{position:absolute;z-index:6;left:max(16px,env(safe-area-inset-left,0px));top:calc(170px + env(safe-area-inset-top,0px));width:340px;max-height:calc(100% - 186px);overflow:auto;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.card .x{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.card .x:hover{background:var(--paper-2)}
+.head{display:flex;gap:12px;align-items:center;padding-right:28px}
+.badge{width:52px;height:52px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center;flex:none}
+.badge svg{width:26px;height:26px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.eyebrow button{color:inherit;letter-spacing:inherit;font:inherit;text-transform:inherit;padding:0}
+.eyebrow button:hover{text-decoration:underline}
+h2{font-size:22px;font-weight:900;line-height:1.3;margin:2px 0 0;text-wrap:balance}
+.lede{font-weight:500;margin:0}
+.quote{margin:0;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--paper)}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--chip-e);display:inline-block}
+.chip.a i{background:var(--accent)}
+.chip.dark{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+.sec{display:flex;flex-direction:column;gap:8px}
+.sec>label,.slabel{font-size:12px;color:var(--muted);font-weight:500}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 12px;transition:border-color .15s,transform .15s}
+.row:hover{border-color:var(--accent);transform:translateX(2px)}
+.row .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.row .n{flex:1;font-weight:500;min-width:0}
+.row .t{font-size:11px;color:var(--muted);white-space:nowrap}
+.row .go{color:var(--muted)}
+.row .via{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.desc{background:var(--paper);border-radius:14px;padding:12px 14px;margin:0;font-size:14px}
+.when{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.when div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:13px}
+.when div:first-child{border-top:0}
+.when b{font-family:var(--f-mono);font-size:11.5px;color:var(--accent);font-weight:700;padding-top:1px}
+ul.pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+ul.pts li{display:flex;gap:10px;font-size:13.5px}
+ul.pts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:8px;flex:none}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.lnk{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px 4px 5px;font-size:12.5px}
+.lnk:hover{border-color:var(--accent)}
+.lnk em{font-style:normal;font-family:var(--f-mono);font-size:10.5px;background:var(--paper-2);border-radius:999px;padding:1px 7px;color:var(--accent);font-weight:700}
+.route{display:flex;align-items:center;gap:10px;font-weight:900;font-size:15px}
+.route span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+.route i{font-style:normal;color:var(--accent)}
+
+/* ---------- sidebar ---------- */
+.side{background:var(--paper);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;z-index:7;
+  padding-top:env(safe-area-inset-top,0px);padding-right:max(0px,env(safe-area-inset-right,0px))}
+.side-top{padding:22px 22px 14px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+.side h1{font-size:25px;font-weight:900;margin:0;letter-spacing:.04em;text-wrap:balance}
+.side .meta{font-size:12.5px;color:var(--muted);margin:0}
+.side .meta b{font-family:var(--f-mono);font-weight:700;color:var(--ink)}
+.search{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:11px 14px;font:inherit;color:var(--ink)}
+.search::placeholder{color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.tab{padding:9px 2px!important;font-size:12.5px!important}
+.kdot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.k1{background:var(--k1)}.k2{background:var(--k2)}.k3{background:var(--k3)}.k4{background:var(--k4)}
+.kfilter{display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 4px}
+.kf{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px}
+.kf[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tip-box{margin:8px 12px 4px;padding:10px 12px;background:var(--paper-2);border-radius:12px;font-size:12.5px;color:var(--muted)}
+.tgrp{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;color:var(--accent);font-weight:700;padding:14px 12px 4px;text-transform:uppercase}
+.trow{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;border-radius:10px}
+.trow:hover{background:var(--paper-2)}
+.trow.on{background:var(--accent-soft)}
+.trow .kdot{margin-top:7px}
+.trow .nm{flex:1;min-width:0;font-weight:700;font-size:13.5px}
+.trow .nm small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.trow .kt{font-size:11px;color:var(--muted);white-space:nowrap;padding-top:2px}
+.note{margin:0;font-size:12.5px;color:var(--muted);background:var(--paper-2);border-radius:12px;padding:9px 12px}
+.ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:13.5px}
+.kv div{grid-template-columns:104px 1fr}
+.kv b{font-family:var(--f-body);font-size:12.5px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:st}
+.steps li{display:grid;grid-template-columns:26px 1fr;gap:4px 10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px;counter-increment:st}
+.steps li::before{content:counter(st);grid-row:span 2;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--paper);display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;font-weight:700}
+.steps b{font-size:13.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.tbl table{border-collapse:collapse;width:100%;font-size:12px;min-width:100%}
+.tbl th,.tbl td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--paper-2);font-weight:700;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:700;white-space:nowrap}
+.tbl td{min-width:7.5em}
+.tbl td:first-child{min-width:0}
+.tbl::after{content:"";display:block}
+details.qs{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+details.qs summary{cursor:pointer;font-weight:700;font-size:13.5px}
+details.qs[open] summary{margin-bottom:6px;color:var(--accent)}
+.badge.letter{font-family:var(--f-num);font-style:italic;font-size:26px;color:var(--accent)}
+.grow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-radius:10px}
+.grow:hover{background:var(--paper-2)}
+.grow.on{background:var(--accent-soft)}
+.grow .gl{font-family:var(--f-num);font-style:italic;font-size:22px;color:var(--accent);width:40px;text-align:center;flex:none;line-height:1}
+.grow .nm{flex:1;min-width:0;font-weight:700;font-size:13.5px}
+.grow .nm small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.nopq{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 12px 4px}
+.nopq button{background:var(--paper-2);border-radius:12px;padding:10px 4px;text-align:center}
+.nopq button:hover{background:var(--accent-soft)}
+.nopq b{display:block;font-family:var(--f-num);font-style:italic;font-size:30px;line-height:1;color:var(--accent);font-weight:400}
+.nopq span{font-size:11px;color:var(--muted)}
+.calc{display:flex;flex-direction:column;gap:6px}
+.chead{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.crow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.crow input,.crow select{font:inherit;font-size:13px;color:var(--ink);background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:5px 7px;min-width:0}
+.c1{display:flex;gap:6px}.c1 input{flex:1}
+.cdel{width:28px;border-radius:8px;color:var(--muted)}.cdel:hover{background:var(--paper-2);color:var(--accent)}
+.c2{display:grid;grid-template-columns:76px 56px 48px auto 1fr;gap:5px;align-items:center}
+.hchk{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--muted);white-space:nowrap}
+.hchk input{padding:0}
+.cres{text-align:right;font-family:var(--f-mono);font-size:12px;color:var(--accent);font-weight:700;white-space:nowrap}
+.cact{display:flex;gap:6px}
+.cout{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cout div{background:var(--ink);color:var(--paper);border-radius:12px;padding:10px;text-align:center}
+.cout small{display:block;font-size:11px;opacity:.75}
+.cout b{font-family:var(--f-num);font-style:italic;font-size:28px;font-weight:400;line-height:1.1;font-variant-numeric:tabular-nums}
+.isles{display:flex;flex-wrap:wrap;gap:6px}
+.isle-chip{display:inline-flex;gap:6px;align-items:baseline;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 11px;font-size:12.5px}
+.isle-chip b,.isle-h b,.sub-h b,.route small{font-family:var(--f-mono);font-size:11px;color:var(--accent);font-weight:700;margin-right:6px}
+.isle-chip:hover{border-color:var(--accent)}
+.isle-h{font-weight:700!important;color:var(--ink)!important;font-size:13px!important}
+.sec.flash{animation:flash .9s}
+@keyframes flash{0%{background:var(--accent-soft)}100%{background:transparent}}
+.sub-h{text-align:left;font-weight:700;font-size:12.5px;padding:8px 0 2px}
+.route button{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:900}
+.route button:hover{border-color:var(--accent)}
+.cnav{display:flex;margin:-6px 40px -4px 0}
+.back{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--paper-2);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;color:var(--accent)}
+.back span{color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back:hover{background:var(--accent-soft)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:6px;border-top:1px solid var(--line)}
+.pager button{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:700;min-width:0}
+.pager button.nx{text-align:right}
+.pager button:hover{border-color:var(--accent)}
+.pager small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.card a{color:var(--accent);font-weight:700}
+.xp{display:flex;flex-direction:column;gap:6px}
+.xpb{display:flex;gap:10px;align-items:center;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.xpb b{font-family:var(--f-num);font-style:italic;font-size:24px;font-weight:400;color:var(--accent);width:24px;text-align:center;flex:none}
+.xpb span{font-weight:700;font-size:13.5px;min-width:0}
+.xpb small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.xpb[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.xpr{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.xpc{font-family:var(--f-num);font-style:italic;font-size:34px;line-height:1;color:var(--accent)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.tab{border:1px solid var(--line);border-radius:12px;padding:10px;font-weight:700;font-size:13px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.list{flex:1;overflow:auto;padding:6px 10px 10px;overscroll-behavior:contain}
+.srow{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);border-radius:10px}
+.srow:hover{background:var(--paper-2)}
+.srow.on{background:var(--accent-soft);border-bottom-color:transparent}
+.srow .num{font-family:var(--f-num);font-style:italic;font-size:30px;line-height:1;color:var(--accent);width:40px;flex:none}
+.srow .nm{flex:1;min-width:0;font-weight:700;font-size:15px}
+.srow .nm small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.srow .ct{font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.sub-list{display:flex;flex-direction:column;padding:4px 0 10px 66px}
+.sub-list .explore{color:var(--accent);font-weight:700;font-size:13px;text-align:left;padding:6px 0}
+.sub-list .it{display:flex;gap:12px;text-align:left;padding:7px 0;font-size:13.5px}
+.sub-list .it:hover{color:var(--accent)}
+.sub-list .it span{font-family:var(--f-mono);font-size:11.5px;color:var(--accent);width:18px;flex:none;padding-top:1px}
+.prow{display:flex;gap:12px;width:100%;text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);border-radius:10px;align-items:flex-start}
+.prow:hover{background:var(--paper-2)}
+.prow.on{background:var(--accent-soft)}
+.prow .fromto{font-family:var(--f-mono);font-size:11px;color:var(--accent);font-weight:700;white-space:nowrap;padding-top:3px;width:78px;flex:none}
+.prow .nm{flex:1;min-width:0;font-weight:700}
+.prow .nm small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.prow .kind{font-size:10.5px;border:1px dashed var(--accent);color:var(--accent);border-radius:6px;padding:0 6px;white-space:nowrap;margin-top:3px}
+.empty{color:var(--muted);padding:20px 12px;font-size:13px}
+.foot{padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));font-size:11.5px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* ---------- tour ---------- */
+.tour{position:absolute;z-index:8;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(400px,calc(100% - 32px));background:var(--paper);border-radius:20px;box-shadow:var(--shadow);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.tour h3{margin:0;font-size:21px;font-weight:900}
+.tour p{margin:0;color:var(--muted);font-size:13.5px}
+.tour .act{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.tour .dots{display:flex;gap:5px}
+.tour .dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.tour .dots i.on{background:var(--accent);width:16px;border-radius:3px}
+.btn{border-radius:10px;padding:9px 14px;font-weight:700;font-size:13.5px}
+.btn.ghost{border:1px solid var(--line)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btns{display:flex;gap:8px}
+
+/* ---------- phone ---------- */
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;top:0;right:0;bottom:0;width:min(380px,90vw);transform:translateX(105%);transition:transform .25s;box-shadow:var(--shadow)}
+  .side.open{transform:none}
+  .pill.only-m{display:flex}
+  .brand{padding:9px 14px;gap:12px}
+  .brand .mark{font-size:22px}
+  .brand .name b{font-size:16px}
+  .hud-tr{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px}
+  .card{left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:auto;max-height:56%;border-radius:20px 20px 16px 16px}
+  .tour{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:6}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+  <main class="map" id="map">
+    <canvas id="gl" aria-label="升學島 3D 地圖：國小、國中、高中職、大學四個階段的島嶼"></canvas>
+    <div class="pins" id="pins"></div>
+
+    <div class="hud-tl">
+      <div class="brand">
+        <div class="mark">Next<br>Step.</div>
+        <div class="name"><b>升學島</b><span><i>K-16</i>從國小到大學</span></div>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="地圖工具">
+        <div class="tgroup" id="timeGroup" aria-label="時段">
+          <button class="tbtn icon-only" data-time="dawn" title="清晨" aria-label="清晨"><svg viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M5 9l1.5 1.5M19 9l-1.5 1.5"/></svg></button>
+          <button class="tbtn icon-only" data-time="day" title="白天" aria-label="白天"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+          <button class="tbtn icon-only" data-time="dusk" title="黃昏" aria-label="黃昏"><svg viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 9V5M9.5 7.5 12 5l2.5 2.5"/></svg></button>
+          <button class="tbtn icon-only" data-time="night" title="夜晚" aria-label="夜晚"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+        </div>
+        <div class="tgroup">
+          <button class="tbtn" id="tNames" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/></svg>名牌</button>
+          <button class="tbtn" id="tFlow" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2"/><circle cx="19" cy="7" r="2"/><path d="M7 16c4-1 6-5 10-8"/></svg>人流</button>
+          <button class="tbtn" id="tSpin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg>環繞</button>
+          <button class="tbtn" id="tHome" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/></svg>鳥瞰</button>
+          <button class="tbtn" id="tTour" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"/></svg>導覽</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-tr">
+      <button class="pill only-m" id="openList">☰ 清單</button>
+    </div>
+
+    <section class="card" id="card" hidden aria-live="polite"></section>
+
+    <div class="tour" id="tour" hidden role="dialog" aria-labelledby="tourH">
+      <div class="eyebrow" id="tourE"></div>
+      <h3 id="tourH"></h3>
+      <p id="tourP"></p>
+      <div class="act">
+        <div class="dots" id="tourDots"><i></i><i></i><i></i></div>
+        <div class="btns"><button class="btn ghost" id="tourSkip">略過</button><button class="btn solid" id="tourNext">下一步 →</button></div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="side" id="side" aria-label="升學索引">
+    <div class="side-top">
+      <div class="eyebrow">The Pathway Index</div>
+      <h1>一階一階，走上去。</h1>
+      <p class="meta"><b>5</b> 個階段 ／ <b id="itemCount">0</b> 種入學方式與考試<br>台灣體制內、國際學校與海外升學，加上興趣探索、測驗、學習歷程與 GPA。</p>
+      <input class="search" id="q" type="search" placeholder="搜尋管道、測驗、關鍵字…" aria-label="搜尋">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tabStages" aria-selected="true">階段</button>
+        <button class="tab" role="tab" id="tabPaths" aria-selected="false">路徑<span id="pathCount" hidden></span></button>
+        <button class="tab" role="tab" id="tabTests" aria-selected="false">測驗<span id="testCount" hidden></span></button>
+        <button class="tab" role="tab" id="tabExplore" aria-selected="false">探索</button>
+        <button class="tab" role="tab" id="tabGuide" aria-selected="false">歷程</button>
+        <button class="tab" role="tab" id="tabGpa" aria-selected="false">GPA</button>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="foot">依 108 課綱與現行招生制度整理，月份為一般時程。部分內容整理自升學輔導簡報與學習歷程講義，已移除學校與個人資料。實際日期與規定，以教育部、各招生委員會與海外各大學當年度公告為準。</div>
+  </aside>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+/* =========================================================
+   DATA
+   ========================================================= */
+const ICON = {
+  s1:'<svg viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M10 4h4"/><path d="M9 14h6v4H9z"/></svg>',
+  s2:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7M8 11h5"/></svg>',
+  s3:'<svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 15h9"/></svg>',
+  s4:'<svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></svg>',
+  s5:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>',
+  path:'<svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2"/><circle cx="19" cy="7" r="2"/><path d="M7 16c4-1 6-5 10-8"/></svg>'
+};
+
+const STAGES = [
+ {id:'s1',no:'01',name:'國小',en:'Elementary',age:'6–12 歲',years:'6 年',kind:'義務教育',
+  head:'就近入學，安心長大',
+  quote:'國小入學以學區分發為主，多數家庭不需要考試。真正要留意的是戶籍、設籍時間與報名日期。',
+  items:[
+   {id:'e1',name:'學區分發',tag:'主要管道',who:'當年 9 月 1 日前滿 6 歲的孩子',
+    desc:'依戶籍地址分配學區國小。縣市教育局會寄發入學通知單，家長依通知時間帶孩子到校報到。',
+    pts:['戶籍與實際居住地要一致','熱門學校常設有「設籍時間」門檻','共同學區可擇一就讀'],
+    when:[['3–4 月','各縣市公告學區、寄發入學通知'],['5–6 月','新生報到、確認就讀'],['8 月底','新生始業輔導']],
+    rel:['e2','m1']},
+   {id:'e2',name:'額滿學校與跨區就讀',tag:'視學校而定',who:'熱門學區的家庭',
+    desc:'登記人數超過容量的學校稱為「額滿學校」，多依設籍先後排序，排不進的學生分發到鄰近學校。想跨學區就讀，要另外向學校或教育局申請。',
+    pts:['留意學校公告的設籍截止日','跨區申請要看對方學校是否還有空額','兄姊在校等優先條件依縣市規定'],
+    when:[['前一年底–3 月','學校公告額滿預估與設籍規定'],['4–5 月','受理跨區申請']],
+    rel:['e1']},
+   {id:'e3',name:'私立國小',tag:'自辦招生',who:'認同特定教學理念的家庭',
+    desc:'由各校自訂招生方式，多為登記後公開抽籤，部分學校另有面談或親子活動。學費與通勤時間需要一併評估。',
+    pts:['報名時間通常比公立學校早','錄取後要在期限內完成註冊','確定就讀後記得通知學區學校'],
+    when:[['前一年 10–12 月','學校說明會'],['1–3 月','報名、抽籤']],
+    rel:['m2']},
+   {id:'e4',name:'實驗教育',tag:'多元選擇',who:'想嘗試不同學習方式的家庭',
+    desc:'依《實驗教育三法》，可選擇學校型態實驗學校、公辦民營學校，或申請非學校型態（個人、團體、機構）實驗教育，也就是常說的自學。',
+    pts:['非學校型態要向縣市提出計畫並通過審議','學籍設在學校，之後可回到一般學校','各校理念差異大，先參加說明會再決定'],
+    when:[['依縣市公告','多數縣市每年春、秋季受理自學申請']],
+    rel:['m6']},
+   {id:'e5',name:'藝術才能班',tag:'需術科鑑定',who:'對音樂、美術、舞蹈有興趣與基礎的孩子',
+    desc:'國小藝才班多從三年級開始，二年級時參加縣市辦理的術科鑑定，通過後依成績分發入班。',
+    pts:['鑑定通常在二年級下學期','各類別考科不同，例如音樂需考主副修','升國中可再參加國中藝才班鑑定'],
+    when:[['3–5 月','報名與術科鑑定'],['6 月','分發入班']],
+    rel:['m3','h5']},
+   {id:'e6',name:'特殊教育與資優',tag:'鑑輔會',who:'需要特教支持或有特殊才能的孩子',
+    desc:'由縣市「特殊教育學生鑑定及就學輔導會」（鑑輔會）負責鑑定與安置。身心障礙學生可在入學前申請評估安置；國小資優教育多以方案或分散式資源班進行。',
+    pts:['入學前就可以提出鑑定與安置申請','有需要可申請暫緩入學','資優鑑定時程依縣市公告'],
+    when:[['依縣市公告','每學期辦理鑑定梯次']],
+    rel:['m4']}
+  ]},
+ {id:'s2',no:'02',name:'國中',en:'Junior High',age:'12–15 歲',years:'3 年',kind:'義務教育',
+  head:'從學區出發，開始探索性向',
+  quote:'國中三年最重要的是認識自己的興趣與能力；國三的會考與在校表現，會影響高中職的選擇。',
+  items:[
+   {id:'m1',name:'學區入學',tag:'主要管道',who:'國小六年級學生',
+    desc:'依戶籍分發學區國中。國小會統一協助造冊，家長收到入學通知後依時間到校報到。',
+    pts:['一樣適用設籍時間與額滿學校規定','部分縣市有自由學區或共同學區'],
+    when:[['5–6 月','寄發入學通知、報到'],['8 月','新生訓練、編班']],
+    rel:['e1','h2']},
+   {id:'m2',name:'私立國中',tag:'自辦招生',isle:'s2p',who:'想就讀私校的六年級學生',
+    desc:'私立國中由各校自辦招生，常見方式有入學評量、面談或抽籤，實際做法依各校簡章與縣市規範。',
+    pts:['多在六年級上學期舉辦說明會','不少私校是完全中學，國三可直升高中部','錄取後要在期限內報到'],
+    when:[['前一年 10–12 月','說明會、報名'],['2–4 月','評量或抽籤、放榜']],
+    rel:['e3','h7']},
+   {id:'m3',name:'藝術才能班',tag:'需術科鑑定',isle:'s2p',who:'有藝術專長的六年級學生',
+    desc:'國中音樂、美術、舞蹈、戲劇等藝才班，由縣市聯合辦理術科鑑定後分發。',
+    pts:['術科考試多集中在春季','國中藝才生升高中可走特色招生甄選'],
+    when:[['3–4 月','報名、術科測驗'],['5 月','放榜分發']],
+    rel:['e5','h5']},
+   {id:'m4',name:'資優班',tag:'需鑑定',who:'學術性向突出的學生',
+    desc:'國中資優多為數理、語文等學術性向資優班或資源班。各縣市多在國一入學後辦理鑑定，通過後安置。',
+    pts:['鑑定分初選與複選','安置形式依學校而定：集中式、分散式資源班或方案'],
+    when:[['依縣市公告','多在國一上學期辦理']],
+    rel:['e6','h5']},
+   {id:'m5',name:'體育班',tag:'需術科',isle:'s2p',who:'有運動專長的學生',
+    desc:'透過運動成績審查或術科測驗進入體育班，課程中增加專項訓練。',
+    pts:['需要比賽成績或通過術科測驗','升高中可接續體育班或運動績優升學'],
+    when:[['4–5 月','各校甄選']],
+    rel:['h5']},
+   {id:'m6',name:'適性輔導',tag:'每個人都會經歷',who:'每位國中生',
+    desc:'國中三年透過生涯發展紀錄手冊、技藝教育課程、性向與興趣測驗，幫助學生了解自己適合普通型、技術型或綜合型高中。',
+    pts:['國二、國三可選修技藝教育課程','生涯發展紀錄會用在部分免試比序項目','多參加高中職、五專的參訪與體驗'],
+    when:[['國一–國三','生涯發展紀錄持續累積'],['國三上','高中職博覽會、適性入學宣導']],
+    rel:['h2','h6','x1','x3']},
+   {id:'m7',name:'私校國際部・雙語部',tag:'本國籍可讀',isle:'s2i',who:'持中華民國國籍、想走國際課程的學生',
+    desc:'部分私立中小學設有國際部或雙語部（例如康橋國際學校的國際部），本國籍學生可以就讀。以英語授課比例高的國際課程為主，同時保有國內學籍，國中畢業後可直升同校高中部，高中可依規劃走國外、國內或雙軌升學。',
+    pts:['入學多看英語能力測驗、面談與過去成績，各校自辦','課程類型（美式、AP、IB 等）依學校而定，入學前先看課程地圖','多數具國內學籍，若要回到一般學校或考國內升學，銜接比外僑學校容易','學費通常明顯高於一般私校'],
+    when:[['前一年秋季','說明會、入學測驗'],['依學校','多數受理插班轉入']],
+    rel:['m8','h9','a6']},
+   {id:'m8',name:'外僑學校（美國、歐洲學校）',tag:'需外國國籍',isle:'s2i',who:'持外國護照的學生',
+    desc:'依《外國僑民學校設立及管理辦法》設立，原則上只招收具外國國籍的學生，台灣籍學生不能以本國籍入學。常見的有台北美國學校（美式課程，提供 AP）、台北歐洲學校（設英國、德國、法國部，英國部採 IGCSE 與 IB）、高雄美國學校、台中的美國學校與馬禮遜美國學校等。',
+    pts:['具雙重國籍者是否符合資格，依教育部規定與各校審查','課程與學制完全依外國體制，沒有國內學籍','回到國內體制升學需辦理學歷認定，國中升高中、高中升大學的銜接要提早規劃','申請時多需要護照、過去成績單、英語能力評估與面談'],
+    when:[['全年','多數學校滾動受理申請'],['8 月','新學年開學（美式學制）']],
+    rel:['m7','h9','a8']}
+  ]},
+ {id:'s3',no:'03',name:'高中職・五專',en:'Senior High',age:'15–18 歲',years:'3 年（五專 5 年）',kind:'十二年國教',
+  head:'會考之後，選普通、技術還是五專',
+  quote:'十二年國教以免試入學為主。會考只是比序的一部分，志願怎麼排一樣重要。',
+  items:[
+   {id:'h1',name:'國中教育會考',tag:'每年 5 月',who:'國三學生',
+    desc:'全國統一辦理，考國文、英語（含聽力）、數學、社會、自然五科與寫作測驗。成績分為精熟（A）、基礎（B）、待加強（C）三等級，再以 A++、A+、B++ 等標示細分；寫作分 1–6 級分。',
+    pts:['以等級呈現，不公布原始分數','數學包含非選擇題','成績用在免試入學的超額比序'],
+    when:[['3 月','報名'],['5 月中','兩天考試'],['6 月初','公布成績']],
+    rel:['h2','h3']},
+   {id:'h2',name:'免試入學',tag:'主要管道',who:'國三學生',
+    desc:'名額最多的管道。學校登記人數沒超過名額就全額錄取；超過時依就學區的「超額比序」排序，常見項目有志願序、多元學習表現、均衡學習、適性輔導與會考成績。',
+    pts:['每個就學區的比序規則不同，要看所屬區簡章','志願填寫順序會影響錄取','可以同時填普通高中、技術型高中與綜合高中'],
+    when:[['6 月','選填志願'],['7 月上旬','放榜'],['7 月','報到']],
+    rel:['h1','m6','h6']},
+   {id:'h3',name:'特色招生',tag:'甄選／考試',who:'有特殊專長或明確志向的學生',
+    desc:'學校依課程特色另外招生。常見的是藝術才能班、體育班、科學班等以術科或實作甄選入學；部分學校另辦考試分發，是否辦理依就學區而定。',
+    pts:['甄選入學多在會考前後完成','報到後通常要放棄免試入學資格','科學班需經初選與實作評量'],
+    when:[['2–4 月','甄選報名與術科'],['4–5 月','放榜、報到']],
+    rel:['m3','m4','m5']},
+   {id:'h4',name:'五專入學',tag:'免試為主',isle:'s3v',who:'想提早學專業的國三學生',
+    desc:'五年制專科學校讀完取得副學士，可接著讀二技或插班大學。主要透過「五專優先免試」與「五專聯合免試」入學，部分學校也辦特色招生。',
+    pts:['前三年與高中同齡，後兩年為專科課程','護理、設計、外語、商管類科多','一樣會用到會考成績與比序項目'],
+    when:[['5–6 月','五專優先免試選填、放榜'],['6–7 月','五專聯合免試']],
+    rel:['h2','u9','a14']},
+   {id:'h5',name:'藝才・體育・科學班',tag:'延續專長',who:'國中就在專長班的學生',
+    desc:'國中藝才班、體育班、資優班的學生，可以經由特色招生甄選，進入高中同類型班級繼續訓練。',
+    pts:['術科考試項目由各區聯合公告','可保留免試入學作為備案，但要看錄取後的放棄規定'],
+    when:[['2–4 月','甄選術科']],
+    rel:['h3','m3','m4']},
+   {id:'h6',name:'四種高中類型',tag:'先認識再選',who:'選志願前的國三學生',
+    desc:'普通型高中以升大學為主；技術型高中（原高職）依群科學專業；綜合型高中高一先試探再分流；單科型高中專精單一領域。不論哪一種，畢業後都能繼續升學。',
+    pts:['技術型高中可考統測升科大，也可考學測','綜合高中高二再選學術或專門學程','選校時可看學校的課程地圖與群科'],
+    when:[['國三上','高中職博覽會、校園參訪']],
+    rel:['h2','u7','x4']},
+   {id:'h7',name:'直升入學',tag:'完全中學',who:'完全中學國中部學生',
+    desc:'完全中學的國中部學生，可依學校規定直接升入同校高中部，通常在免試入學之前辦理。',
+    pts:['錄取後通常不能再參加免試入學','各校直升名額與條件不同'],
+    when:[['4–5 月','學校受理直升申請']],
+    rel:['m2']},
+   {id:'h13',name:'公立高中雙聯學制',tag:'台灣＋國外雙文憑',who:'想讀公立高中，又想拿國外高中文憑的學生',
+    desc:'部分公立高中和國外高中簽約合作，學生在台灣就讀的同時修對方學校的課程（線上、暑期或赴外就讀一年），達到雙方學分要求後，取得兩校的畢業文憑。學費比國際學校低很多，也保留學測、申請入學等國內管道，是公立體系裡的國內外雙軌選項。',
+    more:[['h','範例：臺中市公立高中'],['table',{head:['高中','合作學校','模式','取得文憑'],rows:[
+      ['惠文高中','加拿大 UMC 高中','2+1：高一、高二在台灣，高三赴加拿大就讀','安大略省中學文憑（OSSD）＋惠文畢業證書'],
+      ['惠文高中','加拿大紅鹿天主教地區學校','修亞伯達省線上課程，或直接赴對方學校就讀','台灣與加拿大雙方文憑'],
+      ['臺中女中','美國桑頓高中','利用兩個暑假赴美，修完 4 門必修','對方學校畢業文憑'],
+      ['臺中二中','美國費爾蒙特高中','達到雙方學分要求','兩地高中文憑'],
+      ['文華高中','美國緬因中央中學','通過兩校考評，另有暑期營隊','兩校文憑']]}],
+      ['note','整理自臺中市國際教育資源中心公開資料：2018 年起已有 20 多位學生完成雙聯，取得台灣與加拿大文憑，部分人後來申請上加拿大、美國、澳洲、日本的大學。費用與申請時間未公開，請直接洽詢學校。'],
+      ['h','和雙語實驗班不一樣'],['p','惠文高中另設高一「國際教育雙語實驗班」（115 學年預計招 35 人）：要先錄取惠文，再於 7 月上傳生涯發展計劃書、參加筆試與面試。雙語實驗班和雙聯學制是不同的計畫，兩者的參加條件請向學校確認。']],
+    pts:['赴外就讀那一年的學費、住宿與生活費要自己負擔','國外文憑可以申請加拿大、美國等大學，同時保留國內的學測與申請入學','要跟上國外課程，英文程度要夠，多數計畫有語言門檻','合作學校與名額每年可能調整，其他縣市也有類似計畫，可詢問學校的國際教育承辦處室'],
+    when:[['國三下–高一','了解學校的雙聯計畫、報名'],['高一–高二','修線上課程或暑期課程'],['高三','赴外就讀（2+1 模式）'],['高三下','同時申請國內外大學']],
+    rel:['a6','a3','a5','h9']},
+   {id:'h8',name:'產學攜手・實用技能',tag:'技職選項',isle:'s3v',who:'想邊學邊做的學生',
+    desc:'實用技能學程以就業導向課程為主；產學攜手合作計畫串連技術型高中、科技大學與企業，學生在學期間就能進入職場實習。',
+    pts:['課程與產業合作設計','可銜接科大產學專班'],
+    when:[['依學校','多隨免試入學辦理']],
+    rel:['u8']},
+   {id:'h9',name:'國際學校',tag:'國際體制',isle:'s3i',who:'持外國護照，或想走國際課程的學生',
+    desc:'外僑學校原則上招收持外國護照的學生；本國籍學生可選擇私立學校的國際部、雙語部，或採國際課程的實驗教育學校。各校自辦入學，常見英語能力測驗、面談與過去成績審查。',
+    pts:['先確認學校是否有招收本國籍學生的資格限制','學歷銜接：部分國際課程畢業生回台升學需辦學歷認定','轉入時機越晚，課程銜接越吃力，多數家庭在國小或國中轉入'],
+    when:[['前一年秋季','學校說明會、入學測驗'],['依學校','多數全年受理轉學申請']],
+    rel:['m7','m8','h10','a5']},
+   {id:'h10',name:'IB・AP・A-Level 課程',tag:'國際課程',isle:'s3i',who:'國際學校高中生',
+    desc:'國際學校高中常見三種課程：IB 國際文憑（六科＋知識論、專題論文、CAS，滿分 45 分）、美式高中文憑搭配 AP 進階課程（每科 1–5 分）、英式 IGCSE 接 A-Level（通常選 3–4 科，A*–E）。海外大學申請直接看這些成績。',
+    pts:['IB 與 A-Level 在英、加、澳都通用','AP 以美國大學最熟悉，也可抵學分','選科要對準想念的科系，例如醫科需化學、生物'],
+    when:[['10–11 年級','選定課程與科目'],['5 月','AP 考試、IB 與 A-Level 大考季'],['7 月','IB 公布成績'],['8 月','A-Level 公布成績']],
+    rel:['h11','h12','a1','a2','a3','a4']},
+   {id:'h11',name:'AP 大學先修課程',tag:'美式課程',isle:'s3i',who:'美式課程或國際部的高中生',
+    desc:'AP（Advanced Placement）由美國大學理事會（College Board）主辦，讓高中生修讀大學程度的單科課程，並參加每年 5 月的統一考試。目前約有 40 個科目，每科獨立計分，可以依興趣和志向挑選。',
+    more:[['kv',[['科目','微積分 AB／BC、統計、物理 1／2／C、化學、生物、資訊科學原理、經濟、心理、美國歷史、世界歷史、英語語言與寫作等'],['考試','每年 5 月前兩週，每科約 2–3 小時，多數科目已改為數位作答'],['計分','1–5 分，3 分以上為「合格」，名校多看 4–5 分'],['成績公布','7 月上旬']]],
+      ['h','AP 成績怎麼用'],['table',{head:['用途','說明'],rows:[['美國申請','證明修過有挑戰性的課程（Course Rigor），是審查重點之一'],['大學學分','多數美國大學對 4–5 分給學分或免修，可提早修進階課'],['英國申請','可取代 A-Level 申請；英國不看在校成績，主要看 AP 成績，名校常要求 3–4 科拿到 5 分'],['加拿大','多數大學接受，要求依校系而定'],['澳洲','多數大學接受，但成績 7 月才公布，申請 7 月入學來不及，建議改用 SAT'],['國內大學','部分校系的特殊選才或境外學歷管道可作為參考資料']]}],
+      ['h','AP Capstone'],['p','由 AP Seminar 與 AP Research 兩門課組成，培養研究與論證能力。兩門課加上另外 4 科 AP 都拿到 3 分以上，可取得 AP Capstone Diploma。']],
+    pts:['選和目標科系相關的科目，例如理工選微積分 BC、物理 C','不是修越多越好，成績穩定比科目數量重要','學校若不是 AP 考場，要提早找外部考場報名'],
+    when:[['10 年級','開始修第一批 AP（多從 1–2 科開始）'],['11 月','向學校登記考試'],['5 月','考試'],['7 月','公布成績']],
+    rel:['h12','h10','q2','t20','a1']},
+   {id:'h12',name:'IB 國際文憑',tag:'兩年完整課程',isle:'s3i',who:'IB 學校的 11–12 年級學生',
+    desc:'IB（International Baccalaureate）由總部在瑞士日內瓦的國際文憑組織主辦，高中階段的大學預科課程稱為 DP（Diploma Programme），為期兩年。學生要修六大學科群各一科，再加上三項核心要求，強調跨科思考與研究能力，全球大學普遍認可。',
+    more:[['h','IB 的四個階段'],['kv',[['PYP','小學課程，3–12 歲'],['MYP','中學課程，11–16 歲'],['DP','大學預科文憑課程，16–19 歲（11–12 年級）'],['CP','職業相關課程，16–19 歲']]],
+      ['h','DP 的課程結構'],['kv',[['六大學科群','語言與文學、語言習得、個人與社會、科學、數學、藝術（藝術可換成其他群的第二科）'],['程度','3–4 科高階（HL），其餘為標準級（SL）'],['知識論（TOK）','思考「我們如何知道」，以論文與展示評量'],['延伸論文（EE）','4,000 字的獨立研究論文'],['CAS','創意、活動、服務的實踐與反思']]],
+      ['h','計分方式'],['table',{head:['項目','分數'],rows:[['六科','每科 1–7 分，合計 42 分'],['TOK＋EE','最多加 3 分'],['總分','滿分 45 分，24 分以上且符合其他條件才能取得文憑']]}],
+      ['note','各科有內部評量（IA），約占 20–30%，由老師評分、IB 抽樣審核，平時作業就會影響最終成績。']],
+    pts:['英國、加拿大、澳洲申請直接看 IB 分數與老師的預估分數（Predicted Grades）','美國名校錄取者常見 38 分以上，英、澳名校大一直入約 34 分以上','數學分「分析與方法」和「應用與詮釋」，理工科系多要求前者的 HL','課業量大，時間管理比 AP 更重要'],
+    when:[['10 年級下','選定六科與 HL／SL'],['11 年級','開始 DP 課程、EE 選題、CAS'],['12 年級上','提交 EE、TOK 論文、各科 IA；老師提供預估分數'],['5 月','IB 大考'],['7 月上旬','公布成績']],
+    rel:['h11','h10','q3','a2','a8']}
+  ]},
+ {id:'s4',no:'04',name:'大學・科大',en:'University',age:'18 歲以上',years:'學士 4 年',kind:'多元入學',
+  head:'考試、在校表現與學習歷程，各有被看見的方式',
+  quote:'普通大學有繁星、申請、分發、特殊選才四條主路；技職體系則以統測銜接四技二專。',
+  items:[
+   {id:'u1',name:'學科能力測驗（學測）',tag:'每年 1 月',who:'高三學生',
+    desc:'多元入學中的 X。評量基本核心能力，考國語文綜合能力測驗、英文、數學A、數學B、社會、自然，命題範圍為部定必修，各科 15 級分，學生依目標校系自由選考。英語聽力測驗另外辦理。',
+    pts:['數A偏理工、數B偏文商，依校系要求選考','繁星推薦與個人申請都用學測成績篩選','技術型高中學生也可以考學測申請大學'],
+    when:[['10–11 月','報名'],['1 月中下旬','考試'],['2 月下旬','公布成績']],
+    rel:['u3','u4']},
+   {id:'u2',name:'分科測驗',tag:'每年 7 月',who:'要參加分發入學的學生',
+    desc:'多元入學中的 Y。評量關鍵學科能力，考數學甲、數學乙、物理、化學、生物、歷史、地理、公民與社會，命題範圍為部定必修加上加深加廣選修，採 60 級分制。分發入學會同時採計分科測驗與學測成績。',
+    pts:['在高三課程結束後舉辦','國文、英文等沿用學測成績','依校系公告的採計科目與加權準備'],
+    when:[['5 月','報名'],['7 月中','考試'],['7 月底–8 月初','公布成績']],
+    rel:['u5']},
+   {id:'u3',name:'繁星推薦',tag:'穩定型・約 15%',who:'在校成績優異且穩定的高三學生（常見門檻約校排前 50%）',
+    desc:'由高中推薦學生，大學依「在校學業成績全校排名百分比」與學測成績篩選，目的在高中均質與區域均衡。每位學生選 1 所大學的 1 個學群。',
+    pts:['需在同一所高中修業滿五學期','第八學群（醫學系）有另外的比序規定','錄取後就不能參加當年的申請入學'],
+    when:[['2–3 月','校內推薦作業'],['3 月','放榜']],
+    rel:['u1','u4']},
+   {id:'u4',name:'申請入學',tag:'探索型・約 50%',who:'樂於課外探索、具個人特色的學生',
+    desc:'名額最多的管道。第一階段大學依學測成績（X）篩選；第二階段看綜合學習表現（P），包含學習歷程檔案（P1）與校系自辦的面試、筆試或實作（P2），最後統一分發。',
+    pts:['學習歷程檔案從高一開始累積，NOPQ 是審查重點','每人最多申請 6 個校系','面試多在 5–6 月'],
+    when:[['3 月','報名、公布第一階段篩選'],['4–5 月','書面審查、面試'],['5–6 月','公布甄選結果、登記分發']],
+    rel:['u1','u3','u10','g1']},
+   {id:'u5',name:'分發入學',tag:'應試型・約 35%',who:'擅長應試、學業成績良好的學生',
+    desc:'只採計入學考試成績：學測（X）加分科測驗（Y），依各校系的採計科目與加權，登記志願後統一分發。',
+    pts:['看清楚每個校系採計哪些科目','志願順序直接影響分發結果'],
+    when:[['7 月底','登記志願'],['8 月','放榜、報到']],
+    rel:['u2']},
+   {id:'u6',name:'特殊選才',tag:'專才型・約 2.5%',who:'具獨特專長、創新或領導力，或有特殊經歷的學生',
+    desc:'各校單獨招生，不採計學測成績，以綜合學習表現（P）為主：書面審查、作品與面試，讓有特殊才能、學習潛力或特殊經歷的學生有機會進入大學。116 學年度共 58 所大學、約 763 個系組、2,593 個名額，系組與名額都比前一年增加。',
+    more:[['h','特殊選才裡的子計畫與外加名額'],['kv',[['一般生','依各系的選才條件報考，是名額主體'],['願景計畫','照顧經濟或文化不利學生的外加名額，多所國立大學辦理'],['新住民組','新住民子女的外加名額，例如臺師大、中正、高師大'],['資安外加','26 所大學在特殊選才辦理資安人才外加名額'],['弱勢優先錄取','部分校系在名額內保留 1 名，優先錄取低收、中低收或特殊境遇家庭學生'],['學校特色計畫','例如臺大「希望入學」（高中推薦弱勢向上學生）、清大「拾穗計畫」、中山「海納百川計畫」']]],
+      ['h','錄取後的重要規定'],['ul',['同時錄取多個特殊選才校系，只能擇一報到','錄取後若未在期限內放棄，不能參加當學年的繁星、申請、分發，以及四技二專各管道','放棄期限通常在隔年 3 月初']]],
+    pts:['各校系名額少、條件不同，要提早看簡章','書審重視原創性與具體成果，面試比重常占 50–80%','時程最早從 9 月開始報名，高二結束前就要準備好作品與證明'],
+    when:[['9–11 月','各校報名、上傳備審資料'],['10–12 月','各系面試、筆試或實作'],['11 月底–隔年 1 月','放榜、報到'],['隔年 3 月初','放棄入學資格截止']],
+    rel:['u14','u15','u16','u4']},
+   {id:'u7',name:'統一入學測驗（統測）',tag:'技職主考',isle:'s4v',who:'技術型高中、綜合高中學生',
+    desc:'技職升學的主要考試。共同科目考國文、英文、數學，專業科目依就讀群別考兩科。',
+    pts:['依群別選考專業科目','成績用在四技二專甄選入學與聯合登記分發'],
+    when:[['11–12 月','報名'],['4 月底–5 月初','考試'],['5 月下旬','公布成績']],
+    rel:['u8','h6']},
+   {id:'u8',name:'四技二專甄選・登記分發',tag:'技職管道',isle:'s4v',who:'參加統測的學生',
+    desc:'甄選入學以統測成績篩選，再加上備審資料與面試；聯合登記分發則依統測成績與志願分發。另有技優入學，以技能競賽成績或證照入學。',
+    pts:['普通高中學生可走「四技申請入學」，採計學測成績','技優入學看全國技能競賽名次與證照等級'],
+    when:[['5–6 月','甄選第二階段、放榜'],['7–8 月','聯合登記分發']],
+    rel:['u7','h8','h4']},
+   {id:'u9',name:'二技・插大',tag:'接續學士',isle:'s4v',who:'五專、二專畢業生',
+    desc:'五專畢業取得副學士後，可以讀兩年制技術系（二技）取得學士，或參加大學轉學考插班。',
+    pts:['二技有自己的統一入學測驗','也可以先就業，之後再回來進修'],
+    when:[['3–4 月','二技統一入學測驗'],['7 月','大學轉學考']],
+    rel:['h4','a14']},
+   {id:'u10',name:'多資料參採 X・Y・P',tag:'審查架構',who:'規劃大學升學的高中生與家長',
+    desc:'大學多元入學把審查資料分成三類：X 是學測、Y 是分科測驗、P 是綜合學習表現。P 又分成 P1 學生學習歷程檔案，與 P2 校系自辦甄試（面試、筆試、實作）。部分校系另參採術科考試、英聽或大學程式設計先修檢測（APCS）。',
+    more:[['h','四大管道各採計哪些成績'],['table',{head:['','特殊選才','繁星推薦','申請入學','分發入學'],rows:[['X 學測','','✓','✓','✓'],['Y 分科','','','','✓'],['P 綜合表現','✓','','✓',''],['在校成績','','✓','',''],['約占名額','2.5%','15%','50%','35%']]}],
+      ['h','P = P1 + P2'],['kv',[['P1 學習歷程','基本資料、修課紀錄、課程學習成果、多元表現、學習歷程自述'],['P2 校系甄試','面試（表達與互動）、筆試（專業知識與邏輯）、實作（問題解決）、各校系專屬項目']]]],
+    pts:['不論走哪條管道，學測都是多數校系的重要參考','P1 對應國外申請常說的 GPA、Activities 與 Essay','各管道名額比例為概估，以教育部公告與各校簡章為準'],
+    when:[['高一–高三','累積 P1 學習歷程檔案'],['高三寒假','學測（X）'],['高三課程結束後','分科測驗（Y）']],
+    rel:['u1','u2','u4','g1']},
+   {id:'u11',name:'選管道的四個問題',tag:'適性輔導',who:'不確定該走哪條管道的學生',
+    desc:'先觀察自己的核心優勢，再依序回答下面的問題，選出最能發揮優勢的管道，提高錄取機會與就學滿意度。',
+    more:[['steps',[['具備突出的單一或跨域專長？','是 → 特殊選才'],['在校成績優異且穩定？','是 → 繁星推薦'],['擅長課外探索、學習歷程豐富？','是 → 申請入學'],['以上都不是','以學測加分科的應試能力決戰 → 分發入學']]],
+      ['table',{head:['管道','類型','時程','評量方式'],rows:[['特殊選才','專才型','9–12 月','各校單獨招生，書審＋面試'],['繁星推薦','穩定型','3 月','學測＋在校成績'],['申請入學','探索型','3–6 月','學測＋學習歷程＋面試／筆試'],['分發入學','應試型','7–8 月','學測＋分科測驗']]}]],
+    pts:['管道依時程先後進行，沒錄取可以接著走下一條','高三可依模擬考成績、興趣學群與管道，和老師一起擬定落點'],
+    when:[['高二下–高三上','和導師、輔導老師討論管道與落點']],
+    rel:['u3','u4','u5','u6']},
+   {id:'u12',name:'高三全景時間軸',tag:'一年總覽',who:'高三學生與家長',
+    desc:'國內各管道與國外申請的時程交錯，同時準備兩邊的學生要特別留意。',
+    pts:['特殊選才最早開始，要在高二結束前備好作品與資料','國外的提早申請（EA／ED）與學測準備期重疊'],
+    when:[['9–12 月','特殊選才'],['11 月','國外提早申請（EA／ED）'],['1 月','學測；國外一般申請（Regular）'],['3 月','繁星推薦放榜；申請入學報名、上傳備審資料'],['5–6 月','申請入學第二階段面試'],['7 月','分科測驗'],['8 月','分發入學選填志願、放榜']],
+    rel:['u10','a6']},
+   {id:'u13',name:'雙聯學制專班',tag:'國內 × 國外',who:'想同時取得國內外學歷的學生',
+    desc:'國內大學與國外合作學校合辦的學程，學生在兩地修課，有機會取得兩校學位。經由國內一般管道（繁星、申請、分發）或學校獨立招生入學。',
+    more:[['h','簡報中的範例'],['table',{head:['國內大學','國外合作學校（領域）','入學方式'],rows:[['成功大學','美國普渡大學（機械、電機、資工）','申請、分發'],['中原大學','美國天普大學（商管）、威斯康辛大學密爾瓦基分校（電機資工）、英國牛津布魯克斯大學（建築設計）','申請、獨招'],['逢甲大學','澳洲皇家墨爾本理工（商學創新）、新南威爾斯（設計）、蒙納許（資工）、昆士蘭（電機、商學）；美國普渡（電資）、舊金山州立（資工）、聖荷西州立（商管、工程）','繁星、申請、獨招']]}]],
+    pts:['合作學校、修業年限與學費每年可能調整，以各校公告為準','出國階段通常需要達到語言門檻'],
+    when:[['依各校','隨國內各管道時程招生']],
+    rel:['u4','a1']},
+   {id:'u14',name:'特殊選才範例：中山大學',tag:'海納百川計畫',who:'想了解特殊選才簡章怎麼讀的學生',
+    desc:'國立中山大學 116 學年度特殊選才稱為「海納百川計畫」，共 26 個學系組招生 60 名，招收在文學創作、社會公益、音樂藝術、資訊科學、工程技術等領域具特殊才能、學習潛力或優異表現的學生。以下整理簡章重點，作為閱讀其他學校簡章的參考。',
+    more:[['h','報考資格常見的五種類型'],['table',{head:['類型','簡章中的例子'],rows:[['競賽成果','全國科展、數理學科能力競賽、國際奧林匹亞、國語文競賽特優、國際設計競賽'],['檢定成績','APCS 觀念＋實作合計 8 級分、英檢（TOEFL iBT 79、IELTS 6、TOEIC 800、全民英檢中高級）、SAT／ACT'],['單科表現','國文科四學期全校前 2%、生物各學期全校前 10%、在校成績班排前 40%'],['作品與專長','代表作一件加參考作三件、10 分鐘演奏影音、具特殊劇場藝術專長'],['特殊經歷','境外臺生、實驗教育學生、海外或跨文化經歷、社會服務特殊貢獻']]}],
+      ['h','各系審查與面試的比重'],['table',{head:['學系類型','審查','面試／筆試'],rows:[['中文、財管、政經、海洋生科等','50%','50%'],['外文、海洋科學','40%','60%'],['理工、資訊、劇場、跨領域','30%','70%'],['音樂、社會學','20%','80%']]}],
+      ['note','音樂系面試未達 80 分、劇場系未達 70 分就不錄取，即使總分夠高也一樣。']],
+    pts:['報名費多為 800 元，劇場藝術系 1,200 元','審查資料著重原創性；可用生成式 AI 輔助，但要確認內容真實並適當揭露','成績優異、經學系推薦的錄取生，每系最多 1 名可獲獎學金 3 萬元','面試名單在甄試前 3 天公告於學系網頁，不另寄通知'],
+    when:[['10 月中','網路報名、上傳備審資料（約一週）'],['11 月中','列印應考證'],['11 月下旬','各學系甄試'],['12 月上旬','放榜'],['12 月下旬','正取生報到'],['隔年 3 月初','備取遞補、放棄入學資格截止']],
+    rel:['u6','u15','u16']},
+   {id:'u15',name:'116 各校特殊選才一覽',tag:'時程比較',who:'規劃要報考哪幾所學校的學生',
+    desc:'各校特殊選才的報名與甄試時間不同，有機會同時報考好幾所。下表整理部分大學 116 學年度的名額與時程（2026 年），名額含註明的外加名額。',
+    more:[['table',{head:['學校','名額','報名','甄試','放榜'],rows:[
+      ['臺灣師範大學','71＋資安 3（新住民外加 27）','9/29–10/7','10/31–11/20','12/3'],
+      ['中央大學','58＋資安 1','10/2–10/7','依各系，11 月中前','11/23'],
+      ['清華大學','80（含新住民 5、資安 3）','10/7–10/13','11/20–12/6','12/11'],
+      ['陽明交通大學','64（含資安 3）','10/8–10/15','12/4–12/23','12/31'],
+      ['中原大學','96','10/7–10/20','依各系，11/25 前','12/8'],
+      ['輔仁大學','70＋資安 9','10/14–10/21','11/5–11/7','11/24'],
+      ['成功大學','60','10/14–10/20','11/13–11/16','12/9'],
+      ['中山大學','60','10/14–10/20','11/20–11/22','12/8'],
+      ['長庚大學','31（含資安 3）','10/20–10/27','11/6–11/13','12/1'],
+      ['臺北藝術大學','17','10/20–10/27','12/18–12/19','1/5'],
+      ['臺灣海洋大學','56＋資安 3＋願景 25','10/21–11/6','12/4','12/18'],
+      ['暨南國際大學','35＋願景 65＋資安 3','10/21–11/17','12/4–12/5','12/16'],
+      ['中興大學','94（含資安 9）','10/27–11/9','12/3–12/11','12/18'],
+      ['逢甲大學','96','10/19–11/18','12/4–12/6','12/12'],
+      ['東海大學','70','10/29–11/18','12/5','12/17'],
+      ['淡江大學','70','10/29–11/16','12/6','12/17'],
+      ['政治大學','40（新住民 11 另招）','11/2–11/10','12/11–12/14','12/22'],
+      ['中正大學','49（新住民外加 14）','11/3–11/9','12/11–12/13','12/23'],
+      ['臺灣大學','65＋資安 5；希望入學 50','11/11–11/20','12/3–12/13','12/23'],
+      ['臺北醫學大學','19','11/16–11/23','12/19','12/29']]}],
+      ['note','資料整理自升學資訊網站彙整的各校簡章（2026 年 10 月），日期可能調整，報名前請以各校官方簡章為準。']],
+    pts:['臺師大、中央、清大最早截止，9 月底到 10 月初就要報名','臺大分「特殊人才甄選」與「希望入學」兩個管道，希望入學由高中推薦','同時錄取多校只能擇一報到，先排好志願順序'],
+    when:[['9 月底–10 月中','第一波報名（臺師大、中央、清大、陽明交大）'],['10 月中–11 月','多數學校報名'],['11 月中下旬','臺大、北醫等較晚的學校報名']],
+    rel:['u6','u14','u16']},
+   {id:'u16',name:'特殊選才準備清單',tag:'高一就開始',who:'打算走特殊選才的學生',
+    desc:'特殊選才不看學測，但門檻是「證明」：競賽、檢定、單科成績或作品。這些都需要在高一、高二累積，高三上學期一開學就要報名。',
+    more:[['steps',[['高一：找方向','從興趣與強項找出一個領域，查目標校系的報考資格類型'],['高一–高二：累積證明','參加競賽、考檢定（APCS、英檢、SAT 等）、做出代表作品，保留所有證明文件'],['高二暑假：整理備審','準備成績單、自傳、讀書計畫（含申請動機）、作品集、推薦信'],['高三 9–11 月：報名與面試','依各校時程報名、上傳資料，練習面試、筆試或實作']]],
+      ['h','備審資料常見項目'],['ul',['高中在學成績單（實驗教育學生可附自學成績或學習歷程）','自傳與申請動機，詳述特殊專長表現','讀書計畫','符合選才條件的證明文件','成果作品：代表作與參考作','線上推薦信 1–2 封（部分學系）']]],
+    pts:['先確認符合哪一條報考資格，再決定要報哪些校系','作品要能看出你本人的貢獻與原創性','面試比重高，練習清楚說出「我做了什麼、為什麼、學到什麼」'],
+    when:[['高一–高二','累積競賽、檢定、作品'],['高二暑假','整理備審資料'],['高三上','報名、面試']],
+    rel:['u6','u14','g7','x2']}
+  ]},
+ {id:'s5',no:'05',name:'海外大學',en:'Abroad',age:'高三申請',years:'學士 3–4 年',kind:'國際升學',
+  head:'美、英、加、澳、日與歐陸，各有一套申請節奏',
+  quote:'海外大學不看單一考試，而是把高中成績、國際課程、語言能力與個人經歷放在一起看。多數申請在高三上學期就要送出。',
+  items:[
+   {id:'a1',name:'美國',tag:'Common App・UC',who:'想要通識教育、大一大二再選主修的學生',
+    desc:'多數大學透過 Common App 申請；加州大學（UC）系統用自己的 UC Application，加州州立大學（CSU）用 Cal State Apply。審查看高中 GPA 與課程難度（AP／IB）、文書（主文書與各校補充文書）、推薦信、課外活動，SAT／ACT 是否必繳依校而定。學士 4 年，前兩年修通識，再宣告主修。',
+    pts:['提早申請分 ED（錄取必須就讀）與 EA（不綁約）','文書與活動經歷的份量很重，從 9 年級開始累積','國際生申請助學金的條件比本國生嚴格，要先查各校政策','語言：TOEFL／IELTS 或 Duolingo English Test，依校要求'],
+    more:[['h','美國主要申請平台'],['table',{head:['平台','適用學校','特色','截止'],rows:[['Common App','1,000 所以上大學，多數私校與州立大學','一篇主文書＋各校補充文書；可用 ED／EA 提早申請','ED／EA 約 11/1，一般申請約 1/1'],['UC Application','加州大學 9 個校區：柏克萊、洛杉磯、聖地牙哥、戴維斯、爾灣、聖塔芭芭拉、聖塔克魯茲、河濱、默塞德','一份申請可同時投多個校區（每校區另收報名費）；8 題個人洞察問題（PIQ）選答 4 題，每題 350 字以內；自行填報成績，不收成績單；不採計 SAT／ACT；沒有提早申請','8/1 開放填寫，10/1–11/30 送出'],['Cal State Apply','加州州立大學 20 多個校區','以成績與修課為主，多數校區不需文書','10/1–12/1 左右']]}],
+      ['note','UC 會依自己的規則重算 GPA，只看 10–11 年級符合 A–G 要求的課程，Honors／AP 加權有上限。國際生的 UC GPA 最低門檻約 3.4，熱門校區實際錄取遠高於此。申請 UC 的學生通常會同時用 Common App 申請其他學校。'],
+      ['h','錄取參考分數（依美國大學排名）'],['table',{head:['排名','SAT','ACT','TOEFL','IELTS','IB','GPA'],rows:[['1–30','1500+','33+','100+','7.5+','38+','4.2+'],['31–60','1380+','30+','95+','7.0+','34+','3.6+'],['61–100','1250+','25+','85+','6.5+','30+','3.2+']]}],
+      ['note','31–60 名的程度約可直接進入英、澳名校大一；61–100 名的程度約對應英、澳預科。數字為參考值，不是錄取保證。'],
+      ['h','各分層的代表學校與審查重點'],['table',{head:['分層','代表學校','審查重點'],rows:[['Top 20','Harvard、Stanford、MIT、Princeton、Yale、Columbia、Penn、Duke、Northwestern','成績頂尖且穩定、非常重視 AP／IB／Honors 與活動的深度和影響力，文書用來區分高成就學生，沒有單一保證條件'],['Top 30','NYU、USC、Michigan、UVA、UNC、Emory、CMU、Tufts','成績、課程、活動、文書並重，活動要看出長期投入與特色'],['Top 60','Purdue、BU、UIUC、UW–Madison、Case Western、Northeastern、Ohio State','學術能力與申請方向清楚很重要，活動有連貫性即可加分'],['Top 100','Michigan State、Penn State、UMass Amherst、Rutgers、University of Arizona、Indiana University','以學術基礎與整體完成度為主，熱門科系仍不容易']]}],
+      ['note','排名越前面的學校，越不是只有成績好就夠，而是看學業、課程挑戰、活動投入與個人特質是否都有亮點。CS、工程、商科等熱門科系競爭通常明顯高於學校整體。']],
+    when:[['8 月','Common App 開放'],['11 月 1 日前後','ED／EA 截止'],['12 月中','提早申請放榜'],['1 月初','一般申請（RD）截止'],['3 月底–4 月','RD 放榜'],['5 月 1 日','確認就讀截止']],
+    rel:['h10','a5','a8']},
+   {id:'a2',name:'英國',tag:'UCAS',who:'已經確定想讀的科系的學生',
+    desc:'透過 UCAS 統一申請，最多填 5 個課程，送一份個人陳述與老師推薦。英國不看在校成績，美式課程的學生主要看 AP 考試成績，IB 與 A-Level 學生看預估成績與最終考試成績。大學多發「條件式錄取」，等最終考試成績達標才確定。申請時就選定科系，學士 3 年（蘇格蘭 4 年）。',
+    pts:['美式課程學生以 AP 成績申請，名校常要求 3–4 科拿到 5 分，在校 GPA 不是審查重點','牛津、劍橋與醫學、牙醫、獸醫系截止最早','牛劍只能二擇一，多數另有筆試與面試','台灣普通高中畢業通常需先讀 1 年預科（Foundation）','語言：IELTS（UKVI）多要求 6.0–7.0'],
+    more:[['h','熱門學校與科系'],['table',{head:['學校','特色','熱門科系'],rows:[['Oxford／Cambridge','學術聲望高','PPE、Economics、Law、Medicine、Engineering'],['Imperial College London','STEM 強','Engineering、Computer Science、Medicine'],['LSE','社會科學、商管強','Economics、Finance、Management、Politics／IR'],['UCL','科系廣、綜合型','Engineering、Architecture、Psychology、Economics'],['King’s College London','文社科、醫學具代表性','Law、Medicine、Psychology、International Relations'],['University of Warwick','商科、數學、統計強','Economics、Business、Mathematics、Data Science']]}]],
+    when:[['9 月','UCAS 開放'],['10 月中','牛劍、醫科截止'],['1 月中下旬','一般截止日'],['5 月前','多數學校回覆'],['8 月','A-Level 放榜，條件式錄取確認']],
+    rel:['h10','a5']},
+   {id:'a3',name:'加拿大',tag:'各省申請系統',who:'重視學費與留學後工作機會的學生',
+    desc:'沒有全國統一系統，各省有自己的申請平台：卑詩省（BC）用 EducationPlannerBC，安大略省用 OUAC，亞伯達省用 ApplyAlberta；魁北克的麥基爾等大學則直接向學校申請。主要看 11、12 年級成績與先修科目，部分學校另有個人簡述或補充題（如 UBC）。學士 4 年，很多科系有 Co-op 帶薪實習。',
+    pts:['各系指定先修科目，例如工程需微積分、物理','多數學校不要求 SAT','畢業後可申請畢業生工簽（PGWP），條件依當年移民政策','語言：IELTS 6.5 或 TOEFL 90 上下'],
+    more:[['h','各省申請系統'],['table',{head:['省份','申請系統','適用學校','注意事項'],rows:[['卑詩省（BC）','EducationPlannerBC','UBC、西門菲莎（SFU）、維多利亞大學（UVic）等 BC 公立學校','一個帳號可申請多所 BC 學校；UBC 送出後要再到學校系統補個人簡述（Personal Profile）'],['安大略省（ON）','OUAC','多倫多大學、滑鐵盧、麥克馬斯特、皇后、西安大略等','國際生用「105」申請表；部分學校與學系另要補件，例如滑鐵盧的 AIF'],['亞伯達省（AB）','ApplyAlberta','亞伯達大學、卡加利大學等','也可直接從學校網站進入申請'],['魁北克省（QC）','各校自己的系統','麥基爾大學、康考迪亞大學等','麥基爾直接在學校網站申請，成績要求依學系公告']]}],
+      ['note','截止日多在 1 月中到 2 月，熱門學系可能更早；同時申請不同省份，要分別在各省系統開帳號、各付報名費。'],
+      ['h','熱門學校與科系'],['table',{head:['學校','特色','熱門科系'],rows:[['University of Toronto','綜合型強、國際知名','Computer Science、Engineering、Life Sciences、Commerce'],['University of British Columbia','綜合型強、研究導向','Business、Engineering、Computer Science、Psychology'],['McGill University','學術聲望高','Biology、Economics、Political Science、Medicine'],['University of Waterloo','理工、數學、合作教育著名','Computer Science、Engineering、Mathematics、Data Science']]}]],
+    when:[['10 月','申請開放'],['1–2 月','多數截止'],['2–5 月','陸續放榜（滾動錄取）'],['5–6 月','確認就讀']],
+    rel:['h10','a5','a15']},
+   {id:'a4',name:'澳洲',tag:'建議用 SAT 申請',who:'想 3 年完成學士、或想把學測當申請成績的學生',
+    desc:'可直接向大學或透過州招生中心（新南威爾斯 UAC、維多利亞 VTAC）申請。澳洲不看在校成績，美式課程的學生以 SAT 或 AP 考試成績申請；IB、A-Level 也接受，不少大學另接受台灣學測，或先讀預科。學士多為 3 年，另加 1 年榮譽學位（Honours）。',
+    pts:['建議用 SAT 申請：多數大學也接受 AP，但 AP 成績 7 月才公布，想申請 7 月入學的課程會來不及；SAT 考後約兩週就有成績','主要開學在 2 月，也有 7 月入學','滾動審查，資料齊全後數週內就有結果','台灣學生常經教育部認證的代辦協助，要先比較服務費','語言：IELTS 6.5 為常見門檻'],
+    more:[['h','SAT 還是 AP？'],['table',{head:['項目','SAT','AP'],rows:[['成績公布','考後約 2 週','每年 7 月上旬'],['考試時間','一年多次，可選時間','每年 5 月'],['趕得上 7 月入學','可以','來不及'],['趕得上隔年 2 月入學','可以','可以']]}],
+      ['note','澳洲不採計在校成績，申請時只看 SAT、AP 等考試成績與英文能力。高三想銜接 7 月入學，最晚要在上學期考完 SAT。'],
+      ['h','認識 ATAR：看懂澳洲大學的錄取標準'],['p','ATAR（Australian Tertiary Admission Rank）是澳洲本地 12 年級學生的升學排名，不是考試分數。範圍 0–99.95，例如 ATAR 90 代表排名高於約 90% 的同齡人口；滿分是 99.95，沒有 100。ATAR 越高，可選的科系越多，但仍要符合各科系的先修科目要求。'],
+      ['kv',[['和國際生的關係','澳洲大學公布的錄取門檻多以 ATAR 表示，再把 SAT、AP、IB 等成績換算成「ATAR 對照值」。申請前先查目標學校的國際學歷對照表，就知道 SAT 要考幾分'],['不走 ATAR 也可以','澳洲高中生也可選擇職業教育（TAFE）、學徒制或直接就業，之後再透過其他管道進大學'],['西澳的趨勢','西澳選讀 4 科以上 ATAR 課程的 12 年級學生比例，從 2025 年的 38.1% 降到 2026 年的 36.9%，十年前約 58%'],['2026 年考試','西澳 ATAR 筆試從 10/28 開始，到 11 月中旬結束']]],
+      ['quote','在澳洲生活的台灣家長觀察：澳洲給孩子更多選擇的自由，但若高中太早放棄數理等學科，日後想讀大學時，可能要先補足先修科目。'],
+      ['h','熱門學校與科系'],['table',{head:['學校','特色','熱門科系'],rows:[['University of Melbourne','綜合型強、學術聲望高','Business、Biomedicine、Psychology、Education'],['University of Sydney','科系廣、綜合型','Commerce、Engineering、Health Sciences、Law'],['UNSW','理工與商科強','Engineering、Computer Science、Business、Design'],['Monash University','藥學、商科、工程具代表性','Pharmacy、Business、Engineering、Medicine']]}]],
+    when:[['高二–高三上','考 SAT（7 月入學者一定要用 SAT）'],['前一年 8–10 月','申請 2 月入學'],['11–1 月','放榜、接受錄取'],['2 月','主要開學'],['3–5 月','申請 7 月入學']],
+    rel:['h10','a5','a15']},
+   {id:'a5',name:'語言與標準化考試',tag:'共同準備',who:'所有申請海外大學的學生',
+    desc:'英語能力證明幾乎是必備：IELTS、TOEFL iBT 最通用，部分美加學校接受 Duolingo English Test。美國另有 SAT／ACT，是否必繳依學校；AP 成績可加分也可抵學分。',
+    pts:['IELTS 分學術組與 UKVI，英國簽證要看 UKVI','成績有效期多為 2 年，報考時間要對準截止日','以英語授課的國際學校，部分大學可免語言考試'],
+    when:[['高二','第一次語言考試、SAT／ACT'],['高二結束前','完成英檢與 SAT（雙軌學生建議）'],['高三上','補考到目標分數']],
+    rel:['a1','a2','a3','a4','a8']},
+   {id:'a8',name:'申請看什麼：各國比較',tag:'審查重點',who:'開始規劃海外申請的學生',
+    desc:'海外大學多為整體審查，常見的評估項目有：在校成績、修課難度、標準化測驗、文書、推薦信、課外活動與獎項，以及藝術、音樂類的作品集。各國看重的比例不同。',
+    more:[['kv',[['在校成績','自 9 年級開始計算總平均；美國看 G9–11，加拿大、日本等看 G10–12 上學期；英國與澳洲不看在校成績，改看考試成績'],['修課難度','Honors、AP、IB 等課程的選擇與難度'],['標準化測驗','語言：TOEFL／IELTS、日檢 N1／N2、德語、法語；學術：SAT／ACT'],['文書','Essay 或 Personal Statement'],['推薦信','師長或同儕推薦'],['活動與獎項','課外活動、競賽、服務'],['作品集','藝術、音樂、設計等科系']]],
+      ['h','各國看重程度'],['table',{head:['項目','美國','英國','澳洲','日本'],rows:[['在校成績','★★★★★','不看，看 AP／IB／A-Level 考試成績','不看，看 SAT／AP 等考試成績','★★★★'],['修課難度','★★★★★','★★★★★','★★★★','★★★'],['SAT／ACT','視學校','通常不需要','通常不需要','視學程'],['文書','★★★★★','★★★★','較少','視學程'],['課外活動','★★★★★','以科系相關為主','較少','視學程'],['推薦信','常見','常見','較少','視學程'],['作品集／面試','特定科系','特定科系','特定科系','特定科系']]}]],
+    pts:['美國最看重整體表現，文書與活動份量最重','英國不看在校成績，看考試成績與科系相關的學習和活動','澳洲不看在校成績，主要看 SAT／AP 考試成績，文書與推薦信要求較少'],
+    when:[['G9 起','成績開始計入']],
+    rel:['a1','a2','a4','a9','a11','a10','q1','q5']},
+   {id:'a9',name:'日本',tag:'視學程',who:'對日本文化或亞洲就業有興趣的學生',
+    desc:'日本大學的國際生申請依學程而定：日文授課學程看日檢（N1／N2）與各校考試，英語授課學程看 TOEFL／IELTS，部分學程參考 SAT。多數學程看在校成績與書面資料，特定科系另有面試或作品。',
+    more:[['h','熱門學校與科系'],['table',{head:['學校','特色','熱門科系'],rows:[['早稻田大學','知名綜合大學，商學與社會科學強','Political Science、Economics、Commerce、International Liberal Studies'],['慶應義塾大學','學術聲望高，商學與經濟具代表性','Economics、Business and Commerce、Law、Policy Management'],['上智大學','國際化，外語與國際關係熱門','International Relations、Foreign Studies、Economics、Global Studies'],['立教大學','國際化，人文社會與商管知名','Business、Economics、Tourism、Media、International Relations'],['法政大學','綜合型，社會科學與商管具代表性','Business、Economics、Law、Sociology、Global Studies'],['立命館大學','國際課程多，商管與國際關係受歡迎','International Relations、Business、Economics、Policy Science、Information Science']]}],
+      ['note','其他熱門學校：東京大學、京都大學、大阪大學、東北大學、北海道大學、筑波大學，以及明治、青山學院、中央、同志社、關西、關西學院等私立大學。']],
+    pts:['先決定走日文學程還是英語學程，準備方向完全不同','部分台灣高中與日本大學有合作推薦管道，可詢問學校'],
+    when:[['依學程','多數學程在入學前一年秋冬季申請']],
+    rel:['a8','a5']},
+   {id:'a11',name:'歐陸大學',tag:'學費低・學制多元',who:'重視學費、想體驗歐洲生活或學第二外語的學生',
+    desc:'歐陸大學多為公立，學費比英美低很多，德國公立大學甚至幾乎免學費。學士多為 3 年（荷蘭應用科學大學、德國部分學程為 3.5–4 年），一入學就讀專業科系。各國沒有統一的申請系統，語言、學歷認定與截止日都不同，要逐國逐校確認。',
+    more:[['h','主要國家比較'],['table',{head:['國家','學費（非歐盟學生，每年）','授課語言','申請方式','特色'],rows:[
+      ['德國','公立大學多數免學費，只繳學期費；巴登－符騰堡邦每學期約 1,500 歐元','以德文為主，英文學士學程較少','uni-assist 或直接向學校申請','工程、自然科學強；台灣高中學歷常需搭配學測成績或先讀預科（Studienkolleg）'],
+      ['荷蘭','約 8,000–20,000 歐元','英文學士學程最多','Studielink 平台，再依學校要求補件','研究型大學（WO，3 年）與應用科學大學（HBO，4 年）兩軌'],
+      ['法國','公立大學約 2,900 歐元；高等學院（Grandes Écoles）較高','法文為主，部分學院有英文學程','經「Études en France」（台灣法國教育中心）申請','學費低；政治、商管、工程學院具國際知名度'],
+      ['瑞士','約 1,500–4,000 瑞郎','德文、法文或義大利文為主，學士英文學程少','直接向學校申請','ETH Zurich、EPFL 學術頂尖；外國學歷入學條件嚴格，部分需入學考試'],
+      ['北歐（瑞典、芬蘭、丹麥）','約 8,000–20,000 歐元，另有獎學金','英文學程多','瑞典 universityadmissions.se、芬蘭聯合申請','重視自主學習與設計、永續、科技'],
+      ['義大利、西班牙','公立大學多依家庭收入計費，約數百到 4,000 歐元','當地語言為主，英文學程增加中','向學校申請，義大利需經 Universitaly 預先登記','設計、建築、藝術、時尚強']]}],
+      ['h','申請前要先確認的三件事'],['steps',[['學歷能不能直接入學','依各國學歷認定規則（例如德國 anabin 資料庫）；IB、AP 成績通常最好銜接，台灣高中學歷可能需要學測成績或預科'],['語言門檻','英文學程看 IELTS／TOEFL；德文學程多要求 TestDaF 或 DSH（約 C1）；法文學程多要求 DELF／DALF B2 以上'],['截止日','多集中在 1–5 月：例如荷蘭限額科系 1/15、一般科系 5/1；德國冬季學期約 7/15；瑞典秋季入學約 1/15']]],
+      ['note','學費與截止日每年會調整，各國也有針對國際生的獎學金（例如德國 DAAD、荷蘭 Holland Scholarship），申請前請以各校官網為準。']],
+    pts:['想讀德、法當地語言學程，高中就要開始學第二外語','歐陸重視學科基礎，IB HL 或 AP 科目要和申請科系相關','生活費與簽證所需的財力證明，常比學費更需要提早準備','部分國家畢業後有找工作簽證，可留下來就業'],
+    when:[['高一–高二','決定國家、開始學語言'],['高三上','確認學歷認定、準備語言成績'],['1–5 月','多數國家截止'],['9–10 月','開學（冬季學期）']],
+    rel:['a12','a13','a8','a5','h12','a10']},
+   {id:'a12',name:'德國：幾乎免學費',tag:'求學成本最低',who:'預算有限、願意學德文，或對工程與科學有興趣的學生',
+    desc:'德國公立大學的經費主要由政府負擔，絕大多數邦對國際學生也不收學費，只需繳每學期的學期費（含行政費與大眾運輸票）。主要開銷是生活費，整體求學成本是歐美各國中最低的之一，也因此吸引不少台灣學生考慮。',
+    more:[['h','一年大約要花多少（粗估）'],['table',{head:['國家','學費','生活費','合計約（新台幣）'],rows:[['德國（公立）','0；學期費約 300–800 歐元／年','約 11,000–13,000 歐元','40–50 萬'],['荷蘭','約 9,000–20,000 歐元','約 12,000–18,000 歐元','75–130 萬'],['美國（私立）','40,000–65,000 美元','15,000–25,000 美元','180–290 萬'],['英國','25,000–40,000 英鎊','12,000–18,000 英鎊','160–240 萬'],['澳洲','40,000–55,000 澳幣','25,000–30,000 澳幣','140–180 萬']]}],
+      ['note','以上為粗估，實際依學校、科系、城市與匯率差異很大。德國學費例外：巴登－符騰堡邦對非歐盟學生每學期收約 1,500 歐元，慕尼黑工業大學（TUM）也對非歐盟學生收學費。'],
+      ['h','費用細項'],['kv',[['學期費','每學期約 150–400 歐元，多數含當地大眾運輸票'],['限制提款帳戶','申請學生簽證要存入一整年生活費（Sperrkonto），每年調整，近年約 11,900 歐元，入境後每月領出固定金額'],['健康保險','學生法定健保每月約 130–140 歐元，必須投保'],['住宿','學生宿舍每月約 300–450 歐元，大城市租屋更高'],['打工','國際學生一年可工作 140 個全天或 280 個半天，可補貼部分生活費']]],
+      ['h','入學路徑'],['steps',[['確認學歷能否直接入學','依德國 anabin 資料庫的認定；台灣高中學歷常需搭配學測成績達一定標準，否則要先讀預科'],['預科（Studienkolleg）','約一年，依科系分 T（理工）、M（醫學生命科學）、W（經濟社科）等組別，結業考 Feststellungsprüfung 通過後才能申請大學；入學需德文約 B1–B2'],['語言','德文學士學程多要求 TestDaF 各項 4 級或 DSH-2（約 C1）；英文授課的學士學程很少，多在碩士階段'],['申請','多數經 uni-assist 或直接向學校申請；冬季學期約 7/15 截止、夏季學期約 1/15 截止，熱門科系有名額限制（NC）']]]],
+    pts:['學費省下的錢，要用在學德文的時間上：從零到 C1 通常需要 1.5–2 年','IB 或 AP 成績符合條件者，較有機會直接入學','學制重視自主學習，課程與考試由學生自己規劃，延畢比例不低','畢業後可申請 18 個月的求職居留，留在德國工作的機會多','不少台灣學生選擇在台灣讀完大學，再到德國讀英文授課的碩士'],
+    when:[['高一–高二','開始學德文，目標 B1–B2'],['高三上','確認 anabin 學歷認定、準備學測或 IB／AP 成績'],['高三下','考 TestDaF／DSH 或申請預科；申請大學（夏季學期 1/15）'],['7 月中','冬季學期申請截止'],['10 月','冬季學期開學']],
+    rel:['a11','a13','a8','h12','a5']},
+   {id:'a13',name:'荷蘭：英文授課最友善',tag:'英文好就能讀',who:'英文程度好、不想另外學一門外語的學生',
+    desc:'荷蘭是英語能力最好的非英語系國家之一，日常生活和校園幾乎都能用英文溝通，大學也開設大量英文授課的學士學程。英文好的學生不必像讀德、法學程那樣先學一門新語言，學費與生活費又比英、美低，是歐陸最容易銜接的選擇。',
+    more:[['h','三種大學類型'],['table',{head:['類型','學制','特色','代表學校'],rows:[['研究型大學（WO）','學士 3 年','學術與研究導向，可接碩士','阿姆斯特丹大學、萊頓、烏特勒支、台夫特理工、鹿特丹伊拉斯謨、格羅寧根、馬斯垂克、艾恩德霍芬理工、瓦赫寧根'],['應用科學大學（HBO）','學士 4 年','實務導向，含長期業界實習，入學門檻較低','海牙應用科學大學、阿姆斯特丹應用科學大學、方提斯、漢恩'],['大學學院（University College）','學士 3 年','博雅教育、小班住宿制，自己組合主修','阿姆斯特丹大學學院、烏特勒支大學學院、萊頓大學學院']]}],
+      ['h','入學條件'],['kv',[['學歷','IB 文憑與 AP（常見 3–4 科 4 分以上）最好銜接；台灣高中學歷申請研究型大學，常需搭配學測成績或先讀一年預科，應用科學大學較常直接接受'],['科目','理工、經濟、商管多要求數學程度，例如 IB 數學分析與方法 HL 或 AP 微積分'],['英文','IELTS 6.5（各項 6.0）或 TOEFL iBT 90 上下，熱門學程 7.0'],['選才','名額限制的科系（numerus fixus）另有選才程序，可能包含線上測驗、文書或面試']]],
+      ['h','申請流程'],['steps',[['在 Studielink 登記','所有學程都先在全國平台 Studielink 申請，最多同時申請 4 個學程'],['向學校補件','依學校要求上傳成績單、動機信、推薦信、語言成績'],['留意截止日','名額限制科系 1/15；其他學程對非歐盟學生多在 4/1–5/1，部分學校更早'],['住宿與簽證','錄取後由學校代辦居留許可；住宿要越早申請越好']]]],
+    pts:['大一有「學業約束建議」（BSA）：第一年沒修到規定學分（常見 60 學分中的 45 學分）就不能繼續讀','學生宿舍嚴重不足，阿姆斯特丹、烏特勒支等城市尤其難找，錄取後要立刻處理','近年政府推動減少英文授課與國際生人數，部分學程改回荷文或限制名額，申請前要確認最新狀況','畢業後可申請一年的求職居留（zoekjaar），在荷蘭找工作','非歐盟學生打工每週最多 16 小時，暑假可全職'],
+    when:[['高二','確認目標學程的數學與英文要求'],['高三上','IELTS／TOEFL 達標，10 月起在 Studielink 申請'],['1/15','名額限制科系截止'],['4–5 月','多數學程截止'],['9 月','開學']],
+    rel:['a11','a12','a5','h12','h11']},
+   {id:'a10',name:'申請準備時間軸 G9–G12',tag:'四年規劃',who:'國際學校或打算出國的高中生',
+    desc:'海外申請要提早布局。G9 先探索自己，G10 確定方向並開始準備考試，G11 下學期起進入文書與選校，G12 上學期送出申請。',
+    more:[['steps',[['G9','探索：初步了解自己，開始接觸不同行業和科系，知道自己喜歡與不喜歡什麼'],['G9 升 G10 暑假','開始規劃，準備 TOEFL 模擬考，選定 IB／AP 課程'],['G10 下–G11 上','確定目標方向：依成績與興趣篩選可能適合的科系類別；SAT 模擬考與課程，參加正式考試'],['G11 下–G12 上','升學諮詢、研究選校名單、構思文書，完成申請']]]],
+    pts:['暑假是準備考試與累積活動的關鍵時間','和升學輔導老師定期討論選校名單'],
+    when:[['G9','探索'],['G10','定方向、備考'],['G11','正式考試、文書'],['G12 上','送出申請']],
+    rel:['a5','a8','a6']},
+   {id:'a14',name:'五專畢業讀英國碩士',tag:'Pre-Master 銜接',who:'五專畢業（副學士），想直接出國讀碩士的學生',
+    desc:'英國碩士多為一年制。五專畢業生沒有學士學位，常見有兩種方式進入英國碩士：先讀碩士預備課程（Pre-Master），或累積多年相關工作經驗後，以同等學力直接申請。',
+    more:[['table',{head:['方式','條件','時程'],rows:[
+      ['碩士預備課程（Pre-Master／MQP）','適合沒有工作經驗，或成績未達直接入學標準的五專畢業生；常見要求雅思 5.0–6.0','先讀約 6–9 個月或一年的預備課程，補足學術背景與學分，通過後接一年制碩士，總共約 1.5–2 年取得碩士'],
+      ['直接申請碩士（需工作經驗）','部分英國大學接受有 5 年以上相關領域工作經驗的五專畢業生，以同等學力申請','直接讀一年制碩士，但取決於各校系個別審查']]}],
+      ['note','整理自留學顧問公開資訊，各校認定差異大，申請前請以各校系官網為準。另一條路是先讀二技或插大取得學士，再走一般碩士申請。']],
+    pts:['Pre-Master 多由大學或合作的預科中心開設，結業成績要達到指定標準才能升讀碩士','教育部採認國外學歷時，對在當地的停留時間有規定，出國前先確認','先確認學校與學位都列在教育部認可名冊內'],
+    when:[['五專五年級','準備雅思、蒐集校系'],['畢業後','Pre-Master 約 6–12 個月'],['接著','一年制碩士']],
+    rel:['h4','u9','a2','a5']},
+   {id:'a15',name:'資源產業職涯：西澳與亞伯達',tag:'能源・礦業・移民',who:'對能源、礦業、石油天然氣工程有興趣，或考慮畢業後留下工作的學生',
+    desc:'澳洲的西澳州與加拿大的亞伯達省，產業結構都和國內其他地區很不一樣：西澳以礦業、建築與能源為主，亞伯達以石油、天然氣與能源工程聞名。想走這類職涯，這兩地的實習與工作機會最集中，而且都有地區性的移民管道，畢業後留下工作的機會比大城市好。',
+    more:[['h','兩地比較'],['table',{head:['項目','西澳（伯斯）','亞伯達（卡加利、艾德蒙頓）'],rows:[
+      ['主要產業','礦業、建築、能源，礦業從業人數約占全澳 47%','石油、天然氣、能源工程，另有科技、醫療、營建'],
+      ['相關大學','科廷大學（西澳礦業學院）、西澳大學','卡加利大學、亞伯達大學（石油工程等）'],
+      ['技職管道','TAFE、學徒制，邊學技術邊賺錢','SAIT、NAIT 等理工學院與學徒制'],
+      ['移民優勢','伯斯自 2019 年起被列為移民用的「區域地區」：可申請 491、494 等區域簽證；在伯斯讀大學以上學歷，畢業工作簽證多 1 年，移民評分可加 5 分（技職學歷不適用延長）','省提名計畫（AAIP）2026 年名額 6,403 個；經聯邦快速通道（Express Entry）獲省提名，綜合評分可加 600 分'],
+      ['需要注意','區域移民條件與加分每年調整，以澳洲內政部公告為準','2026 年優先產業為醫療、科技、營建、製造、航空、農業與鄉村社區，能源本身未單獨列入，條件以 AAIP 公告為準']]}],
+      ['note','資料整理自澳洲 ABC 新聞、ATAR 主管機關與移民相關報導（2026 年 10 月）。移民規定變動頻繁，做決定前請查澳洲內政部與亞伯達省政府官網。']],
+    pts:['選校時把「畢業後想在哪裡工作」一起考慮，資源產業的工作多在礦區與能源重鎮','礦業與石油工程對數學、物理、化學要求高，高中不要太早放棄這些科目','礦場常採「飛進飛出」（FIFO）輪班，收入高但生活型態特殊，要先了解','能源產業景氣循環明顯，可以搭配可再生能源、環境工程等方向'],
+    when:[['高二','確認數理先修科目'],['高三上','申請時把西澳、亞伯達的學校列入選校名單'],['大學期間','爭取礦業、能源公司的實習'],['畢業前','查最新的區域移民或省提名條件']],
+    rel:['a4','a3','a12','a6']},
+   {id:'a6',name:'雙軌升學：國內＋國外',tag:'保留彈性',who:'還不確定要留台或出國的學生',
+    desc:'同時準備國內與國外兩軌升學，保留選擇的彈性。高三上學期送出國外大學申請，同時配合學測輔考、模擬考與必選修課程衝刺學測。',
+    pts:['最遲在高二結束前完成英檢與 SAT','時間管理與進度安排是最關鍵的能力','國外 EA／ED 申請與學測準備期重疊，要提早規劃'],
+    when:[['高二結束前','完成英檢、SAT'],['高三上','送出國外申請、準備學測'],['1 月','學測']],
+    rel:['u12','a7','a10','h13']},
+   {id:'a7',name:'單軌國外升學',tag:'集中準備',who:'確定只申請國外大學的學生',
+    desc:'以高中成績單加上英檢等成績申請國外大學，集中資源準備海外申請，依學校規劃調整課程與測驗安排。',
+    pts:['通常不準備學測、不參加模擬考，也放棄繁星推薦','國文、英文、數學課程可彈性調整','依國外申請時程完成英檢與 SAT','通常仍可同時報名國內的特殊選才'],
+    when:[['高二','完成主要考試'],['高三上','送出申請']],
+    rel:['a6','u6']}
+  ]}
+];
+
+const PATHS = [
+ {id:'p1',a:'s1',b:'s2',name:'小升國：學區國中',via:'學區入學・資優鑑定',desc:'多數學生依戶籍學區直接升上國中，不需要考試。',items:['m1','m4','m6']},
+ {id:'p11',a:'s1',b:'s2p',name:'小升國：私中・專長班',via:'私立國中招生・藝才班・體育班',desc:'想走私校或專長班，要在六年級上學期就開始準備說明會、評量或術科。',items:['m2','m3','m5']},
+ {id:'p12',a:'s1',b:'s2i',name:'小升國：國際部・外僑',via:'國際部入學測驗・外僑學校申請',desc:'本國籍學生可報考私校國際部或雙語部；外僑學校原則上需外國國籍。看英語能力與過去成績。',items:['m7','m8']},
+ {id:'p2',a:'s2',b:'s3',name:'國中 → 普高・綜高',via:'會考＋免試入學・特色招生・直升',desc:'免試入學是主要的路，會考成績、志願序與在校表現一起決定結果。',items:['h1','h2','h3','h7']},
+ {id:'p3',a:'s2',b:'s3v',name:'國中 → 技高・五專',via:'免試入學・五專優先免試・聯合免試',desc:'想及早學專業，可以選技術型高中的群科，或直接讀五專。',items:['h1','h2','h4','h6']},
+ {id:'p4',a:'s3',b:'s4',name:'普高 → 大學',via:'繁星・個人申請・分發入學・特殊選才',desc:'學測一試多用，再依管道加上在校成績、學習歷程或分科測驗。',items:['u1','u2','u3','u4','u5','u6']},
+ {id:'p5',a:'s3v',b:'s4v',name:'技高 → 科大',via:'統測・四技二專甄選・登記分發・技優',desc:'技職體系的主路，以統測成績為核心；五專生則可接二技或插大。',items:['u7','u8','u9']},
+ {id:'p6',a:'s3v',b:'s4',name:'技高 → 大學',via:'考學測，走個人申請',desc:'技術型高中學生也能報考學測，申請普通大學。',items:['u1','u4'],cross:true},
+ {id:'p7',a:'s3',b:'s4v',name:'普高 → 科大',via:'四技申請入學（採計學測）',desc:'普通高中學生可用學測成績申請四技科大。',items:['u8'],cross:true},
+ {id:'p8',a:'s2i',b:'s3i',name:'國際部・外僑 → 國際學校高中',via:'同校直升・轉入國際學校',desc:'國中讀國際部或外僑學校的學生，多直升同校高中部，繼續 AP、IB 或英式課程，之後申請海外或國內大學。一般國中生也可以轉入，越早轉入越容易銜接。',items:['m7','m8','h9','h10']},
+ {id:'p9',a:'s3i',b:'s5',name:'國際學校 → 海外大學',via:'IB・AP・A-Level 成績申請',desc:'國際課程成績是美、英、加、澳與歐陸大學最熟悉的申請依據，再加上語言成績、文書與活動經歷。',items:['h10','a1','a2','a3','a4','a5']},
+ {id:'p13',a:'s2p',b:'s3',name:'私中 → 高中',via:'完全中學直升・免試入學',desc:'完全中學的國中部可直升同校高中部；也可以和一般國中生一樣參加會考與免試入學。',items:['h7','h1','h2']},
+ {id:'p10',a:'s3',b:'s5',name:'普高 → 海外大學',via:'高中成績＋語言檢定・預科・公立高中雙聯',desc:'台灣普通高中學生也能出國讀大學：美、加看高中成績與文書，澳洲部分大學採計學測，英國多需先讀預科。',items:['a5','a1','a2','a3','a4','h13'],cross:true}
+];
+
+/* 測驗：kind = 興趣／能力／學科／語言；stages = 適合的階段；ref = 直接打開既有的入學方式卡 */
+const TESTS = [
+ {id:'t1',name:'學習扶助科技化評量',kind:'學科',stages:['s1','s2'],when:'國小至國中，每年施測',by:'學校統一上機',
+  what:'教育部辦理的線上測驗，檢視國語文、數學、英語等基本學力是否達到年級標準。',
+  use:'未通過的學生可接受學習扶助（補救教學），之後再用成長測驗追蹤進步。',
+  pts:['免費，學校統一安排','結果看的是「基本能力有沒有跟上」，不是排名']},
+ {id:'t2',name:'縣市學力檢測',kind:'學科',stages:['s1','s2'],when:'依縣市，多在國小中高年級與國中',by:'學校統一施測',
+  what:'各縣市自辦的學力測驗，常見科目為國語、數學、英語，部分縣市加考自然、社會。',
+  use:'了解孩子在全縣市的相對表現與待加強的單元，不影響升學。',
+  pts:['報告通常會分能力指標，比總分更有參考價值','可和導師討論接下來的學習重點']},
+ {id:'t3',name:'魏氏兒童智力量表（WISC-V）',kind:'能力',stages:['s1','s2'],when:'6–16 歲，有鑑定需求時',by:'合格心理師或特教人員，一對一施測',
+  what:'評估語文理解、視覺空間、流體推理、工作記憶與處理速度五大指數，並得到全量表智商。',
+  use:'用於資優、身心障礙鑑定，或找出學習困難的原因，安排合適的教學。',
+  pts:['屬於專業鑑定工具，不是練習用的測驗','短期內不宜重複施測，以免練習效果影響結果','結果要搭配觀察與其他資料解讀']},
+ {id:'t4',name:'多元智能與學習風格檢核',kind:'興趣',stages:['s1'],when:'國小中高年級',by:'學校輔導室、導師',
+  what:'了解孩子在語文、邏輯數學、空間、音樂、肢體動覺、人際、內省、自然觀察等領域的偏好與習慣的學習方式。',
+  use:'作為選社團、才藝、閱讀主題的參考。',
+  pts:['兒童的興趣變化快，看長期趨勢，不要貼標籤','多讓孩子實際嘗試，比問卷更準']},
+ {id:'t5',name:'劍橋兒童英語（YLE）',kind:'語言',stages:['s1'],when:'國小',by:'自行報名',
+  what:'分 Pre A1 Starters、A1 Movers、A2 Flyers 三級，考聽、說、讀、寫。',
+  use:'了解英語程度；計畫轉入國際學校或雙語學校時可作為參考。',
+  pts:['沒有不及格，以盾牌數呈現各項表現','壓力較小，適合第一次接觸英語檢定']},
+ {id:'t6',name:'MAP Growth',kind:'學科',stages:['s1','s2','s3'],when:'國際學校 K–12，一年 2–3 次',by:'國際學校',
+  what:'電腦適性測驗，依作答調整題目難度，評量數學、閱讀、語文，以 RIT 分數呈現。',
+  use:'追蹤每學期的成長、安排分組教學；部分國際學校也用於入學評估。',
+  pts:['看的是成長曲線，不是單次分數','報告會建議下一步適合學習的內容']},
+ {id:'t7',name:'國中生涯興趣量表',kind:'興趣',stages:['s2'],when:'國二',by:'學校輔導室',
+  what:'以何倫碼六種類型（實用、研究、藝術、社會、企業、事務）分析興趣傾向。',
+  use:'結果寫進生涯發展紀錄，作為選擇普通型、技術型高中與群科的依據之一。',
+  pts:['看前兩、三碼的組合，比只看最高分更有用','和多元性向測驗一起看：喜歡的事與擅長的事']},
+ {id:'t8',name:'多元性向測驗',kind:'能力',stages:['s2','s3'],when:'國二–國三；高中版在高一',by:'學校輔導室',
+  what:'評估語文推理、數學推理、空間關係、機械推理、知覺速度等能力的相對強弱。',
+  use:'找出相對強項，和興趣量表交叉比對，選群科或類組。',
+  pts:['分數是和同年級學生比較的百分等級','某項偏低不代表不能讀相關科系，只是需要多花力氣']},
+ {id:'t9',name:'國中教育會考',kind:'學科',stages:['s2'],ref:'h1',when:'國三，5 月'},
+ {id:'t10',name:'全民英檢（GEPT）',kind:'語言',stages:['s2','s3','s4'],when:'國中考初級，高中考中級、中高級',by:'自行報名',
+  what:'分初級、中級、中高級等級，初試考聽、讀，複試考說、寫。',
+  use:'可列入高中多元表現與大學個人申請的學習歷程；部分大學也用作英文畢業門檻。',
+  pts:['先過初試才能考複試','證書沒有效期限制，但申請時越近期越有說服力']},
+ {id:'t11',name:'劍橋 KET／PET',kind:'語言',stages:['s2'],when:'國中',by:'自行報名',
+  what:'A2 Key（KET）與 B1 Preliminary（PET），聽說讀寫四項。',
+  use:'國際學校入學、海外營隊與交換計畫常見的英語證明。',
+  pts:['可選紙筆或電腦考試','成績對應歐洲語言共同參考架構（CEFR）']},
+ {id:'t12',name:'PSAT 8/9',kind:'學科',stages:['s2'],when:'國際學校 8–9 年級',by:'學校',
+  what:'SAT 系列的入門版，考閱讀寫作與數學。',
+  use:'提早熟悉 SAT 題型，看出需要加強的方向。',
+  pts:['成績報告會列出各技能的表現']},
+ {id:'t13',name:'大考中心興趣量表',kind:'興趣',stages:['s3'],when:'高一，選類組與選修前',by:'學校輔導室，也可線上施測',
+  what:'以何倫六大類型分析興趣，並對應到大學的 18 學群。',
+  use:'選類組、規劃選修課程，以及決定學習歷程要往哪個方向累積。',
+  pts:['高一做一次，高二選校系前可再做一次比較','搭配 ColleGo! 查各學群的課程與出路']},
+ {id:'t14',name:'ColleGo! 選才系統',kind:'興趣',stages:['s3'],when:'高一–高三',by:'自行上網使用',
+  what:'不是考試，而是由大學招生委員會聯合會主辦、把興趣、學群與各校系選才重點連在一起的查詢平台（collego.edu.tw）。',
+  use:'查目標校系看重哪些能力與學習經驗，回頭安排修課與學習歷程。',
+  pts:['可和興趣量表結果對照','適合和家長、輔導老師一起看']},
+ {id:'t15',name:'學科能力測驗（學測）',kind:'學科',stages:['s3'],ref:'u1',when:'高三，1 月'},
+ {id:'t16',name:'統一入學測驗（統測）',kind:'學科',stages:['s3'],ref:'u7',when:'技高三年級，4–5 月'},
+ {id:'t17',name:'分科測驗',kind:'學科',stages:['s3'],ref:'u2',when:'高三，7 月'},
+ {id:'t18',name:'SAT／ACT',kind:'學科',stages:['s3','s5'],when:'高二–高三',by:'自行報名',
+  what:'SAT 考閱讀寫作與數學（滿分 1600）；ACT 考英文、數學、閱讀，科學為選考（滿分 36）。',
+  use:'申請美國大學時提供，是否必繳依各校規定。',
+  pts:['可多次報考，多數學校看最高分','先查目標學校是否採 test-optional']},
+ {id:'t19',name:'IELTS／TOEFL iBT',kind:'語言',stages:['s3','s5'],ref:'a5',when:'高二起'},
+ {id:'t20',name:'AP 考試',kind:'學科',stages:['s3','s5'],when:'高中，每年 5 月',by:'學校或指定考場',
+  what:'美國大學先修課程的單科考試，每科 1–5 分。',
+  use:'證明能修大學程度的課程；美國大學可能給學分或免修。',
+  pts:['選和志向相關的科目，例如理工選微積分、物理','英國、加拿大等也接受 AP，但要求科數與分數各校不同']},
+ {id:'t21',name:'UCAT',kind:'能力',stages:['s3','s5'],when:'高三申請前的暑假',by:'自行報名',
+  what:'醫學、牙醫系常用的能力測驗：語文推理、決策、數量推理與情境判斷。',
+  use:'英國、澳洲與紐西蘭多數醫學系申請時採計。',
+  pts:['考的是思考速度與判斷，不考學科知識','每年只能考一次，要提早準備']},
+ {id:'t22',name:'UCAN 職業興趣探索',kind:'興趣',stages:['s4'],when:'大一–大二',by:'學校職涯中心，線上施測',
+  what:'教育部「大專校院就業職能平台」的興趣測驗，對應不同職涯類型。',
+  use:'考慮轉系、輔系、雙主修與修課方向。',
+  pts:['可以和高中時的興趣量表結果比較','搭配職涯諮詢解讀']},
+ {id:'t23',name:'UCAN 職能診斷',kind:'能力',stages:['s4'],when:'大二–大四',by:'學校職涯中心，線上施測',
+  what:'檢視溝通表達、問題解決、團隊合作等共通職能，以及目標職業的專業職能。',
+  use:'找出缺少的能力，安排實習、修課與社團經驗。',
+  pts:['定期做可看出成長']},
+ {id:'t24',name:'TOEIC 多益',kind:'語言',stages:['s4'],when:'大學',by:'自行報名',
+  what:'評量職場英語的聽力與閱讀，另有口說與寫作測驗。',
+  use:'英文畢業門檻、求職與企業內部考核常用。',
+  pts:['先查學校畢業門檻接受哪些檢定']},
+ {id:'t25',name:'GRE／GMAT',kind:'學科',stages:['s4'],when:'大三–大四',by:'自行報名',
+  what:'GRE 考語文、數量推理與分析寫作；GMAT 用於商學院，考數量、語文與數據洞察。',
+  use:'申請海外研究所時提供，是否必繳依系所而定。',
+  pts:['成績效期 5 年','先查目標系所是否已改為選繳']}
+];
+
+/* 學習歷程 NOPQ 專區 */
+const ABILITIES=[['語文理解與表達','能透過語文理解他人想法、形成概念，並說明想法或因果關係'],['手工操作','依物體變化快速調整肢體反應，或用手部與手指做精細動作'],['肢體力量與協調','肢體能快速連續彎曲、伸展或扭轉，做出跳躍、衝刺、投擲'],['遠觀細察','在遠近距離與不同光線下，分辨色彩、大小、距離與移動變化'],['聽覺辨識','在干擾中專注聲音來源，分辨音調、音量並轉成可辨讀的語句'],['批判思考','從不同觀點理性分析問題，評估解法或結論的優缺點與正反意見'],['主動學習','積極尋找新資訊掌握問題前因後果，選擇合適的學習行為'],['自省促進','收集並評估自己或他人的表現，提出改善方法並採取行動'],['社會覺察與合作','理解他人感受與想法，調整自己的做法，配合他人完成任務'],['說服協商','提出觀點與他人商議、引導他人，達成共識或解決困難'],['問題解決','分析並預判問題的成因與後果，設想合適的解法與工具'],['敏銳創造','覺察事件與理論的差異，拆解、組合、重新詮釋，呈現新意'],['運作分析','評估系統的運作方式與效能，考慮成本效益，提出改善方式'],['程式設計','了解程式語法與邏輯架構，撰寫、修改程式並設計系統'],['機械操作','監控設備或系統依程序運行、排除故障、修繕並檢測品質'],['系統運作','分析需求、規劃流程，調整、組裝、設定設備讓系統正常運作'],['資源管理','分配人力、物力與資源，讓運作合理平衡並發揮效益'],['邏輯推理','捕捉事物的規律或關聯，歸納或推演差異與因果關係'],['數理科學','選擇適當的科學、數理知識或邏輯思考問題並推演答案'],['記憶詮釋','識別、儲存、喚起多項資訊，並組合出差異與關聯'],['快速知覺與總結','從散落資訊中快速找出有意義的訊息，歸納要點與架構'],['空間定向','覺察自己與環境、物體的相對位置，想像物體移動後的樣子'],['同時多工','同時接收多個訊息，在不同訊息間切換心力'],['專注力','投入心力在特定訊息上並排除外部干擾']];
+const TRAITS=[['主動積極','常主動提出見解，樂於投入熱情，引領他人行動'],['變通開創','對多種事物有熱情，喜歡拆解重組既有事物，創造新東西'],['樂群敬業','活潑、傳遞熱情，樂於和夥伴一起完成任務'],['自信肯定','相信自己能達成目標，肯定自身優勢，挫折時能調整情緒'],['開朗活潑','正向看待事情的發展，即使不如預期也能看見正向價值'],['親和接納','關懷他人情緒與感受，友善、容易親近'],['合作互助','優先包容他人需求，在不同意見中尋求合作與團體共同價值'],['堅毅負責','長時間專注投入，對承諾負責到底，享受追求成就'],['深思力行','追求條理秩序，審慎確認事物關係，行事前仔細考量後果'],['探究冒險','樂於探索未知、容忍陌生情境，把困難視為挑戰']];
+const GROUPS18=[['資訊','程式設計、軟硬體、網路、資訊安全與資訊系統規劃'],['工程','結合基礎科學與工程技術，培育各專門領域的技術人才'],['數理化','基礎數理化探究與嚴謹的邏輯訓練'],['醫藥衛生','維護身心健康，疾病與傷害的預防與治療'],['生命科學','生命現象、遺傳、演化、細胞與分子機制'],['生物資源','動植物栽培改良、畜漁產品加工、森林與農業技術'],['地球環境','自然與人文環境現象、資源分布、污染防治'],['建築設計','都市建築規劃、室內與商業設計，兼顧實用與美學'],['藝術','各類藝術表現形式的創作與賞析'],['社會心理','社會現象觀察分析、心智行為探討與助人專業'],['大眾傳播','傳播理論與各種媒體的訊息製作、評估與管理'],['外語','外國語文聽說讀寫，延伸到文學、文化與社會'],['文史哲','人類思想、歷史與文本的探究、比較與反思'],['教育','教育原理與實務方法，培育各層級教師'],['法政','法律與政治制度運作、法案制定與社會改革'],['管理','組織內外人事物的溝通協調、規劃與資源整合'],['財經','財務金融體系運作、財務規劃分析與管理'],['遊憩運動','觀光休閒規劃管理與運動科學']];
+const GUIDES=[
+ {id:'g1',letter:'P1',grp:'認識 NOPQ',name:'學習歷程檔案與 NOPQ',tag:'總覽',
+  desc:'申請入學第二階段審查的「學習歷程檔案」（P1）由五個部分組成：基本資料、修課紀錄、課程學習成果、多元表現，以及學生自己寫的文字。學生自寫的部分分成兩份 PDF：多元表現綜整心得（N），和由 O、P、Q 三段合併的學習歷程自述。',
+  blocks:[['kv',[['基本資料','學籍資料、幹部經歷'],['修課紀錄','修課科目與學業成績（對應國外的 GPA）'],['課程學習成果','書面報告、專題作品、自然科學探究等'],['多元表現','社團、競賽、志工服務等（對應 Activities）'],['學習歷程自述','高中學習反思、就讀動機、未來計畫（對應 Essay）']]],
+   ['h','N 和 OPQ 的差別'],['table',{head:['項目','主要目的','內容焦點','上傳方式'],rows:[['N 多元表現綜整心得','展示課外與多元能力','多種活動如何讓你成長、發現能力','獨立一個 PDF'],['OPQ 學習歷程自述','整體介紹自己與未來規劃','學習反思、就讀動機、未來計畫','O＋P＋Q 合併成一個 PDF']]}],
+   ['h','為什麼重要'],['ul',['補足成績單看不到的動機、興趣與能力深化，讓你主動說明自己的學習路徑','多數校系會採計，用來判斷你和科系、學校是否契合','幫招生委員在大量申請中快速掌握你的亮點與潛力']]]},
+ {id:'g2',letter:'O',grp:'四份文件',name:'O：高中學習歷程反思',tag:'怎麼學、學到什麼',
+  desc:'高中學習的反思與故事，類似傳統自傳的延伸版。重點是你怎麼學、學了什麼、遇到挑戰如何調整，以及能力如何累積與改變。',
+  blocks:[['h','寫作重點'],['ul',['寫清楚具體經驗，不要只列結論','呈現成長與自我省思：困難是什麼、怎麼調整、結果如何','挑和申請科系有關、或最能代表你學習特質的經驗']],
+   ['h','常見架構（可參考）'],['ol',['成績簡表：說明成績趨勢與原因，例如逐步上升','經歷簡表：幹部、社團、競賽、自主學習等','課程學習成果概述：挑 3 件左右，每件寫做了什麼、學到什麼','歷程反思與個人特質：用 2–3 個小標題，各寫一段挫折到成長的故事']],
+   ['note','小標題可以直接寫出能力或特質，例如「學習初遇挫折，調整方法克服困難」，讓委員一眼抓到重點。']]},
+ {id:'g3',letter:'P',grp:'四份文件',name:'P：就讀動機',tag:'為什麼是這個系',
+  desc:'說明你為什麼申請這個科系與學校。不是只寫一個理由，而是把動機、熱忱和你的生活、學習經歷連貫地串起來。',
+  blocks:[['h','寫作重點'],['ul',['理由要有層次：興趣從哪裡開始、怎麼加深、為什麼確定','說明選擇過程中的取捨，例如為什麼選這個系而不是相近的系，更能看出思考成熟度','連結校系特色：課程、師資、研究方向和你的興趣如何對應']],
+   ['h','要避免的寫法'],['ul',['只用家人的經驗或期待當作唯一動機','只稱讚學校排名或環境，沒有和自己連結']],
+   ['note','部分校系會要求：如果高中沒有和學系直接相關的學習成果，要說明「在沒有相關學習脈絡的情況下，為什麼申請這個學系」。']]},
+ {id:'g4',letter:'Q',grp:'四份文件',name:'Q：未來學習計畫與生涯規劃',tag:'What・Why・How',
+  desc:'描述進入大學後想學什麼、為什麼學、怎麼學，也可以談希望的專業方向或職業理想。要讓委員看到你對科系內涵、專業分流與發展方向有一定理解。',
+  blocks:[['h','用時間軸寫'],['kv',[['短期（大一）','打好基礎科目、適應大學學習，例如考取語言檢定'],['中期（大二–大三）','選定專業方向、修輔系或學程、參與專題研究、出國交換'],['長期（大四以後）','升學或就業的方向，以及想成為怎樣的人']]],
+   ['h','可以寫進去的校系資源'],['ul',['系上課程與專業分組','整合學程、微學程','出國交換','五年學碩士一貫','大學部專題研究計畫','職涯發展辦公室','英語自學資源']],
+   ['note','有些校系會明確要求說明大一到畢業後的初步規劃，以及你對學校哪些資源或制度有興趣。寫之前先查清楚該校系網站。']]},
+ {id:'g5',letter:'N',grp:'四份文件',name:'N：多元表現綜整心得',tag:'800 字＋3 張圖',
+  desc:'整合高中三年參與的多元表現（社團、幹部、競賽、服務、自主學習、證照、作品等），用文字與圖片呈現核心能力與個人成長。重點不是列舉活動，而是把它們串成一個完整的故事。',
+  blocks:[['kv',[['字數','通常約 800 字以內'],['圖片','最多 3 張，例如活動照片、成果證明、作品'],['上傳','獨立一個 PDF，多數校系要求必交']]],
+   ['h','撰寫三步驟'],['steps',[['盤點與整理','列出這個系要上傳的所有多元表現，分類整理'],['建立脈絡','說明這些活動如何互相支撐，形成共同的能力，例如領導力、溝通力、專業興趣'],['心得與能力成長','寫出過程中學到什麼、怎麼成長，強調反思與具體能力']]],
+   ['h','常見架構'],['ol',['說明：一段話總結你是怎樣的人、這些活動的主軸','多元表現簡表：時間、項目、角色','參與活動收穫：每項用「活動名稱—培養的能力」當小標題，寫挑戰、做法與收穫']]]},
+ {id:'g6',letter:'100',grp:'動筆前的準備',name:'一段 100 字描述自己',tag:'練習任務',
+  desc:'動筆寫 NOPQ 之前，先用 100 字描述高中三年的自己，寫完再修正一次。這段文字會成為所有文件的主線。',
+  blocks:[['quote','核心原則：不是「介紹自己」，而是「讓人快速記住你」。'],
+   ['h','審查委員在找什麼'],['ul',['這個學生像不像一個正在成長的人','興趣與能力是否有內在連貫性','看不看得出未來學習的方向與潛力']],
+   ['h','比較兩種寫法'],['table',{head:['較弱','較好'],rows:[['我是一位主動投入學習的學生，對很多事情都有興趣。','我對法律的興趣來自一則社會事件中不同立場的爭論。為了理解，我開始閱讀判決書摘要，練習拆解事實、理由與結論。'],['我參加過很多活動，學到很多。','比賽失利後，我透過反省、觀察與請教老師調整訓練方式，體會到持續修正的重要。']]}],
+   ['note','好的寫法有一個具體的起點、一個實際的行動，再帶出穩定的特質。']]},
+ {id:'g7',letter:'5',grp:'動筆前的準備',name:'自我介紹五大面向',tag:'人物主線',
+  desc:'用五個面向整理自己，但不要各寫一段、彼此無關，而要串成一條清楚的人物主線，讓委員看到「一個有方向的學習者」，不是五個零散的標籤。',
+  blocks:[['qs',[['興趣｜我為何被這個領域吸引？',['最早讓我注意到這個領域的事件、問題或經驗是什麼？','當時我在想什麼？哪個疑問一直沒有消失？','相較其他科目或活動，它吸引我持續投入的原因是什麼？','這份興趣隨時間有沒有改變或深化？']],
+    ['能力｜我如何把興趣變成行動？',['為了這個興趣，我實際做過哪些事？（課程、專題、自學、志工）','過程中我具體運用了哪些能力？（分析、溝通、寫作、程式）','哪一個成果最能代表我目前的學習能力？','有沒有一次「做得不夠好，但促使我成長」的經驗？']],
+    ['特質｜我是一個怎樣的學習者？',['面對困難或失敗時，我通常怎麼反應？','我在團隊中常扮演什麼角色？','我做事時最穩定、最常被別人看見的特徵是什麼？','哪一次經驗最能說明我的學習態度？']],
+    ['價值觀｜我為什麼願意持續投入？',['這個領域對我重要的，除了成就還有什麼？','我希望自己的學習最終能對誰產生影響？','選擇投入時間時，我最看重的原則是什麼？','有沒有一個關鍵時刻，讓我更確定自己的選擇？']],
+    ['未來想像｜我準備如何在大學繼續走？',['進大學後最想深入探索的問題或方向是什麼？','想嘗試哪些學習方式？（研究、實作、跨域、國際交流）','目前的哪些經驗能銜接大學的專業學習？','四年後，我希望自己成為怎樣的學習者？']]]]]},
+ {id:'g8',letter:'表',grp:'動筆前的準備',name:'學檔盤點表',tag:'先盤點再寫',
+  desc:'寫 N 和 OPQ 之前，先把高一到高三所有已上傳的學習歷程檔案盤點一遍，替每一件寫好簡述並標上能力指標。之後依申請校系挑選最適合的作品。',
+  blocks:[['h','全部學檔盤點'],['table',{head:['欄位','怎麼填'],rows:[['編號','依 1、2、3… 排序，依學期順序列出所有已上傳的學檔'],['學期','高一上到高三下擇一，跨學期作品寫「高一下～高二下」'],['學科別','國文、英文、數學、自然、社會、藝能、綜合、多元選修、探究實作、校訂必修；跨兩科就寫兩科'],['檔案名稱','學習歷程平台上的名稱，加上 100 字描述'],['能力／特質','從能力指標與性格特質總表挑選，加上 30 字說明']]}],
+   ['h','依校系挑選'],['kv',[['課程學習成果','每個校系最多 3 件，寫學期、名稱、100 字以內概述與能力指標'],['多元表現','每個校系最多 10 件，另外標上「對這個科系的重要性」排序']]],
+   ['note','能力指標要寫出證據，例如「運作分析：在停車格重新規劃的數學建模中，評估效能並提出改善方式」，而不是只寫能力名稱。']]},
+ {id:'g9',letter:'能',grp:'參考工具',name:'多元能力指標總表',tag:'24 項能力',
+  desc:'盤點學檔或寫心得時，用這些能力名稱標示作品培養了什麼，讓委員快速對照科系需要的能力。',
+  blocks:[['kv',ABILITIES]]},
+ {id:'g10',letter:'性',grp:'參考工具',name:'性格特質總表',tag:'10 種特質',
+  desc:'描述「你是怎樣的人」時可以參考的特質用語，搭配具體事例使用。',
+  blocks:[['kv',TRAITS]]},
+ {id:'g11',letter:'18',grp:'參考工具',name:'18 學群',tag:'對照興趣',
+  desc:'大學科系可歸為 18 個學群，另有跨領域學系與學程。可搭配興趣量表與 ColleGo! 系統，找出適合的學群再寫就讀動機。',
+  blocks:[['kv',GROUPS18],['note','跨領域學系或學程涵蓋範圍廣，請以各校系或學程為單位查詢比較。']]}
+];
+
+/* GPA 專區：換算表為國際學校常見的範例，各校規定可能不同 */
+const GPA_SCALE=[[97,'A+',4.3],[93,'A',4.0],[90,'A-',3.7],[87,'B+',3.3],[83,'B',3.0],[80,'B-',2.7],[77,'C+',2.3],[73,'C',2.0],[70,'C-',1.7],[67,'D+',1.3],[63,'D',1.0],[60,'D-',0.7],[0,'F',0]];
+const MYP_SCALE=[[28,'A+',7],[24,'A',6],[22,'A-',5],[21,'B+',5],[19,'B',5],[17,'B-',4],[16,'C+',4],[15,'C',4],[13,'C-',3],[12,'D+',3],[11,'D',3],[10,'D-',3],[6,'F',2],[1,'F',1],[0,'F',0]];
+function gradeOf(type,score){
+  const v=Math.round(Number(score)); if(!isFinite(v)) return null;
+  if(type==='myp'){ const r=MYP_SCALE.find(x=>v>=x[0]); const g=GPA_SCALE.find(x=>x[1]===r[1]); return {letter:r[1],gp:g[2],ib:r[2]}; }
+  const r=GPA_SCALE.find(x=>v>=x[0]); return {letter:r[1],gp:r[2]};
+}
+const GPA_DEMO=[{n:'課程 A',t:'pct',s:93,c:3,h:false},{n:'課程 B',t:'pct',s:89,c:2,h:false},{n:'Honors 課程 C',t:'pct',s:76,c:3,h:true},{n:'課程 D',t:'pct',s:95,c:1,h:false}];
+let gpaRows; try{gpaRows=JSON.parse(localStorage.getItem('pi-gpa'))}catch(e){} if(!Array.isArray(gpaRows)||!gpaRows.length) gpaRows=GPA_DEMO.map(r=>({...r}));
+GUIDES.push(
+ {id:'q1',tab:'gpa',letter:'GPA',grp:'認識 GPA',name:'GPA 是什麼',tag:'Grade Point Average',
+  desc:'GPA 是學科成績的平均績點。GPA 越高代表學業成績越好，是國外大學錄取的重要參考，美國大學看 9–11 年級，加拿大等國多看 10 年級到 12 年級上學期；英國與澳洲不看在校成績，改看 AP、SAT 等考試成績。',
+  blocks:[['h','計算三步驟'],['steps',[['查績點','依換算表找出每一科的 Grade Point（績點）'],['乘學分','每科的績點乘上該科學分數，全部加總'],['除總學分','加總除以總學分數，就是 GPA']]],
+   ['quote','GPA ＝ Σ（學科績點 × 學分數）÷ 總學分數'],
+   ['h','範例：一學期修四門課，共 9 學分'],['table',{head:['課程','成績','績點','學分'],rows:[['課程 A','93','4.0','3'],['課程 B','89','3.3','2'],['Honors 課程 C','76','2.5（加權）','3'],['課程 D','95','4.0','1']]}],
+   ['p','（4.0×3 ＋ 3.3×2 ＋ 2.5×3 ＋ 4.0×1）÷ 9 ＝ 3.3（四捨五入到小數第一位）'],
+   ['note','學期成績先四捨五入到整數，再查換算表。']]},
+ {id:'q2',tab:'gpa',letter:'表',grp:'認識 GPA',name:'成績換算對照表',tag:'百分制・字母・績點',
+  desc:'國際學校常見的換算方式：百分制成績對應字母等第與績點；Honors 或 AP 課程另加 0.5 成為加權績點。以下為常見範例，各校規定可能略有不同，請以自己學校公告為準。',
+  blocks:[['table',{head:['百分制','等第','GPA','Honors／AP 加權'],rows:[['97–100','A+','4.3','4.8'],['93–96','A','4.0','4.5'],['90–92','A-','3.7','4.2'],['87–89','B+','3.3','3.8'],['83–86','B','3.0','3.5'],['80–82','B-','2.7','3.2'],['77–79','C+','2.3','2.8'],['73–76','C','2.0','2.5'],['70–72','C-','1.7','2.2'],['67–69','D+','1.3','1.8'],['63–66','D','1.0','1.5'],['60–62','D-','0.7','1.2'],['59 以下','F','0.0','0.0']]}],
+   ['note','不及格（F）的科目即使是 Honors 或 AP 也不加權，績點為 0。']]},
+ {id:'q3',tab:'gpa',letter:'MYP',grp:'認識 GPA',name:'MYP 成績怎麼換算',tag:'四項評量標準',
+  desc:'IB MYP 課程每科有 A、B、C、D 四項評量標準（Criterion），每項 0–8 分，合計最高 32 分。總分先對應 MYP 等級 1–7，再換成字母等第與 GPA。沒有評量標準的科目（例如體育專項、輔導、社團）用百分制換算。',
+  blocks:[['table',{head:['A–D 總分','MYP 等級','等第','GPA'],rows:[['28–32','7','A+','4.3'],['24–27','6','A','4.0'],['22–23','5','A-','3.7'],['21','5','B+','3.3'],['19–20','5','B','3.0'],['17–18','4','B-','2.7'],['16','4','C+','2.3'],['15','4','C','2.0'],['13–14','3','C-','1.7'],['12','3','D+','1.3'],['11','3','D','1.0'],['10','3','D-','0.7'],['9 以下','1–2','F','0.0']]}],
+   ['h','範例：國文四項評量 5、6、5、6'],['p','總分 22 → MYP 5 → A-，一般課程績點 3.7；若為 Honors 課程則為加權績點 4.2。'],
+   ['note','MYP 總分對應 1–7 的分界是 IB 官方標準；對應到字母等第與 GPA 的方式由各校自訂。']]},
+ {id:'q4',tab:'gpa',letter:'!',grp:'常見問題',name:'被當、重補修與加權',tag:'注意事項',
+  desc:'GPA 是所有修過科目的加權平均，任何一科都會影響結果。',
+  blocks:[['h','被當掉的科目還算嗎？'],['p','會。不及格的科目拿不到績點（0 分），但學分仍計入分母。上面範例的 Honors 課程 C 若只有 52 分，GPA 會從 3.3 掉到 2.5：（4.0×3 ＋ 3.3×2 ＋ 0×3 ＋ 4.0×1）÷ 9。'],
+   ['h','重補修'],['p','部分學校在暑假開設基本學科的重補修，例如幾何、代數、生物、化學、歷史等，補修後的成績通常有上限（例如最高 83 分），報名多在下學期。'],
+   ['h','加權與未加權'],['ul',['加權 GPA（Weighted）：Honors、AP、IB HL 等進階課程加 0.5，最高可到 4.8','未加權 GPA（Unweighted）：所有課程都用同一張表，最高 4.3 或 4.0','美國大學常會用自己的方式重新計算，所以成績單上的課程難度和實際分數同樣重要']]]},
+ {id:'q5',tab:'gpa',letter:'算',grp:'動手算',name:'GPA 計算機',tag:'輸入成績立即計算',
+  desc:'輸入每一科的成績、學分，以及是否為 Honors／AP 課程，就會算出未加權與加權 GPA。預設是範例資料，可以直接修改；資料只會存在你自己的瀏覽器。',
+  blocks:[['calc']]}
+);
+
+/* 探索專區：興趣、學群、校系與職業 */
+const ext=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const HOLLAND=[
+ {k:'R',n:'實用型',d:'喜歡動手做、操作工具與機械、在戶外活動',g:['工程','生物資源','地球環境','建築設計','遊憩運動'],j:'機械工程師、土木工程師、飛機維修師、農業技師、消防員、廚師'},
+ {k:'I',n:'研究型',d:'喜歡探究原因、做實驗、分析問題',g:['數理化','生命科學','醫藥衛生','資訊','地球環境'],j:'研究員、軟體工程師、資料科學家、醫師、藥師'},
+ {k:'A',n:'藝術型',d:'喜歡創作、表達想法、不受拘束',g:['藝術','建築設計','大眾傳播','文史哲','外語'],j:'平面設計師、UX 設計師、建築師、導演、作家、音樂工作者'},
+ {k:'S',n:'社會型',d:'喜歡教導、照顧與幫助別人',g:['教育','社會心理','醫藥衛生','遊憩運動','外語'],j:'教師、護理師、社工師、心理師、職能治療師'},
+ {k:'E',n:'企業型',d:'喜歡帶領團隊、說服別人、達成目標',g:['管理','法政','財經','大眾傳播','遊憩運動'],j:'行銷企劃、專案經理、業務、律師、公關、創業者'},
+ {k:'C',n:'事務型',d:'喜歡有條理、照規則、把細節做好',g:['財經','管理','資訊','法政'],j:'會計師、銀行專員、公務人員、行政專員、稽核人員'}
+];
+const GROUP_JOBS={'資訊':'軟體工程師、資安工程師、系統分析師','工程':'機械、電機、土木、化工工程師','數理化':'研究員、資料分析師、精算師','醫藥衛生':'醫師、藥師、護理師、醫檢師','生命科學':'生技研發人員、實驗室研究員','生物資源':'農業技師、獸醫師、食品研發人員','地球環境':'環境工程師、氣象人員、地質調查人員','建築設計':'建築師、室內設計師、產品設計師','藝術':'視覺設計師、音樂工作者、影像創作者','社會心理':'心理師、社工師、人資專員','大眾傳播':'記者、編導、社群企劃、廣告企劃','外語':'翻譯、外貿專員、國際業務','文史哲':'編輯、文化工作者、文字工作者','教育':'教師、課程設計師、教育訓練專員','法政':'律師、公務人員、政策研究員','管理':'專案經理、行銷企劃、人資專員','財經':'會計師、金融分析師、理財專員','遊憩運動':'運動教練、防護員、觀光企劃'};
+GUIDES.push(
+ {id:'x1',tab:'explore',letter:'箱',grp:'探索工具',name:'興趣探索工具箱',tag:'從認識自己到看見職業',
+  desc:'探索興趣可以分成四步：先認識自己，再找學群，接著查校系，最後看職業。下面的工具都能免費使用，個人化功能可能要註冊帳號。',
+  blocks:[['steps',[['認識自己','做興趣量表，找出喜歡與擅長的事'],['找學群','從興趣類型對應學群、學類'],['查校系','比較學校課程與選才重點'],['看職業','了解畢業後的工作內容與真實樣貌']]],
+   ['h','推薦工具'],['table',{head:['工具','適合用來做什麼'],rows:[
+    [ext('https://collego.edu.tw','ColleGo!'),'官方系統，查學群、學類與大學，從興趣或學科探索方向，比較校系'],
+    ['大考中心興趣量表','高中常用的興趣量表，結果可對應學群，請洽學校輔導室'],
+    [ext('https://ioh.tw','IOH 開放個人經驗平台'),'看學長姐分享科系真實樣貌，可依 18 學群或校系瀏覽'],
+    [ext('https://guide.104.com.tw/career/','104 升學就業地圖'),'查科系畢業後的升學與就業出路'],
+    [ext('https://www.taiwanjobs.gov.tw','台灣就業通'),'勞動部職涯測評：「我喜歡做的事」職業興趣探索、工作風格、工作氣質；Jobooks 工作百科可查職業內容'],
+    [ext('https://ucan.moe.edu.tw','UCAN 就業職能平台'),'教育部平台，含職業查詢與 16 種職涯類型，主要給大專學生使用'],
+    ['技職跨域探索博覽會','實作體驗不同專業，適合考慮技職體系的學生（活動時間每年公告）']]}],
+   ['note','各網站功能可能調整，實際內容以官網為準。測驗結果是參考，最好和輔導老師一起討論。']]},
+ {id:'x2',tab:'explore',letter:'Go',grp:'探索工具',name:'ColleGo! 怎麼用',tag:'官方學群與校系系統',
+  desc:'ColleGo! 全名「大學選才與高中育才輔助系統」，由大學招生委員會聯合會主辦。它把大學的選才重點和高中的學習規劃連在一起，是選類組、選課和寫學習歷程時最實用的官方工具。',
+  blocks:[['h','先搞懂三層關係'],['kv',[['學群','最大的分類，例如資訊學群、醫藥衛生學群'],['學類','相似學系的集合，一個學群有多個學類'],['學系','各大學實際開設的系']]],
+   ['h','建議的使用順序'],['steps',[['探索興趣類型','用興趣代碼（例如 IR、AS）找出可能適合的學群'],['探索領域學科','從喜歡、擅長的科目找方向'],['認識學類與大學','看學類內容，找到對應校系'],['比較校系','把學群、學類或學系加入比較，每次最多 3 筆'],['三年行動計畫','把方向轉成高中三年的修課與活動規劃']]],
+   ['h','其他功能'],['ul',['探索核心素養與知識領域：從能力和知識角度找方向','探索加深加廣課程：查各學類對應的選修課，幫助選課','焦點話題：給學生和家長的生涯與校系探索文章、影音','關鍵字搜尋：直接找學群、學類或學系']],
+   ['note',`官網：${ext('https://collego.edu.tw','collego.edu.tw')}。書籤等個人化功能可能需要註冊帳號。`]]},
+ {id:'x3',tab:'explore',letter:'試',grp:'動手試',name:'興趣小探索',tag:'選 1–3 種類型',
+  desc:'依何倫碼六種興趣類型，點選最像你的 1–3 種，看看對應的學群與職業。',
+  blocks:[['explore'],['note','這是快速入門，不是正式量表。想得到完整結果，請做學校的興趣量表，或到 ColleGo! 繼續探索。']]},
+ {id:'x4',tab:'explore',letter:'R',grp:'職業對照',name:'興趣類型與職業對照',tag:'何倫碼六型',
+  desc:'何倫碼把興趣分成六型。多數人是兩、三型的組合，所以要看組合，不要只看最高的一型。',
+  blocks:[['table',{head:['類型','喜歡什麼','相關學群','職業例子'],rows:HOLLAND.map(h=>[`${h.k} ${h.n}`,h.d,h.g.join('、'),h.j])}],['note','對照表是常見例子，不代表只能走這些方向。']]},
+ {id:'x5',tab:'explore',letter:'18',grp:'職業對照',name:'18 學群與常見職業',tag:'學群 → 工作',
+  desc:'同一個學群可以走向很多工作，同一種工作也可能來自不同學群。先用這張表建立印象，再用 104 升學就業地圖或 IOH 查實際出路。',
+  blocks:[['table',{head:['學群','常見職業'],rows:Object.entries(GROUP_JOBS)}]]},
+ {id:'x6',tab:'explore',letter:'問',grp:'親身體驗',name:'走出網路的探索',tag:'體驗比測驗更準',
+  desc:'網站只能給方向，親身體驗才知道自己是不是真的喜歡。高中三年可以安排幾次低風險的嘗試。',
+  blocks:[['ul',['參加大學博覽會、科系營隊與大學開放的微課程','到有興趣的行業參訪，或找短期見習機會','選修相關的多元選修、自主學習主題','訪談學長姐與從事這份工作的人']],
+   ['h','訪談可以問'],['ol',['一天的工作或學習實際在做什麼？','最辛苦、最有成就感的是什麼？','進來前的想像和現實有什麼不同？','高中可以先準備哪些能力？','如果重來一次，還會選這條路嗎？']],
+   ['note','體驗後把心得記下來，可以成為學習歷程裡「多元表現」和「就讀動機」的素材。']]}
+);
+const GUIDE=Object.fromEntries(GUIDES.map(g=>[g.id,g]));
+const KIND = {'興趣':'k1','能力':'k2','學科':'k3','語言':'k4'};
+const KIND_HINT = {'興趣':'看方向：喜歡什麼','能力':'看強項：擅長什麼','學科':'看基礎：學會多少','語言':'看程度：外語能力'};
+const TEST = Object.fromEntries(TESTS.map(t=>[t.id,t]));
+
+const ISLE_ORDER = {s1:['s1'],s2:['s2','s2p','s2i'],s3:['s3','s3v','s3i'],s4:['s4','s4v'],s5:['s5']};
+const ITEMS = {}; STAGES.forEach(s=>{ s.items.forEach(it=>{it.stage=s.id;it.isle=it.isle||s.id}); const ord=ISLE_ORDER[s.id];
+  s.items.sort((a,b)=>ord.indexOf(a.isle)-ord.indexOf(b.isle)); s.items.forEach((it,i)=>{it.idx=i+1;ITEMS[it.id]=it}); });
+const STAGE = Object.fromEntries(STAGES.map(s=>[s.id,s]));
+const ISLE_STAGE = {s1:'s1',s2:'s2',s2p:'s2',s2i:'s2',s3:'s3',s3v:'s3',s3i:'s3',s4:'s4',s4v:'s4',s5:'s5'};
+const ISLE_CODE = {s1:'01',s2:'02-1',s2p:'02-2',s2i:'02-3',s3:'03-1',s3v:'03-2',s3i:'03-3',s4:'04-1',s4v:'04-2',s5:'05'};
+const ISLE_NAME = {s1:'國小',s2:'學區國中',s2p:'私中・專長班',s2i:'國際部・外僑',s3:'普高・綜高',s3v:'技高・五專',s3i:'國際學校',s4:'大學',s4v:'科大・二技',s5:'海外大學'};
+const CIRC = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+
+/* =========================================================
+   UI
+   ========================================================= */
+const $ = s=>document.querySelector(s);
+const card=$('#card'), list=$('#list'), side=$('#side'), pinsEl=$('#pins');
+$('#itemCount').textContent = Object.keys(ITEMS).length;
+$('#pathCount').textContent = PATHS.length;
+$('#testCount').textContent = TESTS.length;
+const state = {stage:null,item:null,path:null,test:null,guide:null,tab:'stages',q:'',kind:''};
+let scrim=null;
+
+function stageChips(s){
+  const paths = PATHS.filter(p=>ISLE_STAGE[p.a]===s.id||ISLE_STAGE[p.b]===s.id).length;
+  return `<div class="chips"><span class="chip"><i></i>${s.age}</span><span class="chip a"><i></i>${s.kind}</span><span class="chip">${s.years}</span><span class="chip">${s.items.length} 種方式</span><span class="chip">${paths} 條路徑</span></div>`;
+}
+const itemRow=it=>`<button class="row" data-item="${it.id}"><span class="dot"></span><span class="n">${CIRC[it.idx-1]} ${it.name}</span><span class="t">${it.tag}</span><span class="go">›</span></button>`;
+function renderStage(s){
+  const outs = PATHS.filter(p=>ISLE_STAGE[p.a]===s.id);
+  card.innerHTML = `
+   <button class="x" data-close aria-label="關閉">×</button>
+   <div class="head"><div class="badge">${ICON[s.id]}</div><div><div class="eyebrow">Stage ${s.no} · ${s.en}</div><h2>${s.name}</h2></div></div>
+   <p class="lede">${s.head}</p>
+   <p class="quote">「${s.quote}」</p>
+   ${stageChips(s)}
+   ${ISLE_ORDER[s.id].length>1
+     ? `<div class="isles">${ISLE_ORDER[s.id].map(k=>`<button class="isle-chip" data-stage="${s.id}" data-isle="${k}"><b>${ISLE_CODE[k]}</b>${ISLE_NAME[k]}</button>`).join('')}</div>`+
+       ISLE_ORDER[s.id].map(k=>`<div class="sec" id="grp-${k}"><label class="isle-h"><b>${ISLE_CODE[k]}</b>${ISLE_NAME[k]}</label>${s.items.filter(it=>it.isle===k).map(itemRow).join('')}</div>`).join('')
+     : `<div class="sec"><label>入學方式與考試</label>${s.items.map(itemRow).join('')}</div>`}
+   ${testSection(s.id)}
+   ${outs.length?`<div class="sec"><label>往下一站</label>${outs.map(p=>`<button class="row" data-path="${p.id}"><span class="n">${p.name}<span class="via">${p.via}</span></span><span class="go">›</span></button>`).join('')}</div>`:''}`;
+}
+const testRow=t=>`<button class="row" data-test="${t.id}"><span class="kdot ${KIND[t.kind]}"></span><span class="n">${t.name}<span class="via">${t.kind} · ${t.when}</span></span><span class="go">›</span></button>`;
+function testSection(sid){
+  const ts=TESTS.filter(t=>t.stages.includes(sid)); if(!ts.length) return '';
+  return `<div class="sec"><label>這個時期適合的測驗</label>
+    <div class="legend">${Object.keys(KIND).map(k=>`<span><i class="kdot ${KIND[k]}"></i>${k}・${KIND_HINT[k].split('：')[1]}</span>`).join('')}</div>
+    ${ts.map(testRow).join('')}</div>`;
+}
+function renderTest(t){
+  card.innerHTML = `
+   <button class="x" data-close aria-label="關閉">×</button>
+   <div class="head"><div class="badge"><span class="kdot ${KIND[t.kind]}" style="width:18px;height:18px"></span></div><div>
+     <div class="eyebrow">Assessment · ${t.kind}測驗</div><h2>${t.name}</h2></div></div>
+   <div class="chips"><span class="chip dark">${KIND_HINT[t.kind]}</span><span class="chip">適合：${t.when}</span><span class="chip">施測：${t.by}</span></div>
+   <div class="sec"><label>測什麼</label><p class="desc">${t.what}</p></div>
+   <div class="sec"><label>結果怎麼用</label><p class="desc">${t.use}</p></div>
+   <div class="sec"><label>小提醒</label><ul class="pts">${t.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+   <div class="sec"><label>適用階段</label><div class="links">${t.stages.map(id=>`<button class="lnk" data-stage="${id}"><em>${STAGE[id].no}</em>${STAGE[id].name}</button>`).join('')}</div></div>
+   <p class="quote">測驗結果是參考，不是定論。最好和導師、輔導老師一起解讀，並搭配實際的學習經驗。</p>`;
+}
+function blocks(bs){ return (bs||[]).map(([t,v])=>{
+  if(t==='h') return `<div class="slabel">${v}</div>`;
+  if(t==='p') return `<p class="desc">${v}</p>`;
+  if(t==='note') return `<p class="note">${v}</p>`;
+  if(t==='quote') return `<p class="quote">${v}</p>`;
+  if(t==='ul') return `<ul class="pts">${v.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  if(t==='ol') return `<ol class="ol">${v.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  if(t==='kv') return `<div class="when kv">${v.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>`;
+  if(t==='steps') return `<ol class="steps">${v.map(r=>`<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ol>`;
+  if(t==='table') return `<div class="tbl"><table><thead><tr>${v.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${v.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if(t==='explore') return `<div class="xp" id="xp">${xpBody()}</div>`;
+  if(t==='calc') return `<div class="calc" id="calc">${calcBody()}</div>`;
+  if(t==='qs') return v.map(([q,list])=>`<details class="qs"><summary>${q}</summary><ol class="ol">${list.map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join('');
+  return '';}).join(''); }
+let xpSel=[];
+function xpBody(){
+  const btns=HOLLAND.map(h=>`<button class="xpb" data-xp="${h.k}" aria-pressed="${xpSel.includes(h.k)}"><b>${h.k}</b><span>${h.n}<small>${h.d}</small></span></button>`).join('');
+  if(!xpSel.length) return btns+`<p class="note">先點選最像你的類型，結果會顯示在這裡。</p>`;
+  const picked=xpSel.map(k=>HOLLAND.find(h=>h.k===k));
+  const groups=[...new Set(picked.flatMap(h=>h.g))];
+  const body=`<div class="xpr"><div class="slabel">你的興趣代碼</div><div class="xpc">${xpSel.join('')}</div>
+    <div class="slabel">可以先看的學群</div><div class="chips">${groups.map(g=>`<span class="chip">${g}</span>`).join('')}</div>
+    <div class="slabel">職業例子</div><div class="when kv">${groups.map(g=>`<div><b>${g}</b><span>${GROUP_JOBS[g]}</span></div>`).join('')}</div>
+    <p class="note">下一步：到 ${ext('https://collego.edu.tw','ColleGo!')} 用興趣代碼查學類與校系，再到 ${ext('https://ioh.tw','IOH')} 看學長姐分享。</p></div>`;
+  return btns+body;
+}
+card.addEventListener('click',e=>{ const t=e.target.closest('[data-xp]'); if(!t) return; const k=t.dataset.xp;
+  if(xpSel.includes(k)) xpSel=xpSel.filter(x=>x!==k); else { if(xpSel.length>=3) xpSel.shift(); xpSel.push(k); }
+  const el=document.getElementById('xp'); if(el) el.innerHTML=xpBody(); });
+function calcBody(){
+  let sum=0,wsum=0,cr=0;
+  const rows=gpaRows.map((r,i)=>{
+    const g=gradeOf(r.t,r.s); const c=Math.max(0,Number(r.c)||0);
+    const gp=g?g.gp:0, wgp=g&&gp>0&&r.h?gp+0.5:gp;
+    if(g){ sum+=gp*c; wsum+=wgp*c; cr+=c; }
+    return `<div class="crow">
+      <div class="c1"><input id="gpa-n-${i}" data-f="n" data-i="${i}" value="${String(r.n).replace(/"/g,'&quot;')}" aria-label="科目名稱"><button class="cdel" data-calc-del="${i}" aria-label="刪除這一科">×</button></div>
+      <div class="c2">
+        <select id="gpa-t-${i}" data-f="t" data-i="${i}" aria-label="成績類型"><option value="pct"${r.t==='pct'?' selected':''}>百分制</option><option value="myp"${r.t==='myp'?' selected':''}>MYP 總分</option></select>
+        <input id="gpa-s-${i}" data-f="s" data-i="${i}" type="number" min="0" max="${r.t==='myp'?32:100}" value="${r.s}" aria-label="分數">
+        <input id="gpa-c-${i}" data-f="c" data-i="${i}" type="number" min="0" step="0.5" value="${r.c}" aria-label="學分">
+        <label class="hchk"><input id="gpa-h-${i}" data-f="h" data-i="${i}" type="checkbox"${r.h?' checked':''}>H/AP</label>
+        <span class="cres">${g?`${g.letter} · ${wgp.toFixed(1)}`:'—'}</span>
+      </div></div>`;}).join('');
+  const f=x=>cr?(x/cr).toFixed(2):'—';
+  return `<div class="chead"><span>科目</span><span>類型・分數・學分・進階課程・等第／績點</span></div>${rows}
+   <div class="cact"><button class="btn ghost" data-calc-add>＋ 新增一科</button><button class="btn ghost" data-calc-reset>還原範例</button></div>
+   <div class="cout"><div><small>未加權 GPA</small><b>${f(sum)}</b></div><div><small>加權 GPA</small><b>${f(wsum)}</b></div><div><small>總學分</small><b>${cr||0}</b></div></div>`;
+}
+function saveGpa(){ try{localStorage.setItem('pi-gpa',JSON.stringify(gpaRows))}catch(e){} }
+function redrawCalc(focusId){ const el=document.getElementById('calc'); if(!el) return; el.innerHTML=calcBody(); if(focusId){const f=document.getElementById(focusId); if(f){f.focus(); if(f.setSelectionRange&&f.type==='text'){const l=f.value.length; f.setSelectionRange(l,l);}}} }
+card.addEventListener('change',e=>{ const t=e.target; if(!t.dataset||t.dataset.i===undefined) return; const r=gpaRows[+t.dataset.i]; const f=t.dataset.f;
+  r[f]= f==='h'? t.checked : f==='n'||f==='t' ? t.value : t.value===''?'':Number(t.value);
+  if(f==='t') r.s = r.t==='myp'?22:90;
+  saveGpa(); redrawCalc(t.id); });
+card.addEventListener('click',e=>{ const t=e.target.closest('[data-calc-add],[data-calc-del],[data-calc-reset]'); if(!t) return; e.stopPropagation();
+  if(t.hasAttribute('data-calc-add')) gpaRows.push({n:'新科目',t:'pct',s:90,c:1,h:false});
+  else if(t.hasAttribute('data-calc-reset')) gpaRows=GPA_DEMO.map(r=>({...r}));
+  else { gpaRows.splice(+t.dataset.calcDel,1); if(!gpaRows.length) gpaRows.push({n:'新科目',t:'pct',s:90,c:1,h:false}); }
+  saveGpa(); redrawCalc(); });
+function relLink(id){
+  if(ITEMS[id]) return `<button class="lnk" data-item="${id}"><em>${ISLE_CODE[ITEMS[id].isle]}</em>${ITEMS[id].name}</button>`;
+  if(GUIDE[id]) return `<button class="lnk" data-guide="${id}"><em>${GUIDE[id].letter}</em>${GUIDE[id].name}</button>`;
+  if(TEST[id]) return `<button class="lnk" data-test="${id}"><em>測</em>${TEST[id].name}</button>`;
+  return '';
+}
+function renderGuide(g){
+  const sib=GUIDES.filter(x=>x.grp===g.grp&&x.id!==g.id);
+  card.innerHTML = `
+   <button class="x" data-close aria-label="關閉">×</button>
+   <div class="head"><div class="badge letter">${g.letter}</div><div><div class="eyebrow">${g.tab==='gpa'?'GPA':g.tab==='explore'?'Explore':'Portfolio'} · ${g.grp}</div><h2>${g.name}</h2></div></div>
+   <div class="chips"><span class="chip dark">${g.tag}</span></div>
+   <p class="desc">${g.desc}</p>
+   <div class="sec">${blocks(g.blocks)}</div>
+   ${sib.length?`<div class="sec"><label>同一單元</label><div class="links">${sib.map(x=>relLink(x.id)).join('')}</div></div>`:''}`;
+}
+function pager(s,it){
+  const a=s.items[it.idx-2], b=s.items[it.idx];
+  return `<div class="pager">${a?`<button data-item="${a.id}"><small>‹ 上一個</small>${CIRC[a.idx-1]} ${a.name}</button>`:'<span></span>'}${b?`<button class="nx" data-item="${b.id}"><small>下一個 ›</small>${CIRC[b.idx-1]} ${b.name}</button>`:'<span></span>'}</div>`;
+}
+function renderItem(it){
+  const s=STAGE[it.stage];
+  card.innerHTML = `
+   <button class="x" data-close aria-label="關閉">×</button>
+   <div class="head"><div class="badge">${ICON[s.id]}</div><div>
+     <div class="eyebrow"><button data-stage="${s.id}" data-isle="${it.isle}">${ISLE_CODE[it.isle]} ${ISLE_NAME[it.isle]}</button>${ISLE_ORDER[s.id].length>1?` · ${s.name}`:''} · ${CIRC[it.idx-1]}</div>
+     <h2>${it.name}</h2></div></div>
+   <div class="chips"><span class="chip dark">${it.tag}</span><span class="chip">對象：${it.who}</span></div>
+   <p class="desc">${it.desc}</p>
+   <div class="sec"><label>時程</label><div class="when">${it.when.map(w=>`<div><b>${w[0]}</b><span>${w[1]}</span></div>`).join('')}</div></div>
+   <div class="sec"><label>重點</label><ul class="pts">${it.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+   ${it.more?`<div class="sec">${blocks(it.more)}</div>`:''}
+   ${it.rel.length?`<div class="sec"><label>相關內容</label><div class="links">${it.rel.map(relLink).join('')}</div></div>`:''}
+   ${pager(s,it)}`;
+}
+function renderPath(p){
+  card.innerHTML = `
+   <button class="x" data-close aria-label="關閉">×</button>
+   <div class="head"><div class="badge">${ICON.path}</div><div><div class="eyebrow">Pathway · ${p.cross?'跨軌銜接':'主要銜接'}</div><h2>${p.name}</h2></div></div>
+   <div class="route"><button data-stage="${ISLE_STAGE[p.a]}" data-isle="${p.a}"><small>${ISLE_CODE[p.a]}</small>${ISLE_NAME[p.a]}</button><i>→</i><button data-stage="${ISLE_STAGE[p.b]}" data-isle="${p.b}"><small>${ISLE_CODE[p.b]}</small>${ISLE_NAME[p.b]}</button></div>
+   <p class="desc">${p.desc}</p>
+   <div class="sec"><label>走這座橋會用到</label>
+   ${p.items.map(id=>ITEMS[id]).map(it=>`<button class="row" data-item="${it.id}"><span class="dot"></span><span class="n">${it.name}</span><span class="t">${it.tag}</span><span class="go">›</span></button>`).join('')}</div>`;
+}
+
+const norm=x=>String(x||'').normalize('NFKC').toLowerCase();
+function renderList(){
+  const q=state.q.trim();
+  if(q){
+    const nq=norm(q), terms=nq.split(/\s+/).filter(Boolean);
+    const score=(name,body)=>{ const n=norm(name), b=norm(body); if(!terms.every(t=>n.includes(t)||b.includes(t))) return 0; return terms.every(t=>n.includes(t))?2:1; };
+    const rank=arr=>arr.filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc);
+    const th=rank(TESTS.map(t=>({t,sc:score(t.name,[t.kind,t.when,t.by,t.what,t.use,(t.pts||[]).join(' '),t.ref&&ITEMS[t.ref]?ITEMS[t.ref].desc:''].join(' '))})));
+    const hits=rank(Object.values(ITEMS).map(it=>({it,sc:score(it.name,[it.tag,it.who,it.desc,it.pts.join(' '),it.when.flat().join(' '),JSON.stringify(it.more||''),ISLE_NAME[it.isle],STAGE[it.stage].name].join(' '))})));
+    const gh=rank(GUIDES.map(g=>({g,sc:score(g.name,[g.tag,g.grp,g.desc,JSON.stringify(g.blocks)].join(' '))})));
+    const ph=rank(PATHS.map(p=>({p,sc:score(p.name,[p.via,p.desc,ISLE_NAME[p.a],ISLE_NAME[p.b]].join(' '))})));
+    const grp=(label,arr,row)=>arr.length?`<div class="tgrp">${label} · ${arr.length}</div>`+arr.map(row).join(''):'';
+    const total=th.length+hits.length+gh.length+ph.length;
+    list.innerHTML = total
+      ? `<div class="tip-box">找到 ${total} 筆與「${q.replace(/</g,'&lt;')}」相關的內容</div>`
+        + [[hits,0],[th,1],[gh,2],[ph,3]].map(([a,k])=>({a,k,best:a.length?a[0].sc:0})).sort((x,y)=>y.best-x.best||x.k-y.k).map(g=>[
+          ()=>grp('入學方式與考試',hits,({it})=>`<button class="trow" data-item="${it.id}"><span class="kdot k1"></span><span class="nm">${it.name}<small>${ISLE_CODE[it.isle]} ${ISLE_NAME[it.isle]} · ${it.tag}</small></span></button>`),
+          ()=>grp('測驗',th,({t})=>`<button class="trow" data-test="${t.id}"><span class="kdot ${KIND[t.kind]}"></span><span class="nm">${t.name}<small>${t.kind}測驗 · ${t.when}</small></span></button>`),
+          ()=>grp('探索・學習歷程・GPA',gh,({g})=>`<button class="trow" data-guide="${g.id}"><span class="kdot k2"></span><span class="nm">${g.name}<small>${g.tab==='gpa'?'GPA':g.tab==='explore'?'探索':'學習歷程'} · ${g.tag}</small></span></button>`),
+          ()=>grp('銜接路徑',ph,({p})=>`<button class="trow" data-path="${p.id}"><span class="kdot k3"></span><span class="nm">${p.name}<small>${ISLE_CODE[p.a]} → ${ISLE_CODE[p.b]} · ${p.via}</small></span></button>`)][g.k]()).join('')
+      : `<p class="empty">找不到「${q.replace(/</g,'&lt;')}」。試試「會考」「學測」「IELTS」「GPA」或「德國」。</p>`;
+    return;
+  }
+  if(state.tab==='gpa'||state.tab==='explore'){
+    const gs=GUIDES.filter(g=>g.tab===state.tab); const grps=[...new Set(gs.map(g=>g.grp))];
+    list.innerHTML = `<div class="tip-box">${state.tab==='gpa'?'GPA 是國外大學最看重的成績指標。先看算法與換算表，再用計算機算算自己的 GPA。':'不知道自己喜歡什麼很正常。從工具箱開始，或直接試試「興趣小探索」。'}</div>`+
+      grps.map(gr=>`<div class="tgrp">${gr}</div>`+gs.filter(g=>g.grp===gr).map(g=>`<button class="grow ${state.guide===g.id?'on':''}" data-guide="${g.id}"><span class="gl">${g.letter}</span><span class="nm">${g.name}<small>${g.tag}</small></span></button>`).join('')).join('');
+    return;
+  }
+  if(state.tab==='guide'){
+    const grps=[...new Set(GUIDES.filter(g=>!g.tab).map(g=>g.grp))];
+    list.innerHTML = `<div class="tip-box">申請入學第二階段的審查資料。點字母直接看四份文件怎麼寫，或從「動筆前的準備」開始。</div>
+      <div class="nopq">${['g5','g2','g3','g4'].map(id=>`<button data-guide="${id}"><b>${GUIDE[id].letter}</b><span>${GUIDE[id].name.split('：')[1]}</span></button>`).join('')}</div>`+
+      grps.map(gr=>`<div class="tgrp">${gr}</div>`+GUIDES.filter(g=>g.grp===gr&&!g.tab).map(g=>`<button class="grow ${state.guide===g.id?'on':''}" data-guide="${g.id}"><span class="gl">${g.letter}</span><span class="nm">${g.name}<small>${g.tag}</small></span></button>`).join('')).join('');
+    return;
+  }
+  if(state.tab==='tests'){
+    const ts=TESTS.filter(t=>!state.kind||t.kind===state.kind);
+    list.innerHTML = `<div class="kfilter">${['',...Object.keys(KIND)].map(k=>`<button class="kf" data-kind="${k}" aria-pressed="${state.kind===k}">${k?`<i class="kdot ${KIND[k]}"></i>${k}`:'全部'}</button>`).join('')}</div>
+      <div class="tip-box">${state.kind?`${state.kind}測驗：${KIND_HINT[state.kind]}。`:'興趣看方向、能力看強項、學科看基礎、語言看程度。'}依階段排列，點一項看測什麼、結果怎麼用。</div>`+
+      STAGES.map(s=>{const g=ts.filter(t=>t.stages.includes(s.id)); if(!g.length) return '';
+        return `<div class="tgrp">${s.no} · ${s.name}</div>`+g.map(t=>`<button class="trow ${state.test===t.id?'on':''}" data-test="${t.id}"><span class="kdot ${KIND[t.kind]}"></span><span class="nm">${t.name}<small>${t.when}</small></span><span class="kt">${t.kind}</span></button>`).join('');}).join('');
+    return;
+  }
+  if(state.tab==='paths'){
+    list.innerHTML = PATHS.map(p=>`<button class="prow ${state.path===p.id?'on':''}" data-path="${p.id}"><span class="fromto">${ISLE_CODE[p.a]} → ${ISLE_CODE[p.b]}</span><span class="nm">${p.name}<small>${p.via}</small></span>${p.cross?'<span class="kind">跨軌</span>':''}</button>`).join('');
+    return;
+  }
+  list.innerHTML = STAGES.map(s=>{
+    const on = state.stage===s.id;
+    return `<button class="srow ${on?'on':''}" data-stage="${s.id}" aria-expanded="${on}"><span class="num">${s.no}</span><span class="nm">${s.name}<small>${s.age}・${s.years}</small></span><span class="ct">${s.items.length} ↗</span></button>
+    ${on?`<div class="sub-list"><button class="explore" data-stage="${s.id}" data-fly>探索這座島 ↗</button>${ISLE_ORDER[s.id].map(k=>(ISLE_ORDER[s.id].length>1?`<button class="sub-h" data-stage="${s.id}" data-isle="${k}" data-fly><b>${ISLE_CODE[k]}</b>${ISLE_NAME[k]}</button>`:'')+s.items.filter(it=>it.isle===k).map(it=>`<button class="it" data-item="${it.id}"><span>${CIRC[it.idx-1]}</span>${it.name}</button>`).join('')).join('')}</div>`:''}`;
+  }).join('');
+}
+
+/* 卡片瀏覽紀錄：返回鍵回到上一張卡片 */
+let navStack=[], navCur=null, navLock=false;
+function pushNav(v){ if(!navLock && navCur && !card.hidden && JSON.stringify(navCur)!==JSON.stringify(v)) navStack.push(navCur); if(navStack.length>30) navStack.shift(); navCur=v; }
+function viewLabel(v){
+  if(v.t==='stage') return v.isle? `${ISLE_CODE[v.isle]} ${ISLE_NAME[v.isle]}` : `${STAGE[v.id].no} ${STAGE[v.id].name}`;
+  if(v.t==='item') return ITEMS[v.id].name; if(v.t==='path') return PATHS.find(x=>x.id===v.id).name;
+  if(v.t==='test') return TEST[v.id].name; if(v.t==='guide') return GUIDE[v.id].name; return '';
+}
+function goBack(){ const v=navStack.pop(); if(!v) return; navLock=true;
+  if(v.t==='stage') selectStage(v.id,true,v.isle); else if(v.t==='item') selectItem(v.id); else if(v.t==='path') selectPath(v.id); else if(v.t==='test') selectTest(v.id); else if(v.t==='guide') selectGuide(v.id);
+  navLock=false; }
+function openCard(){ card.hidden=false; card.scrollTop=0; if(!$('#tour').hidden) endTour();
+  const prev=navStack[navStack.length-1];
+  if(prev) card.insertAdjacentHTML('afterbegin',`<div class="cnav"><button class="back" data-back aria-label="返回上一張卡片">‹ 返回<span>${viewLabel(prev)}</span></button></div>`); }
+function closeCard(){ card.hidden=true; navStack=[]; navCur=null; state.item=null; state.path=null; state.test=null; state.guide=null; setFocusStage(null); state.stage=null; renderList(); highlightPath(null); goHome(); }
+function closeDrawer(){ side.classList.remove('open'); if(scrim){scrim.remove();scrim=null} }
+
+function selectStage(id, fly=true, isle=null){
+  pushNav({t:'stage',id,isle});
+  state.stage=id; state.item=null; state.path=null; state.test=null; state.guide=null;
+  renderStage(STAGE[id]); openCard(); renderList(); highlightPath(null);
+  setFocusStage(id); if(fly){ if(isle) focusIsle(isle); else focusStage(id); }
+  if(isle){ const g=document.getElementById('grp-'+isle); if(g){ card.scrollTop=g.offsetTop-12; g.classList.add('flash'); setTimeout(()=>g.classList.remove('flash'),900);} }
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+}
+function selectItem(id){
+  pushNav({t:'item',id});
+  const it=ITEMS[id]; state.stage=it.stage; state.item=id; state.path=null; state.test=null; state.guide=null;
+  renderItem(it); openCard(); renderList(); highlightPath(null);
+  setFocusStage(it.stage, id); focusIsle(it.isle);
+}
+function selectGuide(id){
+  pushNav({t:'guide',id});
+  state.guide=id; state.test=null; state.item=null; state.path=null; state.stage=null;
+  const g=GUIDE[id]; renderGuide(g); openCard(); renderList(); highlightPath(null); setFocusStage('s3'); focusIsle(g.tab==='gpa'?'s3i':'s3');
+}
+function selectTest(id){
+  const t=TEST[id]; if(t.ref) return selectItem(t.ref);
+  pushNav({t:'test',id});
+  state.test=id; state.guide=null; state.item=null; state.path=null; state.stage=null;
+  renderTest(t); openCard(); renderList(); highlightPath(null); setFocusStage(t.stages[0]); focusStage(t.stages[0]);
+}
+function selectPath(id){
+  pushNav({t:'path',id});
+  const p=PATHS.find(x=>x.id===id); state.path=id; state.item=null; state.stage=null;
+  renderPath(p); openCard(); renderList(); setFocusStage(null); highlightPath(id); focusPath(p);
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-item],[data-stage],[data-path],[data-close],[data-test],[data-kind],[data-guide],[data-back]'); if(!t) return;
+  if(t.hasAttribute('data-back')){ goBack(); return; }
+  if(t.dataset.kind!==undefined){ state.kind=t.dataset.kind; renderList(); return; }
+  if(t.dataset.test){ selectTest(t.dataset.test); closeDrawer(); return; }
+  if(t.dataset.guide){ selectGuide(t.dataset.guide); closeDrawer(); return; }
+  if(t.hasAttribute('data-close')) return closeCard();
+  if(t.dataset.item){ selectItem(t.dataset.item); closeDrawer(); return; }
+  if(t.dataset.path){ selectPath(t.dataset.path); closeDrawer(); return; }
+  if(t.dataset.stage){
+    const inList = t.closest('#list');
+    if(inList && !t.hasAttribute('data-fly') && !t.dataset.isle && state.stage===t.dataset.stage && card.hidden===false && !state.item){ state.stage=null; renderList(); return; }
+    selectStage(t.dataset.stage,true,t.dataset.isle||null); if(t.hasAttribute('data-fly')||t.dataset.isle) closeDrawer();
+  }
+});
+$('#q').addEventListener('input',e=>{state.q=e.target.value;renderList()});
+function setTab(t){ state.tab=t; $('#tabStages').setAttribute('aria-selected',t==='stages'); $('#tabPaths').setAttribute('aria-selected',t==='paths'); $('#tabTests').setAttribute('aria-selected',t==='tests'); $('#tabGuide').setAttribute('aria-selected',t==='guide'); $('#tabGpa').setAttribute('aria-selected',t==='gpa'); $('#tabExplore').setAttribute('aria-selected',t==='explore'); state.q=''; $('#q').value=''; renderList(); showBridgeLabels(t==='paths'); }
+$('#tabStages').onclick=()=>setTab('stages');
+$('#tabPaths').onclick=()=>setTab('paths');
+$('#tabTests').onclick=()=>setTab('tests');
+$('#tabGuide').onclick=()=>setTab('guide');
+$('#tabGpa').onclick=()=>setTab('gpa');
+$('#tabExplore').onclick=()=>setTab('explore');
+$('#openList').onclick=()=>{ side.classList.add('open'); scrim=document.createElement('div'); scrim.className='scrim'; scrim.onclick=closeDrawer; document.body.appendChild(scrim); };
+document.addEventListener('keydown',e=>{ if(e.altKey&&e.key==='ArrowLeft'&&!card.hidden){ goBack(); return; } if(e.key==='Escape'){ if(side.classList.contains('open')) closeDrawer(); else if(!card.hidden) closeCard(); }});
+
+/* tour */
+const TOUR=[
+ ['Hello, 升學島 / 01','每座島是一個學習階段','國小、國中、高中職、大學依序排列，越往後地勢越高；同一階段有不同選擇時，會分成 02-1、02-2 這樣的子島，例如國際部、國際學校各有自己的島。點一座島，或用右側清單，看每個階段怎麼升上去。'],
+ ['Hello, 升學島 / 02','橋就是升學的路','島和島之間的橋代表升學管道。細的橋是跨軌路線：技高生能考學測上大學，普高生也能申請科大或出國。'],
+ ['Hello, 升學島 / 03','時程與重點一次看','點開每種入學方式，可以看到報名月份與準備重點。右側「測驗」整理各時期適合的測驗，「探索」幫你找興趣與職業，「歷程」教你寫 NOPQ，「GPA」可以直接試算。']
+];
+let tourStep=0;
+function showTour(i){ tourStep=i; const [e,h,p]=TOUR[i]; $('#tourE').textContent=e; $('#tourH').textContent=h; $('#tourP').textContent=p;
+  [...$('#tourDots').children].forEach((d,k)=>d.classList.toggle('on',k===i)); $('#tourNext').textContent= i===TOUR.length-1?'開始探索':'下一步 →'; $('#tour').hidden=false; $('#tTour').setAttribute('aria-pressed','true'); }
+function endTour(){ $('#tour').hidden=true; $('#tTour').setAttribute('aria-pressed','false'); try{localStorage.setItem('pi-tour','1')}catch(e){} }
+$('#tourSkip').onclick=endTour;
+$('#tourNext').onclick=()=> tourStep<TOUR.length-1? showTour(tourStep+1) : endTour();
+$('#tTour').onclick=()=> $('#tour').hidden? showTour(0) : endTour();
+let seen=false; try{seen=localStorage.getItem('pi-tour')==='1'}catch(e){}
+if(!seen) showTour(0);
+renderList();
+
+/* =========================================================
+   3D SCENE
+   ========================================================= */
+let THREE, OrbitControls;
+const hooks = {focusStage(){},focusIsle(){},focusPath(){},goHome(){},setFocusStage(){},highlightPath(){},showBridgeLabels(){}};
+function focusStage(id){hooks.focusStage(id)} function focusIsle(id){hooks.focusIsle(id)} function focusPath(p){hooks.focusPath(p)}
+function goHome(){hooks.goHome()} function setFocusStage(s,i){hooks.setFocusStage(s,i)} function highlightPath(p){hooks.highlightPath(p)} function showBridgeLabels(v){hooks.showBridgeLabels(v)}
+
+try{
+  THREE = await import('three');
+  ({OrbitControls} = await import('three/addons/controls/OrbitControls.js'));
+  initScene();
+}catch(err){
+  console.error(err);
+  const d=document.createElement('div'); d.className='nogl'; d.textContent='3D 地圖無法載入，仍可用右側清單瀏覽所有升學資訊。'; $('#map').appendChild(d);
+}
+const h=location.hash.slice(1); if(STAGE[h]) selectStage(h);
+
+function initScene(){
+const mapEl=$('#map'), canvas=$('#gl');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,1,0.5,500);
+const HOME={pos:new THREE.Vector3(6,36,38),tgt:new THREE.Vector3(5,0,-2)};
+camera.position.copy(HOME.pos);
+const controls=new OrbitControls(camera,canvas);
+controls.target.copy(HOME.tgt); controls.enableDamping=true; controls.dampingFactor=.08;
+controls.maxPolarAngle=1.25; controls.minDistance=8; controls.maxDistance=80; controls.autoRotateSpeed=.6;
+
+let seed=11; const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const matCache={};
+const M=(c,o)=>{const k=c+(o?JSON.stringify(o):'');return matCache[k]||(matCache[k]=new THREE.MeshStandardMaterial({color:c,flatShading:true,roughness:.9,metalness:0,...o}))};
+function cs(o){o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});return o}
+
+/* lights */
+const hemi=new THREE.HemisphereLight(0xffffff,0x8aa38a,.9); scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,2); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:120}); sun.shadow.bias=-.0006;
+scene.add(sun); scene.add(sun.target);
+scene.fog=new THREE.Fog(0xcfe4e6,55,150);
+
+/* water */
+const wgeo=new THREE.PlaneGeometry(180,180,72,72); wgeo.rotateX(-Math.PI/2);
+const wpos=wgeo.attributes.position, wbase=Float32Array.from(wpos.array);
+const waterMat=new THREE.MeshStandardMaterial({color:0x5aa3b0,flatShading:true,roughness:.35,metalness:.05,transparent:true,opacity:.95});
+const water=new THREE.Mesh(wgeo,waterMat); water.receiveShadow=true; scene.add(water);
+
+/* land rim + hills */
+const rimGeo=new THREE.RingGeometry(46,170,64,8); rimGeo.rotateX(-Math.PI/2);
+{const p=rimGeo.attributes.position; for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z); p.setY(i,.4+Math.max(0,(r-48))*.04+Math.sin(x*.2)*Math.cos(z*.17)*.6)}}
+const rimMat=M('#a9c08f'); const rim=new THREE.Mesh(rimGeo,rimMat); rim.receiveShadow=true; scene.add(rim);
+const beach=new THREE.Mesh(new THREE.RingGeometry(44,48,64,1).rotateX(-Math.PI/2),M('#e3d1a4')); beach.position.y=.25; scene.add(beach);
+const hillCols=['#8fae7a','#7ea36e','#9dbb86','#b4c79a','#86a77a'];
+for(let i=0;i<46;i++){const a=rnd()*Math.PI*2,r=56+rnd()*45,hh=5+rnd()*16,rr=5+rnd()*9;
+  const g=rnd()<.55?new THREE.ConeGeometry(rr,hh,6+Math.floor(rnd()*3)):new THREE.DodecahedronGeometry(rr*.8,0);
+  const m=new THREE.Mesh(g,M(hillCols[i%hillCols.length])); m.position.set(Math.cos(a)*r,g.type==='ConeGeometry'?hh/2:rr*.15,Math.sin(a)*r-5); m.rotation.y=rnd()*6; if(g.type!=='ConeGeometry') m.scale.y=.7; scene.add(m);}
+
+/* shared geo */
+const G={trunk:new THREE.CylinderGeometry(.05,.08,.4,5),ball:new THREE.IcosahedronGeometry(.36,0),pine:new THREE.ConeGeometry(.32,.9,6),rock:new THREE.DodecahedronGeometry(.3,0)};
+const greens=['#7fae5e','#93bf6a','#6b9e57','#a9c96d','#5f9156'];
+function tree(g,x,z,y,s=1,pine=false){const t=new THREE.Group();
+  const tr=new THREE.Mesh(G.trunk,M('#8a6446'));tr.position.y=.2;t.add(tr);
+  const c=new THREE.Mesh(pine?G.pine:G.ball,M(greens[Math.floor(rnd()*greens.length)]));c.position.y=pine?.75:.62;c.scale.y=pine?1:1.15;t.add(c);
+  t.position.set(x,y,z);t.scale.setScalar(s*(.8+rnd()*.5));t.rotation.y=rnd()*6;g.add(cs(t));}
+
+/* window textures */
+function ctex(draw){const c=document.createElement('canvas');c.width=c.height=64;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+const winBase=ctex(g=>{g.fillStyle='#f7f0e5';g.fillRect(0,0,64,64);g.fillStyle='#7b96a2';g.fillRect(12,14,40,30);g.fillStyle='#e6dac6';g.fillRect(0,54,64,10)}); winBase.colorSpace=THREE.SRGBColorSpace;
+const winEm=ctex(g=>{g.fillStyle='#000';g.fillRect(0,0,64,64);g.fillStyle='#fff';g.fillRect(12,14,40,30)});
+const winMats=[]; const wcache={};
+function wallMat(cols,floors,tint){const k=cols+'x'+floors+tint;if(wcache[k])return wcache[k];
+  const map=winBase.clone();map.repeat.set(cols,floors);map.needsUpdate=true;const em=winEm.clone();em.repeat.set(cols,floors);em.needsUpdate=true;
+  const m=new THREE.MeshStandardMaterial({color:tint,map,emissive:0xffc77a,emissiveMap:em,emissiveIntensity:0,flatShading:true,roughness:.85});winMats.push(m);return wcache[k]=m}
+function prism(len,base,height,color,skew){const s=new THREE.Shape();s.moveTo(-base/2,0);s.lineTo(base/2,0);s.lineTo(skew?base/2:0,height);s.closePath();
+  const geo=new THREE.ExtrudeGeometry(s,{depth:len,bevelEnabled:false});geo.translate(0,0,-len/2);geo.rotateY(Math.PI/2);return new THREE.Mesh(geo,M(color))}
+const FH=.42;
+function building(g,x,z,y,w,d,floors,o={}){
+  const b=new THREE.Group(),hh=floors*FH;
+  const sw=wallMat(Math.max(1,Math.round(w/.5)),floors,o.tint||'#ffffff'), sd=wallMat(Math.max(1,Math.round(d/.5)),floors,o.tint||'#ffffff');
+  const top=M(o.flat||'#e3d9c8');
+  const box=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),[sd,sd,top,top,sw,sw]);box.position.y=hh/2;b.add(box);
+  if(o.roof==='gable'){const r=prism(w+.16,d+.2,.55,o.roofColor||'#d06a3d');r.position.y=hh;b.add(r)}
+  if(o.roof==='saw'){const n=Math.max(2,Math.round(w/.45)),s=w/n;for(let i=0;i<n;i++){const r=prism(d,s,.32,o.roofColor||'#8fa3ad',true);r.rotation.y=Math.PI/2;r.position.set(-w/2+s*(i+.5),hh,0);b.add(r)}}
+  if(o.roof==='parapet'){const p=new THREE.Mesh(new THREE.BoxGeometry(w+.06,.12,d+.06),M(o.roofColor||'#cfc3b0'));p.position.y=hh+.06;b.add(p)}
+  b.position.set(x,y,z);b.rotation.y=o.rot||0;g.add(cs(b));return b}
+function track(g,x,z,y,w,d,rot=0){const t=new THREE.Group();
+  const o=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.06,32),M('#c8704b'));o.scale.set(w/2,1,d/2);t.add(o);
+  const i=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.07,32),M('#8dbb68'));i.scale.set(w/2-.24,1,d/2-.24);i.position.y=.01;t.add(i);
+  t.position.set(x,y+.03,z);t.rotation.y=rot;t.traverse(m=>m.isMesh&&(m.receiveShadow=true));g.add(t)}
+function court(g,x,z,y,w,d,c='#6f9bb0'){const m=new THREE.Mesh(new THREE.BoxGeometry(w,.05,d),M(c));m.position.set(x,y+.025,z);m.receiveShadow=true;g.add(m);
+  const l=new THREE.Mesh(new THREE.BoxGeometry(.03,.052,d*.9),M('#f4efe6'));l.position.set(x,y+.027,z);g.add(l)}
+const flags=[];
+function flag(g,x,z,y,col='#c9562c'){const p=new THREE.Mesh(new THREE.CylinderGeometry(.025,.03,1.8,6),M('#d9d4cc'));p.position.set(x,y+.9,z);g.add(cs(p));
+  const f=new THREE.Mesh(new THREE.BoxGeometry(.5,.3,.02),M(col));f.position.set(x+.26,y+1.62,z);g.add(cs(f));flags.push(f)}
+const mills=[];
+function windmill(g,x,z,y){const p=new THREE.Mesh(new THREE.CylinderGeometry(.04,.08,2.2,6),M('#f2ede4'));p.position.set(x,y+1.1,z);g.add(cs(p));
+  const hub=new THREE.Group();hub.position.set(x,y+2.2,z+.08);for(let i=0;i<3;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.07,.8,.02),M('#f2ede4'));b.position.y=.4;const a=new THREE.Group();a.rotation.z=i*Math.PI*2/3;a.add(b);hub.add(a)}g.add(cs(hub));mills.push(hub)}
+function clockTower(g,x,z,y){const t=building(g,x,z,y,.95,.95,7,{tint:'#f1dfc8',roof:'parapet',roofColor:'#d8c7ae'});
+  const cap=new THREE.Mesh(new THREE.ConeGeometry(.78,1,4),M('#c9562c'));cap.rotation.y=Math.PI/4;cap.position.y=7*FH+.62;t.add(cs(cap));
+  const face=new THREE.Mesh(new THREE.CircleGeometry(.26,20),M('#fffaf0'));face.position.set(0,7*FH-.5,.48);t.add(face);
+  const hand=new THREE.Mesh(new THREE.BoxGeometry(.03,.2,.01),M('#2a2522'));hand.position.set(0,7*FH-.42,.49);t.add(hand);
+  const hand2=new THREE.Mesh(new THREE.BoxGeometry(.15,.03,.01),M('#2a2522'));hand2.position.set(.06,7*FH-.5,.49);t.add(hand2)}
+function dome(g,x,z,y){const d=new THREE.Group();
+  const drum=new THREE.Mesh(new THREE.CylinderGeometry(.95,1,.9,12),wallMat(8,2,'#f5e9d6'));drum.position.y=.45;d.add(drum);
+  const top=new THREE.Mesh(new THREE.SphereGeometry(.95,12,6,0,Math.PI*2,0,Math.PI/2),M('#6f9a92'));top.position.y=.9;d.add(top);
+  const lan=new THREE.Mesh(new THREE.CylinderGeometry(.12,.15,.35,8),M('#f5e9d6'));lan.position.y=1.98;d.add(lan);
+  d.position.set(x,y,z);g.add(cs(d))}
+
+/* islands */
+const ISLES={
+  s1:{x:-12,z:7.5,r:3.2,h:.55,grass:'#a8cf78'},
+  s2:{x:-4,z:3.2,r:3.5,h:.95,grass:'#9cc86f'},
+  s3:{x:4.5,z:-.2,r:3.7,h:1.35,grass:'#93c06a'},
+  s3v:{x:-2.2,z:-7.2,r:2.6,h:1.15,grass:'#a3c574'},
+  s4:{x:13,z:-4.6,r:4.4,h:1.85,grass:'#8bb964'},
+  s4v:{x:5.6,z:-11.8,r:2.9,h:1.6,grass:'#9dbf70'},
+  s3i:{x:12,z:7.2,r:2.5,h:1.2,grass:'#9fc77a'},
+  s2p:{x:-10,z:-4,r:2.4,h:.85,grass:'#a3ca73'},
+  s2i:{x:3,z:10,r:2.3,h:.9,grass:'#a6cc7c'},
+  s5:{x:22.5,z:3.5,r:3.9,h:2,grass:'#86b562'}
+};
+const pickables=[]; const isleGroups={};
+for(const [key,c] of Object.entries(ISLES)){
+  const g=new THREE.Group();g.position.set(c.x,0,c.z);g.userData.isle=key;
+  const rock=new THREE.Mesh(new THREE.CylinderGeometry(c.r*.98,c.r*.5,3.2,6),M('#8d8174'));rock.position.y=-1.6;g.add(rock);
+  const sand=new THREE.Mesh(new THREE.CylinderGeometry(c.r+.38,c.r+.55,.5,6),M('#e7d4a6'));sand.position.y=.05;sand.receiveShadow=true;g.add(sand);
+  const earth=new THREE.Mesh(new THREE.CylinderGeometry(c.r,c.r+.05,c.h,6),[M('#b78b60'),M(c.grass),M('#b78b60')]);earth.position.y=c.h/2;earth.receiveShadow=true;earth.castShadow=true;g.add(earth);
+  if(c.h>1.2){const ter=new THREE.Mesh(new THREE.CylinderGeometry(c.r+.25,c.r+.3,c.h*.45,6),[M('#c49a6c'),M(c.grass),M('#c49a6c')]);ter.position.y=c.h*.225;ter.receiveShadow=true;g.add(ter)}
+  for(let i=0;i<5;i++){const a=rnd()*Math.PI*2,rr=c.r+.6+rnd()*.6;const k=new THREE.Mesh(G.rock,M('#9a9187'));k.position.set(Math.cos(a)*rr,.05,Math.sin(a)*rr);k.scale.setScalar(.6+rnd()*.9);k.rotation.set(rnd(),rnd(),rnd());g.add(cs(k))}
+  pickables.push(earth,sand);
+  scene.add(g);isleGroups[key]=g;
+}
+function deco(key,fn){const c=ISLES[key];fn(isleGroups[key],c.h,c.r)}
+deco('s1',(g,y)=>{building(g,-.2,-1.1,y,3,1,2,{roof:'gable',roofColor:'#d36b3c',tint:'#fff4e6'});building(g,-1.9,.1,y,1,1.6,2,{roof:'gable',roofColor:'#d36b3c',tint:'#fff4e6',rot:Math.PI/2});
+  track(g,.9,1.1,y,2.4,1.3);flag(g,-.8,.6,y);[[2.2,-.6],[-2.3,1.5],[-.6,2.2],[2.4,.6],[1.7,-1.8],[-2.5,-1.2]].forEach(([x,z])=>tree(g,x,z,y,.9));});
+deco('s2',(g,y)=>{building(g,-.2,-1.3,y,3.2,1,3,{roof:'parapet',tint:'#fdf0e1'});building(g,1.95,-.1,y,1,2.2,3,{roof:'parapet',tint:'#fdf0e1'});
+  court(g,-1.6,.5,y,1.4,1.1);track(g,.2,1.7,y,2.2,.95);flag(g,.8,.3,y);[[-2.6,-.4],[-2.2,1.9],[2.6,1.7],[-1.9,-2.2],[2.7,-1.5]].forEach(([x,z])=>tree(g,x,z,y,.95));});
+deco('s3',(g,y)=>{building(g,-.4,-1.5,y,3.4,1.1,4,{roof:'parapet',tint:'#f4ece2'});building(g,-2.1,.3,y,1.1,2.2,4,{roof:'parapet',tint:'#f4ece2'});
+  track(g,1,1.05,y,2.6,1.4);flag(g,1.6,-.6,y);court(g,-.9,1.9,y,1.2,.8,'#7aa38f');[[2.8,-1.2],[-2.9,1.9],[2.9,.2],[.3,2.9],[-1.6,-2.6],[2.2,-2.4]].forEach(([x,z])=>tree(g,x,z,y,1,rnd()<.4));});
+deco('s3v',(g,y)=>{building(g,-.2,-.8,y,2.2,.9,3,{roof:'parapet',tint:'#eef0ea'});building(g,.2,.85,y,1.7,1.1,1,{roof:'saw',tint:'#e8edf0',roofColor:'#7f98a5'});
+  windmill(g,-1.6,.7,y);[[1.8,-.4],[-1.4,-1.7],[1.5,1.7]].forEach(([x,z])=>tree(g,x,z,y,.85));});
+deco('s4',(g,y)=>{clockTower(g,0,-.9,y);dome(g,-2,.8,y);building(g,2.2,-1.3,y,2,1,3,{roof:'gable',roofColor:'#a9583a',tint:'#f2dfc6'});building(g,2.5,1.2,y,1,2,3,{roof:'gable',roofColor:'#a9583a',tint:'#f2dfc6'});
+  const lawn=new THREE.Mesh(new THREE.BoxGeometry(1.4,.04,2.2),M('#e8dcc2'));lawn.position.set(0,y+.02,1.3);lawn.receiveShadow=true;g.add(lawn);
+  [[-3.3,-.9],[-1.3,-2.8],[3.4,-.1],[-.9,3.2],[1.1,3.1],[-3.2,2.2],[3.4,-2.6],[1.2,-3.3],[-2.6,-2.3]].forEach(([x,z])=>tree(g,x,z,y,1.05,rnd()<.5));});
+deco('s4v',(g,y)=>{building(g,-.4,-.6,y,1.9,1,5,{roof:'parapet',tint:'#e9eef1'});building(g,.7,1.05,y,1.4,1.1,2,{roof:'saw',tint:'#eef0ea',roofColor:'#7f98a5'});
+  windmill(g,1.8,-.8,y);[[-1.8,.9],[-1.6,-1.8],[.4,2.3]].forEach(([x,z])=>tree(g,x,z,y,.9));});
+deco('s2p',(g,y)=>{building(g,-.2,-.6,y,1.9,.9,3,{roof:'gable',roofColor:'#8a4a3a',tint:'#f3e3cf'});court(g,.5,1,y,1.1,.8,'#7aa38f');
+  [[1.5,-.9],[-1.5,.9],[-1.3,-1.6]].forEach(([x,z])=>tree(g,x,z,y,.85));});
+deco('s2i',(g,y)=>{building(g,-.1,-.6,y,1.8,.9,3,{roof:'parapet',tint:'#e6eef6',roofColor:'#b9c6d2'});flag(g,-1.3,.7,y,'#2f5d8a');flag(g,-.8,1.1,y,'#c8102e');
+  [[1.4,-.8],[1.1,1.2],[-1.5,-1.4]].forEach(([x,z])=>tree(g,x,z,y,.85));});
+deco('s3i',(g,y)=>{building(g,-.3,-.7,y,2,1,4,{roof:'parapet',tint:'#e6eef6',roofColor:'#b9c6d2'});court(g,.6,1,y,1.3,.9,'#5d86a8');flag(g,-1.4,.8,y,'#2f5d8a');
+  [[1.6,-.9],[-1.5,-1.7],[-.6,1.9]].forEach(([x,z])=>tree(g,x,z,y,.85));});
+deco('s5',(g,y)=>{building(g,-.6,-1.2,y,2.6,1,3,{roof:'gable',roofColor:'#6c3b2e',tint:'#d9a587'});dome(g,1.7,.4,y);
+  building(g,-1.8,.9,y,1,1.6,2,{roof:'gable',roofColor:'#6c3b2e',tint:'#d9a587'});
+  [['#2f4b8f',-.4,1.2],['#c8102e',.2,1.7],['#d52b1e',.8,2.2],['#1f3f8a',1.4,2.6]].forEach(([c,x,z])=>flag(g,x,z,y,c));
+  [[2.9,-1.4],[-3,-.6],[-.5,3],[2.8,1.9],[-2.6,2.2],[1,-2.9]].forEach(([x,z])=>tree(g,x,z,y,1,rnd()<.5));});
+
+/* bridges */
+const bridges={}; const walkers=[];
+/* 橋上的小人：從起點階段的身高，走著走著長到終點階段的身高 */
+const GROW={s1:.5,s2:.66,s2p:.66,s2i:.66,s3:.82,s3v:.82,s3i:.82,s4:1,s4v:1,s5:1.06};
+const PG={leg:new THREE.BoxGeometry(.055,.17,.06),body:new THREE.CylinderGeometry(.065,.085,.2,7),head:new THREE.IcosahedronGeometry(.075,1),hair:new THREE.SphereGeometry(.079,8,5,0,Math.PI*2,0,Math.PI*.55),pack:new THREE.BoxGeometry(.11,.12,.06),arm:new THREE.BoxGeometry(.04,.15,.04),cap:new THREE.BoxGeometry(.19,.018,.19),capBase:new THREE.CylinderGeometry(.06,.06,.04,8)};
+const SKIN=['#f2c9a5','#e0ac85','#c98e66','#f6d4b8'], HAIR=['#2b2220','#4a3426','#6b4a2f','#1d1b22'], SHIRT=['#c9562c','#3a7d84','#e0a34a','#7b5aa8','#5f8f5a','#2f5d8a','#d9707a'];
+const pickOne=a=>a[Math.floor(rnd()*a.length)];
+function makePerson(young){
+  const g=new THREE.Group(), legs=[], arms=[];
+  const shirt=pickOne(SHIRT), sk=M(pickOne(SKIN));
+  const bodyM=new THREE.MeshStandardMaterial({color:shirt,flatShading:true,roughness:.85,emissive:shirt,emissiveIntensity:.12});
+  for(const x of [-.04,.04]){const l=new THREE.Mesh(PG.leg,M('#3b3f4a'));l.position.y=-.085;const pv=new THREE.Group();pv.position.set(x,.17,0);pv.add(l);g.add(pv);legs.push(pv)}
+  const body=new THREE.Mesh(PG.body,bodyM);body.position.y=.27;g.add(body);
+  for(const x of [-.095,.095]){const a=new THREE.Mesh(PG.arm,bodyM);a.position.y=-.07;const pv=new THREE.Group();pv.position.set(x,.36,0);pv.add(a);g.add(pv);arms.push(pv)}
+  const head=new THREE.Mesh(PG.head,sk);head.position.y=.45;g.add(head);
+  const hair=new THREE.Mesh(PG.hair,M(pickOne(HAIR)));hair.position.y=.46;hair.rotation.x=-.25;g.add(hair);
+  const pack=new THREE.Mesh(PG.pack,M(young?'#e0a34a':'#5b6470'));pack.position.set(0,.29,-.085);g.add(pack);
+  const cap=new THREE.Group();const cb=new THREE.Mesh(PG.capBase,M('#1f1b17'));cb.position.y=.52;const ct=new THREE.Mesh(PG.cap,M('#1f1b17'));ct.position.y=.545;ct.rotation.y=Math.PI/4;cap.add(cb,ct);
+  const tassel=new THREE.Mesh(new THREE.BoxGeometry(.012,.07,.012),M('#e0a34a'));tassel.position.set(.08,.51,0);cap.add(tassel);cap.visible=false;g.add(cap);
+  g.traverse(m=>{if(m.isMesh)m.castShadow=true});
+  return {g,legs,arms,cap};
+}
+const plankGeo=new THREE.BoxGeometry(1,.08,.24);
+for(const p of PATHS){
+  const A=ISLES[p.a],B=ISLES[p.b];
+  const a=new THREE.Vector3(A.x,A.h,A.z),b=new THREE.Vector3(B.x,B.h,B.z);
+  const dir=b.clone().sub(a);dir.y=0;dir.normalize();
+  const s=a.clone().addScaledVector(dir,A.r*.85),e=b.clone().addScaledVector(dir,-B.r*.85);
+  const mid=s.clone().lerp(e,.5);mid.y=Math.max(A.h,B.h)+1.2;
+  const curve=new THREE.QuadraticBezierCurve3(s,mid,e);
+  const len=curve.getLength(),n=Math.floor(len/(p.cross?.5:.3));
+  const mat=new THREE.MeshStandardMaterial({color:p.cross?0xd8b06a:0xb98a5e,flatShading:true,roughness:.9,emissive:0xc9562c,emissiveIntensity:0});
+  const inst=new THREE.InstancedMesh(plankGeo,mat,n);inst.castShadow=true;
+  const o=new THREE.Object3D();
+  for(let i=0;i<n;i++){const t=(i+.5)/n,pt=curve.getPointAt(t),tg=curve.getTangentAt(t);o.position.copy(pt);o.lookAt(pt.clone().add(tg));o.scale.set(p.cross?.6:.95,1,1);o.updateMatrix();inst.setMatrixAt(i,o.matrix)}
+  scene.add(inst);
+  const railMat=M('#7a5a40');const side=new THREE.Vector3();const rails=[];
+  if(!p.cross){for(const sgn of [-1,1]){const pts=[];for(let i=0;i<=24;i++){const t=i/24,pt=curve.getPointAt(t),tg=curve.getTangentAt(t);side.crossVectors(tg,new THREE.Vector3(0,1,0)).normalize();pts.push(pt.clone().addScaledVector(side,sgn*.46).add(new THREE.Vector3(0,.32,0)))}
+    const r=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,.03,5),railMat);r.castShadow=true;scene.add(r);rails.push(r)}}
+  bridges[p.id]={curve,mat,mid:curve.getPointAt(.5).add(new THREE.Vector3(0,.7,0))};
+  const nW=p.cross?2:3;
+  for(let k=0;k<nW;k++){const P=makePerson(GROW[p.a]<.7);scene.add(P.g);
+    walkers.push({m:P.g,P,curve,off:k/nW+rnd()*.1,speed:.035+rnd()*.015,lane:(rnd()-.5)*(p.cross?.18:.42),sa:GROW[p.a],sb:GROW[p.b],grad:ISLE_STAGE[p.b]==='s4'||ISLE_STAGE[p.b]==='s5',ph:rnd()*6})}
+}
+
+/* boats + clouds */
+const boats=[];
+for(let i=0;i<4;i++){const b=new THREE.Group();const hull=new THREE.Mesh(new THREE.BoxGeometry(.9,.25,.4),M('#f2ece2'));hull.position.y=.12;b.add(hull);
+  const sail=new THREE.Mesh(new THREE.ConeGeometry(.35,1,3),M(i%2?'#c9562c':'#fffaf2'));sail.position.y=.75;sail.scale.z=.15;b.add(sail);cs(b);scene.add(b);boats.push({g:b,r:20+i*5,a:rnd()*6,s:(.02+rnd()*.02)*(i%2?1:-1)})}
+const clouds=[];
+for(let i=0;i<8;i++){const c=new THREE.Group();for(let k=0;k<4;k++){const s=new THREE.Mesh(new THREE.IcosahedronGeometry(1.2+rnd(),0),M('#ffffff'));s.position.set(k*1.3-2,rnd()*.6,rnd()*1.2);c.add(s)}
+  c.position.set(-50+rnd()*100,14+rnd()*6,-30+rnd()*40);c.scale.set(1.3,.7,1);scene.add(c);clouds.push({g:c,s:.01+rnd()*.015})}
+
+/* time of day */
+const TIMES={
+  dawn:{sky:0xf2d8c6,hemi:[0xffe4cc,0x8aa38a,.85],sun:[0xffc59a,1.6],pos:[-30,16,12],water:0x6fa6b0,rim:'#b5c393',win:.15},
+  day:{sky:0xcfe4e6,hemi:[0xffffff,0x8aa38a,.95],sun:[0xfff3e0,2.1],pos:[20,40,18],water:0x5aa3b0,rim:'#a9c08f',win:0},
+  dusk:{sky:0xe8b89f,hemi:[0xffd2b4,0x7d8f8a,.75],sun:[0xff9c66,1.5],pos:[32,12,-8],water:0x5b8b9f,rim:'#a3b285',win:.5},
+  night:{sky:0x18212d,hemi:[0x5a6d9a,0x1c2430,.45],sun:[0xa9bbff,.55],pos:[-15,30,10],water:0x1f3d52,rim:'#3f5348',win:1.15}
+};
+function setTime(k){const t=TIMES[k];scene.background=new THREE.Color(t.sky);scene.fog.color.set(t.sky);
+  hemi.color.set(t.hemi[0]);hemi.groundColor.set(t.hemi[1]);hemi.intensity=t.hemi[2];sun.color.set(t.sun[0]);sun.intensity=t.sun[1];sun.position.set(...t.pos);
+  waterMat.color.set(t.water);rimMat.color.set(t.rim);winMats.forEach(m=>m.emissiveIntensity=t.win);
+  clouds.forEach(c=>c.g.children.forEach(s=>s.material=M(k==='night'?'#3a4658':k==='dusk'?'#ffe1cf':'#ffffff')));
+  document.querySelectorAll('[data-time]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.time===k));}
+document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>setTime(b.dataset.time));
+const darkPref=()=>{const dt=document.documentElement.dataset.theme;return dt?dt==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+setTime(darkPref()?'night':'day');
+
+/* pins */
+const pins=[];
+function addPin(el,pos,kind){pinsEl.appendChild(el);const p={el,pos,kind};pins.push(p);return p}
+for(const [key,c] of Object.entries(ISLES)){
+  const st=STAGE[ISLE_STAGE[key]],main=key===st.id,multi=ISLE_ORDER[st.id].length>1;
+  const el=document.createElement('button');el.className='pin'+(main?'':' sub');el.dataset.isle=key;
+  el.innerHTML=`<small>${ISLE_CODE[key]}</small>${multi?ISLE_NAME[key]:st.name}`;
+  el.onclick=()=>selectStage(st.id,true,key);
+  addPin(el,new THREE.Vector3(c.x,c.h+(main?3.6:3),c.z),'isle');
+}
+const blPins=[];
+for(const p of PATHS){const el=document.createElement('button');el.className='bl'+(p.cross?' x':'');el.textContent=p.name;el.dataset.path=p.id;el.hidden=true;blPins.push(addPin(el,bridges[p.id].mid,'bridge'))}
+let markers=[];
+hooks.showBridgeLabels=v=>blPins.forEach(b=>b.el.hidden=!v&&!b.el.classList.contains('on'));
+hooks.setFocusStage=(sid,itemId)=>{
+  markers.forEach(m=>m.el.remove());pins.splice(0,pins.length,...pins.filter(p=>p.kind!=='mk'));markers=[];
+  pins.forEach(p=>{if(p.kind==='isle')p.el.classList.toggle('on',!!sid&&ISLE_STAGE[p.el.dataset.isle]===sid)});
+  if(!sid)return;
+  const s=STAGE[sid];const byIsle={};s.items.forEach(it=>(byIsle[it.isle]=byIsle[it.isle]||[]).push(it));
+  for(const [k,its] of Object.entries(byIsle)){const c=ISLES[k];its.forEach((it,i)=>{
+    const a=-Math.PI/2+(i/its.length)*Math.PI*2+.4,rr=c.r*.82;
+    const el=document.createElement('button');el.className='mk'+(it.id===itemId?' on':'');el.dataset.item=it.id;el.setAttribute('aria-label',it.name);
+    el.innerHTML=`${it.idx}<span class="tip">${it.name}</span>`;
+    markers.push(addPin(el,new THREE.Vector3(c.x+Math.cos(a)*rr,c.h+.5,c.z+Math.sin(a)*rr),'mk'))})}
+};
+hooks.highlightPath=id=>{for(const [k,b] of Object.entries(bridges)){b.mat.emissiveIntensity=k===id?.55:0}
+  blPins.forEach(b=>{const on=b.el.dataset.path===id;b.el.classList.toggle('on',on);b.el.hidden=!(on||state.tab==='paths')})};
+
+/* camera flights */
+let flight=null;
+const isPhone=()=>mapEl.clientWidth<820;
+function flyTo(pos,tgt){if(reduce){camera.position.copy(pos);controls.target.copy(tgt);return}
+  flight={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,start:performance.now(),dur:1100}}
+function frame(center,radius){
+  const tgt=center.clone();
+  if(isPhone()) tgt.z+=radius*.9; else tgt.x-=radius*.55+1.6;
+  const dir=new THREE.Vector3(.12,.9,1).normalize();
+  flyTo(tgt.clone().addScaledVector(dir,10+radius*3),tgt)}
+function isleCenter(k){const c=ISLES[k];return new THREE.Vector3(c.x,c.h,c.z)}
+hooks.focusIsle=k=>frame(isleCenter(k),ISLES[k].r);
+hooks.focusStage=sid=>{const ks=Object.keys(ISLES).filter(k=>ISLE_STAGE[k]===sid);
+  if(ks.length===1) return hooks.focusIsle(ks[0]);
+  const c=ks.map(isleCenter).reduce((a,b)=>a.add(b),new THREE.Vector3()).multiplyScalar(1/ks.length);
+  const spread=Math.max(...ks.map(k=>isleCenter(k).distanceTo(c)+ISLES[k].r));frame(c,spread*.8)};
+hooks.focusPath=p=>{const a=isleCenter(p.a),b=isleCenter(p.b);frame(a.clone().lerp(b,.5),a.distanceTo(b)*.55)};
+hooks.goHome=()=>flyTo(HOME.pos.clone(),HOME.tgt.clone());
+controls.addEventListener('start',()=>{flight=null});
+
+/* toolbar */
+const tog=(id,fn)=>{const b=$(id);b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);fn(v)}};
+tog('#tNames',v=>pinsEl.classList.toggle('hide-names',!v));
+let flow=true;tog('#tFlow',v=>{flow=v;walkers.forEach(w=>w.m.visible=v)});
+tog('#tSpin',v=>controls.autoRotate=v);
+$('#tHome').onclick=()=>{closeCard()};
+
+/* picking */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
+function pick(e){const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
+  const hit=ray.intersectObjects(pickables,false)[0];if(!hit)return null;let o=hit.object;while(o&&!o.userData.isle)o=o.parent;return o&&o.userData.isle}
+canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6)return;
+  const k=pick(e);if(k)selectStage(ISLE_STAGE[k],true,k)});
+let lastHover=0;canvas.addEventListener('pointermove',e=>{const now=performance.now();if(now-lastHover<60||e.buttons)return;lastHover=now;canvas.style.cursor=pick(e)?'pointer':'grab'});
+
+/* resize */
+function resize(){const w=mapEl.clientWidth,h=mapEl.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+  camera.fov=w<600?50:38;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(mapEl);resize();
+
+/* loop */
+const v=new THREE.Vector3(),_v1=new THREE.Vector3(),_v2=new THREE.Vector3();const clock=new THREE.Clock();
+function loop(){
+  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  for(let i=0;i<wpos.count;i++){const x=wbase[i*3],z=wbase[i*3+2];wpos.array[i*3+1]=Math.sin(x*.35+t*.9)*.07+Math.cos(z*.3+t*.7)*.07}
+  wpos.needsUpdate=true;
+  if(flow)walkers.forEach(w=>{const u=(w.off+t*w.speed)%1;const pp=w.curve.getPointAt(u),tg=w.curve.getTangentAt(u);
+    const side=_v1.set(-tg.z,0,tg.x).normalize();
+    const e=u*u*(3-2*u), sc=(w.sa+(w.sb-w.sa)*e)*1.75, step=t*7+w.ph;
+    w.m.scale.setScalar(sc);
+    w.m.position.set(pp.x+side.x*w.lane,pp.y+.04+Math.abs(Math.sin(step))*.025*sc,pp.z+side.z*w.lane);
+    w.m.lookAt(_v2.set(w.m.position.x+tg.x,w.m.position.y,w.m.position.z+tg.z));
+    const sw=Math.sin(step)*.55; w.P.legs[0].rotation.x=sw; w.P.legs[1].rotation.x=-sw; w.P.arms[0].rotation.x=-sw*.8; w.P.arms[1].rotation.x=sw*.8;
+    w.P.cap.visible=w.grad&&u>.62;
+    const fade=Math.min(1,u/.06,(1-u)/.06); w.m.visible=fade>.05; if(fade<1) w.m.scale.multiplyScalar(Math.max(.05,fade));});
+  boats.forEach(b=>{b.a+=b.s*dt*10;b.g.position.set(Math.cos(b.a)*b.r+1,Math.sin(t+b.r)*.05,Math.sin(b.a)*b.r*.75-3);b.g.rotation.y=-b.a+(b.s>0?0:Math.PI)});
+  clouds.forEach(c=>{c.g.position.x+=c.s;if(c.g.position.x>60)c.g.position.x=-60});
+  mills.forEach(m=>m.rotation.z+=dt*1.5);flags.forEach((f,i)=>f.rotation.y=Math.sin(t*2+i)*.25);
+  if(flight){const k=Math.min(1,(performance.now()-flight.start)/flight.dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    camera.position.lerpVectors(flight.p0,flight.p1,e);controls.target.lerpVectors(flight.t0,flight.t1,e);if(k>=1)flight=null}
+  controls.update();renderer.render(scene,camera);
+  const w=mapEl.clientWidth,h=mapEl.clientHeight;
+  for(const p of pins){v.copy(p.pos).project(camera);const off=v.z>1||v.x<-1.2||v.x>1.2||v.y<-1.2||v.y>1.2;
+    if(off){p.el.style.visibility='hidden';continue}p.el.style.visibility='';
+    p.el.style.transform=`translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*h}px) translate(-50%,-50%)`}
+  requestAnimationFrame(loop)}
+loop();
+}
+</script>
+
+</body></html>

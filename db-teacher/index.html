@@ -1,0 +1,234 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>教師組作品資料庫</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one group's searchable database — header + stats, field bars (參賽 vs 得獎) with insights, then sticky search tools over a dense result list. */
+:root{
+  --paper:#f7f5f0; --card:#ffffff; --ink:#1d1b17; --muted:#625c52; --line:#e0dbd0;
+  --accent:#b4531f; --accent-soft:#f7e6da; --gold:#a8730d; --gold-soft:#f8eed8;
+  --PHYS:#2f5fb8; --BIO:#3f8f3a; --CHEM:#c26a1a; --ENV:#1f8a7a; --FOOD:#c0392b; --ENG:#6d5bb5; --SOC:#7a6a4f; --EARTH:#2b86b5; --OTH:#8a847a;
+  --f-display:"Noto Serif TC","Songti TC",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#16130f; --card:#211d18; --ink:#ece6dc; --muted:#a59d90; --line:#352f27;
+  --accent:#f0915a; --accent-soft:#3d2618; --gold:#e2b14f; --gold-soft:#3a2f16;
+  --PHYS:#82a9ef; --BIO:#7cc476; --CHEM:#eaa364; --ENV:#62c8b6; --FOOD:#ef8577; --ENG:#ad9cf0; --SOC:#c9b893; --EARTH:#6cc0ea; --OTH:#a59d90; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#16130f; --card:#211d18; --ink:#ece6dc; --muted:#a59d90; --line:#352f27;
+  --accent:#f0915a; --accent-soft:#3d2618; --gold:#e2b14f; --gold-soft:#3a2f16;
+  --PHYS:#82a9ef; --BIO:#7cc476; --CHEM:#eaa364; --ENV:#62c8b6; --FOOD:#ef8577; --ENG:#ad9cf0; --SOC:#c9b893; --EARTH:#6cc0ea; --OTH:#a59d90; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.25}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--accent)}
+header{padding-block:36px 26px;border-bottom:1px solid var(--line)}
+header .wrap{display:grid;gap:14px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:900}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{max-width:68ch;color:var(--muted);margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:4px}
+.stat b{font-family:var(--f-mono);font-size:24px;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+section{padding-block:30px}
+h2{font-size:24px;font-weight:700;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:68ch}
+.findings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px}
+@media (max-width:820px){.findings{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.2em;align-items:center;gap:10px;font-size:14px}
+.bar .track{height:14px;background:var(--line);border-radius:3px;overflow:hidden;position:relative}
+.bar .fill{position:absolute;inset:0 auto 0 0;border-radius:3px;opacity:.38}
+.bar .win{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.bar .n{font-family:var(--f-mono);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:2px;background:var(--ink);vertical-align:middle;margin-right:5px}
+.legend i.lt{opacity:.38}
+.insights{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.insights li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:10px}
+.insights .k{font-family:var(--f-mono);font-size:13px;color:var(--accent);padding-top:2px}
+.insights b{display:block}
+.insights p{margin:0;color:var(--muted);font-size:14px}
+.tools{display:grid;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:12px;border-bottom:1px solid var(--line)}
+@media (max-width:640px){.tools{position:static}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.search{display:flex;gap:10px;flex-wrap:wrap}
+.search input{flex:1 1 260px;min-width:0;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.search select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips .lab{font-size:12px;color:var(--muted);margin-right:4px;min-width:2.5em}
+.chip{font:inherit;font-size:13px;padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:focus-visible,.search input:focus-visible,.search select:focus-visible,.more:focus-visible,.row a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.count{font-size:13px;color:var(--muted)}
+.list{margin-top:8px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:12px 4px;border-bottom:1px solid var(--line)}
+.row.won{background:linear-gradient(90deg,var(--gold-soft),transparent 60%)}
+.row .id{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);line-height:1.3}
+.row .id small{display:block;font-size:11px}
+.row .tt{font-weight:700;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+.row .mt{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.row .vt{font-family:var(--f-mono);font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}
+.tag{padding:0 7px;border-radius:4px;color:#fff;font-weight:500;font-size:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:#16130f}}
+:root[data-theme="dark"] .tag{color:#16130f}
+.aw{padding:0 7px;border-radius:4px;background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:12px}
+.spb{padding:0 7px;border-radius:4px;border:1px dashed var(--gold);color:var(--gold);font-size:12px}
+.row a{text-decoration:none;font-weight:500;margin-left:auto}
+.row a:hover{text-decoration:underline}
+@media (max-width:560px){.row{grid-template-columns:3.6em minmax(0,1fr)}.row .vt{grid-column:2;text-align:left}.row .mt{grid-column:1/3}}
+.empty{padding:40px 0;color:var(--muted);text-align:center}
+.more{display:block;margin:20px auto 0;font:inherit;padding:10px 24px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer p{margin:4px 0;max-width:80ch}
+.sitenav{border-bottom:1px solid var(--line);background:var(--card)}.sitenav ul{max-width:1120px;margin:0 auto;padding-block:7px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:14px}.sitenav ul+ul{border-top:1px dashed var(--line)}.sitenav .nm{color:var(--muted);font-size:13px}.sitenav a{color:var(--accent);text-decoration:none}.sitenav a:hover{text-decoration:underline}.sitenav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.sitenav [aria-current]{color:var(--ink);font-weight:700}
+</style>
+
+<nav class="sitenav" aria-label="題目庫">
+<ul><li class="nm">科展題目庫</li><li><a href="../jp-fair/" target="_blank" rel="noopener">日本理科 ↗</a></li><li><a href="../jp-inquiry/" target="_blank" rel="noopener">日本文科 ↗</a></li><li><a href="../isef/" target="_blank" rel="noopener">ISEF 國際 ↗</a></li><li><a href="../kr-fair/" target="_blank" rel="noopener">韓國 ↗</a></li><li><a href="../tw-fair/" target="_blank" rel="noopener">台灣 ↗</a></li></ul>
+<ul><li class="nm">這樣教我就懂</li><li><a href="../db-award/" target="_blank" rel="noopener">得獎總覽 ↗</a></li><li><a href="../db-elem/" target="_blank" rel="noopener">國小組 ↗</a></li><li><a href="../db-jh/" target="_blank" rel="noopener">國中組 ↗</a></li><li><a href="../db-sh/" target="_blank" rel="noopener">普高組 ↗</a></li><li><a href="../db-voc/" target="_blank" rel="noopener">技高組 ↗</a></li><li><span aria-current="page">教師組</span></li><li><a href="../db-univ/" target="_blank" rel="noopener">大專社會組 ↗</a></li></ul>
+</nav>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">這樣教我就懂 · 教師組資料庫</div>
+    <h1>教師組作品資料庫 <em id="h-n">0</em> 件</h1>
+    <p class="lede">在職、實習、代課老師與師培生都可以參加，作品多是把探究設計成課程或教具。教師組不開放網路投票，獎金比學生組高。</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>這一組都在研究什麼</h2>
+      <p class="sub">淺色是 2024 年全部參賽作品，深色是 2022–2026 年得獎作品。兩者比例不同的領域，就是評審特別青睞、或大家較少做的方向。</p>
+      <div class="findings">
+        <div>
+          <div class="bars" id="bars"></div>
+          <div class="legend"><span><i class="lt"></i>2024 參賽</span><span><i></i>歷年得獎</span><span>領域由題目文字自動歸類，僅供參考。</span></div>
+        </div>
+        <ul class="insights" id="insights"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>搜尋作品</h2>
+      <p class="sub">輸入關鍵字（可用空格輸入多個），例如「紙飛機」「發酵」「酸鹼」。2024 年作品可點「看作品」到官方頁面看報告與影片。</p>
+      <div class="tools">
+        <div class="search">
+          <input id="q" type="search" placeholder="搜尋題目、學校或編號…" aria-label="搜尋作品">
+          <select id="sort" aria-label="排序">
+            <option value="award">得獎優先</option>
+            <option value="vote">網路票數高到低</option>
+            <option value="new">最新年份優先</option>
+            <option value="id">依作品編號</option>
+          </select>
+        </div>
+        <div class="chips" id="f-sc"><span class="lab">範圍</span></div>
+        <div class="chips" id="f-yr"><span class="lab">年份</span></div>
+        <div class="chips" id="f-sub"><span class="lab">領域</span></div>
+        <div class="chips" id="f-aw"><span class="lab">獎項</span></div>
+        <div class="count" id="count" aria-live="polite"></div>
+      </div>
+      <div class="list" id="list"></div>
+      <button class="more" id="more" type="button">顯示更多</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>資料來源：科學探究競賽官方網站 2024 年作品列表（2026 年 11 月擷取，票數為網路票選結束時的數字）；得獎作品來自 2022–2024 年官方得獎名單、國網中心公告之 2025 年得獎名單，以及 2026 年決賽報導。</p>
+    <p>2022、2023、2025、2026 年目前只收錄得獎作品；未命名的作品已略去。2024 年列表沒有學校欄位，只有得獎作品標示學校。本頁不收錄學生與指導老師姓名。</p>
+  </div>
+</footer>
+
+<script>
+const G = "T";
+const DATA = [{"id":"T0003","y":2024,"g":"T","zh":"磁鐵現形記","v":null,"sc":"台中市立台中女子高級中等學校、國立臺灣師範大學","t":4,"aw":"佳作","f":"PHYS"},{"id":"T0004","y":2024,"g":"T","zh":"電從哪裡來-影響磁生電的因子","v":null,"sc":"高雄市鼓山區龍華國小","t":0,"aw":"第一名","f":"PHYS"},{"id":"T0005","y":2024,"g":"T","zh":"與動物line在一起─SDGs融入生活常見動物特徵辨析","v":null,"sc":"","t":9,"aw":"","f":"ENV"},{"id":"T0007","y":2024,"g":"T","zh":"聲音看的見","v":null,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"T0009","y":2024,"g":"T","zh":"與機器人共舞:凱比有 \"AI\"愛","v":null,"sc":"臺北市立大學附設實驗國民小學","t":4,"aw":"佳作","f":"ENG"},{"id":"T0013","y":2024,"g":"T","zh":"\"摩\"出\"相對論\"","v":null,"sc":"桃園市立壽山高級中學","t":3,"aw":"優選","f":"PHYS"},{"id":"T0014","y":2024,"g":"T","zh":"這樣教月相變化，我立刻就懂","v":null,"sc":"","t":9,"aw":"","f":"EARTH"},{"id":"T0015","y":2024,"g":"T","zh":"「波」的大冒險!數位融入的科學探究課程","v":null,"sc":"新北市立柑園國民中學、新北市立三多國民中學","t":1,"aw":"第二名","f":"PHYS"},{"id":"T0016","y":2024,"g":"T","zh":"是「碳」還是「嘆」？！一次搞懂樹木碳匯及碳議題","v":null,"sc":"台北市立松山高級工農職業學校","t":3,"aw":"優選","f":"ENV"},{"id":"T0017","y":2024,"g":"T","zh":"保護濕地也避免中暑-探討溫度與濕度之間的關係","v":null,"sc":"新北市新莊區民安國小","t":4,"aw":"佳作","f":"EARTH"},{"id":"T0020","y":2024,"g":"T","zh":"太陽測量師","v":null,"sc":"","t":9,"aw":"","f":"OTH"},{"id":"T0021","y":2024,"g":"T","zh":"大象的含碘牙膏","v":null,"sc":"台中市立台中女子高級中等學校、國立臺灣大學","t":3,"aw":"優選","f":"CHEM"},{"id":"T0023","y":2024,"g":"T","zh":"植物之美-植化素分析與植物型態移印染","v":null,"sc":"台北市立第一女子高級中學","t":4,"aw":"佳作","f":"CHEM"},{"id":"T0024","y":2024,"g":"T","zh":"石化迷宮與油脂樂園","v":null,"sc":"高雄市私立大榮高級中學(含附中小)","t":2,"aw":"第三名","f":"CHEM"},{"y":2022,"g":"T","zh":"飛翔的種子","sc":"新竹縣立關西高級中學、桃園市立壽山高級中學","t":0,"aw":"第一名","f":"BIO","v":null},{"y":2022,"g":"T","zh":"「酒」「氣」熏天的酵母菌－探討影響酵母菌發酵作用生成產物(氣體、酒精)之效率的因素","sc":"國立屏北高級中學、屏東縣立屏東市屏東女中","t":1,"aw":"第二名","f":"BIO","v":null},{"y":2022,"g":"T","zh":"我比牛頓還快","sc":"台北市立和平高級中學(含附中)","t":2,"aw":"第三名","f":"PHYS","v":null},{"y":2022,"g":"T","zh":"賈伐尼vs伏打","sc":"高雄市新興區新興國小、國立高雄師範大學","t":3,"aw":"優選","f":"PHYS","v":null},{"y":2022,"g":"T","zh":"「葉」來「葉」有趣","sc":"國立彰化師範大學、國立中央大學","t":3,"aw":"優選","f":"BIO","v":null},{"y":2022,"g":"T","zh":"COVID19、DNA、mRNA程式設計與繪圖","sc":"國立台灣師範大學附屬高級中學","t":3,"aw":"優選","f":"ENG","v":null},{"y":2023,"g":"T","zh":"「演化」，「史」","sc":"國立關西高級中學、桃園市立壽山高級中學","t":0,"aw":"第一名","f":"BIO","v":null},{"y":2023,"g":"T","zh":"汽水真有氣-影響碳酸溶液釋出二氧化碳速率的因子","sc":"台北市立第一女子高級中學","t":1,"aw":"第二名","f":"CHEM","v":null},{"y":2023,"g":"T","zh":"光影隨形","sc":"高雄市立陽明國民中學","t":2,"aw":"第三名","f":"PHYS","v":null},{"y":2023,"g":"T","zh":"「城市」中的「程式」— 有形的程式設計積木","sc":"國立高雄師範大學","t":3,"aw":"優選","f":"ENG","v":null},{"y":2023,"g":"T","zh":"SDGs融入校園附近水域環境踏查與保育～美麗的吳郭魚","sc":"苗栗縣頭份市后庄國小","t":3,"aw":"優選","f":"ENV","v":null},{"y":2023,"g":"T","zh":"鎂的冒泡的鹽水動力車","sc":"臺中市立臺中女子高級中等學校","t":3,"aw":"優選","f":"CHEM","v":null},{"y":2025,"g":"T","zh":"時驗室","sc":"台北市私立華興高級中等學校(含附中)","t":0,"aw":"金獎","f":"PHYS","v":null},{"y":2025,"g":"T","zh":"一公升光明","sc":"臺北市濯亞國際學院實驗教育機構","t":1,"aw":"銀獎","f":"ENV","v":null},{"y":2025,"g":"T","zh":"走訪旗津海岸","sc":"高雄市立陽明國民中學","t":1,"aw":"銀獎","f":"EARTH","v":null},{"y":2025,"g":"T","zh":"解密星空：認識星星的真相","sc":"台南市北區文元國小","t":2,"aw":"銅獎","f":"EARTH","v":null},{"y":2025,"g":"T","zh":"「理想」不理想？「升」氣","sc":"國立溪湖高級中學、桃園市立大溪高級中學","t":2,"aw":"銅獎","f":"CHEM","v":null},{"y":2025,"g":"T","zh":"小小生物設計師~生物為什麼長成我們現在看到的樣子","sc":"新北市蘆洲區仁愛國小","t":2,"aw":"銅獎","f":"BIO","v":null,"sp":"科博館獎"},{"y":2025,"g":"T","zh":"AI 輔助探究與實作-彈力球製作與恢復係數的測量","sc":"國立屏東高級中學","t":3,"aw":"優選","f":"PHYS","v":null},{"y":2025,"g":"T","zh":"你的衣櫃「渴」了嗎？時尚與水的關係大揭密！","sc":"國立東華大學","t":3,"aw":"優選","f":"ENV","v":null},{"y":2025,"g":"T","zh":"骨頭大探索","sc":"新北市三芝區橫山國小","t":3,"aw":"優選","f":"BIO","v":null},{"y":2025,"g":"T","zh":"AI 決策家","sc":"臺北市立大學附設實驗國民小學","t":3,"aw":"優選","f":"ENG","v":null},{"y":2025,"g":"T","zh":"臺南口味到底有多甜？從糖度地圖看南北口味差異","sc":"國立臺灣師範大學","t":4,"aw":"佳作","f":"FOOD","v":null},{"y":2025,"g":"T","zh":"我的電池沒電了---探討電池檢測器、電池電動勢與內電阻","sc":"台中市立台中女子高級中等學校","t":4,"aw":"佳作","f":"PHYS","v":null},{"y":2025,"g":"T","zh":"點子實驗室之彩虹漸層畫","sc":"台北市內湖區麗湖國小","t":4,"aw":"佳作","f":"CHEM","v":null},{"y":2025,"g":"T","zh":"《蝶豆花變色事件簿》—一場關於酸鹼與色彩的跨科追蹤！","sc":"台中市立豐原高級中學","t":4,"aw":"佳作","f":"CHEM","v":null},{"y":2025,"g":"T","zh":"誰鳥你阿","sc":"國立政治大學","t":4,"aw":"佳作","f":"BIO","v":null},{"y":2026,"g":"T","zh":"食品添加物的初級魔法","sc":"新北市立仁愛國小","t":0,"aw":"金獎","f":"FOOD","v":null},{"y":2026,"g":"T","zh":"機不可失，力在其中","sc":"","t":5,"aw":"科教館獎","f":"PHYS","v":null}];
+const INS = [["作品多是課程設計", "〈「波」的大冒險！數位融入的科學探究課程〉、〈AI 輔助探究與實作〉等，把探究活動設計成可以帶全班做的課。"], ["2024 年 14 件中 10 件得獎", "教師組參賽件數少，2024 年官方列表 14 件，其中 10 件拿到名次或佳作。"], ["AI 主題最多的一組", "教師組歷年有 6 件得獎作品與 AI、程式或數位工具有關，是各組最多。"], ["跨校合作常見", "得獎作品中有 9 件是跨校或與大學合作完成。"]];
+const SUB = {PHYS:"物理",BIO:"生物",CHEM:"化學",ENV:"環境永續",FOOD:"食品飲食",ENG:"工程資訊",SOC:"心理社會",EARTH:"地科天文",OTH:"其他"};
+const URL = {2022:"https://sciexplore2022.colife.org.tw/winner.php",2023:"https://sciexplore2023.colife.org.tw/winner.php",2024:"https://sciexplore2024.colife.org.tw/winner",2025:"https://www.nchc.org.tw/UploadImage/MessageItem/638858429705461972.pdf",2026:"https://n.yam.com/Article/20260616457707"};
+const SC = [["all","全部"],["won","只看得獎"],["y24","2024 全部參賽"]];
+const AW = [["0","第一名・金獎",t=>t===0],["1","第二名・銀獎",t=>t===1],["2","第三名・銅獎",t=>t===2],["3","優選",t=>t===3],["4","佳作",t=>t===4],["5","特別獎",(t,d)=>t===5||!!d.sp]];
+const state = {q:"",sc:null,yr:null,sub:null,aw:null,sort:"award",shown:40};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const won = d => d.t<9;
+const fmt = n => n.toLocaleString("en-US");
+
+const all24 = DATA.filter(d=>d.y===2024&&d.id), wins = DATA.filter(won);
+const topV = all24.filter(d=>d.v!=null).sort((a,b)=>b.v-a.v)[0];
+$("h-n").textContent = DATA.length;
+$("stats").innerHTML = [
+  [all24.length,"件 2024 年參賽作品"],[wins.length,"件 2022–2026 得獎"],
+  [all24.length?Math.round(all24.filter(won).length/all24.length*1000)/10+"%":"—","2024 年得獎比例"],
+  [topV?fmt(topV.v):"—","2024 最高網路票數"]
+].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+const cAll = {}, cWin = {};
+all24.forEach(d=>cAll[d.f]=(cAll[d.f]||0)+1);
+wins.forEach(d=>cWin[d.f]=(cWin[d.f]||0)+1);
+const keys = Object.keys(SUB).filter(k=>cAll[k]||cWin[k]).sort((a,b)=>((cAll[b]||0)/(all24.length||1)+(cWin[b]||0)/wins.length)-((cAll[a]||0)/(all24.length||1)+(cWin[a]||0)/wins.length));
+const pA = k => (cAll[k]||0)/(all24.length||1)*100, pW = k => (cWin[k]||0)/(wins.length||1)*100;
+const mx = Math.max(...keys.map(k=>Math.max(pA(k),pW(k))));
+$("bars").innerHTML = keys.map(k=>`<div class="bar"><span>${SUB[k]}</span><span class="track"><span class="fill" style="width:${pA(k)/mx*100}%;background:var(--${k})"></span><span class="win" style="width:${pW(k)/mx*100}%;background:var(--${k});height:6px;top:4px"></span></span><span class="n">${Math.round(pA(k))}%｜${Math.round(pW(k))}%</span></div>`).join("");
+$("insights").innerHTML = INS.map(([b,p],i)=>`<li><span class="k">0${i+1}</span><div><b>${b}</b><p>${p}</p></div></li>`).join("");
+
+function chips(el, items, key){
+  items.forEach(([v,label])=>{
+    const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=label; b.dataset.v=v;
+    b.setAttribute("aria-pressed","false");
+    b.onclick=()=>{state[key]=state[key]===v?null:v; state.shown=40;
+      el.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.v===state[key]))); render();};
+    el.appendChild(b);
+  });
+}
+const years = [...new Set(DATA.map(d=>d.y))].sort((a,b)=>b-a);
+chips($("f-sc"), SC.slice(1), "sc");
+chips($("f-yr"), years.map(y=>[String(y),`${y}（${DATA.filter(d=>d.y===y).length}）`]), "yr");
+chips($("f-sub"), Object.keys(SUB).filter(k=>DATA.some(d=>d.f===k)).map(k=>[k,`${SUB[k]} ${DATA.filter(d=>d.f===k).length}`]), "sub");
+chips($("f-aw"), AW.filter(a=>DATA.some(d=>a[2](d.t,d))).map(a=>[a[0],a[1]]), "aw");
+$("q").addEventListener("input",e=>{state.q=e.target.value.trim().toLowerCase();state.shown=40;render();});
+$("sort").addEventListener("change",e=>{state.sort=e.target.value;state.shown=40;render();});
+$("more").onclick=()=>{state.shown+=40;render();};
+
+function filtered(){
+  const terms = state.q.split(/\s+/).filter(Boolean);
+  const aw = AW.find(a=>a[0]===state.aw);
+  const r = DATA.filter(d=>(state.sc!=="won"||won(d))&&(state.sc!=="y24"||(d.y===2024&&d.id))&&
+    (!state.yr||d.y===+state.yr)&&(!state.sub||d.f===state.sub)&&(!aw||aw[2](d.t,d))&&
+    terms.every(t=>(d.zh+" "+d.sc+" "+(d.id||"")+" "+d.aw+" "+(d.sp||"")+" "+SUB[d.f]).toLowerCase().includes(t)));
+  const cmp = {
+    award:(a,b)=>a.t-b.t||b.y-a.y||(b.v??-1)-(a.v??-1),
+    vote:(a,b)=>(b.v??-1)-(a.v??-1)||a.t-b.t,
+    new:(a,b)=>b.y-a.y||a.t-b.t||(a.id||"").localeCompare(b.id||""),
+    id:(a,b)=>b.y-a.y||(a.id||"~").localeCompare(b.id||"~")}[state.sort];
+  return r.sort(cmp);
+}
+function render(){
+  const r = filtered();
+  $("count").textContent = `共 ${r.length} 件符合`;
+  $("list").innerHTML = r.length ? r.slice(0,state.shown).map(d=>{
+    const link = d.id ? `https://sciexplore2024.colife.org.tw/work/2024/${d.id}` : URL[d.y];
+    return `<div class="row${won(d)?" won":""}">
+      <span class="id">${d.y}<small>${d.id||"得獎名單"}</small></span>
+      <span class="tt">${esc(d.zh)}</span>
+      <span class="vt">${d.v!=null?fmt(d.v)+" 票":""}</span>
+      <span class="mt"><span class="tag" style="background:var(--${d.f})">${SUB[d.f]}</span>${won(d)?`<span class="aw">${esc(d.aw)}</span>`:""}${d.sp?`<span class="spb">${esc(d.sp)}</span>`:""}${d.sc?`<span>${esc(d.sc)}</span>`:""}
+        <a href="${link}" target="_blank" rel="noopener">${d.id?"看作品 ↗":"名單來源 ↗"}</a></span>
+    </div>`}).join("") : `<div class="empty">沒有符合的作品，試著減少篩選條件或換個關鍵字。</div>`;
+  $("more").hidden = r.length <= state.shown;
+}
+render();
+</script>
+
+</body></html>

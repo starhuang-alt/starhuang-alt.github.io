@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我們的第一份研究計畫書｜G7 專題工作坊</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<script>
+/* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
+if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<style>
+:root{
+  --bg:#FAF7F0; --paper:#FFFDF8; --line:#E3DED2; --ink:#1F2D2A; --soft:#4A5753; --mute:#6B7773;
+  --green:#1F3A34; --green2:#2F6B5E; --mint:#E8EFE9; --orange:#B5541E; --peach:#F2B48C; --peachbg:#FBEBDD;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',system-ui,sans-serif;font-size:16px;line-height:1.65}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--green2)}
+/* header */
+header{background:var(--green);color:#FAF7F0;padding:18px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header .brand{display:flex;flex-direction:column}
+header .brand small{color:var(--peach);font-weight:700;letter-spacing:2px;font-size:13px}
+header .brand b{font-size:21px;font-weight:900;letter-spacing:1px}
+header .team{margin-left:auto;font-size:14px;color:#D6E3DD;text-align:right}
+header .team b{color:#fff;font-size:16px}
+.hbtn{border:none;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+.hbtn.primary{background:var(--peach);color:var(--green)}
+.hbtn.primary:hover{background:#F6C6A4}
+.hbtn.ghost{background:transparent;color:#D6E3DD;border:1px solid #4E6E66}
+.hbtn.ghost:hover{background:#2A4A43}
+/* progress */
+.progress{height:6px;background:#2A4A43}
+.progress i{display:block;height:100%;background:var(--peach);width:0;transition:width .3s}
+/* nav */
+nav.steps{display:flex;gap:6px;padding:14px 28px;overflow-x:auto;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:76px;z-index:15}
+.lesson{display:flex;flex-direction:column;gap:6px;padding-right:10px;border-right:1px dashed var(--line);margin-right:4px}
+.lesson:last-child{border-right:none}
+.lesson > span{font-size:12px;font-weight:700;color:var(--orange);letter-spacing:1px}
+.lesson > div{display:flex;gap:6px}
+.stepbtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;cursor:pointer;white-space:nowrap;font-size:14px;display:flex;align-items:center;gap:6px;color:var(--soft)}
+.stepbtn .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--mint);color:var(--green);font-weight:900;font-size:12px}
+.stepbtn.done .n{background:var(--green2);color:#fff}
+.stepbtn.active{border-color:var(--green);background:var(--green);color:#fff}
+.stepbtn.active .n{background:var(--peach);color:var(--green)}
+/* layout */
+main{display:grid;grid-template-columns:minmax(320px,440px) 1fr;gap:28px;padding:28px;max-width:1440px;margin:0 auto}
+.guide{background:var(--green);color:#E6EEEA;border-radius:22px;padding:28px;align-self:start;position:sticky;top:170px;max-height:calc(100vh - 190px);overflow:auto}
+.guide .chip{display:inline-block;background:var(--peach);color:var(--green);font-weight:900;font-size:13px;border-radius:999px;padding:3px 12px;letter-spacing:1px}
+.guide h2{color:#fff;font-size:26px;margin:12px 0 6px;font-weight:900;line-height:1.3}
+.guide .goal{color:var(--peach);font-weight:700;margin:0 0 14px}
+.guide h3{color:var(--peach);font-size:16px;margin:20px 0 8px;font-weight:900}
+.guide p,.guide li{font-size:15px;line-height:1.75}
+.guide ol,.guide ul{padding-left:22px;margin:6px 0}
+.guide .box{background:#2A4A43;border-radius:14px;padding:14px 16px;margin:10px 0}
+.guide .box b{color:#fff}
+.guide .pattern{background:#FAF7F0;color:var(--green);border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:700;font-size:15px}
+.guide table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.guide th{color:var(--peach);text-align:left;padding:6px 8px;border-bottom:1px solid #4E6E66}
+.guide td{padding:6px 8px;border-bottom:1px solid #3A5A52;vertical-align:top}
+.guide .linkbtn{display:inline-block;background:var(--peach);color:var(--green);text-decoration:none;font-weight:900;border-radius:999px;padding:10px 18px;margin-top:6px}
+.work{min-width:0}
+.work .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.work .head h1{font-size:30px;font-weight:900;color:var(--green);margin:0;line-height:1.3}
+.work .head p{margin:4px 0 0;color:var(--mute)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.card h3{margin:0 0 4px;font-size:19px;color:var(--green);font-weight:900;display:flex;align-items:center;gap:10px}
+.card h3 .num{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:9px;background:var(--orange);color:#fff;font-size:15px;padding:0 6px}
+.card .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.field{margin:12px 0}
+.field > label{display:block;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.field > label small{font-weight:400;color:var(--mute);margin-left:6px}
+input[type=text],input[type=number],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;outline:none;transition:border .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #D6E8E1}
+textarea{resize:vertical;min-height:80px;line-height:1.7}
+.row{display:grid;gap:12px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}.c4{grid-template-columns:repeat(4,1fr)}
+.member{display:grid;grid-template-columns:120px 1fr 90px 1fr;gap:10px;align-items:center;margin:8px 0}
+.member .tag{font-weight:700;color:var(--green2)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.ck{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:#fff;font-size:15px;user-select:none}
+.ck input{accent-color:var(--green2);width:16px;height:16px}
+.ck:has(input:checked){border-color:var(--green2);background:var(--mint);font-weight:700}
+.vlist .ck{border-radius:12px;width:100%;margin:4px 0}
+.subtabs{display:flex;gap:8px;margin-bottom:14px}
+.subtab{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 18px;font-weight:700;cursor:pointer;color:var(--soft)}
+.subtab.active{background:var(--green2);border-color:var(--green2);color:#fff}
+.mini{border:none;background:var(--mint);color:var(--green);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:14px}
+.mini:hover{background:#D6E3DD}
+.qcard{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;background:#fff}
+.qcard.pick{border-color:var(--orange);background:var(--peachbg)}
+.qcard .qh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.qcard .qh b{color:var(--orange)}
+.pickbtn{display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}
+.pickbtn input{accent-color:var(--orange);width:18px;height:18px}
+.teacher{border:2px dashed var(--orange);border-radius:16px;padding:16px 18px;background:#FFF8F0}
+.teacher h4{margin:0 0 8px;color:var(--orange)}
+.preview{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--soft);white-space:pre-wrap;min-height:44px}
+.footer-nav{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+.navbtn{border:none;border-radius:14px;padding:14px 22px;font-weight:900;cursor:pointer;font-size:16px}
+.navbtn.prev{background:#fff;border:1.5px solid var(--line);color:var(--soft)}
+.navbtn.next{background:var(--green);color:#fff}
+.navbtn.next:hover{background:#2A4A43}
+.navbtn:disabled{opacity:.35;cursor:default}
+table.sched{width:100%;border-collapse:collapse}
+table.sched th{text-align:left;font-size:14px;color:var(--mute);padding:4px 6px}
+table.sched td{padding:4px 6px}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.status div{border-radius:12px;padding:10px 14px;background:#fff;border:1.5px solid var(--line);font-size:15px}
+.status div.ok{border-color:var(--green2);background:var(--mint)}
+.status div.no{border-color:#E7C9B5;background:#FFF8F0;color:#8A4317}
+.exportbox{background:var(--green);color:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.exportbox p{margin:0;color:#D6E3DD}
+.bigbtn{border:none;background:var(--peach);color:var(--green);font-weight:900;font-size:18px;border-radius:14px;padding:14px 26px;cursor:pointer}
+.bigbtn:hover{background:#F6C6A4}
+.linkish{background:none;border:none;color:#D6E3DD;text-decoration:underline;cursor:pointer;padding:0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;opacity:0;transition:all .25s;z-index:50;pointer-events:none;font-weight:700}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(20,33,30,.5);display:none;place-items:center;z-index:60}
+.modal.show{display:grid}
+.modal .dlg{background:var(--paper);border-radius:20px;padding:26px;max-width:420px;width:90%}
+.modal h3{margin:0 0 8px;color:var(--green)}
+.modal .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.saved{font-size:13px;color:var(--mute)}
+@media (max-width:980px){
+  main{grid-template-columns:1fr;padding:16px}
+  .guide{position:static;max-height:none}
+  nav.steps{position:static}
+  header{position:static}
+  .c3,.c4{grid-template-columns:1fr 1fr}
+  .member{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){.c2,.c3,.c4,.status{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><small>G7 專題工作坊・四節課</small><b>我們的第一份研究計畫書</b></div>
+  <div class="team" id="teamInfo"></div>
+  <button class="hbtn ghost" id="resetBtn">清除重填</button>
+  <button class="hbtn primary" id="exportTop">匯出 Word</button>
+</header>
+<div class="progress"><i id="bar"></i></div>
+<nav class="steps" id="nav"></nav>
+<main>
+  <aside class="guide" id="guide"></aside>
+  <section class="work" id="work"></section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="dlg"><h3 id="mTitle"></h3><p id="mText"></p><div class="acts"><button class="navbtn prev" id="mNo">取消</button><button class="navbtn next" id="mYes">確定</button></div></div></div>
+
+<script>
+/* ===== 設定：科展資料庫網址（可替換成老師自己的資料庫） ===== */
+const DB_URL = "../jp-fair/";
+const DB_NAME = "「科展．查資料」";
+const STORE_KEY = "g7-proposal-v1";
+
+const ROLES = ["組長／記錄","搜尋員","撰稿員","發表員"];
+const STEPS = [
+  {id:1,lesson:1,short:"組隊",title:"組成研究小隊"},
+  {id:2,lesson:1,short:"問題暖身",title:"研究問題暖身"},
+  {id:3,lesson:2,short:"關鍵字",title:"搜尋關鍵字"},
+  {id:4,lesson:2,short:"拆解單",title:"作品拆解單"},
+  {id:5,lesson:2,short:"收斂問題",title:"從「我們也想知道」收斂"},
+  {id:6,lesson:2,short:"題目健檢",title:"題目健檢"},
+  {id:7,lesson:3,short:"計畫書",title:"撰寫研究計畫書"},
+  {id:8,lesson:4,short:"互評修改",title:"互評與修改"},
+  {id:9,lesson:4,short:"反思匯出",title:"反思與匯出"}
+];
+const LESSON_NAME = {1:"第一節｜研究從好奇開始",2:"第二節｜站在巨人的肩膀上",3:"第三節｜把想法變成計畫",4:"第四節｜讓計畫更好"};
+
+function blankState(){
+  const m = () => ({name:"",no:"",role:""});
+  const work = () => ({who:"",title:"",info:"",url:"",question:"",methods:{exp:false,survey:false,obs:false,data:false},changed:"",measured:"",extend:""});
+  return {
+    step:1, subWork:0,
+    team:{cls:"",name:"",members:[m(),m(),m(),m()],interest:""},
+    warm:{rows:[0,1,2,3].map(()=>({topic:"",q:"",r1:false,r2:false,r3:false})),fav:""},
+    kw:{direction:"",words:[{k:"",note:""},{k:"",note:""},{k:"",note:""}]},
+    works:[work(),work()],
+    conv:{qs:[0,1,2].map(()=>({type:"",q:"",r1:false,r2:false,r3:false})),chosen:"",why:""},
+    check:{items:[false,false,false,false,false],fix:"",revised:"",teacherOk:false,teacherNote:""},
+    plan:{title:"",motive:"",questions:"",type:"",manip:"",control:"",respond:"",expSteps:"",target:"",tool:"",items:"",surSteps:"",materials:"",
+      sched:[{phase:"準備",time:"",task:"",who:""},{phase:"進行",time:"",task:"",who:""},{phase:"整理",time:"",task:"",who:""},{phase:"報告",time:"",task:"",who:""}],
+      refs:"",division:""},
+    peer:{fromGroup:"",praise:"",question:"",changes:[{field:"",what:""},{field:"",what:""},{field:"",what:""}],toGroup:"",givePraise:"",giveQ:""},
+    reflect:{rows:[0,1,2,3].map(()=>({hard:"",why:"",next:""}))}
+  };
+}
+function merge(base, saved){
+  if(saved===null||saved===undefined) return base;
+  if(Array.isArray(base)){ return base.map((b,i)=>merge(b, Array.isArray(saved)?saved[i]:undefined)); }
+  if(typeof base==="object"){ const o={}; for(const k in base) o[k]=merge(base[k], saved?saved[k]:undefined); return o; }
+  return (typeof saved===typeof base) ? saved : base;
+}
+let S = blankState();
+try{ const raw = localStorage.getItem(STORE_KEY); if(raw) S = merge(blankState(), JSON.parse(raw)); }catch(e){}
+let saveTimer=null;
+function save(){ clearTimeout(saveTimer); saveTimer=setTimeout(()=>{ try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); }catch(e){} },250); }
+function get(path){ return path.split(".").reduce((o,k)=>o==null?undefined:o[k], S); }
+function set(path,v){ const ks=path.split("."); let o=S; for(let i=0;i<ks.length-1;i++) o=o[ks[i]]; o[ks[ks.length-1]]=v; save(); }
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const filled = v => typeof v==="string" && v.trim().length>0;
+function memberName(i){ const n=S.team.members[i].name.trim(); return n || `組員 ${i+1}`; }
+
+/* ===== field helpers ===== */
+const T = (k,label,ph="",rows=3,hint="") => `<div class="field"><label>${label}${hint?`<small>${hint}</small>`:""}</label><textarea data-k="${k}" rows="${rows}" placeholder="${esc(ph)}"></textarea></div>`;
+const I = (k,label,ph="",hint="") => `<div class="field"><label>${label}${hint?`<small>${hint}</small>`:""}</label><input type="text" data-k="${k}" placeholder="${esc(ph)}"></div>`;
+const Sel = (k,label,opts,ph="請選擇") => `<div class="field">${label?`<label>${label}</label>`:""}<select data-k="${k}"><option value="">${ph}</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select></div>`;
+const C = (k,label) => `<label class="ck"><input type="checkbox" data-k="${k}">${label}</label>`;
+
+/* ===== guides ===== */
+const GUIDES = {
+1:`<span class="chip">第一節</span><h2>組成研究小隊</h2><p class="goal">目標：找到興趣相近的夥伴，分好角色。</p>
+<h3>怎麼做</h3><ol><li>每人寫 2–3 張便利貼：「我很好奇……」</li><li>貼到黑板，找興趣相近的同學</li><li>3–4 人一組，取一個隊名</li><li>每人認領一個角色</li></ol>
+<h3>四個角色</h3><table><tr><th>角色</th><th>主要任務</th></tr>
+<tr><td>組長／記錄</td><td>掌握時間、記錄討論、填寫這個網頁</td></tr>
+<tr><td>搜尋員</td><td>想關鍵字、操作科展資料庫</td></tr>
+<tr><td>撰稿員</td><td>把想法寫成通順的句子</td></tr>
+<tr><td>發表員</td><td>代表小組提問、互評、上台發表</td></tr></table>
+<div class="box">三人組可以把<b>撰稿員</b>和<b>發表員</b>合併。角色是主要任務，寫計畫書時每個人都要負責至少一個欄位。</div>`,
+2:`<span class="chip">第一節</span><h2>研究問題暖身</h2><p class="goal">目標：分辨「主題」和「研究問題」。</p>
+<h3>主題太大，研究問題做得到</h3><table><tr><th>主題</th><th>研究問題</th></tr>
+<tr><td>水污染</td><td>學校飲水機的水和自來水，哪一個生菌數比較少？</td></tr>
+<tr><td>植物</td><td>用洗米水澆的綠豆芽，會不會長得比清水澆的快？</td></tr>
+<tr><td>手機</td><td>睡前滑手機的時間，和隔天早上的反應速度有關嗎？</td></tr></table>
+<h3>好問題的三把尺</h3><div class="box"><b>做得到</b>：器材拿得到、時間來得及、安全<br><b>量得到</b>：結果能用數字、次數、時間記錄<br><b>看得懂</b>：別人看一次就知道你要研究什麼</div>
+<h3>句型參考</h3><div class="pattern">＿＿會不會影響＿＿？</div><div class="pattern">＿＿和＿＿，哪一個比較＿＿？</div><div class="pattern">＿＿的＿＿和＿＿有關嗎？</div>`,
+3:`<span class="chip">第二節</span><h2>搜尋關鍵字</h2><p class="goal">目標：用好的關鍵字，在科展資料庫找到相關作品。</p>
+<a class="linkbtn" href="${DB_URL}" target="_blank" rel="noopener">開啟${DB_NAME} ↗</a>
+<h3>越具體越好找</h3><table><tr><th>太抽象</th><th>具體物品＋現象</th></tr>
+<tr><td>環保</td><td>保麗龍　分解</td></tr><tr><td>食物</td><td>香蕉　褐變</td></tr><tr><td>運動</td><td>投籃　角度</td></tr><tr><td>動物</td><td>螞蟻　路徑</td></tr></table>
+<h3>找不到怎麼辦</h3><ul><li>換同義詞：褐變 → 變色、氧化</li><li>關鍵字減少成一個</li><li>篩選「國中組」，讀起來比較容易</li></ul>
+<div class="box"><b>規則：找到 2 件就停。</b>不要一直滑，時間要留給拆解。</div>`,
+4:`<span class="chip">第二節</span><h2>作品拆解單</h2><p class="goal">目標：讀懂別人的研究，找到可以延伸的地方。</p>
+<h3>拆解五問</h3><ol><li>作品名稱、屆別與組別</li><li>他們想回答的問題（一句話）</li><li>他們用什麼方法？</li><li>他們改變了什麼？測量了什麼？</li><li><b style="color:#F2B48C">我們可以延伸或換角度的地方？</b></li></ol>
+<h3>去哪裡找答案</h3><table><tr><th>題目</th><th>看作品的哪裡</th></tr>
+<tr><td>第 2、3 題</td><td>摘要、研究目的</td></tr><tr><td>第 4 題</td><td>研究方法、實驗設計</td></tr><tr><td>第 5 題</td><td>討論、結論、未來展望</td></tr></table>
+<h3>分工建議</h3><p>兩人一件，12 分鐘讀完並填寫，最後各用 1 分鐘向組員報告。</p>
+<div class="box">參考不是照抄。我們要找的是<b>別人還沒做完的地方</b>。</div>`,
+5:`<span class="chip">第二節</span><h2>從「我們也想知道」收斂</h2><p class="goal">目標：寫出 3 個延伸問題，選出最好的 1 個。</p>
+<h3>三種延伸方式</h3><table><tr><th>方式</th><th>例子</th></tr>
+<tr><td>換材料</td><td>他們用香蕉，我們試蘋果和芭樂</td></tr>
+<tr><td>換條件</td><td>他們比較溫度，我們比較光線</td></tr>
+<tr><td>換對象</td><td>他們調查大人，我們調查七年級</td></tr>
+<tr><td>結合兩件</td><td>用 A 作品的方法研究 B 作品的對象</td></tr></table>
+<h3>句型參考</h3><div class="pattern">他們研究了＿＿，我們想知道如果換成＿＿，會不會＿＿？</div>
+<h3>怎麼選</h3><p>每個問題用三把尺打勾，勾最多、全組最有興趣的就是我們的題目。</p>`,
+6:`<span class="chip">第二節</span><h2>題目健檢</h2><p class="goal">目標：確認題目做得到，再進入計畫書撰寫。</p>
+<h3>常見的「做不到」</h3><ul><li>需要學校沒有的專業儀器</li><li>用到危險藥品、火或高溫</li><li>拿人或動物做會傷害牠們的實驗</li><li>要花好幾個月才看得到結果</li></ul>
+<h3>把題目改小的方法</h3><div class="box"><b>限定對象</b>：所有學生 → 七年級學生<br><b>限定數量</b>：各種水果 → 香蕉、蘋果、芭樂<br><b>限定條件</b>：環境影響 → 光線強弱</div>
+<h3>完成後</h3><p>舉手請老師確認。老師勾選「已確認」後，就可以進入第三節。</p>`,
+7:`<span class="chip">第三節</span><h2>撰寫研究計畫書</h2><p class="goal">目標：分工寫完七個欄位，題目和方法要對得上。</p>
+<h3>學長姐範例：邊聽邊背有效嗎？</h3><table><tr><th>欄位</th><th>範例怎麼寫</th></tr>
+<tr><td>動機</td><td>自習時習慣邊聽音樂，好奇音樂是否真的有助學習</td></tr>
+<tr><td>問題</td><td>流行歌會降低效率嗎？純音樂比安靜更好嗎？</td></tr>
+<tr><td>改變的</td><td>音樂種類：無音樂／純音樂／中文流行歌</td></tr>
+<tr><td>固定的</td><td>同一本單字書、各背 40 分鐘、固定曲目、分天進行</td></tr>
+<tr><td>測量的</td><td>背完後測驗的答對率</td></tr></table>
+<div class="box"><b>值得學的一招</b>：先想好「可能的干擾」，再一一寫出解決方法。例如怕累了影響結果，就把三種情境分在不同天做。</div>
+<h3>各欄位句型</h3>
+<p><b style="color:#fff">研究動機</b></p><div class="pattern">有一次我們發現＿＿，覺得很奇怪……後來在科展資料庫看到＿＿，於是想進一步知道＿＿。</div>
+<p><b style="color:#fff">研究問題</b></p><div class="pattern">一、＿＿會不會影響＿＿？<br>二、＿＿和＿＿相比，哪一個＿＿？</div>
+<p><b style="color:#fff">研究方法（實驗）</b></p><div class="pattern">我改變的：＿＿｜我固定的：＿＿｜我測量的：＿＿</div>
+<p><b style="color:#fff">研究方法（調查）</b></p><div class="pattern">對象：＿＿，共＿＿人｜工具：問卷／訪談／觀察表</div>
+<h3>分工時間</h3><table><tr><td>5 分</td><td>全組定題目、研究問題</td></tr><tr><td>15 分</td><td>各自寫負責的欄位</td></tr><tr><td>5 分</td><td>輪流唸出來互相檢查</td></tr><tr><td>2 分</td><td>匯出 Word 備份</td></tr></table>
+<div class="box">檢查：<b>別組同學能不能照著你的方法做一次？</b></div>`,
+8:`<span class="chip">第四節</span><h2>互評與修改</h2><p class="goal">目標：交換計畫書，給回饋、收回饋、改得更好。</p>
+<h3>一個讚美＋一個問題</h3><table><tr><th></th><th>不要這樣</th><th>要這樣</th></tr>
+<tr><td>讚美</td><td>很棒</td><td>你們的動機從營養午餐剩菜開始，很有畫面</td></tr>
+<tr><td>問題</td><td>看不懂</td><td>每一杯水的量一樣嗎？要量幾天？</td></tr></table>
+<h3>互評時檢查</h3><ul><li>做得到？量得到？看得懂？</li><li>題目和方法對得上嗎？</li><li>方法有沒有寫出數量和比較方式？</li></ul>
+<h3>修改</h3><p>回到「計畫書」步驟直接修改，再回來記錄改了哪裡、怎麼改。</p>`,
+9:`<span class="chip">第四節</span><h2>反思與匯出</h2><p class="goal">目標：回顧第一次做企劃的過程，繳交計畫書。</p>
+<h3>兩分鐘發表結構</h3><table><tr><td>20 秒</td><td>我們好奇什麼</td></tr><tr><td>20 秒</td><td>我們要問什麼</td></tr><tr><td>50 秒</td><td>我們打算怎麼做</td></tr><tr><td>30 秒</td><td>互評後改了什麼</td></tr></table>
+<h3>反思提問</h3><ul><li>從好奇到計畫，哪一步最難？</li><li>如果再做一次，你會怎麼做？</li></ul>
+<h3>繳交</h3><ol><li>確認右邊的完成狀態</li><li>按「匯出 Word」</li><li>上傳到班級繳交區</li></ol>
+<div class="box">做企劃的過程：<b>好奇 → 找資料 → 縮小題目 → 規劃方法 → 接受回饋 → 修改</b>。這就是你這四節課練習的能力。</div>`
+};
+
+/* ===== step forms ===== */
+function stepHead(s, desc){ return `<div class="head"><div><h1>步驟 ${s.id}｜${s.title}</h1><p>${desc}</p></div><span class="saved" id="savedHint">自動存在這台電腦</span></div>`; }
+
+function form1(){
+  const ms = [0,1,2,3].map(i=>`<div class="member"><span class="tag">組員 ${i+1}</span>
+    <input type="text" data-k="team.members.${i}.name" placeholder="姓名">
+    <input type="text" data-k="team.members.${i}.no" placeholder="座號">
+    <select data-k="team.members.${i}.role"><option value="">選擇角色</option>${ROLES.map(r=>`<option>${r}</option>`).join("")}</select></div>`).join("");
+  return `<div class="card"><h3><span class="num">1</span>小隊資料</h3><p class="sub">隊名會出現在計畫書封面。</p>
+  <div class="row c2">${I("team.cls","班級","例：701")}${I("team.name","隊名","例：好奇號")}</div></div>
+  <div class="card"><h3><span class="num">2</span>成員與角色</h3><p class="sub">三人組留空第四列即可。</p>${ms}</div>
+  <div class="card"><h3><span class="num">3</span>我們共同的興趣</h3><p class="sub">把大家的便利貼整理一下，你們都對什麼好奇？</p>
+  ${T("team.interest","共同的興趣或好奇的事","例：我們都對食物放久會變色、變質很好奇",3)}</div>`;
+}
+function form2(){
+  const rows=[0,1,2,3].map(i=>`<div class="qcard"><div class="qh"><b>${esc(memberName(i))}</b></div>
+   <div class="row" style="grid-template-columns:180px 1fr">${Sel(`warm.rows.${i}.topic`,"",["運動","食物","睡眠","其他"],"選一個主題")}
+   <div class="field"><input type="text" data-k="warm.rows.${i}.q" placeholder="改寫成研究問題（用問句）"></div></div>
+   <div class="checks">${C(`warm.rows.${i}.r1`,"做得到")}${C(`warm.rows.${i}.r2`,"量得到")}${C(`warm.rows.${i}.r3`,"看得懂")}</div></div>`).join("");
+  return `<div class="card"><h3><span class="num">1</span>問題變變變</h3><p class="sub">每人從「運動、食物、睡眠」挑一個大主題，改寫成研究問題，再和隔壁同學交換，用三把尺互相檢查。</p>${rows}</div>
+  <div class="card"><h3><span class="num">2</span>全組票選</h3>${T("warm.fav","我們覺得哪一題最好？為什麼？","例：○○的題目最好，因為只要準備幾根香蕉就能做，而且可以每天拍照比較顏色",3)}</div>`;
+}
+function form3(){
+  const ws=[0,1,2].map(i=>`<div class="row" style="grid-template-columns:1fr 1.4fr">${I(`kw.words.${i}.k`,`關鍵字 ${i+1}`,i===0?"例：香蕉 褐變":"")}${I(`kw.words.${i}.note`,"搜尋結果",i===0?"例：找到 6 件，有 2 件是國中組":"")}</div>`).join("");
+  return `<div class="card"><h3><span class="num">1</span>我們想研究的方向</h3>${T("kw.direction","用一句話說說看","例：水果切開後為什麼會變色，有沒有辦法讓它慢一點",2)}</div>
+  <div class="card"><h3><span class="num">2</span>關鍵字搜尋紀錄</h3><p class="sub">試 2–3 組關鍵字，記下找到什麼。找到 2 件想拆解的作品就可以停。</p>${ws}
+  <p style="margin:14px 0 0"><a href="${DB_URL}" target="_blank" rel="noopener">開啟${DB_NAME} ↗</a></p></div>`;
+}
+function form4(){
+  const w=S.subWork, p=`works.${w}`;
+  return `<div class="subtabs"><button class="subtab ${w===0?"active":""}" data-sub="0">作品 A</button><button class="subtab ${w===1?"active":""}" data-sub="1">作品 B</button></div>
+  <div class="card"><h3><span class="num">1</span>作品基本資料</h3>
+   <div class="row c2">${I(`${p}.who`,"負責拆解的組員","例：小明、小華")}${I(`${p}.info`,"屆別與組別","例：第 6x 屆 國中組 生物科")}</div>
+   ${I(`${p}.title`,"作品名稱","完整抄下作品名稱")}${I(`${p}.url`,"作品網址","可以不填",)}</div>
+  <div class="card"><h3><span class="num">2</span>他們想回答的問題</h3>${T(`${p}.question`,"用一句話寫","例：不同的保存方法，會不會讓切開的香蕉變色速度不同？",2)}</div>
+  <div class="card"><h3><span class="num">3</span>他們用什麼方法？</h3><div class="checks">${C(`${p}.methods.exp`,"實驗")}${C(`${p}.methods.survey`,"調查問卷／訪談")}${C(`${p}.methods.obs`,"觀察紀錄")}${C(`${p}.methods.data`,"資料分析")}</div></div>
+  <div class="card"><h3><span class="num">4</span>改變了什麼？測量了什麼？</h3><div class="row c2">${T(`${p}.changed`,"他們改變的","例：浸泡的液體（清水、檸檬汁、鹽水）",2)}${T(`${p}.measured`,"他們測量的","例：每小時拍照比較的褐色程度",2)}</div></div>
+  <div class="card"><h3><span class="num">5</span>我們可以延伸或換角度的地方</h3><p class="sub">看作品的「討論」和「未來展望」，這是最重要的一題！</p>${T(`${p}.extend`,"我們也想知道……","例：他們只用香蕉，我們想知道蘋果、芭樂是不是也一樣",3)}</div>`;
+}
+function form5(){
+  const types=["換材料","換條件","換對象","結合兩件作品","其他"];
+  const qs=[0,1,2].map(i=>`<div class="qcard ${S.conv.chosen===String(i)?"pick":""}" id="qc${i}"><div class="qh"><b>問題 ${i+1}</b>
+   <label class="pickbtn"><input type="radio" name="conv.chosen" value="${i}">選這一題當我們的題目</label></div>
+   <div class="row" style="grid-template-columns:180px 1fr">${Sel(`conv.qs.${i}.type`,"",types,"延伸方式")}
+   <div class="field"><textarea data-k="conv.qs.${i}.q" rows="2" placeholder="我們也想知道……"></textarea></div></div>
+   <div class="checks">${C(`conv.qs.${i}.r1`,"做得到")}${C(`conv.qs.${i}.r2`,"量得到")}${C(`conv.qs.${i}.r3`,"看得懂")}</div></div>`).join("");
+  const ext = [0,1].map(i=>filled(S.works[i].extend)?`<b>作品 ${"AB"[i]}：</b>${esc(S.works[i].extend)}`:"").filter(Boolean).join("\n");
+  return `<div class="card"><h3><span class="num">1</span>拆解單的延伸想法</h3><p class="sub">從步驟 4 帶過來，當作發想的起點。</p><div class="preview">${ext||"（還沒有填寫步驟 4 的延伸想法）"}</div></div>
+  <div class="card"><h3><span class="num">2</span>寫出 3 個「我們也想知道」</h3><p class="sub">每題用三把尺打勾，最後選一題。</p>${qs}</div>
+  <div class="card"><h3><span class="num">3</span>為什麼選這一題？</h3>${T("conv.why","選擇理由","例：三把尺都勾到，而且全組都很想知道答案",2)}</div>`;
+}
+function chosenQ(){ const c=S.conv.chosen; return c!==""? S.conv.qs[+c].q : ""; }
+function form6(){
+  const items=["器材拿得到，四週內做得完","過程安全，不用危險藥品、火或高溫","結果可以用數字、次數或時間記錄","知道要改變什麼、測量什麼（或要問誰、問什麼）","別組同學看一次就懂題目"];
+  return `<div class="card"><h3><span class="num">1</span>我們選的題目</h3><div class="preview">${esc(chosenQ())||"（還沒有在步驟 5 選定題目）"}</div></div>
+  <div class="card"><h3><span class="num">2</span>逐項打勾</h3><div class="checks vlist">${items.map((t,i)=>C(`check.items.${i}`,t)).join("")}</div></div>
+  <div class="card"><h3><span class="num">3</span>修正題目</h3>${T("check.fix","沒打勾的地方，打算怎麼改？","例：原本想比較所有水果，改成只比較香蕉、蘋果、芭樂三種",2)}
+  ${I("check.revised","修正後的題目","即使不用改，也請把最後的題目寫在這裡")}
+  <button class="mini" id="copyChosen">帶入步驟 5 選的題目</button></div>
+  <div class="card teacher"><h4>老師確認區</h4><div class="checks">${C("check.teacherOk","老師已確認題目，可以開始寫計畫書")}</div>${T("check.teacherNote","老師的建議","",2)}</div>`;
+}
+function form7(){
+  const P=S.plan;
+  const method = P.type==="實驗" ? `<div class="row c3">${T("plan.manip","我改變的（操縱變因）","例：浸泡液體：清水、檸檬汁、鹽水",3)}${T("plan.control","我固定的（控制變因）","例：同一根香蕉、切片厚度 1 公分、室溫",3)}${T("plan.respond","我測量的（應變變因）","例：每 30 分鐘拍照，用色卡記錄褐色程度",3)}</div>${T("plan.expSteps","實驗步驟","1. 準備……\n2. ……\n3. ……",5,"寫到別組能照著做")}`
+    : P.type==="調查" ? `<div class="row c2">${I("plan.target","調查對象與人數","例：七年級學生 60 人")}${Sel("plan.tool","調查工具",["問卷","訪談","觀察紀錄","問卷＋訪談"])}</div>${T("plan.items","主要題目或觀察項目","例：1. 你平常幾點睡？ 2. 睡前會使用手機多久？……",4)}${T("plan.surSteps","調查步驟","1. 設計問卷\n2. 請老師協助發放\n3. 統計結果……",4,"寫到別組能照著做")}`
+    : `<p class="sub">先選擇研究方式，就會出現對應的引導格。</p>`;
+  const sched=P.sched.map((r,i)=>`<tr><td style="width:90px"><input type="text" data-k="plan.sched.${i}.phase"></td><td style="width:140px"><input type="text" data-k="plan.sched.${i}.time" placeholder="例：第1週"></td><td><input type="text" data-k="plan.sched.${i}.task" placeholder="工作內容"></td><td style="width:140px"><input type="text" data-k="plan.sched.${i}.who" placeholder="負責人"></td></tr>`).join("");
+  return `<div class="card"><h3><span class="num">1</span>研究題目</h3><p class="sub">看得出研究對象和要比較的東西。</p>${I("plan.title","題目","")}<button class="mini" id="copyRevised">帶入健檢後的題目</button></div>
+  <div class="card"><h3><span class="num">2</span>研究動機</h3><p class="sub">3–5 句：從生活中哪件事開始好奇？在科展資料庫看到什麼？</p>${T("plan.motive","研究動機","有一次我們發現……",5)}</div>
+  <div class="card"><h3><span class="num">3</span>研究問題</h3><p class="sub">1–3 個問句，越具體越好。</p>${T("plan.questions","研究問題","一、……會不會影響……？\n二、……",4)}</div>
+  <div class="card"><h3><span class="num">4</span>研究方法</h3><p class="sub">我們要用什麼方式回答研究問題？</p>
+   <div class="checks" style="margin-bottom:10px"><label class="ck"><input type="radio" name="plan.type" value="實驗">做實驗</label><label class="ck"><input type="radio" name="plan.type" value="調查">做調查</label></div>
+   <div id="methodBox">${method}</div></div>
+  <div class="card"><h3><span class="num">5</span>材料與資源</h3>${T("plan.materials","需要的器材、場地、協助","例：香蕉 3 根、檸檬汁、鹽、透明杯 9 個、手機拍照、理化教室",3)}</div>
+  <div class="card"><h3><span class="num">6</span>預計進度</h3><p class="sub">分成 3–4 個階段，每階段誰負責。</p><table class="sched"><tr><th>階段</th><th>時間</th><th>工作內容</th><th>負責人</th></tr>${sched}</table></div>
+  <div class="card"><h3><span class="num">7</span>參考資料</h3>${T("plan.refs","至少列出拆解過的科展作品","作品名稱（屆別、組別）",3)}<button class="mini" id="copyRefs">帶入拆解單的作品</button></div>
+  <div class="card"><h3><span class="num">✎</span>撰寫分工</h3>${T("plan.division","誰負責哪一個欄位？","例：動機－小明；研究方法－小華、小美；材料與進度－小強",2)}</div>`;
+}
+function form8(){
+  const fields=["研究題目","研究動機","研究問題","研究方法","材料與資源","預計進度","參考資料"];
+  const ch=[0,1,2].map(i=>`<div class="row" style="grid-template-columns:200px 1fr">${Sel(`peer.changes.${i}.field`,"",fields,"修改的欄位")}<div class="field"><input type="text" data-k="peer.changes.${i}.what" placeholder="改了什麼？例：加上每杯水量 200 mL，量 7 天"></div></div>`).join("");
+  return `<div class="card"><h3><span class="num">1</span>我們收到的回饋</h3>${I("peer.fromGroup","給我們回饋的組別","例：第 3 組 好奇號")}
+   <div class="row c2">${T("peer.praise","收到的讚美","",3)}${T("peer.question","收到的問題","",3)}</div></div>
+  <div class="card"><h3><span class="num">2</span>我們的修改紀錄</h3><p class="sub">先回到步驟 7 修改計畫書，再回來記錄改了哪裡。</p>${ch}<button class="mini" data-goto="7">回到步驟 7 修改</button></div>
+  <div class="card"><h3><span class="num">3</span>我們給對方的回饋</h3>${I("peer.toGroup","我們評的組別","")}<div class="row c2">${T("peer.givePraise","一個讚美","要具體，說出好在哪裡",3)}${T("peer.giveQ","一個問題","要能幫對方改得更好",3)}</div></div>`;
+}
+function completion(){
+  return [
+    ["小隊資料", filled(S.team.name) && S.team.members.filter(m=>filled(m.name)).length>=2],
+    ["作品拆解單", filled(S.works[0].title) && filled(S.works[1].title)],
+    ["題目健檢", filled(S.check.revised)],
+    ["研究題目", filled(S.plan.title)],
+    ["研究動機", filled(S.plan.motive)],
+    ["研究問題", filled(S.plan.questions)],
+    ["研究方法", S.plan.type==="實驗" ? (filled(S.plan.manip)&&filled(S.plan.respond)) : S.plan.type==="調查" ? (filled(S.plan.target)&&filled(S.plan.items)) : false],
+    ["材料與資源", filled(S.plan.materials)],
+    ["預計進度", S.plan.sched.some(r=>filled(r.task))],
+    ["參考資料", filled(S.plan.refs)],
+    ["互評修改紀錄", filled(S.peer.praise) && S.peer.changes.some(c=>filled(c.what))],
+    ["個人反思", S.reflect.rows.some(r=>filled(r.why)||filled(r.next))]
+  ];
+}
+function form9(){
+  const hardOpts=["想研究問題","搜尋科展資料庫","讀懂科展作品","把題目縮小","寫研究方法","分工合作","接受與修改回饋"];
+  const rows=[0,1,2,3].map(i=>`<div class="qcard"><div class="qh"><b>${esc(memberName(i))}</b></div>
+   <div class="row" style="grid-template-columns:220px 1fr">${Sel(`reflect.rows.${i}.hard`,"",hardOpts,"最難的一步")}<div class="field"><input type="text" data-k="reflect.rows.${i}.why" placeholder="為什麼難？"></div></div>
+   <div class="field"><input type="text" data-k="reflect.rows.${i}.next" placeholder="如果再做一次，我會……"></div></div>`).join("");
+  const st=completion().map(([n,ok])=>`<div class="${ok?"ok":"no"}">${ok?"✓ 已完成":"○ 未完成"}｜${n}</div>`).join("");
+  return `<div class="card"><h3><span class="num">1</span>個人反思</h3><p class="sub">每人寫兩句：第一次寫企劃書，最難的是哪一步？下次會怎麼做？</p>${rows}</div>
+  <div class="card"><h3><span class="num">2</span>完成狀態</h3><p class="sub">未完成的項目也能匯出，但建議補齊再繳交。</p><div class="status" id="statusBox">${st}</div></div>
+  <div class="exportbox"><h3 style="margin:0;color:#fff;font-size:22px">匯出研究計畫書</h3><p>Word 檔包含：計畫書七個欄位、作品拆解單、題目收斂與健檢、互評修改紀錄、個人反思。</p>
+   <button class="bigbtn" id="exportBig">匯出 Word 檔</button><button class="linkish" id="copyAll">匯出不了？改用「複製全部文字」，貼到 Word</button></div>`;
+}
+const FORMS={1:form1,2:form2,3:form3,4:form4,5:form5,6:form6,7:form7,8:form8,9:form9};
+const DESCS={1:"填好隊名、成員和角色。",2:"每人練習把大主題改寫成研究問題。",3:"記錄搜尋科展資料庫用的關鍵字。",4:"兩人一件，拆解兩件科展作品。",5:"從拆解單出發，寫出 3 個延伸問題，選 1 個。",6:"用檢核表確認題目，請老師確認。",7:"分工寫完計畫書的七個欄位。",8:"記錄收到的回饋和修改內容，也回饋給別組。",9:"寫下個人反思，檢查完成狀態並匯出 Word。"};
+
+function stepDone(id){
+  switch(id){
+    case 1: return filled(S.team.name) && S.team.members.filter(m=>filled(m.name)).length>=2;
+    case 2: return S.warm.rows.some(r=>filled(r.q));
+    case 3: return filled(S.kw.words[0].k);
+    case 4: return S.works.every(w=>filled(w.title)&&filled(w.extend));
+    case 5: return S.conv.chosen!=="" && filled(chosenQ());
+    case 6: return filled(S.check.revised);
+    case 7: return filled(S.plan.title)&&filled(S.plan.motive)&&filled(S.plan.questions)&&S.plan.type!=="";
+    case 8: return filled(S.peer.praise) && S.peer.changes.some(c=>filled(c.what));
+    case 9: return S.reflect.rows.some(r=>filled(r.why)||filled(r.next));
+  }
+}
+
+/* ===== render ===== */
+function renderNav(){
+  const groups=[1,2,3,4].map(l=>`<div class="lesson"><span>第${"一二三四"[l-1]}節</span><div>${STEPS.filter(s=>s.lesson===l).map(s=>`<button class="stepbtn ${s.id===S.step?"active":""} ${stepDone(s.id)?"done":""}" data-goto="${s.id}"><span class="n">${stepDone(s.id)&&s.id!==S.step?"✓":s.id}</span>${s.short}</button>`).join("")}</div></div>`).join("");
+  document.getElementById("nav").innerHTML=groups;
+  const done=STEPS.filter(s=>stepDone(s.id)).length;
+  document.getElementById("bar").style.width=(done/STEPS.length*100)+"%";
+  const t=S.team, names=t.members.map(m=>m.name).filter(filled).join("、");
+  document.getElementById("teamInfo").innerHTML = filled(t.name)||filled(t.cls) ? `<b>${esc(t.cls)} ${esc(t.name)}</b><br>${esc(names)}` : `尚未填寫小隊資料`;
+}
+function render(){
+  const s=STEPS[S.step-1];
+  document.getElementById("guide").innerHTML=GUIDES[s.id];
+  document.getElementById("work").innerHTML = stepHead(s,DESCS[s.id]) + FORMS[s.id]() +
+    `<div class="footer-nav"><button class="navbtn prev" data-goto="${s.id-1}" ${s.id===1?"disabled":""}>← 上一步</button>${s.id<9?`<button class="navbtn next" data-goto="${s.id+1}">下一步：${STEPS[s.id].short} →</button>`:`<button class="navbtn next" id="exportBottom">匯出 Word</button>`}</div>`;
+  bind();
+  renderNav();
+}
+function bind(){
+  document.querySelectorAll("#work [data-k]").forEach(el=>{
+    const k=el.dataset.k, v=get(k);
+    if(el.type==="checkbox"){ el.checked=!!v; el.addEventListener("change",()=>{ set(k,el.checked); renderNav(); }); }
+    else { el.value = v??""; el.addEventListener("input",()=>{ set(k,el.value); renderNav(); }); }
+  });
+  document.querySelectorAll('#work input[type=radio]').forEach(el=>{
+    const k=el.name; el.checked = get(k)===el.value;
+    el.addEventListener("change",()=>{ set(k,el.value); if(k==="plan.type"||k==="conv.chosen"){ const y=window.scrollY; render(); window.scrollTo(0,y);} else renderNav(); });
+  });
+  document.querySelectorAll("#work [data-sub]").forEach(b=>b.addEventListener("click",()=>{ S.subWork=+b.dataset.sub; save(); render(); }));
+  const on=(id,fn)=>{ const e=document.getElementById(id); if(e) e.addEventListener("click",fn); };
+  on("copyChosen",()=>{ const q=chosenQ(); if(!filled(q)) return toast("步驟 5 還沒選定題目"); set("check.revised",q); render(); });
+  on("copyRevised",()=>{ const q=S.check.revised||chosenQ(); if(!filled(q)) return toast("步驟 6 還沒有修正後的題目"); set("plan.title",q); render(); });
+  on("copyRefs",()=>{ const r=S.works.filter(w=>filled(w.title)).map((w,i)=>`${i+1}. ${w.title}${filled(w.info)?`（${w.info}）`:""}${filled(w.url)?` ${w.url}`:""}`).join("\n"); if(!r) return toast("步驟 4 還沒有作品名稱"); set("plan.refs", filled(S.plan.refs)? S.plan.refs+"\n"+r : r); render(); });
+  on("exportBig",exportWord); on("exportBottom",exportWord);
+  on("copyAll",copyAll);
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-goto]"); if(!g||g.disabled) return;
+  const n=+g.dataset.goto; if(n<1||n>9) return;
+  S.step=n; save(); render(); window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* ===== toast & modal ===== */
+let tt; function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2600); }
+function confirmBox(title,text,yes){ const m=document.getElementById("modal"); document.getElementById("mTitle").textContent=title; document.getElementById("mText").textContent=text; m.classList.add("show");
+  document.getElementById("mNo").onclick=()=>m.classList.remove("show"); document.getElementById("mYes").onclick=()=>{ m.classList.remove("show"); yes(); }; }
+document.getElementById("resetBtn").addEventListener("click",()=>confirmBox("清除所有內容？","這台電腦上的填寫內容都會被刪除，無法復原。建議先匯出 Word 備份。",()=>{ S=blankState(); try{localStorage.removeItem(STORE_KEY);}catch(e){} render(); toast("已清除"); }));
+document.getElementById("exportTop").addEventListener("click",exportWord);
+
+/* ===== export content model ===== */
+const V = v => filled(v)? v : "（未填寫）";
+function reflectRows(){
+  const idx=[0,1,2,3].filter(i=>filled(S.team.members[i].name)||filled(S.reflect.rows[i].why)||filled(S.reflect.rows[i].next));
+  const rows=idx.map(i=>[memberName(i),S.reflect.rows[i].hard,S.reflect.rows[i].why,S.reflect.rows[i].next]);
+  return rows.length? rows : [[" "," "," "," "]];
+}
+function buildSections(){
+  const t=S.team, P=S.plan;
+  const members=t.members.filter(m=>filled(m.name)).map(m=>[m.name, m.no, m.role||""]);
+  const method = P.type==="實驗" ? [["研究方式","實驗"],["我改變的（操縱變因）",P.manip],["我固定的（控制變因）",P.control],["我測量的（應變變因）",P.respond],["實驗步驟",P.expSteps]]
+    : P.type==="調查" ? [["研究方式","調查"],["調查對象與人數",P.target],["調查工具",P.tool],["主要題目或觀察項目",P.items],["調查步驟",P.surSteps]] : [["研究方式",""]];
+  const mtxt = w => Object.entries({exp:"實驗",survey:"調查",obs:"觀察",data:"資料分析"}).filter(([k])=>w.methods[k]).map(([,v])=>v).join("、");
+  return {members, method, mtxt};
+}
+
+/* ===== Word export ===== */
+async function buildDocx(){
+  if(!window.docx) throw new Error("nolib");
+  const {Document,Packer,Paragraph,TextRun,HeadingLevel,Table,TableRow,TableCell,WidthType,AlignmentType,ShadingType} = window.docx;
+  const t=S.team, P=S.plan, {members, method, mtxt}=buildSections();
+  const FONT="Microsoft JhengHei";
+  const runs=(text,opt={})=>String(text).split("\n").map((line,i)=>new TextRun({text:line,break:i?1:0,...opt}));
+  const H1=s=>new Paragraph({heading:HeadingLevel.HEADING_1,spacing:{before:360,after:160},children:[new TextRun({text:s,bold:true,size:32,color:"1F3A34"})]});
+  const H2=s=>new Paragraph({heading:HeadingLevel.HEADING_2,spacing:{before:240,after:100},children:[new TextRun({text:s,bold:true,size:26,color:"B5541E"})]});
+  const Para=(text,opt={})=>new Paragraph({spacing:{after:120,line:360},children:runs(text,opt)});
+  const LV=(label,val)=>new Paragraph({spacing:{after:120,line:360},children:[new TextRun({text:label+"：",bold:true}),...runs(V(val))]});
+  const cell=(text,head=false,w)=>new TableCell({width:w?{size:w,type:WidthType.PERCENTAGE}:undefined,shading:head?{type:ShadingType.CLEAR,fill:"E8EFE9",color:"auto"}:undefined,margins:{top:80,bottom:80,left:120,right:120},children:[new Paragraph({children:runs(text||" ",{bold:head})})]});
+  const table=(head,rows,widths)=>new Table({width:{size:100,type:WidthType.PERCENTAGE},rows:[new TableRow({tableHeader:true,children:head.map((h,i)=>cell(h,true,widths&&widths[i]))}),...rows.map(r=>new TableRow({children:r.map((c,i)=>cell(c,false,widths&&widths[i]))}))]});
+  const sp=()=>new Paragraph({children:[]});
+
+  const kids=[
+    new Paragraph({alignment:AlignmentType.CENTER,spacing:{before:600,after:120},children:[new TextRun({text:"七年級專題課程",size:26,color:"B5541E",bold:true})]}),
+    new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:200},children:[new TextRun({text:"研究計畫書",size:52,bold:true,color:"1F3A34"})]}),
+    new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:360},children:[new TextRun({text:V(P.title),size:32,bold:true})]}),
+    LV("班級",t.cls), LV("隊名",t.name),
+    members.length? table(["姓名","座號","角色"],members,[40,20,40]) : Para("（尚未填寫成員）"),
+    sp(), LV("撰寫分工",P.division),
+
+    H1("壹、研究計畫"),
+    H2("一、研究題目"), Para(V(P.title)),
+    H2("二、研究動機"), Para(V(P.motive)),
+    H2("三、研究問題"), Para(V(P.questions)),
+    H2("四、研究方法"), ...method.map(([l,v])=>LV(l,v)),
+    H2("五、材料與資源"), Para(V(P.materials)),
+    H2("六、預計進度"), table(["階段","時間","工作內容","負責人"],P.sched.map(r=>[r.phase,r.time,r.task,r.who]),[15,18,47,20]),
+    H2("七、參考資料"), Para(V(P.refs)),
+
+    H1("附件一、作品拆解單"),
+    ...S.works.flatMap((w,i)=>[
+      H2(`作品 ${"AB"[i]}：${V(w.title)}`),
+      LV("負責組員",w.who), LV("屆別與組別",w.info), ...(filled(w.url)?[LV("網址",w.url)]:[]),
+      LV("他們想回答的問題",w.question), LV("研究方法",mtxt(w)), LV("他們改變的",w.changed), LV("他們測量的",w.measured), LV("我們可以延伸的地方",w.extend)
+    ]),
+
+    H1("附件二、題目收斂與健檢"),
+    H2("我們也想知道……"),
+    table(["","延伸方式","問題","三把尺","選定"], S.conv.qs.map((q,i)=>[`${i+1}`,q.type,q.q,[q.r1?"做得到":"",q.r2?"量得到":"",q.r3?"看得懂":""].filter(Boolean).join("、"),S.conv.chosen===String(i)?"✓ 選定":""]),[6,16,46,20,12]),
+    sp(), LV("選擇理由",S.conv.why),
+    H2("題目健檢"),
+    ...["器材拿得到，四週內做得完","過程安全","結果可以記錄","知道要改變／測量什麼","別組看得懂"].map((s,i)=>Para(`${S.check.items[i]?"☑":"☐"} ${s}`)),
+    LV("修正方式",S.check.fix), LV("修正後的題目",S.check.revised),
+    LV("老師確認",S.check.teacherOk?"已確認":"未確認"), ...(filled(S.check.teacherNote)?[LV("老師建議",S.check.teacherNote)]:[]),
+
+    H1("附件三、互評與修改紀錄"),
+    LV("給我們回饋的組別",S.peer.fromGroup), LV("收到的讚美",S.peer.praise), LV("收到的問題",S.peer.question),
+    H2("修改紀錄"),
+    table(["修改的欄位","改了什麼"],S.peer.changes.filter(c=>filled(c.field)||filled(c.what)).map(c=>[c.field,c.what]).concat(S.peer.changes.some(c=>filled(c.what))?[]:[["",""]]),[25,75]),
+    H2("我們給對方的回饋"), LV("評的組別",S.peer.toGroup), LV("讚美",S.peer.givePraise), LV("問題",S.peer.giveQ),
+
+    H1("附件四、個人反思"),
+    table(["組員","最難的一步","為什麼","下次我會"],reflectRows(),[18,22,30,30]),
+  ];
+  const doc=new Document({creator:"G7 專題工作坊",title:"研究計畫書",
+    styles:{default:{document:{run:{font:FONT,size:24}}}},
+    sections:[{properties:{page:{margin:{top:1200,bottom:1200,left:1300,right:1300}}},children:kids}]});
+  return await Packer.toBlob(doc);
+}
+function fname(){ const t=S.team; return `研究計畫書_${(t.cls||"班級").trim()}_${(t.name||"隊名").trim()}`.replace(/[\\/:*?"<>|\s]+/g,"_")+".docx"; }
+let dlNS; async function getDL(){ if(dlNS!==undefined) return dlNS; try{ dlNS = (window.claude && window.claude.use) ? await window.claude.use("downloads") : null; }catch(e){ dlNS=null; } return dlNS; }
+async function exportWord(){
+  let blob; try{ blob=await buildDocx(); }catch(e){ toast("Word 產生失敗，請改用「複製全部文字」"); return; }
+  const name=fname(), dl=await getDL();
+  if(dl){
+    try{ await dl.save({filename:name,data:blob}); toast("已匯出 "+name); }
+    catch(err){ const c=err&&err.code; if(c==="declined") toast("已取消下載"); else if(c==="rate_limited") toast("請稍候再試一次"); else fallbackDownload(blob,name); }
+  } else fallbackDownload(blob,name);
+}
+function fallbackDownload(blob,name){
+  try{ const u=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); toast("已匯出 "+name); }
+  catch(e){ toast("這裡無法下載，請改用「複製全部文字」"); }
+}
+function plainText(){
+  const t=S.team,P=S.plan,{members,method,mtxt}=buildSections(); const L=[];
+  L.push("研究計畫書",`題目：${V(P.title)}`,`班級：${V(t.cls)}　隊名：${V(t.name)}`,"成員："+(members.map(m=>`${m[0]}（${m[1]}號，${m[2]}）`).join("、")||"（未填寫）"),`撰寫分工：${V(P.division)}`,"");
+  L.push("壹、研究計畫","一、研究題目",V(P.title),"二、研究動機",V(P.motive),"三、研究問題",V(P.questions),"四、研究方法",...method.map(([l,v])=>`${l}：${V(v)}`),"五、材料與資源",V(P.materials),"六、預計進度",...P.sched.map(r=>`${r.phase}｜${r.time}｜${r.task}｜${r.who}`),"七、參考資料",V(P.refs),"");
+  L.push("附件一、作品拆解單"); S.works.forEach((w,i)=>L.push(`作品${"AB"[i]}：${V(w.title)}`,`負責：${V(w.who)}｜${V(w.info)}`,`問題：${V(w.question)}`,`方法：${V(mtxt(w))}`,`改變：${V(w.changed)}`,`測量：${V(w.measured)}`,`延伸：${V(w.extend)}`,""));
+  L.push("附件二、題目收斂與健檢",...S.conv.qs.map((q,i)=>`${i+1}. [${q.type}] ${q.q}${S.conv.chosen===String(i)?"（選定）":""}`),`選擇理由：${V(S.conv.why)}`,`修正後的題目：${V(S.check.revised)}`,`老師確認：${S.check.teacherOk?"已確認":"未確認"}`,"");
+  L.push("附件三、互評與修改紀錄",`回饋組別：${V(S.peer.fromGroup)}`,`讚美：${V(S.peer.praise)}`,`問題：${V(S.peer.question)}`,...S.peer.changes.filter(c=>filled(c.what)).map(c=>`修改［${c.field}］${c.what}`),`給對方的回饋（${V(S.peer.toGroup)}）：讚美－${V(S.peer.givePraise)}；問題－${V(S.peer.giveQ)}`,"");
+  L.push("附件四、個人反思",...[0,1,2,3].filter(i=>filled(S.reflect.rows[i].why)||filled(S.reflect.rows[i].next)).map(i=>`${memberName(i)}：最難－${V(S.reflect.rows[i].hard)}，${V(S.reflect.rows[i].why)}；下次－${V(S.reflect.rows[i].next)}`));
+  return L.join("\n");
+}
+async function copyAll(){ try{ await navigator.clipboard.writeText(plainText()); toast("已複製，貼到 Word 即可"); }catch(e){ toast("無法複製，請手動選取"); } }
+
+render();
+getDL();
+</script>
+</body>
+</html>

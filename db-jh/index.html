@@ -1,0 +1,234 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>國中組作品資料庫</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one group's searchable database — header + stats, field bars (參賽 vs 得獎) with insights, then sticky search tools over a dense result list. */
+:root{
+  --paper:#f7f5f0; --card:#ffffff; --ink:#1d1b17; --muted:#625c52; --line:#e0dbd0;
+  --accent:#b4531f; --accent-soft:#f7e6da; --gold:#a8730d; --gold-soft:#f8eed8;
+  --PHYS:#2f5fb8; --BIO:#3f8f3a; --CHEM:#c26a1a; --ENV:#1f8a7a; --FOOD:#c0392b; --ENG:#6d5bb5; --SOC:#7a6a4f; --EARTH:#2b86b5; --OTH:#8a847a;
+  --f-display:"Noto Serif TC","Songti TC",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#16130f; --card:#211d18; --ink:#ece6dc; --muted:#a59d90; --line:#352f27;
+  --accent:#f0915a; --accent-soft:#3d2618; --gold:#e2b14f; --gold-soft:#3a2f16;
+  --PHYS:#82a9ef; --BIO:#7cc476; --CHEM:#eaa364; --ENV:#62c8b6; --FOOD:#ef8577; --ENG:#ad9cf0; --SOC:#c9b893; --EARTH:#6cc0ea; --OTH:#a59d90; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#16130f; --card:#211d18; --ink:#ece6dc; --muted:#a59d90; --line:#352f27;
+  --accent:#f0915a; --accent-soft:#3d2618; --gold:#e2b14f; --gold-soft:#3a2f16;
+  --PHYS:#82a9ef; --BIO:#7cc476; --CHEM:#eaa364; --ENV:#62c8b6; --FOOD:#ef8577; --ENG:#ad9cf0; --SOC:#c9b893; --EARTH:#6cc0ea; --OTH:#a59d90; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.25}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--accent)}
+header{padding-block:36px 26px;border-bottom:1px solid var(--line)}
+header .wrap{display:grid;gap:14px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:900}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{max-width:68ch;color:var(--muted);margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:4px}
+.stat b{font-family:var(--f-mono);font-size:24px;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+section{padding-block:30px}
+h2{font-size:24px;font-weight:700;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:68ch}
+.findings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px}
+@media (max-width:820px){.findings{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.2em;align-items:center;gap:10px;font-size:14px}
+.bar .track{height:14px;background:var(--line);border-radius:3px;overflow:hidden;position:relative}
+.bar .fill{position:absolute;inset:0 auto 0 0;border-radius:3px;opacity:.38}
+.bar .win{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.bar .n{font-family:var(--f-mono);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:2px;background:var(--ink);vertical-align:middle;margin-right:5px}
+.legend i.lt{opacity:.38}
+.insights{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.insights li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:10px}
+.insights .k{font-family:var(--f-mono);font-size:13px;color:var(--accent);padding-top:2px}
+.insights b{display:block}
+.insights p{margin:0;color:var(--muted);font-size:14px}
+.tools{display:grid;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:12px;border-bottom:1px solid var(--line)}
+@media (max-width:640px){.tools{position:static}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.search{display:flex;gap:10px;flex-wrap:wrap}
+.search input{flex:1 1 260px;min-width:0;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.search select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips .lab{font-size:12px;color:var(--muted);margin-right:4px;min-width:2.5em}
+.chip{font:inherit;font-size:13px;padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:focus-visible,.search input:focus-visible,.search select:focus-visible,.more:focus-visible,.row a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.count{font-size:13px;color:var(--muted)}
+.list{margin-top:8px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:12px 4px;border-bottom:1px solid var(--line)}
+.row.won{background:linear-gradient(90deg,var(--gold-soft),transparent 60%)}
+.row .id{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);line-height:1.3}
+.row .id small{display:block;font-size:11px}
+.row .tt{font-weight:700;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+.row .mt{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.row .vt{font-family:var(--f-mono);font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}
+.tag{padding:0 7px;border-radius:4px;color:#fff;font-weight:500;font-size:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:#16130f}}
+:root[data-theme="dark"] .tag{color:#16130f}
+.aw{padding:0 7px;border-radius:4px;background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:12px}
+.spb{padding:0 7px;border-radius:4px;border:1px dashed var(--gold);color:var(--gold);font-size:12px}
+.row a{text-decoration:none;font-weight:500;margin-left:auto}
+.row a:hover{text-decoration:underline}
+@media (max-width:560px){.row{grid-template-columns:3.6em minmax(0,1fr)}.row .vt{grid-column:2;text-align:left}.row .mt{grid-column:1/3}}
+.empty{padding:40px 0;color:var(--muted);text-align:center}
+.more{display:block;margin:20px auto 0;font:inherit;padding:10px 24px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+footer{padding-block:24px 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer p{margin:4px 0;max-width:80ch}
+.sitenav{border-bottom:1px solid var(--line);background:var(--card)}.sitenav ul{max-width:1120px;margin:0 auto;padding-block:7px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:14px}.sitenav ul+ul{border-top:1px dashed var(--line)}.sitenav .nm{color:var(--muted);font-size:13px}.sitenav a{color:var(--accent);text-decoration:none}.sitenav a:hover{text-decoration:underline}.sitenav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.sitenav [aria-current]{color:var(--ink);font-weight:700}
+</style>
+
+<nav class="sitenav" aria-label="題目庫">
+<ul><li class="nm">科展題目庫</li><li><a href="../jp-fair/" target="_blank" rel="noopener">日本理科 ↗</a></li><li><a href="../jp-inquiry/" target="_blank" rel="noopener">日本文科 ↗</a></li><li><a href="../isef/" target="_blank" rel="noopener">ISEF 國際 ↗</a></li><li><a href="../kr-fair/" target="_blank" rel="noopener">韓國 ↗</a></li><li><a href="../tw-fair/" target="_blank" rel="noopener">台灣 ↗</a></li></ul>
+<ul><li class="nm">這樣教我就懂</li><li><a href="../db-award/" target="_blank" rel="noopener">得獎總覽 ↗</a></li><li><a href="../db-elem/" target="_blank" rel="noopener">國小組 ↗</a></li><li><span aria-current="page">國中組</span></li><li><a href="../db-sh/" target="_blank" rel="noopener">普高組 ↗</a></li><li><a href="../db-voc/" target="_blank" rel="noopener">技高組 ↗</a></li><li><a href="../db-teacher/" target="_blank" rel="noopener">教師組 ↗</a></li><li><a href="../db-univ/" target="_blank" rel="noopener">大專社會組 ↗</a></li></ul>
+</nav>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">這樣教我就懂 · 國中組資料庫</div>
+    <h1>國中組作品資料庫 <em id="h-n">0</em> 件</h1>
+    <p class="lede">國中學生組隊參加，可以跨校。這一組競爭激烈，高雄明華國中長年稱霸。2024 年全部 118 件參賽作品加上 2022–2026 年得獎作品，都可以在這裡搜尋。</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>這一組都在研究什麼</h2>
+      <p class="sub">淺色是 2024 年全部參賽作品，深色是 2022–2026 年得獎作品。兩者比例不同的領域，就是評審特別青睞、或大家較少做的方向。</p>
+      <div class="findings">
+        <div>
+          <div class="bars" id="bars"></div>
+          <div class="legend"><span><i class="lt"></i>2024 參賽</span><span><i></i>歷年得獎</span><span>領域由題目文字自動歸類，僅供參考。</span></div>
+        </div>
+        <ul class="insights" id="insights"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>搜尋作品</h2>
+      <p class="sub">輸入關鍵字（可用空格輸入多個），例如「紙飛機」「發酵」「酸鹼」。2024 年作品可點「看作品」到官方頁面看報告與影片。</p>
+      <div class="tools">
+        <div class="search">
+          <input id="q" type="search" placeholder="搜尋題目、學校或編號…" aria-label="搜尋作品">
+          <select id="sort" aria-label="排序">
+            <option value="award">得獎優先</option>
+            <option value="vote">網路票數高到低</option>
+            <option value="new">最新年份優先</option>
+            <option value="id">依作品編號</option>
+          </select>
+        </div>
+        <div class="chips" id="f-sc"><span class="lab">範圍</span></div>
+        <div class="chips" id="f-yr"><span class="lab">年份</span></div>
+        <div class="chips" id="f-sub"><span class="lab">領域</span></div>
+        <div class="chips" id="f-aw"><span class="lab">獎項</span></div>
+        <div class="count" id="count" aria-live="polite"></div>
+      </div>
+      <div class="list" id="list"></div>
+      <button class="more" id="more" type="button">顯示更多</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>資料來源：科學探究競賽官方網站 2024 年作品列表（2026 年 11 月擷取，票數為網路票選結束時的數字）；得獎作品來自 2022–2024 年官方得獎名單、國網中心公告之 2025 年得獎名單，以及 2026 年決賽報導。</p>
+    <p>2022、2023、2025、2026 年目前只收錄得獎作品；未命名的作品已略去。2024 年列表沒有學校欄位，只有得獎作品標示學校。本頁不收錄學生與指導老師姓名。</p>
+  </div>
+</footer>
+
+<script>
+const G = "B";
+const DATA = [{"id":"B0001","y":2024,"g":"B","zh":"人未到，「鞋聲」先到","v":97,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0002","y":2024,"g":"B","zh":"「泡」鳳烹龍，「浴」火重生","v":154,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0008","y":2024,"g":"B","zh":"綠豆抗黴學問大","v":3,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0009","y":2024,"g":"B","zh":"與葉沉浮","v":161,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0015","y":2024,"g":"B","zh":"自製瑜珈健身鏡app","v":192,"sc":"","t":9,"aw":"","f":"ENG"},{"id":"B0020","y":2024,"g":"B","zh":"懸空的螺帽","v":3,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0025","y":2024,"g":"B","zh":"磁浮列車巔峰對決","v":4,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0026","y":2024,"g":"B","zh":"鹽對澱粉酶活性的影響","v":144,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0027","y":2024,"g":"B","zh":"「蠅」果關係","v":59,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0028","y":2024,"g":"B","zh":"打盹兒也能防曬抗低溫","v":72,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0029","y":2024,"g":"B","zh":"水「生」火熱，聚光性探究","v":92,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0030","y":2024,"g":"B","zh":"L棋之謎","v":73,"sc":"","t":9,"aw":"","f":"ENG"},{"id":"B0032","y":2024,"g":"B","zh":"汽水槍","v":83,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0035","y":2024,"g":"B","zh":"涼風與暖意：創新三合一環境調節器的設計與效能探索","v":199,"sc":"","t":9,"aw":"","f":"ENG"},{"id":"B0036","y":2024,"g":"B","zh":"「蟻」!你有選擇障礙嗎! -探討巢穴選擇及螞蟻習慣化學習行為","v":109,"sc":"","t":9,"aw":"","f":"SOC"},{"id":"B0037","y":2024,"g":"B","zh":"橋墩穩固設計再優化─探討水流沖刷對橋梁穩固度之影響","v":57,"sc":"","t":9,"aw":"","f":"ENG"},{"id":"B0038","y":2024,"g":"B","zh":"以管窺天-自製望遠鏡","v":52,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0039","y":2024,"g":"B","zh":"有「膜」有樣─探討山香假種皮對種子功能性的影響","v":120,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0043","y":2024,"g":"B","zh":"訓練有素─櫻桃紅蟑路線偏好選擇之研究","v":45,"sc":"","t":9,"aw":"","f":"SOC"},{"id":"B0044","y":2024,"g":"B","zh":"風光水綠能發電之探討設計與分析","v":270,"sc":"","t":9,"aw":"","f":"ENG"},{"id":"B0045","y":2024,"g":"B","zh":"貝殼怎麼不見了？永安漁港突堤","v":54,"sc":"","t":9,"aw":"","f":"EARTH"},{"id":"B0048","y":2024,"g":"B","zh":"橡皮筋動力飛行器","v":17,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0051","y":2024,"g":"B","zh":"磁遁．高斯來福槍","v":4,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0054","y":2024,"g":"B","zh":"燃燒殆盡吧!極巨化二次燃燒爐","v":140,"sc":"","t":9,"aw":"","f":"ENV"},{"id":"B0055","y":2024,"g":"B","zh":"吃電怪獸屋剋星","v":122,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0056","y":2024,"g":"B","zh":"摺摺稱奇—探討三浦方塊的隔熱效果","v":201,"sc":"高雄市立明華國民中學","t":0,"aw":"第一名","f":"ENG"},{"id":"B0057","y":2024,"g":"B","zh":"寵物救星 智能烏龜屋","v":149,"sc":"","t":9,"aw":"","f":"ENG"},{"id":"B0059","y":2024,"g":"B","zh":"月摸月相~探討視覺障礙學生學習地球科學月相知識之教具","v":195,"sc":"","t":9,"aw":"","f":"ENG"},{"id":"B0061","y":2024,"g":"B","zh":"只要青春不要痘~青春痘自我檢測系統之研究","v":96,"sc":"","t":9,"aw":"","f":"SOC"},{"id":"B0064","y":2024,"g":"B","zh":"大雄的零「雞」蛋","v":9,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0065","y":2024,"g":"B","zh":"鮮奶茶布丁","v":19,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0066","y":2024,"g":"B","zh":"遺紙不棄使","v":204,"sc":"","t":9,"aw":"","f":"OTH"},{"id":"B0069","y":2024,"g":"B","zh":"在蕃茄醬上跳舞的細菌","v":4,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0070","y":2024,"g":"B","zh":"兜兜轉轉有幾份","v":8,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0072","y":2024,"g":"B","zh":"客製化的天氣瓶","v":4,"sc":"台北市私立華興高級中等學校(含附中)","t":5,"aw":"科教館獎","f":"CHEM"},{"id":"B0073","y":2024,"g":"B","zh":"硫酸鎂結晶型態探討","v":47,"sc":"","t":9,"aw":"","f":"CHEM"},{"id":"B0075","y":2024,"g":"B","zh":"探討玻璃管柱液體性質對管柱的發聲關係","v":63,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0076","y":2024,"g":"B","zh":"到底吸不吸？探討市售吸音棉吸音效用與隔音效果","v":31,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0077","y":2024,"g":"B","zh":"自然美---天然口紅的功效與應用","v":191,"sc":"","t":9,"aw":"","f":"CHEM"},{"id":"B0078","y":2024,"g":"B","zh":"飲的忍者","v":20,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0079","y":2024,"g":"B","zh":"一飛沖天","v":3,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0080","y":2024,"g":"B","zh":"清淨之光:漂白的力量","v":4,"sc":"","t":9,"aw":"","f":"ENV"},{"id":"B0081","y":2024,"g":"B","zh":"沁人心冰","v":12,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0082","y":2024,"g":"B","zh":"即時「竹筍」","v":311,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0083","y":2024,"g":"B","zh":"水結「冰」清－水結冰探討海水淡化的可能性","v":5,"sc":"新北市立海山高級中學(含附中)","t":3,"aw":"優選","f":"ENV"},{"id":"B0086","y":2024,"g":"B","zh":"「噪」去叨位？~探討以氣球進行低頻噪音減噪的可能性","v":874,"sc":"高雄市立明華國民中學","t":4,"aw":"佳作","f":"PHYS"},{"id":"B0087","y":2024,"g":"B","zh":"旋轉之力-漩渦在自然與科技中的應用","v":3,"sc":"桃園市立仁和國民中學","t":4,"aw":"佳作","f":"PHYS"},{"id":"B0089","y":2024,"g":"B","zh":"植物抗黴大作戰—各種植物對黴菌的影響","v":194,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0090","y":2024,"g":"B","zh":"筆漬退退退！","v":26,"sc":"","t":9,"aw":"","f":"CHEM"},{"id":"B0091","y":2024,"g":"B","zh":"「化學小偵探重金屬離子的奇幻之旅：利用果膠球與茶葉渣清除水中的重金屬離子」","v":44,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0092","y":2024,"g":"B","zh":"老葉固碳行不行?","v":314,"sc":"","t":9,"aw":"","f":"ENV"},{"id":"B0093","y":2024,"g":"B","zh":"我想長「豆」「豆」","v":7,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0094","y":2024,"g":"B","zh":"「晶瑩剔透」-分子料理晶球之探討","v":6,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0095","y":2024,"g":"B","zh":"漂白水中的白襯衫變粉之謎","v":32,"sc":"台北市私立華興高級中等學校(含附中)","t":1,"aw":"第二名","f":"CHEM"},{"id":"B0096","y":2024,"g":"B","zh":"農村裡的小天使—探討獨居蜂對築巢孔洞材料的選擇","v":77,"sc":"","t":9,"aw":"","f":"SOC"},{"id":"B0097","y":2024,"g":"B","zh":"1706年的藍色浪漫-藍曬感光液之呈色探究","v":26,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0098","y":2024,"g":"B","zh":"生活裡的科學:色素跑跑卡丁車","v":15,"sc":"新北市立中平國民中學","t":3,"aw":"優選","f":"CHEM"},{"id":"B0099","y":2024,"g":"B","zh":"經液求精抗氧化","v":14,"sc":"","t":9,"aw":"","f":"CHEM"},{"id":"B0101","y":2024,"g":"B","zh":"永續綠能水質清淨機","v":1065,"sc":"高雄市立明華國民中學","t":4,"aw":"佳作","f":"ENV","sp":"海科館獎"},{"id":"B0102","y":2024,"g":"B","zh":"小白的期末作業—自製造波器的開發","v":98,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0103","y":2024,"g":"B","zh":"越流越涼(來自越南的熱對流)","v":81,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0104","y":2024,"g":"B","zh":"電電綠豆!!","v":4,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0105","y":2024,"g":"B","zh":"酵母最喜歡的發酵環境","v":7,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0106","y":2024,"g":"B","zh":"啊！菠蘿你不要再刺我的舌頭了！","v":5,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0107","y":2024,"g":"B","zh":"沖出一杯完美不結塊的豆奶","v":2,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0108","y":2024,"g":"B","zh":"潮不潮-探討植物對於濕度的影響","v":1,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0109","y":2024,"g":"B","zh":"如火如茶","v":4,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0110","y":2024,"g":"B","zh":"我是遊戲王:「搶數」的必勝策略","v":22,"sc":"","t":9,"aw":"","f":"ENG"},{"id":"B0111","y":2024,"g":"B","zh":"探索防黴生長技術：抑制黴菌生長的方法","v":74,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0112","y":2024,"g":"B","zh":"學習單擺","v":15,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0113","y":2024,"g":"B","zh":"磁浮列車動磁動","v":17,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0114","y":2024,"g":"B","zh":"不食人間煙火-探究煙囪效應對於溫度上升之影響","v":26,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0115","y":2024,"g":"B","zh":"各電解溶液濃度、溫度對碳棒電池電壓之影響","v":6,"sc":"","t":9,"aw":"","f":"ENV"},{"id":"B0116","y":2024,"g":"B","zh":"「鈣」率思考—食品中的鈣含量檢測","v":33,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0117","y":2024,"g":"B","zh":"盛極必酸，鹼嘗輒止——探討酸鹼溶液對植物向性的影響","v":15,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0118","y":2024,"g":"B","zh":"長直尺的單擺","v":2,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0119","y":2024,"g":"B","zh":"不同濃度的鹽糖水溶液對綠豆生長的影響","v":4,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0120","y":2024,"g":"B","zh":"光合作用的魔法 葉綠素驅動的電池","v":21,"sc":"","t":9,"aw":"","f":"ENV"},{"id":"B0121","y":2024,"g":"B","zh":"有「進」有「出」~觀察不同飲料對人體尿液性質之影響","v":36,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0123","y":2024,"g":"B","zh":"翻轉吧~魔方","v":219,"sc":"","t":9,"aw":"","f":"ENG"},{"id":"B0124","y":2024,"g":"B","zh":"唾液澱粉酶 vs. 支鏈澱粉：探索澱粉消化的奧秘","v":193,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0125","y":2024,"g":"B","zh":"奇蹟的蛋蛋","v":26,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0128","y":2024,"g":"B","zh":"「激」將法-吉貝素對於植物種子生長狀況及實用性之探討","v":237,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0129","y":2024,"g":"B","zh":"「非牛」不翻身","v":182,"sc":"","t":9,"aw":"","f":"OTH"},{"id":"B0130","y":2024,"g":"B","zh":"魚菜共生-以茼蒿、綠捲萵苣、九層塔為例","v":3,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0131","y":2024,"g":"B","zh":"惰惰逼能──惰輪數量與傳遞功率效能探究","v":17,"sc":"","t":9,"aw":"","f":"OTH"},{"id":"B0132","y":2024,"g":"B","zh":"人「錠」勝天 葉定實驗與光合作用效率測定","v":15,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0133","y":2024,"g":"B","zh":"長短大不同? 探討水管長度差異對電壓電流之影響","v":2,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0134","y":2024,"g":"B","zh":"「甜覓」~探討葡萄糖液濃度與本氏液的顏色變化","v":837,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0135","y":2024,"g":"B","zh":"氣孔魔術師-探究濕度及光照對植物氣孔開關的影響","v":98,"sc":"","t":9,"aw":"","f":"ENG"},{"id":"B0136","y":2024,"g":"B","zh":"自製投影機","v":46,"sc":"","t":9,"aw":"","f":"ENG"},{"id":"B0138","y":2024,"g":"B","zh":"土壤液化地層下討論穩定的地基結構","v":709,"sc":"","t":9,"aw":"","f":"EARTH"},{"id":"B0139","y":2024,"g":"B","zh":"渦蟲死而復生","v":153,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0140","y":2024,"g":"B","zh":"不同汙染物質及汙染程度對於草履蟲游速的影響","v":4,"sc":"","t":9,"aw":"","f":"ENV"},{"id":"B0141","y":2024,"g":"B","zh":"當我們椪在一起，古早味椪糖的研究與探討","v":27,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0142","y":2024,"g":"B","zh":"爆炸的糖──椪糖","v":118,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0144","y":2024,"g":"B","zh":"波光鱗尋-魚鱗萃取溫度對膠原蛋白還原力的影響","v":70,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0145","y":2024,"g":"B","zh":"酵到銅未調-酒糟吸附銅離子探討","v":127,"sc":"","t":9,"aw":"","f":"CHEM"},{"id":"B0147","y":2024,"g":"B","zh":"酵傲啡因—探討酵母菌在降解臺灣水源污染扮演的角色","v":73,"sc":"新北市私立康橋高級中學(含附中小)","t":3,"aw":"優選","f":"ENV"},{"id":"B0148","y":2024,"g":"B","zh":"「鏽汽」大作戰","v":24,"sc":"","t":9,"aw":"","f":"CHEM"},{"id":"B0149","y":2024,"g":"B","zh":"有球必硬","v":9,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0150","y":2024,"g":"B","zh":"智慧綠能新生活-光感應警報器","v":80,"sc":"","t":9,"aw":"","f":"ENG"},{"id":"B0151","y":2024,"g":"B","zh":"綠到你發光-葉綠素電池發電效果","v":136,"sc":"","t":9,"aw":"","f":"ENV"},{"id":"B0152","y":2024,"g":"B","zh":"創意電腦","v":103,"sc":"","t":9,"aw":"","f":"ENG"},{"id":"B0153","y":2024,"g":"B","zh":"花[汁]招展--花青素在酸鹼溶液中的變色情形","v":5,"sc":"高雄市立美濃國民中學","t":4,"aw":"佳作","f":"CHEM"},{"id":"B0154","y":2024,"g":"B","zh":"植物永續電池","v":58,"sc":"","t":9,"aw":"","f":"ENV"},{"id":"B0155","y":2024,"g":"B","zh":"蛋清之秘，肽有趣啦!","v":178,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0156","y":2024,"g":"B","zh":"糖漾藝術：探索椪糖的秘密組合","v":40,"sc":"","t":9,"aw":"","f":"FOOD"},{"id":"B0157","y":2024,"g":"B","zh":"探討不同驅動模式的車在各種地形上的表現","v":3,"sc":"","t":9,"aw":"","f":"PHYS"},{"id":"B0158","y":2024,"g":"B","zh":"檳榔對蟑螂的影響","v":6,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0159","y":2024,"g":"B","zh":"觀察合果芋在不同的環境下的生長情形及葉片形狀變化","v":5,"sc":"","t":9,"aw":"","f":"BIO"},{"id":"B0161","y":2024,"g":"B","zh":"「塑」不出的苦","v":23,"sc":"","t":9,"aw":"","f":"ENV"},{"id":"B0162","y":2024,"g":"B","zh":"小朋友站起來","v":14,"sc":"","t":9,"aw":"","f":"OTH"},{"id":"B0163","y":2024,"g":"B","zh":"燭燈嬉","v":17,"sc":"","t":9,"aw":"","f":"OTH"},{"id":"B0164","y":2024,"g":"B","zh":"「塑」說你的辛「酸」","v":56,"sc":"新北市私立金陵女中(含附中)","t":2,"aw":"第三名","f":"CHEM"},{"id":"B0165","y":2024,"g":"B","zh":"音樂種類與工作效率的關係","v":3,"sc":"","t":9,"aw":"","f":"SOC"},{"id":"B0166","y":2024,"g":"B","zh":"王者榮耀-最佳沐浴乳","v":878,"sc":"","t":9,"aw":"","f":"CHEM"},{"id":"B0167","y":2024,"g":"B","zh":"利用影像分析探討乒乓球受液體作用的反彈過程","v":202,"sc":"","t":9,"aw":"","f":"ENG"},{"y":2022,"g":"B","zh":"香蕉假莖結構的探究及在生活應用上的創作","sc":"佛光山普門高級中學(含附中)","t":0,"aw":"第一名","f":"BIO","v":null},{"y":2022,"g":"B","zh":"「浮」光掠「影」-由水黽的腳下光影，探討表面張力對微小物體漂浮的重要性","sc":"高雄市立明華國民中學","t":1,"aw":"第二名","f":"PHYS","v":null},{"y":2022,"g":"B","zh":"三浦摺疊~探討摺數與負重量之關係~","sc":"高雄市立明華國民中學","t":2,"aw":"第三名","f":"ENG","v":null},{"y":2022,"g":"B","zh":"隨「蟋」所欲－以蟋蟀探討昆蟲的方向偏好和慣用前腳","sc":"高雄市立國昌國民中學","t":3,"aw":"優選","f":"BIO","v":null},{"y":2022,"g":"B","zh":"五秒見真假-細菌大作戰","sc":"新北市私立康橋高級中學(含附中小)","t":3,"aw":"優選","f":"FOOD","v":null},{"y":2022,"g":"B","zh":"水位變化對蝌蚪生長及變態之影響","sc":"台北市私立幼華高級中學(含附中)","t":3,"aw":"優選","f":"BIO","v":null},{"y":2023,"g":"B","zh":"大蒜變色龍~探討影響蒜頭變色的原因及營養變化情形","sc":"高雄市立明華國民中學","t":0,"aw":"第一名","f":"FOOD","v":null},{"y":2023,"g":"B","zh":"「蓋」厲害~模擬蛤蜊開合方式製作新式防溢器","sc":"高雄市立明華國民中學","t":1,"aw":"第二名","f":"ENG","v":null},{"y":2023,"g":"B","zh":"省了水，就很「黏」～ 探討皇宮菜在不同種植條件下的黏性與營養價值比較","sc":"高雄市立明華國民中學","t":2,"aw":"第三名","f":"BIO","v":null},{"y":2023,"g":"B","zh":"紙柱擎天","sc":"高雄市立明華國民中學","t":3,"aw":"優選","f":"ENG","v":null},{"y":2023,"g":"B","zh":"申冤吐「氣」球-氣球洩氣的秘密","sc":"新北市立海山高級中學(含附中)","t":3,"aw":"優選","f":"PHYS","v":null},{"y":2023,"g":"B","zh":"柴魚片的舞步","sc":"台北市立介壽國民中學","t":3,"aw":"優選","f":"PHYS","v":null},{"y":2025,"g":"B","zh":"槌之有道 ~ 一場從減震設計到手腕保護的探究","sc":"高雄市立明華國民中學","t":0,"aw":"金獎","f":"ENG","v":null},{"y":2025,"g":"B","zh":"從折斷到入口--義大利麵彎曲與口感的實驗分析","sc":"高雄市立明華國民中學","t":1,"aw":"銀獎","f":"FOOD","v":null},{"y":2025,"g":"B","zh":"水落瓶空—探討水流與空氣的關係","sc":"新北市立海山高級中學(含附中)","t":1,"aw":"銀獎","f":"PHYS","v":null},{"y":2025,"g":"B","zh":"找回「沼」致鏽蝕的金屬本色！","sc":"高雄市立陽明國民中學","t":2,"aw":"銅獎","f":"CHEM","v":null},{"y":2025,"g":"B","zh":"蕃茄甜不甜?數據來發言—從鹽水浮沉、色彩與密度找答案","sc":"高雄市立明華國民中學","t":2,"aw":"銅獎","f":"FOOD","v":null},{"y":2025,"g":"B","zh":"愈健康，愈多泡！探討氣泡水加咖啡的泡沫產生可能原因與抗氧化關聯","sc":"高雄市立明華國民中學","t":2,"aw":"銅獎","f":"FOOD","v":null},{"y":2025,"g":"B","zh":"音訊全無－聲音頻率及隔音材質的研究探討","sc":"新北市立林口國民中學","t":3,"aw":"優選","f":"PHYS","v":null},{"y":2025,"g":"B","zh":"是誰決定了我們的命運?-鬼腳圖的命中注定","sc":"高雄市立美濃國民中學","t":3,"aw":"優選","f":"ENG","v":null},{"y":2025,"g":"B","zh":"正多邊形炮口與空氣炮空氣環的關係研究","sc":"台南市立建興國中","t":3,"aw":"優選","f":"PHYS","v":null},{"y":2025,"g":"B","zh":"搶救活水槽大作戰","sc":"新北市私立康橋高級中學(含附中小)","t":3,"aw":"優選","f":"ENV","v":null},{"y":2025,"g":"B","zh":"寶特瓶燈亮度、廣度、夜間照明之研究","sc":"台北市私立復興實驗高級中學(含附中)","t":4,"aw":"佳作","f":"PHYS","v":null},{"y":2025,"g":"B","zh":"『線』上吃播主！線蟲『肥』滋滋的土壤美食之旅","sc":"新北市私立竹林高級中學(含附中)","t":4,"aw":"佳作","f":"BIO","v":null},{"y":2025,"g":"B","zh":"「鐵心發熱」-探討暖暖包發熱的效能","sc":"台南市立永康國民中學、台南市立復興國民中學","t":4,"aw":"佳作","f":"CHEM","v":null},{"y":2025,"g":"B","zh":"蝶豆花彩虹晶球~蝶豆花與海藻酸鈉的創意","sc":"台南市立學甲國中","t":4,"aw":"佳作","f":"CHEM","v":null},{"y":2025,"g":"B","zh":"AI 傷口檢測與照護系統","sc":"臺北市立明德國民中學","t":5,"aw":"國網中心獎","f":"ENG","v":null},{"y":2026,"g":"B","zh":"鹽對了，肉鮮嫩~探討不同鹽度對鹽麴影響及醃肉應用","sc":"高雄市立明華國民中學","t":0,"aw":"金獎","f":"FOOD","v":null}];
+const INS = [["明華國中四連霸", "2023–2026 年連續四年拿下國中組第一名／金獎，2026 年包辦金、銀、銅。搜尋「明華」可以看到 14 件得獎作品。"], ["高票作品多半有得獎", "2024 年前三高票中，〈永續綠能水質清淨機〉（1,065 票）與〈「噪」去叨位？〉（874 票）都拿到佳作；但第一名〈摺摺稱奇〉只有 201 票。"], ["結構與仿生是強項", "三浦摺疊、蛤蜊防溢器、紙柱、減震槌：用簡單材料做設計，再測負重或效果，是國中組常見的得獎路線。"], ["康橋連續入選", "2022 年〈五秒見真假〉、2024 年〈酵傲啡因〉、2025 年〈搶救活水槽大作戰〉都拿下優選。搜尋「康橋」可找到。"]];
+const SUB = {PHYS:"物理",BIO:"生物",CHEM:"化學",ENV:"環境永續",FOOD:"食品飲食",ENG:"工程資訊",SOC:"心理社會",EARTH:"地科天文",OTH:"其他"};
+const URL = {2022:"https://sciexplore2022.colife.org.tw/winner.php",2023:"https://sciexplore2023.colife.org.tw/winner.php",2024:"https://sciexplore2024.colife.org.tw/winner",2025:"https://www.nchc.org.tw/UploadImage/MessageItem/638858429705461972.pdf",2026:"https://n.yam.com/Article/20260616457707"};
+const SC = [["all","全部"],["won","只看得獎"],["y24","2024 全部參賽"]];
+const AW = [["0","第一名・金獎",t=>t===0],["1","第二名・銀獎",t=>t===1],["2","第三名・銅獎",t=>t===2],["3","優選",t=>t===3],["4","佳作",t=>t===4],["5","特別獎",(t,d)=>t===5||!!d.sp]];
+const state = {q:"",sc:null,yr:null,sub:null,aw:null,sort:"award",shown:40};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const won = d => d.t<9;
+const fmt = n => n.toLocaleString("en-US");
+
+const all24 = DATA.filter(d=>d.y===2024&&d.id), wins = DATA.filter(won);
+const topV = all24.filter(d=>d.v!=null).sort((a,b)=>b.v-a.v)[0];
+$("h-n").textContent = DATA.length;
+$("stats").innerHTML = [
+  [all24.length,"件 2024 年參賽作品"],[wins.length,"件 2022–2026 得獎"],
+  [all24.length?Math.round(all24.filter(won).length/all24.length*1000)/10+"%":"—","2024 年得獎比例"],
+  [topV?fmt(topV.v):"—","2024 最高網路票數"]
+].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+const cAll = {}, cWin = {};
+all24.forEach(d=>cAll[d.f]=(cAll[d.f]||0)+1);
+wins.forEach(d=>cWin[d.f]=(cWin[d.f]||0)+1);
+const keys = Object.keys(SUB).filter(k=>cAll[k]||cWin[k]).sort((a,b)=>((cAll[b]||0)/(all24.length||1)+(cWin[b]||0)/wins.length)-((cAll[a]||0)/(all24.length||1)+(cWin[a]||0)/wins.length));
+const pA = k => (cAll[k]||0)/(all24.length||1)*100, pW = k => (cWin[k]||0)/(wins.length||1)*100;
+const mx = Math.max(...keys.map(k=>Math.max(pA(k),pW(k))));
+$("bars").innerHTML = keys.map(k=>`<div class="bar"><span>${SUB[k]}</span><span class="track"><span class="fill" style="width:${pA(k)/mx*100}%;background:var(--${k})"></span><span class="win" style="width:${pW(k)/mx*100}%;background:var(--${k});height:6px;top:4px"></span></span><span class="n">${Math.round(pA(k))}%｜${Math.round(pW(k))}%</span></div>`).join("");
+$("insights").innerHTML = INS.map(([b,p],i)=>`<li><span class="k">0${i+1}</span><div><b>${b}</b><p>${p}</p></div></li>`).join("");
+
+function chips(el, items, key){
+  items.forEach(([v,label])=>{
+    const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=label; b.dataset.v=v;
+    b.setAttribute("aria-pressed","false");
+    b.onclick=()=>{state[key]=state[key]===v?null:v; state.shown=40;
+      el.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.v===state[key]))); render();};
+    el.appendChild(b);
+  });
+}
+const years = [...new Set(DATA.map(d=>d.y))].sort((a,b)=>b-a);
+chips($("f-sc"), SC.slice(1), "sc");
+chips($("f-yr"), years.map(y=>[String(y),`${y}（${DATA.filter(d=>d.y===y).length}）`]), "yr");
+chips($("f-sub"), Object.keys(SUB).filter(k=>DATA.some(d=>d.f===k)).map(k=>[k,`${SUB[k]} ${DATA.filter(d=>d.f===k).length}`]), "sub");
+chips($("f-aw"), AW.filter(a=>DATA.some(d=>a[2](d.t,d))).map(a=>[a[0],a[1]]), "aw");
+$("q").addEventListener("input",e=>{state.q=e.target.value.trim().toLowerCase();state.shown=40;render();});
+$("sort").addEventListener("change",e=>{state.sort=e.target.value;state.shown=40;render();});
+$("more").onclick=()=>{state.shown+=40;render();};
+
+function filtered(){
+  const terms = state.q.split(/\s+/).filter(Boolean);
+  const aw = AW.find(a=>a[0]===state.aw);
+  const r = DATA.filter(d=>(state.sc!=="won"||won(d))&&(state.sc!=="y24"||(d.y===2024&&d.id))&&
+    (!state.yr||d.y===+state.yr)&&(!state.sub||d.f===state.sub)&&(!aw||aw[2](d.t,d))&&
+    terms.every(t=>(d.zh+" "+d.sc+" "+(d.id||"")+" "+d.aw+" "+(d.sp||"")+" "+SUB[d.f]).toLowerCase().includes(t)));
+  const cmp = {
+    award:(a,b)=>a.t-b.t||b.y-a.y||(b.v??-1)-(a.v??-1),
+    vote:(a,b)=>(b.v??-1)-(a.v??-1)||a.t-b.t,
+    new:(a,b)=>b.y-a.y||a.t-b.t||(a.id||"").localeCompare(b.id||""),
+    id:(a,b)=>b.y-a.y||(a.id||"~").localeCompare(b.id||"~")}[state.sort];
+  return r.sort(cmp);
+}
+function render(){
+  const r = filtered();
+  $("count").textContent = `共 ${r.length} 件符合`;
+  $("list").innerHTML = r.length ? r.slice(0,state.shown).map(d=>{
+    const link = d.id ? `https://sciexplore2024.colife.org.tw/work/2024/${d.id}` : URL[d.y];
+    return `<div class="row${won(d)?" won":""}">
+      <span class="id">${d.y}<small>${d.id||"得獎名單"}</small></span>
+      <span class="tt">${esc(d.zh)}</span>
+      <span class="vt">${d.v!=null?fmt(d.v)+" 票":""}</span>
+      <span class="mt"><span class="tag" style="background:var(--${d.f})">${SUB[d.f]}</span>${won(d)?`<span class="aw">${esc(d.aw)}</span>`:""}${d.sp?`<span class="spb">${esc(d.sp)}</span>`:""}${d.sc?`<span>${esc(d.sc)}</span>`:""}
+        <a href="${link}" target="_blank" rel="noopener">${d.id?"看作品 ↗":"名單來源 ↗"}</a></span>
+    </div>`}).join("") : `<div class="empty">沒有符合的作品，試著減少篩選條件或換個關鍵字。</div>`;
+  $("more").hidden = r.length <= state.shown;
+}
+render();
+</script>
+
+</body></html>
