@@ -351,6 +351,7 @@ table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
 </template>
 
 
+
 <script>
 /* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
 if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
@@ -484,6 +485,8 @@ I18N.add({
 [/^待訂正・錯 (\d+) 次$/,"To correct · wrong $1×"],
 [/^(代數|幾何|數論|計數與機率)：(.*)$/s,(m,a,r)=>I18N.t(a)+": "+r],[/^正確答案：(.*)$/s,"Answer: $1"]
 ]);
+
+I18N.add({"共收錄 2000–2026 年 55 份 AMC 10 試卷（含 2002 年臺灣專用的 10P）。": "55 AMC 10 papers from 2000 to 2026 (incl. the 2002 10P written for Taiwan).", "計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 算分。題目比近年基礎一些，前半部適合入門練習。": "75 minutes, no calculator, scored 6 / 1.5 / 0. A bit more basic than recent papers; the first half suits beginners.", "較早的考卷，前半部適合入門練習。2007 年以前的考卷，空白題給 2～2.5 分（2007 年起才改成 1.5 分），早年也允許使用計算機。寫的時候照現在規則 6 / 1.5 / 0 自評、不用計算機，分數才能和近年比較。": "Older paper; the first half suits beginners. Before 2007 a blank was worth 2–2.5 points (1.5 from 2007 on), and calculators were allowed in the early years. Score yourself by today's 6 / 1.5 / 0 rule without a calculator so you can compare with recent years.", "AMC 10 最早的兩屆，只有一份試卷，題目偏基礎，適合入門暖身。2007 年以前的考卷，空白題給 2～2.5 分（2007 年起才改成 1.5 分），早年也允許使用計算機。寫的時候照現在規則 6 / 1.5 / 0 自評、不用計算機，分數才能和近年比較。": "The first two AMC 10s, one paper each; mostly basic problems, good for warming up. Before 2007 a blank was worth 2–2.5 points (1.5 from 2007 on), and calculators were allowed in the early years. Score yourself by today's 6 / 1.5 / 0 rule without a calculator so you can compare with recent years.", "2021 年考了兩次：2 月的 Spring 和 11 月的 Fall，所以這一年有四份試卷。計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。": "There were two sittings in 2021 — Spring in February and Fall in November — so the year has four papers. 75 minutes, no calculator. Difficulty is close to today's, so these are good for lots of practice.", "2002 AMC 10P（臺灣專用練習卷）": "2002 AMC 10P (practice paper written for Taiwan)", "AMC 出題委員為臺灣學校特別出的一份卷子，2002 年 1 月 5 日在臺灣考，約 3 萬人參加，之後公開當作練習題。當年空白題給 2.5 分；照現在規則 6 / 1.5 / 0 自評即可。": "A paper the AMC staff wrote specially for schools in Taiwan, taken there on 5 January 2002 by about 30,000 students and later released as practice. Blanks were worth 2.5 then; just score yourself by today's 6 / 1.5 / 0."});
 
 </script>
 <script>
@@ -629,7 +632,7 @@ function archiveView(){
    <label for="mn-${a.id}">花了</label><input id="mn-${a.id}" class="num" type="number" min="0" max="300" data-mn="${a.id}" value="${esc(r.mn??"")}"><span class="count">分鐘</span></div>
    <textarea data-nt="${a.id}" placeholder="筆記：錯了哪幾題、是哪個主題、正確想法是什麼">${esc(r.nt||"")}</textarea>`:""}</article>`};
   const SEC=[["info","比賽資訊"],["p1","2022–2026 考古題（近五年）"],["p2","2015–2021 考古題"],["p3","2002–2014 考古題"],["p4","2000–2001 考古題"],["learn","練習資源"]];
-  return `<div class="grid"><aside class="side panel"><h2>考古題怎麼用</h2><p class="count">共收錄 2000–2026 年 54 份 AMC 10 試卷。</p><ol class="tight"><li>點「線上計時作答」直接在網路上寫；或點「題目」印出來，計時 75 分鐘寫在紙上。LIVE 另有簡體中文版可對照。</li><li>寫完點「答案」對答案，照 6 / 1.5 / 0 算分，填進自評分數。</li><li>錯的題目點「逐題詳解」看多種解法，把重點寫在筆記。</li></ol><p class="count">試題版權屬 MAA，本站只提供連結與練習紀錄。</p>${exportBox()}</aside>
+  return `<div class="grid"><aside class="side panel"><h2>考古題怎麼用</h2><p class="count">共收錄 2000–2026 年 55 份 AMC 10 試卷（含 2002 年臺灣專用的 10P）。</p><ol class="tight"><li>點「線上計時作答」直接在網路上寫；或點「題目」印出來，計時 75 分鐘寫在紙上。LIVE 另有簡體中文版可對照。</li><li>寫完點「答案」對答案，照 6 / 1.5 / 0 算分，填進自評分數。</li><li>錯的題目點「逐題詳解」看多種解法，把重點寫在筆記。</li></ol><p class="count">試題版權屬 MAA，本站只提供連結與練習紀錄。</p>${exportBox()}</aside>
   <section>${SEC.map(([k,h])=>{const g=A.filter(a=>a.sec===k);if(!g.length)return "";const d=g.filter(a=>(store.arc[a.id]||{}).done).length;
     return `<details class="secd" data-sec="${k}" ${openSec.has(k)?"open":""}><summary><span class="sh">${h}</span><span class="count">${g[0].m?`完成 ${d} / ${g.length} 份`:`${g.length} 項`}</span></summary>${g.map(row).join("")}</details>`}).join("")}</section></div>`;
 }
