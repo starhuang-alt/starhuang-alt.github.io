@@ -343,6 +343,7 @@ table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
 
 
 
+
 <script>
 /* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
 if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
@@ -525,6 +526,8 @@ I18N.add({},[
 [/^(\d{4}) 第 (\d+) 屆 IJSO (選擇題|理論題|實驗題)$/,(m,y,n,k)=>y+" IJSO (no. "+n+") "+({"選擇題":"multiple choice","理論題":"theory","實驗題":"experiment"})[k]]
 ]);
 
+I18N.add({"IJSO 章程：參賽資格與競賽規則（英文）": "IJSO Statutes: eligibility and competition rules (English)", "規定參賽年齡（當年 12 月 31 日未滿 16 歲）、每隊 6 人和三輪考試的基本規則。2007 年第一次修訂就在臺北通過。": "Sets the age limit (under 16 on 31 December of the contest year), teams of 6, and the basic rules for the three rounds. The first amendment was passed in Taipei in 2007.", "IJSO Statutes（PDF）": "IJSO Statutes (PDF)", "IJSO 2025 俄羅斯：三輪考試說明": "IJSO 2025 Russia: the three exam rounds", "IJSO 2025 主辦單位": "IJSO 2025 organisers", "最近一屆主辦單位寫的考試流程：實驗、理論、選擇題三輪各考什麼、怎麼進行，可以先熟悉國際賽的節奏。": "The latest host's description of the experimental, theory and multiple-choice rounds — what each covers and how it runs. Good for getting a feel for the international contest.", "國內補充資料": "Taiwan: extra resources", "國外選拔賽考古題": "Past papers from other countries' selection exams", "歷年國內選拔及培訓辦法（比較推薦名額規則）": "Taiwan selection and training rules by year (compare nomination quotas)", "臺師大科教中心": "NTNU Science Education Center", "除了每 4 班推薦 1 人，前一年有國手的學校可再加推薦至多 5 人；已錄取高中科學班、分區科展特優或優等的學生也不佔校內名額。選拔分初選、複選、決選三階段。": "Besides 1 nominee per 4 classes, schools that had a national team member the previous year may nominate up to 5 more; students admitted to a senior-high science class or with top regional science-fair awards do not count against the school quota. Selection has three stages: first round, second round and final.", "2023 選拔及培訓辦法": "2023 selection and training rules", "2022 選拔及培訓辦法": "2022 selection and training rules", "國手的升學優待：保送高中": "Admission benefit for national team members: direct entry to senior high", "教育部": "Ministry of Education", "國家代表隊可依教育部升學優待辦法第 6 條，申請保送高中或五專。": "National team members may apply for direct admission to a senior high school or five-year junior college under Article 6 of the MOE admission-benefit regulations.", "2025 選拔辦法（含獎勵條文）": "2025 selection rules (incl. awards clause)", "印度 NSEJS（第一階段）考古題與答案": "India NSEJS (stage 1) past papers and answers", "IAPT 印度物理教師協會": "IAPT (Indian Association of Physics Teachers)", "印度選拔 IJSO 國手的第一關：2 小時選擇題，範圍到十年級（約國三），每年 11 月底考，含物理、化學、生物和數學。很適合拿來練初選選擇題。": "India's first stage for IJSO selection: 2 hours of multiple choice, syllabus up to class X (about grade 9), held in late November, covering physics, chemistry, biology and maths. Great practice for first-round multiple choice.", "IAPT 官方網站": "IAPT official website", "印度 INJSO（第二階段）考古題與詳解": "India INJSO (stage 2) past papers and solutions", "HBCSE 霍米巴巴科學教育中心": "HBCSE (Homi Bhabha Centre for Science Education)", "NSEJS 前段班才能考：3 小時、滿分 180 分，有官方完整詳解。題目比 NSEJS 深，適合準備複選的同學。總表在 Junior Science 分頁。": "Only top NSEJS scorers sit it: 3 hours, 180 marks, with full official solutions. Harder than NSEJS — good for students preparing for the second round. The list is under the Junior Science tab.", "歷屆試題與詳解總表": "Past papers and solutions list", "INJSO 2023 試題與詳解": "INJSO 2023 paper and solutions", "INJSO 2020 試題與詳解": "INJSO 2020 paper and solutions", "澳洲 Junior Science Olympiad 考古題（附答案）": "Australia Junior Science Olympiad past exams (with answers)", "澳洲選拔 IJSO 國手的考試，分七八年級、九十年級兩卷，範圍含生物、化學、地球科學、物理，每份都有答案版。題目情境多、英文好讀，適合入門練英文科學題。": "Australia's IJSO selection exam, with separate Years 7–8 and 9–10 papers covering biology, chemistry, earth science and physics, each with an answer version. Context-rich and readable — a good start for English science questions.", "2020–2025 考古題總表": "2020–2025 past exams list", "2024 九、十年級卷": "2024 Years 9–10 paper"});
+
 </script>
 <script>
 {
@@ -539,7 +542,7 @@ let Q=[],A=[],byQ={};
 let store={lv:"basic",lang:"zh",res:{},wrong:{},arc:{},mocks:[],ft:[],fd:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.res)store=Object.assign(store,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
-const openSec=new Set(["info","mcq","learn"]);
+const openSec=new Set(["info","mcq","intl","learn"]);
 let view="practice",sess=null,mock=null,hints={},busy={},SAMPLE=null,aiOff=false,DL=null,pdfBusy=false,pdfMsg="",tick=null;
 const app=document.getElementById("app");
 const tx=o=>typeof o==="string"?o:(o[store.lang]||o.zh);
@@ -670,7 +673,7 @@ function archiveView(){
    ${a.m?`<div class="prow"><label for="sc-${a.id}">自評分數</label><input id="sc-${a.id}" class="num" type="number" min="0" max="${a.max||30}" step="0.25" data-sc="${a.id}" value="${esc(r.sc??"")}"><span class="count">/ ${a.max||30}</span>
    <label for="mn-${a.id}">花了</label><input id="mn-${a.id}" class="num" type="number" min="0" max="300" data-mn="${a.id}" value="${esc(r.mn??"")}"><span class="count">分鐘</span></div>
    <textarea data-nt="${a.id}" placeholder="筆記：錯了哪幾題、是哪個主題、正確想法是什麼">${esc(r.nt||"")}</textarea>`:""}</article>`};
-  const SEC=[["info","比賽與選拔資訊"],["mcq","國際賽選擇題（中文翻譯）"],["theory","國際賽理論題（中文翻譯）"],["lab","國際賽實驗題（中文翻譯）"],["learn","練習資源"]];
+  const SEC=[["info","比賽與選拔資訊"],["mcq","國際賽選擇題（中文翻譯）"],["theory","國際賽理論題（中文翻譯）"],["lab","國際賽實驗題（中文翻譯）"],["dom","國內補充資料"],["intl","國外選拔賽考古題"],["learn","練習資源"]];
   return `<div class="grid"><aside class="side panel"><h2>考古題怎麼用</h2><p class="count">收錄臺師大科學教育中心在《科學教育月刊》刊登的 2005–2024 年國際賽中文翻譯，以及 IJSO 官方英文原卷。</p><ol class="tight"><li>選擇題先從中文翻譯開始：計時寫完再對官方答案，照答對 +1、答錯 −0.25 算分，填進自評分數。</li><li>理論題、實驗題沒有選項，先讀題、列出要用的公式和步驟，再對照官方答案與評分標準。</li><li>錯的題目寫在筆記，注意是哪一科、哪個觀念。</li></ol><p class="count">試題版權屬 IJSO 與各主辦國，中文翻譯版權屬臺師大科教中心，本站只提供連結與練習紀錄。</p>${exportBox()}</aside>
   <section>${SEC.map(([k,h])=>{const g=A.filter(a=>a.sec===k);if(!g.length)return "";const d=g.filter(a=>(store.arc[a.id]||{}).done).length;
     return `<details class="secd" data-sec="${k}" ${openSec.has(k)?"open":""}><summary><span class="sh">${h}</span><span class="count">${g[0].m?`完成 ${d} / ${g.length} 份`:`${g.length} 項`}</span></summary>${g.map(row).join("")}</details>`}).join("")}</section></div>`;
