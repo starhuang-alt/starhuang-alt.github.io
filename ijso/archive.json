@@ -29,19 +29,23 @@
 "m": 0,
 "l": [
 {
-"n": "國中科學奧林匹亞網站",
-"u": "https://tpmso.org/twijso/"
+"n": "國中科學奧林匹亞官方網站",
+"u": "https://tpmso.k12ea.gov.tw/twijso/"
 },
 {
-"n": "2026 校內初選辦法範例（弘道國中）",
-"u": "https://www.htjh.tp.edu.tw/wp-content/uploads/doc/t270/2026年國際國中科學奧林匹亞競賽代表隊(校內).pdf"
+"n": "2026 選拔培訓辦法",
+"u": "https://tpmso.k12ea.gov.tw/twijso/index.php/about/rule/"
 },
 {
-"n": "2025 國家代表隊選拔及培訓辦法",
-"u": "https://cloudschool.chc.edu.tw/open-message/074536/get-file/67cbaa40fc9018250f5a9002"
+"n": "重要日程",
+"u": "https://tpmso.k12ea.gov.tw/twijso/index.php/timeline/"
+},
+{
+"n": "競賽命題大綱",
+"u": "https://tpmso.k12ea.gov.tw/twijso/index.php/timeline/syllabus/"
 }
 ],
-"note": "由各國中依班級數推薦學生參加初選（約每 4 班 1 人，可外加 1 位女學生；分區科展國中組特優、優等可另外推薦）。2026 年初選在 5 月 23 日下午，分選擇題和非選擇題，選擇題答錯倒扣 1/4 題分，錄取 30–35 人進入複選、決選，國家代表隊 6 人。"
+"note": "2026 年（第 23 屆）流程：4 月 20 日前由學校報名 → 5 月 23 日下午初選（選擇題 80 分鐘、答錯倒扣 1/4 題分；非選擇題 80 分鐘），錄取 30–35 人 → 7/25–8/6 複選研習營（數學、物理、化學、生物、地球科學，物化生含實驗評量），取 10 人 → 8/22–24 決選，取 6 人為國家代表隊 → 9–11 月培訓 → 12 月 2–9 日到保加利亞索菲亞比賽。推薦名額每 4 班 1 人，另可外加 1 位女學生。"
 },
 {
 "id": "guide",
@@ -58,12 +62,66 @@
 "note": "國中參加 IJSO，上高中後可以接著挑戰物理、化學、生物等學科奧林匹亞；導覽頁整理了各項的選拔流程和時程。"
 },
 {
+"id": "mcq2025",
+"sec": "mcq",
+"t": "2025 第 22 屆 IJSO 選擇題",
+"src": "國中科學奧林匹亞網站",
+"m": 180,
+"l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2026/02/2025_test_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2026/02/2025_test_eng.pdf"
+},
+{
+"n": "官方英文原卷與答案",
+"u": "https://ijsoweb.org/downloads"
+}
+],
+"note": "國際賽選擇題 30 題、3 小時。計時寫完後到官方網站對答案，照答對 +1、答錯 −0.25 算分。",
+"max": 30
+},
+{
+"id": "mcq2024",
+"sec": "mcq",
+"t": "2024 第 21 屆 IJSO 選擇題",
+"src": "國中科學奧林匹亞網站",
+"m": 180,
+"l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2025/02/2024_test_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2025/02/2024_test_eng.pdf"
+},
+{
+"n": "官方英文原卷與答案",
+"u": "https://ijsoweb.org/downloads"
+}
+],
+"note": "國際賽選擇題 30 題、3 小時。計時寫完後到官方網站對答案，照答對 +1、答錯 −0.25 算分。",
+"max": 30
+},
+{
 "id": "mcq2023",
 "sec": "mcq",
 "t": "2023 第 20 屆 IJSO 選擇題",
-"src": "科學教育月刊",
+"src": "國中科學奧林匹亞網站／科學教育月刊",
 "m": 180,
 "l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2024/02/2023_test_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2024/02/2023_test_eng.pdf"
+},
 {
 "n": "選擇題（上）",
 "u": "https://www.sec.ntnu.edu.tw/uploads/asset/data/677bcdc50e0b30483e0996b6/5-P55-64-2023%E5%B9%B4%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%B1%86%E5%9C%8B%E9%9A%9B%E5%9C%8B%E4%B8%AD%E7%A7%91%E5%AD%B8%E5%A5%A7%E6%9E%97%E5%8C%B9%E4%BA%9E%E7%AB%B6%E8%B3%BD-%E9%81%B8%E6%93%87%E9%A1%8C%E8%A9%A6%E9%A1%8C%E4%B8%8A.pdf"
@@ -84,9 +142,17 @@
 "id": "mcq2022",
 "sec": "mcq",
 "t": "2022 第 19 屆 IJSO 選擇題",
-"src": "科學教育月刊",
+"src": "國中科學奧林匹亞網站／科學教育月刊",
 "m": 180,
 "l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2023/03/2022_test_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2023/03/2022_test_eng.pdf"
+},
 {
 "n": "選擇題（上）",
 "u": "https://www.sec.ntnu.edu.tw/uploads/asset/data/65d720b40e0b305702f25e86/5-P48-56-2022%E5%B9%B4%E7%AC%AC%E5%8D%81%E4%B9%9D%E5%B1%86%E5%9C%8B%E9%9A%9B%E5%9C%8B%E4%B8%AD%E7%A7%91%E5%AD%B8%E5%A5%A7%E6%9E%97%E5%8C%B9%E4%BA%9E%E7%AB%B6%E8%B3%BD-%E9%81%B8%E6%93%87%E9%A1%8C%E8%A9%A6%E9%A1%8C%E4%B8%8A.pdf"
@@ -107,9 +173,17 @@
 "id": "mcq2021",
 "sec": "mcq",
 "t": "2021 第 18 屆 IJSO 選擇題",
-"src": "科學教育月刊",
+"src": "國中科學奧林匹亞網站／科學教育月刊",
 "m": 180,
 "l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2022/04/2021_test_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2022/04/2021_test_eng.pdf"
+},
 {
 "n": "選擇題（上）",
 "u": "https://www.sec.ntnu.edu.tw/uploads/asset/data/6461dafd0e0b30fd32b3804c/5-P42-53-2021%E5%B9%B4%E7%AC%AC%E5%8D%81%E5%85%AB%E5%B1%86%E5%9C%8B%E9%9A%9B%E5%9C%8B%E4%B8%AD%E7%A7%91%E5%AD%B8%E5%A5%A7%E6%9E%97%E5%8C%B9%E4%BA%9E%E7%AB%B6%E8%B3%BD-%E9%81%B8%E6%93%87%E9%A1%8C_%E4%B8%8A_.pdf"
@@ -313,12 +387,43 @@
 "max": 30
 },
 {
+"id": "theory2025",
+"sec": "theory",
+"t": "2025 第 22 屆 IJSO 理論題",
+"src": "國中科學奧林匹亞網站",
+"m": 180,
+"l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2026/02/2025_theo_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2026/02/2025_theo_eng.pdf"
+},
+{
+"n": "官方英文原卷與答案",
+"u": "https://ijsoweb.org/downloads"
+}
+],
+"note": "國際賽理論題通常是 3 題長情境題（物理、化學、生物各一），要寫出計算過程。先挑自己最熟的科目寫。",
+"max": 30
+},
+{
 "id": "theory2024",
 "sec": "theory",
 "t": "2024 第 21 屆 IJSO 理論題",
-"src": "科學教育月刊",
+"src": "國中科學奧林匹亞網站／科學教育月刊",
 "m": 180,
 "l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2025/02/2024_theo_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2025/02/2024_theo_eng.pdf"
+},
 {
 "n": "理論題（3）",
 "u": "https://www.sec.ntnu.edu.tw/uploads/asset/data/6a4e19300e0b3074fdde9af7/5-P61-64-2024%E5%B9%B4%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%80%E5%B1%86%E5%9C%8B%E9%9A%9B%E5%9C%8B%E4%B8%AD%E7%A7%91%E5%AD%B8%E5%A5%A7%E6%9E%97%E5%8C%B9%E4%BA%9E%E7%AB%B6%E8%B3%BD-%E7%90%86%E8%AB%96%E9%A1%8C%E8%A9%A6%E9%A1%8C_3_.pdf"
@@ -339,9 +444,17 @@
 "id": "theory2023",
 "sec": "theory",
 "t": "2023 第 20 屆 IJSO 理論題",
-"src": "科學教育月刊",
+"src": "國中科學奧林匹亞網站／科學教育月刊",
 "m": 180,
 "l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2024/02/2023_theo_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2024/02/2023_theo_eng.pdf"
+},
 {
 "n": "理論題（上）",
 "u": "https://www.sec.ntnu.edu.tw/uploads/asset/data/660a76090e0b305702f2c1ab/5-P50-57-2023%E5%B9%B4%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%B1%86%E5%9C%8B%E9%9A%9B%E5%9C%8B%E4%B8%AD%E7%A7%91%E5%AD%B8%E5%A5%A7%E6%9E%97%E5%8C%B9%E4%BA%9E%E7%AB%B6%E8%B3%BD-%E7%90%86%E8%AB%96%E9%A1%8C%E8%A9%A6%E9%A1%8C_%E4%B8%8A_.pdf"
@@ -349,6 +462,52 @@
 {
 "n": "理論題（下）",
 "u": "https://www.sec.ntnu.edu.tw/uploads/asset/data/66320a470e0b305702f34c73/5-P43-51-2023%E5%B9%B4%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%B1%86%E5%9C%8B%E9%9A%9B%E5%9C%8B%E4%B8%AD%E7%A7%91%E5%AD%B8%E5%A5%A7%E6%9E%97%E5%8C%B9%E4%BA%9E%E7%AB%B6%E8%B3%BD-%E7%90%86%E8%AB%96%E9%A1%8C%E8%A9%A6%E9%A1%8C_%E4%B8%8B_.pdf"
+},
+{
+"n": "官方英文原卷與答案",
+"u": "https://ijsoweb.org/downloads"
+}
+],
+"note": "國際賽理論題通常是 3 題長情境題（物理、化學、生物各一），要寫出計算過程。先挑自己最熟的科目寫。",
+"max": 30
+},
+{
+"id": "theory2022",
+"sec": "theory",
+"t": "2022 第 19 屆 IJSO 理論題",
+"src": "國中科學奧林匹亞網站",
+"m": 180,
+"l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2023/03/2022_theo_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2023/03/2022_theo_eng.pdf"
+},
+{
+"n": "官方英文原卷與答案",
+"u": "https://ijsoweb.org/downloads"
+}
+],
+"note": "國際賽理論題通常是 3 題長情境題（物理、化學、生物各一），要寫出計算過程。先挑自己最熟的科目寫。",
+"max": 30
+},
+{
+"id": "theory2021",
+"sec": "theory",
+"t": "2021 第 18 屆 IJSO 理論題",
+"src": "國中科學奧林匹亞網站",
+"m": 180,
+"l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2022/04/2021_theo_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2022/04/2021_theo_eng.pdf"
 },
 {
 "n": "官方英文原卷與答案",
@@ -458,12 +617,64 @@
 "max": 30
 },
 {
+"id": "lab2025",
+"sec": "lab",
+"t": "2025 第 22 屆 IJSO 實驗題",
+"src": "國中科學奧林匹亞網站",
+"m": 0,
+"l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2026/02/2025_exp_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2026/02/2025_exp_eng.pdf"
+},
+{
+"n": "官方英文原卷與答案",
+"u": "https://ijsoweb.org/downloads"
+}
+],
+"note": "實驗題要動手操作，在家無法完整重現；重點是讀懂實驗步驟、數據表與作圖要求，練習處理數據和誤差。"
+},
+{
+"id": "lab2024",
+"sec": "lab",
+"t": "2024 第 21 屆 IJSO 實驗題",
+"src": "國中科學奧林匹亞網站",
+"m": 0,
+"l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2025/02/2024_exp_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2025/02/2024_exp_eng.pdf"
+},
+{
+"n": "官方英文原卷與答案",
+"u": "https://ijsoweb.org/downloads"
+}
+],
+"note": "實驗題要動手操作，在家無法完整重現；重點是讀懂實驗步驟、數據表與作圖要求，練習處理數據和誤差。"
+},
+{
 "id": "lab2023",
 "sec": "lab",
 "t": "2023 第 20 屆 IJSO 實驗題",
-"src": "科學教育月刊",
+"src": "國中科學奧林匹亞網站／科學教育月刊",
 "m": 0,
 "l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2024/02/2023_exp_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2024/02/2023_exp_eng.pdf"
+},
 {
 "n": "實驗題（上）",
 "u": "https://www.sec.ntnu.edu.tw/uploads/asset/data/66544e460e0b305702f47f41/5-P56-64-2023%E5%B9%B4%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%B1%86%E5%9C%8B%E9%9A%9B%E5%9C%8B%E4%B8%AD%E7%A7%91%E5%AD%B8%E5%A5%A7%E6%9E%97%E5%8C%B9%E4%BA%9E%E7%AB%B6%E8%B3%BD-%E5%AF%A6%E9%A9%97%E9%A1%8C%E8%A9%A6%E9%A1%8C_%E4%B8%8A_.pdf"
@@ -471,6 +682,50 @@
 {
 "n": "實驗題（下）",
 "u": "https://www.sec.ntnu.edu.tw/uploads/asset/data/667e6d1b0e0b305702f5c61f/5-P42-55-2023%E5%B9%B4%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%B1%86%E5%9C%8B%E9%9A%9B%E5%9C%8B%E4%B8%AD%E7%A7%91%E5%AD%B8%E5%A5%A7%E6%9E%97%E5%8C%B9%E4%BA%9E%E7%AB%B6%E8%B3%BD-%E5%AF%A6%E9%A9%97%E9%A1%8C%E8%A9%A6%E9%A1%8C_%E4%B8%8B_.pdf"
+},
+{
+"n": "官方英文原卷與答案",
+"u": "https://ijsoweb.org/downloads"
+}
+],
+"note": "實驗題要動手操作，在家無法完整重現；重點是讀懂實驗步驟、數據表與作圖要求，練習處理數據和誤差。"
+},
+{
+"id": "lab2022",
+"sec": "lab",
+"t": "2022 第 19 屆 IJSO 實驗題",
+"src": "國中科學奧林匹亞網站",
+"m": 0,
+"l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2024/02/2022_exp_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2023/03/2022_exp_eng.pdf"
+},
+{
+"n": "官方英文原卷與答案",
+"u": "https://ijsoweb.org/downloads"
+}
+],
+"note": "實驗題要動手操作，在家無法完整重現；重點是讀懂實驗步驟、數據表與作圖要求，練習處理數據和誤差。"
+},
+{
+"id": "lab2021",
+"sec": "lab",
+"t": "2021 第 18 屆 IJSO 實驗題",
+"src": "國中科學奧林匹亞網站",
+"m": 0,
+"l": [
+{
+"n": "官方中文翻譯（國中科學奧林匹亞網站）",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2022/04/2021_exp_cht.pdf"
+},
+{
+"n": "官方英文原卷",
+"u": "https://tpmso.k12ea.gov.tw/twijso/wp-content/uploads/2022/04/2021_exp_eng.pdf"
 },
 {
 "n": "官方英文原卷與答案",
