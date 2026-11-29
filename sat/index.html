@@ -361,6 +361,7 @@ ul.notes{margin:4px 0 8px;padding-left:20px}ul.notes li{margin:3px 0}
 
 
 
+
 <script>
 /* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
 if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
@@ -507,6 +508,8 @@ I18N.add({
 
 I18N.add({"不要加 %、$ 或逗號，只填數字。": "Don't include %, $ or commas — numbers only.", "帶分數要寫成假分數（例如 7/2）或小數（例如 3.5）。": "Write mixed numbers as improper fractions (e.g. 7/2) or decimals (e.g. 3.5).", "太長了：正數最多 5 個字元、負數最多 6 個（含負號）。分數太長就改寫成小數，小數填到第 4 個字元為止（截斷或四捨五入都可以）。": "Too long: up to 5 characters for a positive answer, 6 for a negative one (including the sign). Write a long fraction as a decimal and stop when the spaces are full (truncating or rounding are both fine).", "自己填答案：可填整數、分數（如 3/4）或小數，負數用 -；正數最多 5 個字元、負數 6 個": "Enter your own answer: an integer, a fraction (like 3/4) or a decimal; use - for negatives. Up to 5 characters, 6 for negatives", "可下載列印的 PDF，適合在紙上練習或給老師上課使用。紙本卷不分難易模組，所以題數比數位版多：閱讀寫作每個模組 33 題、數學每個模組 27 題，共 120 題；數學全程可用計算機，答案直接圈在試題本上。正式考試以 Bluebook 數位版為準（每模組 27 題／22 題）。": "Downloadable PDFs for practising on paper or for class use. The paper version has no adaptive modules, so it has more questions than the digital test: 33 per Reading and Writing module and 27 per Math module, 120 in all; calculators are allowed throughout Math and answers are circled in the test book. The real test is the digital Bluebook version (27 / 22 questions per module).", "Practice Test #1 紙本版含答案與詳解（Mometrix 轉載）": "Practice Test #1, paper version with answers and explanations (Mometrix copy)"});
 
+I18N.add({"基礎（PSAT 程度）": "Foundation (PSAT level)", "困難（SAT 第二模組）": "Hard (SAT harder module)"});
+
 </script>
 <script>
 {
@@ -514,7 +517,7 @@ const LV={basic:"入門（國中・PSAT 8/9）",adv:"SAT 衝刺"};
 const SEC={rw:"閱讀與寫作",m:"數學"};
 const DOM={cs:"技巧與結構",ii:"資訊與觀點",ei:"表達觀點",sec:"標準英文慣例",alg:"代數",adv:"進階數學",psda:"解題與資料分析",geo:"幾何與三角"};
 const DOMS={rw:["cs","ii","ei","sec"],m:["alg","adv","psda","geo"]};
-const DIF={1:"基礎",2:"中等",3:"困難",4:"挑戰"};
+const DIF={1:"基礎（PSAT 程度）",2:"中等",3:"困難（SAT 第二模組）",4:"挑戰"};
 const CH={A:"閱讀與寫作挑戰 I",B:"閱讀與寫作挑戰 II",C:"數學挑戰 I",D:"數學挑戰 II"};
 const EX=q=>store.lang==="en"&&q.ee?q.ee:q.e;
 const L="ABCD";
@@ -643,7 +646,7 @@ function submitModule(){
   if(mock.mod===1){
     mock.m1={ids:mock.ids,pick:mock.pick,c};
     const cfg=MOD[mock.s],hard=c>=Math.ceil(mock.ids.length*2/3);mock.route=hard?"hard":"easy";
-    const used=new Set(mock.ids),cand=Q.filter(q=>q.s===mock.s&&!used.has(q.id)&&(hard?q.d>=2&&q.d<=3:q.d<=2));
+    const used=new Set(mock.ids),cand=Q.filter(q=>q.s===mock.s&&!used.has(q.id)&&(hard?q.d>=3:q.d<=2));
     mock.between={ids:pickN(cand,cfg.n).sort((a,b)=>a.d-b.d).map(q=>q.id)};
   }else{
     mock.m2={ids:mock.ids,pick:mock.pick,c};mock.done=true;

@@ -345,6 +345,7 @@ table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
 
 
 
+
 <script>
 /* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
 if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
@@ -608,7 +609,7 @@ async function hint(){
   delete busy[id];render();
 }
 /* ---------- mock exam ---------- */
-const MOCK={basic:{n:15,min:30,mix:[[1,6],[2,9]]},adv:{n:30,min:60,mix:[[1,6],[2,14],[3,10]]}};
+const MOCK={basic:{n:15,min:30,mix:[[1,6],[2,9]]},adv:{n:30,min:60,mix:[[1,4],[2,16],[3,10]]}};
 function startMock(){
   const cfg=MOCK[store.lv];let ids=[];
   for(const [d,k] of cfg.mix){const p=shuffle(Q.filter(q=>q.d===d));ids=ids.concat(p.slice(0,k).map(q=>q.id))}
