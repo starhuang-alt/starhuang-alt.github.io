@@ -381,6 +381,8 @@ table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
 
 
 
+
+
 <script>
 /* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
 if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
@@ -577,6 +579,8 @@ I18N.add({"AB 選擇題模擬（Part B 風格）": "AB multiple-choice mock (Par
 
 I18N.add({"本站題目全部原創，仿照 AP 選擇題的題型：大部分是 Part A（不可用計算機），也有讀 f、f′、速度圖、斜率場與數值表格的題目，以及 13 題標示「Calculator allowed」的 Part B 計算機題。答案都用程式驗算過。題目用英文，和正式考試一樣；歷屆官方非選擇題請到「考古題」分頁。": "All questions are original and modelled on AP multiple choice: mostly Part A (no calculator), plus questions that read graphs of f, f′, velocity, slope fields and tables of values, and 13 Part B calculator questions marked “Calculator allowed”. Answers are checked by program. Questions are in English, as on the real exam; past official free-response questions are in the Past papers tab."});
 
+I18N.add({"本站題目全部原創，仿照 AP 選擇題的題型：大部分是 Part A（不可用計算機），也有讀 f、f′、f″、速度圖、斜率場、參數與極座標曲線圖和數值表格的題目，以及 25 題標示「Calculator allowed」的 Part B 計算機題。答案都用程式驗算過。題目用英文，和正式考試一樣；歷屆官方非選擇題請到「考古題」分頁。": "All questions are original and modelled on AP multiple choice: mostly Part A (no calculator), plus questions that read graphs of f, f′, f″, velocity, slope fields, parametric and polar curves, and tables of values, and 25 Part B calculator questions marked “Calculator allowed”. Answers are checked by program. Questions are in English, as on the real exam; past official free-response questions are in the Past papers tab."});
+
 </script>
 <script>
 {
@@ -615,7 +619,7 @@ function practiceSetup(){
   const chips=(obj,key,arr)=>Object.keys(obj).filter(k=>key==="ft"?(store.lv==="adv"||!BCU.includes(k)):(key!=="fd"||+k<=maxD())).map(k=>`<button class="chip" data-f="${key}" data-k="${k}" aria-pressed="${arr.includes(key==="fd"?+k:k)}">${obj[k]}</button>`).join("");
   const open=Object.values(store.wrong).filter(w=>!w.fixed).length;
   return `${header()}<div class="grid"><aside class="side panel"><h2>練習模式</h2><p>選科目與難度，一題一頁，作答後立刻看詳解。</p>
-  <p class="count">本站題目全部原創，仿照 AP 選擇題的題型：大部分是 Part A（不可用計算機），也有讀 f、f′、速度圖、斜率場與數值表格的題目，以及 13 題標示「Calculator allowed」的 Part B 計算機題。答案都用程式驗算過。題目用英文，和正式考試一樣；歷屆官方非選擇題請到「考古題」分頁。</p>
+  <p class="count">本站題目全部原創，仿照 AP 選擇題的題型：大部分是 Part A（不可用計算機），也有讀 f、f′、f″、速度圖、斜率場、參數與極座標曲線圖和數值表格的題目，以及 25 題標示「Calculator allowed」的 Part B 計算機題。答案都用程式驗算過。題目用英文，和正式考試一樣；歷屆官方非選擇題請到「考古題」分頁。</p>
   <p class="count">右上角可切換中文／English：詳解和介面都會換成英文。選 AB 只會出第 1–8 單元的 AB 範圍；選 BC 會加上 BC 專屬內容（分部積分、部分分式、瑕積分、尤拉法、邏輯斯諦、弧長、參數與極座標、級數）。</p></aside>
   <section class="card"><h2 class="h2">開始練習</h2>
   <h3 class="sh">科目</h3><div class="chips">${chips(TOP,"ft",store.ft)}</div>
