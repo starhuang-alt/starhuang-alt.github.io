@@ -290,7 +290,8 @@ ul.notes{margin:4px 0 8px;padding-left:20px}ul.notes li{margin:3px 0}
 <section><h3>數學解題技巧</h3><ul>
 <li>整節都能用內建 <b>Desmos</b>：畫圖找交點、解方程式、檢查等價式。</li>
 <li>考試有公式表，但常用公式要熟到不必查。</li>
-<li>填充題（約四分之一）：答案可填分數或小數，負數可以；不用寫單位。</li>
+<li>填充題（約四分之一）：可填分數或小數，負數可以；不用寫單位，也不要加 %、$ 或逗號。</li>
+<li>填充題字數限制：正數最多 5 個字元、負數 6 個（含負號）。分數太長改寫成小數，小數填滿為止（截斷或四捨五入都算對，例如 2/3 填 .6666 或 .6667）；帶分數要寫成假分數（7/2）或小數（3.5）。</li>
 <li>聯立方程式「無解」＝斜率相同截距不同；「無限多解」＝兩式其實相同。</li>
 <li>二次式「恰一解」＝判別式 b² − 4ac = 0。</li>
 <li>百分比先漲後跌不會回到原值：1.2 × 0.8 = 0.96。</li>
@@ -342,7 +343,8 @@ ul.notes{margin:4px 0 8px;padding-left:20px}ul.notes li{margin:3px 0}
 <section><h3>Math tips</h3><ul>
 <li>The built-in <b>Desmos</b> calculator is available for the whole section: graph to find intersections, solve equations, check equivalent forms.</li>
 <li>A formula sheet is provided, but know the common formulas without looking.</li>
-<li>Student-produced responses (about a quarter): fractions or decimals are fine, negatives allowed; no units.</li>
+<li>Student-produced responses (about a quarter): fractions or decimals are fine, negatives allowed; no units, and no %, $ or commas.</li>
+<li>Length limit: up to 5 characters for a positive answer, 6 for a negative one (including the sign). Write a fraction that is too long as a decimal, filling all the spaces (truncate or round, e.g. 2/3 as .6666 or .6667); write mixed numbers as improper fractions (7/2) or decimals (3.5).</li>
 <li>A system with "no solution" = same slope, different intercept; "infinitely many" = the same line.</li>
 <li>A quadratic with "exactly one solution" = discriminant b² − 4ac = 0.</li>
 <li>A rise then fall by the same percentage doesn't return to the start: 1.2 × 0.8 = 0.96.</li>
@@ -355,6 +357,7 @@ ul.notes{margin:4px 0 8px;padding-left:20px}ul.notes li{margin:3px 0}
 </ul></section>
 </div></article>
 </template>
+
 
 
 
@@ -502,6 +505,8 @@ I18N.add({
 [/^(.+)：$/,(m,a)=>{const x=I18N.t(a);return x!==a?x+": ":m}],[/^正確答案：(.*)$/s,"Answer: $1"]
 ]);
 
+I18N.add({"不要加 %、$ 或逗號，只填數字。": "Don't include %, $ or commas — numbers only.", "帶分數要寫成假分數（例如 7/2）或小數（例如 3.5）。": "Write mixed numbers as improper fractions (e.g. 7/2) or decimals (e.g. 3.5).", "太長了：正數最多 5 個字元、負數最多 6 個（含負號）。分數太長就改寫成小數，小數填到第 4 個字元為止（截斷或四捨五入都可以）。": "Too long: up to 5 characters for a positive answer, 6 for a negative one (including the sign). Write a long fraction as a decimal and stop when the spaces are full (truncating or rounding are both fine).", "自己填答案：可填整數、分數（如 3/4）或小數，負數用 -；正數最多 5 個字元、負數 6 個": "Enter your own answer: an integer, a fraction (like 3/4) or a decimal; use - for negatives. Up to 5 characters, 6 for negatives", "可下載列印的 PDF，適合在紙上練習或給老師上課使用。紙本卷不分難易模組，所以題數比數位版多：閱讀寫作每個模組 33 題、數學每個模組 27 題，共 120 題；數學全程可用計算機，答案直接圈在試題本上。正式考試以 Bluebook 數位版為準（每模組 27 題／22 題）。": "Downloadable PDFs for practising on paper or for class use. The paper version has no adaptive modules, so it has more questions than the digital test: 33 per Reading and Writing module and 27 per Math module, 120 in all; calculators are allowed throughout Math and answers are circled in the test book. The real test is the digital Bluebook version (27 / 22 questions per module).", "Practice Test #1 紙本版含答案與詳解（Mometrix 轉載）": "Practice Test #1, paper version with answers and explanations (Mometrix copy)"});
+
 </script>
 <script>
 {
@@ -524,10 +529,17 @@ const app=document.getElementById("app");
 const maxD=()=>store.lv==="basic"?2:4;
 const pool=()=>Q.filter(q=>q.d<=maxD()&&(!store.fs.length||store.fs.includes(q.s))&&(!store.fdom.length||store.fdom.includes(q.dom))&&(!store.fd.length||store.fd.includes(q.d)));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function parseNum(s){s=String(s||"").trim().replace(/−/g,"-").replace(/\s+/g,"");if(!s)return NaN;
+function parseNum(s){s=String(s||"").trim().replace(/−/g,"-");if(!s)return NaN;
   if(/^-?\d+\/\d+$/.test(s)){const [a,b]=s.split("/").map(Number);return b?a/b:NaN}
   if(/^-?(\d+\.?\d*|\.\d+)$/.test(s))return Number(s);return NaN}
-function correct(q,v){if(v===undefined||v===null||v==="")return false;if(q.k==="mc")return v===q.a;const x=parseNum(v);return isFinite(x)&&Math.abs(x-q.a[0]/q.a[1])<=0.0015}
+/* 官方填充題規則：正數最多 5 個字元、負數 6 個（含負號）；帶分數要寫成假分數或小數；不加 %、$、逗號 */
+function sprErr(v){const s=String(v??"").trim().replace(/−/g,"-");if(!s)return "";
+  if(/[%$,，]/.test(s))return "不要加 %、$ 或逗號，只填數字。";
+  if(/^-?\d+\s+\d+\/\d+$/.test(s))return "帶分數要寫成假分數（例如 7/2）或小數（例如 3.5）。";
+  if(!isFinite(parseNum(s)))return "請輸入數字，例如 12、-3、3/4 或 0.75。";
+  if(s.length>(s[0]==="-"?6:5))return "太長了：正數最多 5 個字元、負數最多 6 個（含負號）。分數太長就改寫成小數，小數填到第 4 個字元為止（截斷或四捨五入都可以）。";
+  return ""}
+function correct(q,v){if(v===undefined||v===null||v==="")return false;if(q.k==="mc")return v===q.a;if(sprErr(v))return false;const x=parseNum(v);return isFinite(x)&&Math.abs(x-q.a[0]/q.a[1])<=0.0015}
 const ansText=q=>q.k==="mc"?L[q.a]+". "+q.o[q.a]:q.show;
 function record(id,ok){const r=store.res[id]||{n:0,c:0};r.n++;if(ok)r.c++;r.last=ok;store.res[id]=r;
   const w=store.wrong[id];if(!ok)store.wrong[id]={times:(w?w.times:0)+1,fixed:false,at:Date.now()};else if(w&&!w.fixed)w.fixed=true}
@@ -554,7 +566,7 @@ function qBody(q,pick,show,attr){
   }else{
     const ok=show&&correct(q,pick);
     ans=`<div class="numrow"><input class="ans num ${show?(ok?"okb":"nob"):""}" inputmode="decimal" data-spr="${attr}" value="${esc(pick??"")}" ${show?"disabled":""} autocomplete="off" aria-label="作答">
-    <span class="count">自己填答案：可填整數、分數（如 3/4）或小數，負數用 -</span></div>`;
+    <span class="count">自己填答案：可填整數、分數（如 3/4）或小數，負數用 -；正數最多 5 個字元、負數 6 個</span></div><p class="count sprw" role="status">${show?"":esc(sprErr(pick))}</p>`;
   }
   return `<div class="meta"><span class="tag yr">${SEC[q.s]}</span><span class="tag">${DOM[q.dom]}</span><span class="tag">${DIF[q.d]}</span>${q.k==="spr"?`<span class="tag">填充題</span>`:""}</div>
   ${passage(q.p)}<div class="stem" lang="en">${qparts.map(x=>`<p>${esc(x)}</p>`).join("")}</div>${ans}`;
@@ -794,6 +806,7 @@ document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.cl
 document.getElementById("lang").addEventListener("click",()=>{store.lang=store.lang==="zh"?"en":"zh";save();render();I18N.set(store.lang)});
 app.addEventListener("input",e=>{const t=e.target;
   if(t.dataset.name!==undefined){store.name=t.value.trim().slice(0,20);save();return}
+  if(t.dataset.spr){const w=app.querySelector(".sprw");if(w)w.textContent=sprErr(t.value)}
   if(t.dataset.spr==="pick"&&sess){sess.pick[sess.ids[sess.i]]=t.value;return}
   if(t.dataset.spr==="mpick"&&mock){mock.pick[mock.ids[mock.i]]=t.value;return}});
 app.addEventListener("change",e=>{const t=e.target;if(t.dataset.done){const r=store.arc[t.dataset.done]=store.arc[t.dataset.done]||{};r.done=t.checked;save();render()}});
@@ -815,7 +828,7 @@ app.addEventListener("click",e=>{
   else if(a==="redoSess")startPractice(sess.ids.filter(x=>sess.shown[x]&&!correct(byQ[x],sess.pick[x])));
   else if(a==="check"){const id=sess.ids[sess.i],q=byQ[id];const inp=app.querySelector('[data-spr="pick"]');if(inp)sess.pick[id]=inp.value;
     if(sess.pick[id]===undefined||sess.pick[id]===""){hints[id]="請先作答再確認。";render();return}
-    if(q.k==="spr"&&!isFinite(parseNum(sess.pick[id]))){hints[id]="請輸入數字，例如 12、-3、3/4 或 0.75。";render();return}
+    if(q.k==="spr"&&sprErr(sess.pick[id])){hints[id]=sprErr(sess.pick[id]);render();return}
     delete hints[id];sess.shown[id]=true;record(id,correct(q,sess.pick[id]));save();render()}
   else if(a==="next"){sess.i++;render();scrollTo(0,0)}
   else if(a==="endPractice"){sess.i=sess.ids.length;render()}

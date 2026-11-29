@@ -110,9 +110,13 @@
    {
     "n": "紙本練習卷",
     "u": "https://satsuite.collegeboard.org/digital/digital-practice-preparation/practice-tests/linear"
+   },
+   {
+    "n": "Practice Test #1 紙本版含答案與詳解（Mometrix 轉載）",
+    "u": "https://www.mometrix.com/academy/wp-content/uploads/2022/11/SAT-Practice-Test-1-with-Answer-Key-and-Scoring-Info.pdf"
    }
   ],
-  "note": "可下載列印的 PDF，適合在紙上練習或給老師上課使用。官方提醒：紙本卷和數位卷不完全相同，正式考試以 Bluebook 為準。",
+  "note": "可下載列印的 PDF，適合在紙上練習或給老師上課使用。紙本卷不分難易模組，所以題數比數位版多：閱讀寫作每個模組 33 題、數學每個模組 27 題，共 120 題；數學全程可用計算機，答案直接圈在試題本上。正式考試以 Bluebook 數位版為準（每模組 27 題／22 題）。",
   "lv": "basic",
   "m": 0
  },
