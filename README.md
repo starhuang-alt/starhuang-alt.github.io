@@ -9,6 +9,7 @@
 | BBO 生物練功房 | `bbo/` |
 | AMC 10 練功房 | `amc/` |
 | SAT 練功房 | `sat/` |
+| IJSO 國中科學練功房 | `ijso/` |
 
 首頁是 `index.html`。
 
