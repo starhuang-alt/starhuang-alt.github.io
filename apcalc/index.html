@@ -212,6 +212,7 @@ table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
 .dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}.dot.no{background:var(--no);border-color:var(--no);color:#fff}.dot.bl{background:var(--line);color:var(--ink)}
 .secd{margin:0 0 14px}.secd>summary{display:flex;align-items:baseline;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;padding:10px 4px;border-bottom:1px solid var(--line);margin-bottom:10px}.secd>summary::-webkit-details-marker{display:none}.secd>summary .sh{margin:0}.secd>summary::before{content:"▸";color:var(--co);margin-right:6px}.secd[open]>summary::before{content:"▾"}.secd>summary{justify-content:flex-start}.secd>summary .count{margin-left:auto}
 .fig{margin:0 0 16px;color:var(--ink);display:flex;justify-content:center}.fig svg{max-width:100%;height:auto}
+.stack{display:grid;gap:24px;min-width:0}
 .vt{border-collapse:collapse;font:15px "Inter Tight",sans-serif}.vt th,.vt td{border:1px solid color-mix(in srgb,currentColor 30%,transparent);padding:5px 12px;text-align:center}.vt th{font-weight:600}
 .big-score{font:800 52px "Inter Tight",sans-serif;color:var(--co);line-height:1.1;margin:6px 0}.big-score small{font-size:20px;color:var(--mute)}
 </style>
@@ -241,6 +242,8 @@ table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
 <li>Part A 平均每題約 2 分鐘；先標記難題跳過，最後再回來。</li>
 <li>計算機答案寫到<b>小數點後三位</b>（四捨五入或截斷都可），中間過程不要先四捨五入。</li>
 <li>FRQ 一定要寫算式：只寫計算機的答案沒有過程分。積分要寫出被積函數和上下限。</li>
+<li>計算機題只會用到官方規定的四項功能：在任意視窗畫圖、解方程式（求零點）、數值微分、數值定積分。考前把這四個指令練熟；Bluebook 內建 Desmos 也能做到。</li>
+<li>圖表題先看清楚給的是 f、f′ 還是 f″：給 f′ 的圖時，f′ 正負決定 f 增減，f′ 的斜率決定 f 凹向，面積是 f 的變化量。</li>
 <li>每題 9 分、逐點給分：會的小題先寫，不會的小題也寫出設定（例如列出積分式）。</li>
 </ul></section>
 <section><h3>極限與連續（Unit 1）</h3><ul>
@@ -307,6 +310,8 @@ table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
 <li>Part A averages about 2 minutes per question; flag hard ones and come back.</li>
 <li>Give calculator answers to <b>three decimal places</b> (rounded or truncated), and don’t round intermediate values.</li>
 <li>Show your setup on FRQs: a bare calculator answer earns no work points. Write the integrand and limits.</li>
+<li>Calculator questions only require the four official capabilities: graphing in any window, solving equations (finding zeros), numerical derivatives and numerical definite integrals. Practise these four commands; Bluebook’s built-in Desmos can do all of them.</li>
+<li>On graph questions, check whether you are given f, f′ or f″. With a graph of f′, its sign tells where f increases, its slope tells the concavity of f, and its area gives the change in f.</li>
 <li>Each FRQ is worth 9 points scored point by point: do the parts you know first and write the setup for the rest.</li>
 </ul></section>
 <section><h3>Limits and continuity (Unit 1)</h3><ul>
@@ -363,6 +368,8 @@ table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
 </div>
 </article>
 </template>
+
+
 
 
 
@@ -566,6 +573,10 @@ I18N.add({"在台灣報考 AP：學校考場、報名時間與費用（以中科
 
 I18N.add({"本站題目全部原創，仿照 AP 選擇題的題型：大部分是 Part A（不可用計算機），也有讀 f′ 圖形、讀數值表格的題目，以及標示「Calculator allowed」的 Part B 計算機題。答案都用程式驗算過。題目用英文，和正式考試一樣；歷屆官方非選擇題請到「考古題」分頁。": "All questions are original and modelled on AP multiple choice: mostly Part A (no calculator), plus questions that read a graph of f′ or a table of values, and Part B calculator questions marked “Calculator allowed”. Answers are checked by program. Questions are in English, as on the real exam; past official free-response questions are in the Past papers tab."});
 
+I18N.add({"AB 選擇題模擬（Part B 風格）": "AB multiple-choice mock (Part B style)", "BC 選擇題模擬（Part B 風格）": "BC multiple-choice mock (Part B style)", "13 題・38 分鐘・可用計算機。約 8 題需要繪圖計算機（數值積分、解交點、數值微分），其餘是讀圖形、讀表格的題目，和正式考試 Part B 的配置相同。": "13 questions · 38 minutes · calculator allowed. About 8 questions need a graphing calculator (numerical integrals, intersections, numerical derivatives); the rest read graphs and tables, matching the real Part B.", "開始 Part A（不可用計算機）": "Start Part A (no calculator)", "開始 Part B（可用計算機）": "Start Part B (calculator)", "沒有倒扣，所以每題都要填：不會的先刪去法，再猜一個。Part A 約每題 2 分鐘、Part B 約每題 3 分鐘；難題先標記、跳過，最後再回來。": "There is no penalty, so answer every question: eliminate what you can, then guess. Allow about 2 minutes per Part A question and 3 per Part B question; flag hard ones, skip and come back.", "Part B 的計算機題要用到官方規定的四項功能：畫圖、解方程式（求零點、交點）、數值微分、數值定積分。答案取小數點後三位，中間過程不要先四捨五入。": "Part B calculator questions use the four required capabilities: graphing, solving equations (zeros, intersections), numerical derivatives and numerical definite integrals. Give answers to three decimal places and don’t round intermediate values.", "Part B ": "Part B "});
+
+I18N.add({"本站題目全部原創，仿照 AP 選擇題的題型：大部分是 Part A（不可用計算機），也有讀 f、f′、速度圖、斜率場與數值表格的題目，以及 13 題標示「Calculator allowed」的 Part B 計算機題。答案都用程式驗算過。題目用英文，和正式考試一樣；歷屆官方非選擇題請到「考古題」分頁。": "All questions are original and modelled on AP multiple choice: mostly Part A (no calculator), plus questions that read graphs of f, f′, velocity, slope fields and tables of values, and 13 Part B calculator questions marked “Calculator allowed”. Answers are checked by program. Questions are in English, as on the real exam; past official free-response questions are in the Past papers tab."});
+
 </script>
 <script>
 {
@@ -604,7 +615,7 @@ function practiceSetup(){
   const chips=(obj,key,arr)=>Object.keys(obj).filter(k=>key==="ft"?(store.lv==="adv"||!BCU.includes(k)):(key!=="fd"||+k<=maxD())).map(k=>`<button class="chip" data-f="${key}" data-k="${k}" aria-pressed="${arr.includes(key==="fd"?+k:k)}">${obj[k]}</button>`).join("");
   const open=Object.values(store.wrong).filter(w=>!w.fixed).length;
   return `${header()}<div class="grid"><aside class="side panel"><h2>練習模式</h2><p>選科目與難度，一題一頁，作答後立刻看詳解。</p>
-  <p class="count">本站題目全部原創，仿照 AP 選擇題的題型：大部分是 Part A（不可用計算機），也有讀 f′ 圖形、讀數值表格的題目，以及標示「Calculator allowed」的 Part B 計算機題。答案都用程式驗算過。題目用英文，和正式考試一樣；歷屆官方非選擇題請到「考古題」分頁。</p>
+  <p class="count">本站題目全部原創，仿照 AP 選擇題的題型：大部分是 Part A（不可用計算機），也有讀 f、f′、速度圖、斜率場與數值表格的題目，以及 13 題標示「Calculator allowed」的 Part B 計算機題。答案都用程式驗算過。題目用英文，和正式考試一樣；歷屆官方非選擇題請到「考古題」分頁。</p>
   <p class="count">右上角可切換中文／English：詳解和介面都會換成英文。選 AB 只會出第 1–8 單元的 AB 範圍；選 BC 會加上 BC 專屬內容（分部積分、部分分式、瑕積分、尤拉法、邏輯斯諦、弧長、參數與極座標、級數）。</p></aside>
   <section class="card"><h2 class="h2">開始練習</h2>
   <h3 class="sh">科目</h3><div class="chips">${chips(TOP,"ft",store.ft)}</div>
@@ -646,11 +657,12 @@ async function hint(){
 }
 /* ---------- mock exam ---------- */
 const MOCK={basic:{n:20,min:40,mix:[[1,4],[2,9],[3,7]]},adv:{n:20,min:40,mix:[[1,3],[2,9],[3,8]]}};
-function startMock(){
-  const cfg=MOCK[store.lv];let ids=[];
-  for(const [d,k] of cfg.mix){const p=shuffle(Q.filter(q=>q.d===d&&lvOK(q)&&!q.calc));ids=ids.concat(p.slice(0,k).map(q=>q.id))}
+function startMock(part){
+  part=part==="B"?"B":"A";let cfg=MOCK[store.lv],ids=[];
+  if(part==="B"){cfg={n:13,min:38};const c=shuffle(Q.filter(q=>lvOK(q)&&q.calc)).slice(0,8);const f=shuffle(Q.filter(q=>lvOK(q)&&!q.calc&&q.fig&&q.d>=2)).slice(0,13-c.length);ids=c.concat(f).map(q=>q.id)}
+  else for(const [d,k] of cfg.mix){const p=shuffle(Q.filter(q=>q.d===d&&lvOK(q)&&!q.calc));ids=ids.concat(p.slice(0,k).map(q=>q.id))}
   ids=shuffle(ids);
-  mock={ids,pick:{},i:0,end:Date.now()+cfg.min*60000,min:cfg.min,done:false};
+  mock={ids,pick:{},i:0,end:Date.now()+cfg.min*60000,min:cfg.min,done:false,part};
   clearInterval(tick);tick=setInterval(()=>{if(!mock||mock.done){clearInterval(tick);return}
     const c=document.getElementById("mclock");const left=mock.end-Date.now();
     if(left<=0){submitMock();return}if(c)c.textContent=fmt(left)},1000);
@@ -661,15 +673,18 @@ function submitMock(){
   if(!mock||mock.done)return;mock.done=true;clearInterval(tick);
   let c=0,b=0,w=0;mock.ids.forEach(id=>{const p=mock.pick[id];if(p===undefined){b++;record(id,false)}else if(p===byQ[id].a){c++;record(id,true)}else{w++;record(id,false)}});
   mock.score=c;mock.c=c;mock.b=b;mock.w=w;
-  store.mocks.push({at:Date.now(),lv:store.lv,n:mock.ids.length,score:mock.score,c,b,w});save();mock.i=0;render();scrollTo(0,0);
+  store.mocks.push({at:Date.now(),lv:store.lv,part:mock.part,n:mock.ids.length,score:mock.score,c,b,w});save();mock.i=0;render();scrollTo(0,0);
 }
 function mockView(){
   if(!mock)return `${header()}<div class="grid"><aside class="side panel"><h2>模擬考</h2><p>照 AP 選擇題的規則：答對 1 分、答錯和空白都是 0 分，沒有倒扣；時間到自動交卷，交卷後才公布答案。</p>
-  <p class="count">沒有倒扣，所以每題都要填：不會的先刪去法，再猜一個。時間控制約每題 2 分鐘，難題先標記、跳過，最後再回來。</p></aside>
-  <section class="card"><h2 class="h2">${store.lv==="basic"?"AB 選擇題模擬（Part A 風格）":"BC 選擇題模擬（Part A 風格）"}</h2>
+  <p class="count">沒有倒扣，所以每題都要填：不會的先刪去法，再猜一個。Part A 約每題 2 分鐘、Part B 約每題 3 分鐘；難題先標記、跳過，最後再回來。</p><p class="count">Part B 的計算機題要用到官方規定的四項功能：畫圖、解方程式（求零點、交點）、數值微分、數值定積分。答案取小數點後三位，中間過程不要先四捨五入。</p></aside>
+  <div class="stack"><section class="card"><h2 class="h2">${store.lv==="basic"?"AB 選擇題模擬（Part A 風格）":"BC 選擇題模擬（Part A 風格）"}</h2>
   <p>${store.lv==="basic"?"20 題・40 分鐘・不可用計算機，第 1–8 單元隨機混合。":"20 題・40 分鐘・不可用計算機，第 1–10 單元隨機混合（含 BC 專屬題）。"}</p>
-  ${store.mocks.filter(m=>m.lv===store.lv).length?`<h3 class="sh">歷次成績</h3><div class="bars">${store.mocks.filter(m=>m.lv===store.lv).slice(-8).map(m=>`<div class="bar"><span>${fmtDate(m.at)}</span><i><s style="width:${Math.max(0,Math.round(m.score/m.n*100))}%"></s></i><em>${m.score} / ${m.n}</em></div>`).join("")}</div>`:""}
-  <div class="prow"><button class="big" data-act="startMock">開始模擬考</button></div></section></div>`;
+  ${store.mocks.filter(m=>m.lv===store.lv).length?`<h3 class="sh">歷次成績</h3><div class="bars">${store.mocks.filter(m=>m.lv===store.lv).slice(-8).map(m=>`<div class="bar"><span>${fmtDate(m.at)}</span><i><s style="width:${Math.max(0,Math.round(m.score/m.n*100))}%"></s></i><em>${m.part==="B"?"Part B ":""}${m.score} / ${m.n}</em></div>`).join("")}</div>`:""}
+  <div class="prow"><button class="big" data-act="startMock" data-part="A">開始 Part A（不可用計算機）</button></div></section>
+  <section class="card"><h2 class="h2">${store.lv==="basic"?"AB 選擇題模擬（Part B 風格）":"BC 選擇題模擬（Part B 風格）"}</h2>
+  <p>13 題・38 分鐘・可用計算機。約 8 題需要繪圖計算機（數值積分、解交點、數值微分），其餘是讀圖形、讀表格的題目，和正式考試 Part B 的配置相同。</p>
+  <div class="prow"><button class="big" data-act="startMock" data-part="B">開始 Part B（可用計算機）</button></div></section></div></div>`;
   const id=mock.ids[mock.i],q=byQ[id],pick=mock.pick[id];
   const dots=`<div class="dots">${mock.ids.map((x,k)=>{let c=k===mock.i?"cur":"";if(mock.done)c+=mock.pick[x]===undefined?" bl":mock.pick[x]===byQ[x].a?" ok":" no";else if(mock.pick[x]!==undefined)c+=" ans";return `<button class="dot ${c}" data-go="${k}">${k+1}</button>`}).join("")}</div>`;
   if(mock.done){
@@ -820,7 +835,7 @@ app.addEventListener("click",e=>{
   else if(a==="endPractice"){sess.i=sess.ids.length;render()}
   else if(a==="home"){sess=null;render()}
   else if(a==="hint")hint();
-  else if(a==="startMock")startMock();
+  else if(a==="startMock")startMock(b.dataset.part);
   else if(a==="submitMock"){if(b.dataset.sure)submitMock();else{b.dataset.sure="1";b.textContent="再按一次確認交卷"}}
   else if(a==="mprev"){mock.i--;render()}
   else if(a==="mnext"){mock.i++;render()}
