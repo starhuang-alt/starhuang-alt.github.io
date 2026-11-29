@@ -10,6 +10,7 @@
 | AMC 10 練功房 | `amc/` |
 | SAT 練功房 | `sat/` |
 | IJSO 國中科學練功房 | `ijso/` |
+| AP 微積分練功房 | `apcalc/` |
 
 首頁是 `index.html`。
 

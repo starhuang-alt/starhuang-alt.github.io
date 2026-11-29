@@ -1,0 +1,416 @@
+[
+ {
+  "id": "exam",
+  "sec": "info",
+  "t": "AP Calculus AB 考試說明（2027 年 5 月）",
+  "src": "College Board",
+  "m": 0,
+  "l": [
+   {
+    "n": "AB 考試格式（學生版）",
+    "u": "https://apstudents.collegeboard.org/courses/ap-calculus-ab/assessment"
+   },
+   {
+    "n": "AB 考試概覽（教師版）",
+    "u": "https://apcentral.collegeboard.org/courses/ap-calculus-ab/exam"
+   }
+  ],
+  "note": "2027 年起選擇題改為 42 題、1 小時 40 分：Part A 29 題不可用計算機、Part B 13 題部分需要繪圖計算機。非選擇題 6 題、1 小時 30 分：Part A 2 題要用計算機、Part B 4 題不可用。選擇題和非選擇題各占 50%。"
+ },
+ {
+  "id": "examBC",
+  "sec": "info",
+  "t": "AP Calculus BC 考試說明與單元配分",
+  "src": "College Board",
+  "m": 0,
+  "l": [
+   {
+    "n": "BC 課程與單元配分",
+    "u": "https://apcentral.collegeboard.org/courses/ap-calculus-bc"
+   },
+   {
+    "n": "BC 考試概覽（教師版）",
+    "u": "https://apcentral.collegeboard.org/courses/ap-calculus-bc/exam"
+   }
+  ],
+  "note": "BC 包含 AB 全部內容，再加上第 9 單元（參數、極座標、向量）和第 10 單元（無窮級數），兩者在選擇題各占 10–15% 和 15–20%。AB 和 BC 同一天考，不能同年兩科都考。"
+ },
+ {
+  "id": "date",
+  "sec": "info",
+  "t": "2027 年 AP 考試日程",
+  "src": "College Board",
+  "m": 0,
+  "l": [
+   {
+    "n": "2027 AP Exam Dates",
+    "u": "https://apcentral.collegeboard.org/exam-administration-ordering-scores/exam-dates"
+   }
+  ],
+  "note": "AP Calculus AB 和 BC 都在 2027 年 5 月 10 日（週一）上午場。考試是混合數位形式：在 Bluebook 作答選擇題、看非選擇題題目，非選擇題答案手寫在紙本答案本上。"
+ },
+ {
+  "id": "ced",
+  "sec": "info",
+  "t": "課程與考試說明（CED）與 Course at a Glance",
+  "src": "College Board",
+  "m": 0,
+  "l": [
+   {
+    "n": "AP Calculus AB and BC CED（PDF）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf"
+   },
+   {
+    "n": "Course at a Glance 海報（PDF）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-bc-course-at-a-glance-printable-poster.pdf"
+   }
+  ],
+  "note": "官方課綱：列出每個單元的主題、技能和範例題，最後附有完整的選擇題和非選擇題樣題與評分標準。"
+ },
+ {
+  "id": "booklet",
+  "sec": "info",
+  "t": "混合數位考試的非選擇題答案本範例",
+  "src": "College Board",
+  "m": 0,
+  "l": [
+   {
+    "n": "Hybrid Digital AP Exams",
+    "u": "https://apcentral.collegeboard.org/exam-administration-ordering-scores/digital-ap-exams/hybrid-digital"
+   }
+  ],
+  "note": "考前先看答案本長什麼樣子：每一小題都有指定的作答空間，要寫在對的位置才會被評分。"
+ },
+ {
+  "id": "ab2026",
+  "sec": "ab",
+  "t": "2026 AP Calculus AB 非選擇題",
+  "src": "AP Central",
+  "m": 90,
+  "max": 54,
+  "l": [
+   {
+    "n": "Free-Response Questions",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap26-frq-calculus-ab.pdf"
+   },
+   {
+    "n": "Scoring Guidelines（評分標準）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap26-sg-calculus-ab.pdf"
+   }
+  ],
+  "note": "6 題、90 分鐘：前 2 題可用計算機（30 分鐘），後 4 題不可用（60 分鐘）。每題 9 分，對照 Scoring Guidelines 自己給分。"
+ },
+ {
+  "id": "ab2025",
+  "sec": "ab",
+  "t": "2025 AP Calculus AB 非選擇題",
+  "src": "AP Central",
+  "m": 90,
+  "max": 54,
+  "l": [
+   {
+    "n": "Free-Response Questions",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-calculus-ab.pdf"
+   },
+   {
+    "n": "Scoring Guidelines（評分標準）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap25-sg-calculus-ab.pdf"
+   },
+   {
+    "n": "Chief Reader Report（閱卷報告）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap25-cr-report-calculus-ab-bc.pdf"
+   }
+  ],
+  "note": "6 題、90 分鐘：前 2 題可用計算機（30 分鐘），後 4 題不可用（60 分鐘）。每題 9 分，對照 Scoring Guidelines 自己給分。"
+ },
+ {
+  "id": "ab2024",
+  "sec": "ab",
+  "t": "2024 AP Calculus AB 非選擇題",
+  "src": "AP Central",
+  "m": 90,
+  "max": 54,
+  "l": [
+   {
+    "n": "Free-Response Questions",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-calculus-ab.pdf"
+   },
+   {
+    "n": "Scoring Guidelines（評分標準）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap24-sg-calculus-ab.pdf"
+   },
+   {
+    "n": "Chief Reader Report（閱卷報告）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap24-cr-report-calculus.pdf"
+   }
+  ],
+  "note": "6 題、90 分鐘：前 2 題可用計算機（30 分鐘），後 4 題不可用（60 分鐘）。每題 9 分，對照 Scoring Guidelines 自己給分。"
+ },
+ {
+  "id": "ab2023",
+  "sec": "ab",
+  "t": "2023 AP Calculus AB 非選擇題",
+  "src": "AP Central",
+  "m": 90,
+  "max": 54,
+  "l": [
+   {
+    "n": "Free-Response Questions",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap23-frq-calculus-ab.pdf"
+   },
+   {
+    "n": "Scoring Guidelines（評分標準）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap23-sg-calculus-ab.pdf"
+   },
+   {
+    "n": "Chief Reader Report（閱卷報告）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap23-cr-report-calculus.pdf"
+   }
+  ],
+  "note": "6 題、90 分鐘：前 2 題可用計算機（30 分鐘），後 4 題不可用（60 分鐘）。每題 9 分，對照 Scoring Guidelines 自己給分。"
+ },
+ {
+  "id": "bc2026",
+  "sec": "bc",
+  "t": "2026 AP Calculus BC 非選擇題",
+  "src": "AP Central",
+  "m": 90,
+  "max": 54,
+  "l": [
+   {
+    "n": "Free-Response Questions",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap26-frq-calculus-bc.pdf"
+   },
+   {
+    "n": "Scoring Guidelines（評分標準）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap26-sg-calculus-bc.pdf"
+   }
+  ],
+  "note": "6 題、90 分鐘：前 2 題可用計算機（30 分鐘），後 4 題不可用（60 分鐘）。每題 9 分，對照 Scoring Guidelines 自己給分。"
+ },
+ {
+  "id": "bc2025",
+  "sec": "bc",
+  "t": "2025 AP Calculus BC 非選擇題",
+  "src": "AP Central",
+  "m": 90,
+  "max": 54,
+  "l": [
+   {
+    "n": "Free-Response Questions",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap25-frq-calculus-bc.pdf"
+   },
+   {
+    "n": "Scoring Guidelines（評分標準）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap25-sg-calculus-bc.pdf"
+   },
+   {
+    "n": "Chief Reader Report（閱卷報告）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap25-cr-report-calculus-ab-bc.pdf"
+   }
+  ],
+  "note": "6 題、90 分鐘：前 2 題可用計算機（30 分鐘），後 4 題不可用（60 分鐘）。每題 9 分，對照 Scoring Guidelines 自己給分。"
+ },
+ {
+  "id": "bc2024",
+  "sec": "bc",
+  "t": "2024 AP Calculus BC 非選擇題",
+  "src": "AP Central",
+  "m": 90,
+  "max": 54,
+  "l": [
+   {
+    "n": "Free-Response Questions",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap24-frq-calculus-bc.pdf"
+   },
+   {
+    "n": "Scoring Guidelines（評分標準）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap24-sg-calculus-bc.pdf"
+   },
+   {
+    "n": "Chief Reader Report（閱卷報告）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap24-cr-report-calculus.pdf"
+   }
+  ],
+  "note": "6 題、90 分鐘：前 2 題可用計算機（30 分鐘），後 4 題不可用（60 分鐘）。每題 9 分，對照 Scoring Guidelines 自己給分。"
+ },
+ {
+  "id": "bc2023",
+  "sec": "bc",
+  "t": "2023 AP Calculus BC 非選擇題",
+  "src": "AP Central",
+  "m": 90,
+  "max": 54,
+  "l": [
+   {
+    "n": "Free-Response Questions",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap23-frq-calculus-bc.pdf"
+   },
+   {
+    "n": "Scoring Guidelines（評分標準）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap23-sg-calculus-bc.pdf"
+   },
+   {
+    "n": "Chief Reader Report（閱卷報告）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap23-cr-report-calculus.pdf"
+   }
+  ],
+  "note": "6 題、90 分鐘：前 2 題可用計算機（30 分鐘），後 4 題不可用（60 分鐘）。每題 9 分，對照 Scoring Guidelines 自己給分。"
+ },
+ {
+  "id": "ab2022",
+  "sec": "ab",
+  "t": "2022 AP Calculus AB 非選擇題（題目）",
+  "src": "College Board",
+  "m": 90,
+  "max": 54,
+  "l": [
+   {
+    "n": "Free-Response Questions",
+    "u": "https://secure-media.collegeboard.org/apc/ap22-frq-calculus-ab.pdf"
+   }
+  ],
+  "note": "較早年份 AP Central 已不提供評分標準，可請老師從 AP Classroom 取得。題目仍是很好的練習。"
+ },
+ {
+  "id": "ab2017",
+  "sec": "ab",
+  "t": "2017 AP Calculus AB 非選擇題（題目）",
+  "src": "College Board",
+  "m": 90,
+  "max": 54,
+  "l": [
+   {
+    "n": "Free-Response Questions",
+    "u": "https://secure-media.collegeboard.org/ap/pdf/ap-calculus-ab-frq-2017.pdf"
+   }
+  ],
+  "note": "較早年份 AP Central 已不提供評分標準，可請老師從 AP Classroom 取得。題目仍是很好的練習。"
+ },
+ {
+  "id": "ab2016",
+  "sec": "ab",
+  "t": "2016 AP Calculus AB 非選擇題（題目）",
+  "src": "College Board",
+  "m": 90,
+  "max": 54,
+  "l": [
+   {
+    "n": "Free-Response Questions",
+    "u": "https://secure-media.collegeboard.org/digitalServices/pdf/ap/ap16_frq_calculus_ab.pdf"
+   }
+  ],
+  "note": "較早年份 AP Central 已不提供評分標準，可請老師從 AP Classroom 取得。題目仍是很好的練習。"
+ },
+ {
+  "id": "ab2015",
+  "sec": "ab",
+  "t": "2015 AP Calculus AB 非選擇題（題目）",
+  "src": "College Board",
+  "m": 90,
+  "max": 54,
+  "l": [
+   {
+    "n": "Free-Response Questions",
+    "u": "https://secure-media.collegeboard.org/digitalServices/pdf/ap/ap15_frq_calculus_ab.pdf"
+   }
+  ],
+  "note": "較早年份 AP Central 已不提供評分標準，可請老師從 AP Classroom 取得。題目仍是很好的練習。"
+ },
+ {
+  "id": "abq25",
+  "sec": "ab",
+  "t": "2025 AB 學生作答範例與分數統計",
+  "src": "AP Central",
+  "m": 0,
+  "l": [
+   {
+    "n": "Q1 學生作答範例",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap25-apc-calculus-ab-q1.pdf"
+   },
+   {
+    "n": "Scoring Statistics",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap25-calculus-ab-scoring-statistics.pdf"
+   },
+   {
+    "n": "Score Distributions",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap25-calculus-ab-score-distributions.pdf"
+   }
+  ],
+  "note": "看真實學生拿幾分、為什麼被扣分：最常見的是沒寫理由、單位錯、計算機答案沒寫到小數第三位。"
+ },
+ {
+  "id": "classroom",
+  "sec": "learn",
+  "t": "AP Classroom：單元進度檢測（Personal Progress Check）",
+  "src": "College Board",
+  "m": 0,
+  "l": [
+   {
+    "n": "AP Classroom",
+    "u": "https://apclassroom.collegeboard.org/"
+   }
+  ],
+  "note": "老師開通後可做每單元的 Progress Check（選擇題加部分非選擇題），也是較早年份官方試題的來源。"
+ },
+ {
+  "id": "bluebook",
+  "sec": "learn",
+  "t": "Bluebook 練習：熟悉數位考試介面",
+  "src": "College Board",
+  "m": 0,
+  "l": [
+   {
+    "n": "Bluebook 介紹",
+    "u": "https://apstudents.collegeboard.org/ap-exams-what-to-know/digital-testing-exam-modes"
+   }
+  ],
+  "note": "在 Bluebook 的 test preview 先試用內建計算機、標記題目、計時器，考試當天才不會手忙腳亂。"
+ },
+ {
+  "id": "khan",
+  "sec": "learn",
+  "t": "Khan Academy：AP Calculus AB／BC 課程",
+  "src": "Khan Academy",
+  "m": 0,
+  "l": [
+   {
+    "n": "AP Calculus AB",
+    "u": "https://www.khanacademy.org/math/ap-calculus-ab"
+   },
+   {
+    "n": "AP Calculus BC",
+    "u": "https://www.khanacademy.org/math/ap-calculus-bc"
+   }
+  ],
+  "note": "按照官方 10 個單元編排的免費影片和練習題，適合課堂沒聽懂時補課。"
+ },
+ {
+  "id": "ti",
+  "sec": "learn",
+  "t": "TI 計算機：歷屆 FRQ 計算機題解法",
+  "src": "Texas Instruments",
+  "m": 0,
+  "l": [
+   {
+    "n": "TI in Focus: AP Calculus",
+    "u": "https://education.ti.com/en/resources/ap-calculus"
+   }
+  ],
+  "note": "用繪圖計算機解歷屆計算機題（求交點、數值積分、數值微分）的教學檔，Part A 和 Part B 都用得到。"
+ },
+ {
+  "id": "desmos",
+  "sec": "learn",
+  "t": "Desmos 繪圖計算機",
+  "src": "Desmos",
+  "m": 0,
+  "l": [
+   {
+    "n": "Desmos Graphing Calculator",
+    "u": "https://www.desmos.com/calculator"
+   }
+  ],
+  "note": "Bluebook 內建 Desmos 繪圖計算機，平常就用它練習，考試時才熟練。"
+ }
+]

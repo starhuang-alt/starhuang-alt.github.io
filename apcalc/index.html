@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP 微積分練功房</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE focused practice for the International Junior Science Olympiad, calm and exact
+   IDEA a science answer sheet: lettered bubbles A–D, a ticking clock, a score out of 30
+   PICTURE the question in large type with four option bubbles beneath
+   COLOUR white paper, deep magenta #1e3a8a cover, green for right, coral for wrong */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f1f);--paper:light-dark(#f1f4fb,#0f1730);--ink:light-dark(#10131f,#eef1ff);--mute:light-dark(#4b5368,#b4c0dc);--line:light-dark(#d3dcf1,#2b3a63);--co:#1e3a8a;--co2:light-dark(#1e3a8a,#93c5fd);--ok:light-dark(#0f8a6a,#3fd2a5);--okbg:light-dark(#e3f6ef,#0f2f28);--no:light-dark(#d4321c,#ff7a66);--nobg:light-dark(#fde9e5,#3a1712)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.top{background:var(--co);color:#fff;padding:14px max(4vw,16px) 0}
+.top h1{margin:0;font:700 clamp(24px,3.4vw,34px)/1.1 "Inter Tight","Noto Sans TC",sans-serif;letter-spacing:-.02em}
+.top p{margin:4px 0 12px;opacity:.85;font-size:14px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;color:#fff;padding:10px 16px;min-height:44px;border-radius:10px 10px 0 0;opacity:.8;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 8px;font-size:15px}
+.panel h2+p{margin:-4px 0 10px;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.big{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--co);color:#fff;font-weight:700;font-size:16px}
+.ghost{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 16px;font-weight:500}
+.count{font:600 13px "Inter Tight",sans-serif;color:var(--mute);margin:8px 0 0}
+.bubbles{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
+.bubbles button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font:600 11px "Inter Tight",sans-serif;padding:0}
+.bubbles .cur{border-color:var(--co2);box-shadow:0 0 0 2px var(--co2)}
+.bubbles .r{background:var(--ok);border-color:var(--ok);color:#fff}
+.bubbles .w{background:var(--no);border-color:var(--no);color:#fff}
+.bubbles .d{background:var(--co);border-color:var(--co);color:#fff}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:12px}
+.tag{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.tag.yr{background:var(--co);color:#fff;border-color:var(--co);font:600 13px "Inter Tight",sans-serif}
+.star{margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px}
+.star[aria-pressed=true]{background:#ffd84d;color:#10131f;border-color:#e0b800}
+.stem{font:500 clamp(18px,2.1vw,21px)/1.5 "Inter Tight",sans-serif;margin:0 0 10px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 14px}
+.hint button{border:0;background:none;color:var(--co2);font-weight:700;padding:4px 0;min-height:32px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:52px;font:16px/1.45 "Inter Tight","Noto Sans TC",sans-serif}
+.opt b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--co2)}
+.opt.pick b{background:var(--co);border-color:var(--co);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.no b{background:var(--no);border-color:var(--no);color:#fff}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--paper);border-left:5px solid var(--ok)}
+.exp.bad{border-left-color:var(--no)}
+.exp strong{display:block;margin-bottom:4px}
+.exp p{margin:0}
+.src{font-size:12px;color:var(--mute);margin-top:6px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.nav .big{width:auto;padding:0 24px}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:12px 0 18px}
+.score div{background:var(--paper);border-radius:12px;padding:12px 14px}
+.score b{display:block;font:700 clamp(26px,4vw,40px)/1.1 "Inter Tight",sans-serif}
+.score span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar i s{display:block;height:100%;background:var(--co2);text-decoration:none}
+.bar em{font:600 13px "Inter Tight",sans-serif;font-style:normal;text-align:right;white-space:nowrap}
+.list{display:grid;gap:8px;margin:12px 0}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);text-align:left;width:100%}
+.row small{color:var(--mute)}
+.pill{font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.w{background:var(--nobg);color:var(--no)}
+.pill.r{background:var(--okbg);color:var(--ok)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.hide{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+@media(max-width:600px){.tabs button{padding:8px 10px;font-size:14px}.bar{grid-template-columns:7em minmax(0,1fr) 4em}.nav .big,.nav .ghost{flex:1}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lang{border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;min-height:40px;padding:0 6px;display:flex;align-items:center;gap:2px;font-weight:700}
+.lang span{padding:4px 12px;border-radius:999px}
+.lang span.on{background:#fff;color:var(--co)}
+.seg{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.oqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.oqcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:120px;display:grid;gap:6px;align-content:start}
+.oqcard b{font-size:17px}
+.oqcard small{color:var(--mute)}
+.scen{background:var(--paper);border-radius:12px;padding:14px 16px;margin:0 0 16px;font:16px/1.6 "Inter Tight","Noto Sans TC",sans-serif}
+.part{border-top:1px solid var(--line);padding:16px 0}
+.part h3{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:baseline}
+.part h3 span{font:600 13px "Inter Tight",sans-serif;color:var(--co2);white-space:nowrap}
+.part p.q{margin:0 0 10px;font:16px/1.55 "Inter Tight","Noto Sans TC",sans-serif}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:16px/1.5 "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--co2);outline-offset:1px}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.prow label{font-size:14px;color:var(--mute)}
+.prow input{width:5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.kp section{background:var(--paper);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.kp h3{margin:0 0 8px;font-size:17px}
+.kp ul{margin:0;padding-left:1.2em}
+.kp li{margin:4px 0}
+.kp code{font:600 14px "Inter Tight",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px;white-space:nowrap}
+.fmt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 18px}
+.fmt th,.fmt td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.fmt th{font-weight:700}
+
+.lvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.lvbar>span{font-weight:700;margin-right:4px}
+.sh{font-size:17px;margin:4px 0 10px}
+.h2{margin:0 0 8px;font-size:24px}
+.lead{color:var(--mute);margin:0 0 14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:18px}
+.pcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.pcard b{font-size:17px}
+.pcard small{color:var(--mute)}
+.pl{justify-self:start;font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:2px 9px;color:#fff;background:var(--co)}
+.pl.basic{background:#0f8a6a}.pl.challenge{background:#3b2a6b}
+.meter{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--co2)}
+em.bad{color:var(--no);font-style:normal;font-weight:700}
+table.data{border-collapse:collapse;min-width:60%;margin:10px 0;font:16px/1.4 "Inter Tight","Noto Sans TC",sans-serif}
+table.data th{background:var(--paper);text-align:left;padding:8px 12px;border-bottom:2px solid var(--line)}
+table.data td{padding:7px 12px;border-bottom:1px solid var(--line)}
+table.data.bigtxt td:first-child,.opt.bigtxt span{font-size:30px;line-height:1.2}
+.qrow{border-top:1px solid var(--line);padding:14px 0}
+.qhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.qhead .pill{margin-left:auto}
+input.ans{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:18px "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
+input.ans:focus{outline:3px solid var(--co2);outline-offset:1px}
+input.ans.okb{border-color:var(--ok);background:var(--okbg)}
+input.ans.nob{border-color:var(--no);background:var(--nobg)}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.big.sm,.ghost.sm{min-height:40px;padding:0 16px;width:auto;font-size:15px}
+.timer{display:flex;align-items:baseline;gap:10px;margin:6px 0 8px}
+.timer b{font:700 34px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.timer span{color:var(--mute);font-size:14px}
+@media(min-width:861px){.sticky{position:sticky;top:12px}}
+.arc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--bg)}
+.arc.done{background:var(--paper)}
+.arch{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.arch b{display:block;font-size:16px}
+.arch small{color:var(--mute)}
+.chk{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:14px}
+.chk input{width:20px;height:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);color:var(--co2);font-weight:600;text-decoration:none;background:var(--bg)}
+.links a:hover{border-color:var(--co2)}
+.num{width:5.5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.arc textarea{min-height:64px;margin-top:8px}
+ol.tight{margin:0;padding-left:1.2em;font-size:14px;line-height:1.7}
+.kp ol{margin:0;padding-left:1.2em}.kp ol li{margin:4px 0}
+.brl{display:inline-block;width:.9em;height:1.35em;vertical-align:middle;margin-right:.18em}
+.brl .on{fill:currentColor}.brl .off{fill:var(--line)}
+table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
+
+.exportbox{margin-top:14px;background:var(--bg)}
+.exportbox input.ans{max-width:100%;margin-top:4px}
+.rphost{position:fixed;left:-10000px;top:0}
+.rp{width:760px;background:#fff;color:#111;padding:8px 4px;font:15px/1.6 "Noto Sans TC","Inter Tight",sans-serif}
+.rp h1{font-size:24px;margin:0 0 4px;color:#1e3a8a}
+.rp h2{font-size:18px;margin:18px 0 6px;border-bottom:2px solid #1e3a8a;padding-bottom:4px}
+.rp h3{font-size:16px;margin:0 0 2px}
+.rp .rph p{margin:0;color:#444}
+.rps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.rps div{background:#f1f4fb;border-radius:8px;padding:8px 10px}
+.rps b{display:block;font-size:22px}.rps span{font-size:12px;color:#555}
+.rpa{border-bottom:1px solid #d3dcf1;padding:8px 0}
+.rpm{color:#555;font-size:13px;margin:0}
+.rpn{white-space:pre-wrap;margin:4px 0 0;background:#faf7f8;border-radius:6px;padding:6px 8px}
+.rp table{width:100%;border-collapse:collapse;font-size:13px}
+.rp th,.rp td{border-bottom:1px solid #d3dcf1;padding:5px 6px;text-align:left}
+.rpw{border-bottom:1px solid #d3dcf1;padding:6px 0;font-size:13px}
+.rp .brl .off{fill:#e5d5db}
+
+.pl.bbo{background:#9a3412}.pl.bc{background:#1e3a8a}
+.langsw{display:inline-flex;gap:6px;margin-left:auto}
+.kind{font:600 12px "Inter Tight",sans-serif;font-style:normal;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:8px;color:var(--mute)}
+.opt.sq b{border-radius:7px}
+.tfs{display:grid;gap:8px}
+.tfr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.tfr.ok{border-color:var(--ok);background:var(--okbg)}.tfr.no{border-color:var(--no);background:var(--nobg)}
+.tfn{font:700 14px "Inter Tight",sans-serif;color:var(--mute)}
+.tfb{display:flex;gap:6px}
+.tfbtn{min-width:52px;min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700}
+.tfbtn.on{background:var(--co);border-color:var(--co);color:#fff}
+.tfbtn.key:not(.on){border-color:var(--ok);color:var(--ok)}
+.numrow{display:flex;align-items:center;gap:10px}.numrow .ans{max-width:220px}
+.unit{font-weight:700;color:var(--mute)}
+.count.bad{color:var(--no)}
+@media (max-width:560px){.tfr{grid-template-columns:22px minmax(0,1fr)}.tfb{grid-column:2}.langsw{margin-left:0}}
+
+.stem{font-size:20px;line-height:1.6;margin:10px 0 16px}
+.opts.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font:600 13px "Inter Tight",sans-serif;color:var(--mute);padding:0}
+.dot.cur{border-color:var(--co);color:var(--co);box-shadow:0 0 0 2px var(--co) inset}
+.dot.ans{background:var(--co);border-color:var(--co);color:#fff}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}.dot.no{background:var(--no);border-color:var(--no);color:#fff}.dot.bl{background:var(--line);color:var(--ink)}
+.secd{margin:0 0 14px}.secd>summary{display:flex;align-items:baseline;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;padding:10px 4px;border-bottom:1px solid var(--line);margin-bottom:10px}.secd>summary::-webkit-details-marker{display:none}.secd>summary .sh{margin:0}.secd>summary::before{content:"▸";color:var(--co);margin-right:6px}.secd[open]>summary::before{content:"▾"}.secd>summary{justify-content:flex-start}.secd>summary .count{margin-left:auto}
+.fig{margin:0 0 16px;color:var(--ink);display:flex;justify-content:center}.fig svg{max-width:100%;height:auto}
+.big-score{font:800 52px "Inter Tight",sans-serif;color:var(--co);line-height:1.1;margin:6px 0}.big-score small{font-size:20px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="topbar"><div><h1>AP 微積分練功房</h1>
+<p>AP Calculus AB／BC 練習站・十個單元原創題、計時模擬考、歷屆 FRQ、錯題本</p></div>
+<button class="lang" id="lang" aria-label="切換語言"><span data-l="zh" class="on">中文</span><span data-l="en">English</span></button></div>
+<nav class="tabs" role="tablist">
+<button role="tab" data-v="practice" aria-selected="true">練習</button>
+<button role="tab" data-v="mock" aria-selected="false">模擬考</button>
+<button role="tab" data-v="archive" aria-selected="false">考古題</button>
+<button role="tab" data-v="wrong" aria-selected="false">錯題本</button>
+<button role="tab" data-v="keys" aria-selected="false">考前重點</button>
+<button role="tab" data-v="stats" aria-selected="false">我的進度</button>
+</nav>
+</header>
+<main id="app"><p class="empty">題目載入中…</p></main>
+<template id="keys-zh">
+<article class="card">
+<h2 class="h2">考前重點</h2>
+<p class="lead">AP Calculus 考試 3 小時 10 分：選擇題 42 題（Part A 29 題不可用計算機、Part B 13 題部分需要計算機）占 50%；非選擇題 6 題（前 2 題可用計算機、後 4 題不可用）占 50%。答錯不倒扣。2027 年考試在 5 月 10 日上午。</p>
+<div class="kp">
+<section><h3>作答策略</h3><ul>
+<li>選擇題沒有倒扣：每題都要填，不會的先刪去再猜。</li>
+<li>Part A 平均每題約 2 分鐘；先標記難題跳過，最後再回來。</li>
+<li>計算機答案寫到<b>小數點後三位</b>（四捨五入或截斷都可），中間過程不要先四捨五入。</li>
+<li>FRQ 一定要寫算式：只寫計算機的答案沒有過程分。積分要寫出被積函數和上下限。</li>
+<li>每題 9 分、逐點給分：會的小題先寫，不會的小題也寫出設定（例如列出積分式）。</li>
+</ul></section>
+<section><h3>極限與連續（Unit 1）</h3><ul>
+<li>0/0：因式分解、有理化，或用羅必達法則。sin x/x → 1、(1 − cos x)/x → 0。</li>
+<li>x → ∞ 的有理函數：比較最高次。分子次數小 → 0；相同 → 係數比；分子大 → ±∞。</li>
+<li>連續三條件：f(a) 有定義、極限存在、兩者相等。</li>
+<li><b>勘根定理（IVT）</b>：f 在 [a, b] 連續，就會取到 f(a) 和 f(b) 之間的每個值。</li>
+</ul></section>
+<section><h3>微分法則（Unit 2–3）</h3><ul>
+<li>(uv)′ = u′v + uv′；(u/v)′ = (u′v − uv′)/v²；連鎖律 [f(g(x))]′ = f′(g(x))·g′(x)。</li>
+<li>(sin x)′ = cos x、(cos x)′ = −sin x、(tan x)′ = sec² x、(eˣ)′ = eˣ、(ln x)′ = 1/x、(aˣ)′ = aˣ ln a。</li>
+<li>(arcsin x)′ = 1/√(1 − x²)、(arctan x)′ = 1/(1 + x²)。</li>
+<li>反函數：若 g = f⁻¹ 且 f(a) = b，則 g′(b) = 1/f′(a)。</li>
+<li>可微 ⇒ 連續；尖點、垂直切線、不連續處都不可微。</li>
+</ul></section>
+<section><h3>導數的應用（Unit 4–5）</h3><ul>
+<li>速度 v = x′、加速度 a = v′；v 和 a 同號 → 加速、異號 → 減速。</li>
+<li>相關變率：先寫出變數之間的方程式，再對 t 微分，最後才代入數值。</li>
+<li><b>均值定理（MVT）</b>：f 在 [a, b] 連續、(a, b) 可微 ⇒ 存在 c 使 f′(c) = [f(b) − f(a)]/(b − a)。</li>
+<li>極值判斷：f′ 由正變負 → 相對極大；f″(c) &lt; 0 且 f′(c) = 0 → 相對極大。</li>
+<li>絕對極值：比較所有臨界點和<b>端點</b>的函數值（候選點法）。</li>
+<li>反曲點：f″ 變號（或 f′ 由增變減）的地方。f″ = 0 不一定是反曲點。</li>
+</ul></section>
+<section><h3>積分（Unit 6、8）</h3><ul>
+<li>FTC：∫ₐᵇ f′(x) dx = f(b) − f(a)；d/dx ∫ₐ^g(x) f(t) dt = f(g(x))·g′(x)。</li>
+<li>黎曼和：左、右、中點、梯形。遞增函數左和低估、右和高估；凹向上時梯形高估。</li>
+<li>平均值 = (1/(b − a))∫ₐᵇ f(x) dx。總距離 = ∫|v| dt；位移 = ∫v dt。</li>
+<li>位置 = 初始位置 + ∫v dt（「累積量 = 初始量 + 變化率的積分」是 FRQ 最常考的句型）。</li>
+<li>面積 ∫(上 − 下)；圓盤 π∫R²；墊圈 π∫(R² − r²)；已知截面 ∫A(x) dx。</li>
+</ul></section>
+<section><h3>微分方程（Unit 7）</h3><ul>
+<li>分離變數：y 放一邊、x 放一邊，兩邊積分，<b>馬上加 C</b>，再代初始條件。</li>
+<li>dy/dt = ky ⇒ y = y₀eᵏᵗ。斜率場：把 (x, y) 代入 dy/dx 看線段斜率。</li>
+<li>BC：尤拉法 yₙ₊₁ = yₙ + h·f(xₙ, yₙ)；邏輯斯諦 dP/dt = kP(1 − P/M)，P → M，P = M/2 時成長最快。</li>
+</ul></section>
+<section><h3>BC 專屬：積分技巧與參數、極座標</h3><ul>
+<li>分部積分 ∫u dv = uv − ∫v du（u 選 LIATE 中前面的）；部分分式；瑕積分寫成極限。</li>
+<li>參數：dy/dx = (dy/dt)/(dx/dt)；d²y/dx² = [d/dt(dy/dx)]/(dx/dt)；速率 √(x′² + y′²)。</li>
+<li>弧長：∫√(1 + (y′)²) dx 或 ∫√(x′² + y′²) dt。</li>
+<li>極座標面積 (1/2)∫r² dθ；兩曲線之間 (1/2)∫(r₁² − r₂²) dθ。</li>
+</ul></section>
+<section><h3>BC 專屬：無窮級數（Unit 10）</h3><ul>
+<li>第 n 項判別法只能證明發散；等比級數 |r| &lt; 1 收斂，和 = a/(1 − r)；p 級數 p &gt; 1 收斂。</li>
+<li>比值判別法求收斂半徑，<b>端點一定要另外檢查</b>。</li>
+<li>交錯級數誤差 ≤ 第一個沒取的項；拉格朗日誤差 ≤ max|f⁽ⁿ⁺¹⁾|·|x − a|ⁿ⁺¹/(n + 1)!。</li>
+<li>要背的麥克勞林級數：eˣ、sin x、cos x、1/(1 − x)、ln(1 + x)、arctan x。</li>
+</ul></section>
+<section><h3>FRQ 寫理由的標準句</h3><ul>
+<li>極大：「f has a relative maximum at x = c because f′ changes from positive to negative at x = c.」</li>
+<li>遞增：「f is increasing on (a, b) because f′(x) &gt; 0 on (a, b).」</li>
+<li>用 IVT／MVT：先寫出「f is continuous (and differentiable) on …」，再下結論。</li>
+<li>解釋意義：包含時間點、增加／減少、數值、<b>單位</b>。</li>
+</ul></section>
+</div>
+</article>
+</template>
+<template id="keys-en">
+<article class="card">
+<h2 class="h2">Key points before the exam</h2>
+<p class="lead">The AP Calculus exam lasts 3 hours 10 minutes: 42 multiple-choice questions (Part A, 29 questions, no calculator; Part B, 13 questions, calculator required for some) are 50%, and 6 free-response questions (the first 2 with a calculator, the last 4 without) are 50%. There is no penalty for wrong answers. The 2027 exam is on the morning of 10 May.</p>
+<div class="kp">
+<section><h3>Strategy</h3><ul>
+<li>No penalty for guessing: answer every question, eliminating choices first.</li>
+<li>Part A averages about 2 minutes per question; flag hard ones and come back.</li>
+<li>Give calculator answers to <b>three decimal places</b> (rounded or truncated), and don’t round intermediate values.</li>
+<li>Show your setup on FRQs: a bare calculator answer earns no work points. Write the integrand and limits.</li>
+<li>Each FRQ is worth 9 points scored point by point: do the parts you know first and write the setup for the rest.</li>
+</ul></section>
+<section><h3>Limits and continuity (Unit 1)</h3><ul>
+<li>0/0: factor, rationalize, or use L’Hospital’s Rule. sin x/x → 1 and (1 − cos x)/x → 0.</li>
+<li>Rational functions as x → ∞: compare degrees. Smaller top → 0; equal → ratio of leading coefficients; larger top → ±∞.</li>
+<li>Continuity: f(a) defined, the limit exists, and they are equal.</li>
+<li><b>Intermediate Value Theorem</b>: if f is continuous on [a, b], it takes every value between f(a) and f(b).</li>
+</ul></section>
+<section><h3>Derivative rules (Units 2–3)</h3><ul>
+<li>(uv)′ = u′v + uv′; (u/v)′ = (u′v − uv′)/v²; chain rule [f(g(x))]′ = f′(g(x))·g′(x).</li>
+<li>(sin x)′ = cos x, (cos x)′ = −sin x, (tan x)′ = sec² x, (eˣ)′ = eˣ, (ln x)′ = 1/x, (aˣ)′ = aˣ ln a.</li>
+<li>(arcsin x)′ = 1/√(1 − x²), (arctan x)′ = 1/(1 + x²).</li>
+<li>Inverses: if g = f⁻¹ and f(a) = b, then g′(b) = 1/f′(a).</li>
+<li>Differentiable ⇒ continuous; corners, vertical tangents and discontinuities are not differentiable.</li>
+</ul></section>
+<section><h3>Applications of derivatives (Units 4–5)</h3><ul>
+<li>v = x′, a = v′; same signs → speeding up, opposite signs → slowing down.</li>
+<li>Related rates: write the equation linking the variables, differentiate with respect to t, then substitute values.</li>
+<li><b>Mean Value Theorem</b>: f continuous on [a, b] and differentiable on (a, b) ⇒ some c has f′(c) = [f(b) − f(a)]/(b − a).</li>
+<li>Extrema: f′ changes from + to − → relative max; f′(c) = 0 and f″(c) &lt; 0 → relative max.</li>
+<li>Absolute extrema: compare f at all critical points and the <b>endpoints</b> (Candidates Test).</li>
+<li>Inflection points: where f″ changes sign (f′ switches from increasing to decreasing). f″ = 0 alone is not enough.</li>
+</ul></section>
+<section><h3>Integration (Units 6 and 8)</h3><ul>
+<li>FTC: ∫ₐᵇ f′(x) dx = f(b) − f(a); d/dx ∫ₐ^g(x) f(t) dt = f(g(x))·g′(x).</li>
+<li>Riemann sums: left, right, midpoint, trapezoid. For increasing f, left underestimates and right overestimates; for concave-up f, the trapezoid overestimates.</li>
+<li>Average value = (1/(b − a))∫ₐᵇ f(x) dx. Total distance = ∫|v| dt; displacement = ∫v dt.</li>
+<li>Amount = initial amount + ∫(rate) dt, the most common FRQ structure.</li>
+<li>Area ∫(top − bottom); disc π∫R²; washer π∫(R² − r²); known cross sections ∫A(x) dx.</li>
+</ul></section>
+<section><h3>Differential equations (Unit 7)</h3><ul>
+<li>Separation of variables: separate, integrate both sides, <b>add C immediately</b>, then apply the initial condition.</li>
+<li>dy/dt = ky ⇒ y = y₀eᵏᵗ. Slope fields: substitute (x, y) into dy/dx.</li>
+<li>BC: Euler’s method yₙ₊₁ = yₙ + h·f(xₙ, yₙ); logistic dP/dt = kP(1 − P/M) gives P → M, fastest growth at P = M/2.</li>
+</ul></section>
+<section><h3>BC only: techniques, parametric and polar</h3><ul>
+<li>Integration by parts ∫u dv = uv − ∫v du (choose u by LIATE); partial fractions; improper integrals as limits.</li>
+<li>Parametric: dy/dx = (dy/dt)/(dx/dt); d²y/dx² = [d/dt(dy/dx)]/(dx/dt); speed √(x′² + y′²).</li>
+<li>Arc length: ∫√(1 + (y′)²) dx or ∫√(x′² + y′²) dt.</li>
+<li>Polar area (1/2)∫r² dθ; between curves (1/2)∫(r₁² − r₂²) dθ.</li>
+</ul></section>
+<section><h3>BC only: infinite series (Unit 10)</h3><ul>
+<li>The nth-Term Test only shows divergence; geometric series converge for |r| &lt; 1 with sum a/(1 − r); p-series converge for p &gt; 1.</li>
+<li>Use the Ratio Test for the radius, and <b>always test the endpoints separately</b>.</li>
+<li>Alternating Series Error ≤ first omitted term; Lagrange error ≤ max|f⁽ⁿ⁺¹⁾|·|x − a|ⁿ⁺¹/(n + 1)!.</li>
+<li>Memorize the Maclaurin series for eˣ, sin x, cos x, 1/(1 − x), ln(1 + x) and arctan x.</li>
+</ul></section>
+<section><h3>Standard FRQ justifications</h3><ul>
+<li>Maximum: “f has a relative maximum at x = c because f′ changes from positive to negative at x = c.”</li>
+<li>Increasing: “f is increasing on (a, b) because f′(x) &gt; 0 on (a, b).”</li>
+<li>IVT/MVT: first state “f is continuous (and differentiable) on …”, then conclude.</li>
+<li>Interpretations: include the time, increasing/decreasing, the value and the <b>units</b>.</li>
+</ul></section>
+</div>
+</article>
+</template>
+
+
+
+
+
+
+
+
+<script>
+/* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
+if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
+</script>
+<script>
+/* UI language layer: translates interface text nodes and a few attributes to English
+   from a dictionary (exact strings) plus regex rules; restores Chinese on switch back.
+   Content outside the dictionary (questions, explanations) is left as it is. */
+const I18N=(()=>{
+  const HAN=/[㐀-鿿（）、。：]/;
+  const ATTRS=["placeholder","aria-label","title"];
+  let lang="zh",D={},R=[];
+  function tr(t){
+    if(Object.prototype.hasOwnProperty.call(D,t))return D[t];
+    for(const [re,f] of R){if(re.test(t))return t.replace(re,typeof f==="function"?(...m)=>f(...m):f)}
+    return null;
+  }
+  function trText(s){
+    const t=s.trim();if(!t||!/[㐀-鿿]/.test(t))return null;
+    const r=tr(t);if(r==null)return null;
+    return s.slice(0,s.indexOf(t))+r+s.slice(s.indexOf(t)+t.length);
+  }
+  function skip(el){return el&&el.closest&&el.closest("[data-i18n-skip],script,style,textarea,template")}
+  function doText(n){
+    if(skip(n.parentElement))return;
+    if(n.__zh===undefined||(n.nodeValue!==n.__zh&&n.nodeValue!==n.__en)){n.__zh=n.nodeValue;n.__en=undefined}
+    if(lang==="en"){if(n.__en===undefined){const r=trText(n.__zh);n.__en=r==null?n.__zh:r}if(n.nodeValue!==n.__en)n.nodeValue=n.__en}
+    else if(n.nodeValue!==n.__zh)n.nodeValue=n.__zh;
+  }
+  function doAttrs(el){
+    if(el.closest("[data-i18n-skip],template"))return;
+    const z=el.__zhA||(el.__zhA={}),e=el.__enA||(el.__enA={});
+    for(const a of ATTRS){if(!el.hasAttribute(a))continue;const v=el.getAttribute(a);
+      if(z[a]===undefined||(v!==z[a]&&v!==e[a])){z[a]=v;e[a]=undefined}
+      let want=z[a];if(lang==="en"){if(e[a]===undefined){const r=trText(z[a]);e[a]=r==null?z[a]:r}want=e[a]}
+      if(v!==want)el.setAttribute(a,want)}
+  }
+  function walk(n){
+    if(n.nodeType===3){doText(n);return}
+    if(n.nodeType!==1)return;
+    doAttrs(n);
+    for(let c=n.firstChild;c;c=c.nextSibling)walk(c);
+  }
+  const mo=new MutationObserver(ms=>{
+    for(const m of ms){
+      if(m.type==="characterData")doText(m.target);
+      else if(m.type==="attributes")doAttrs(m.target);
+      else m.addedNodes.forEach(walk);
+    }
+  });
+  function start(){mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS})}
+  return{
+    add(dict,rules){Object.assign(D,dict||{});if(rules)R=R.concat(rules)},
+    set(l){lang=l==="en"?"en":"zh";document.documentElement.lang=lang==="en"?"en":"zh-Hant";walk(document.body)},
+    get lang(){return lang},
+    apply(root){walk(root||document.body)},
+    t(s){return lang==="en"?(tr(s)??s):s},
+    start
+  };
+})();
+
+I18N.add({
+"AMC 10 練功房":"AMC 10 Dojo",
+"美國數學競賽 AMC 10 練習站・原創題、計時模擬考、考古題、錯題本":"AMC 10 practice · original problems, timed mock exams, past papers, mistake book",
+"切換語言":"Switch language",
+"練習":"Practice","模擬考":"Mock exam","考古題":"Past papers","錯題本":"Mistake book","考前重點":"Key points","我的進度":"My progress",
+"題目載入中…":"Loading problems…","資料載入失敗，請重新整理頁面。":"Could not load the data. Please reload the page.",
+"程度":"Level","入門（國中・AMC 8 升 AMC 10）":"Beginner (junior high · AMC 8 to AMC 10)","AMC 10 衝刺":"AMC 10 sprint",
+"代數":"Algebra","幾何":"Geometry","數論":"Number theory","計數與機率":"Counting and probability",
+"基礎（第 1–10 題程度）":"Basic (like Q1–10)","中等（第 11–18 題程度）":"Medium (like Q11–18)","進階（第 19–25 題程度）":"Advanced (like Q19–25)",
+"練習模式":"Practice mode","選主題與難度，一題一頁，作答後立刻看詳解。":"Choose topics and difficulty. One problem per page, with the solution straight after you answer.",
+"本站題目全部原創，仿照 AMC 10 的題型與難度；答案都用程式驗算過。真正的考古題請到「考古題」分頁。":"All problems here are original, modelled on AMC 10 style and difficulty, and every answer has been checked by computer. For real past papers, go to the Past papers tab.",
+"右上角可切換中文／English 題目；台灣考區可選中文或英文試卷。":"Switch between 中文 and English at the top right. In Taiwan you can choose a Chinese or English paper.",
+"開始練習":"Start practice","主題":"Topics","難度":"Difficulty",
+"確認答案":"Check answer","下一題":"Next","上一題":"Previous","看結果":"See results","結束並看結果":"Finish and see results","給我一個提示":"Give me a hint","想提示中…":"Thinking of a hint…","AI 提示":"AI hint","答對了！":"Correct!",
+"練習結果":"Practice results","答對":"Correct","答對率":"Accuracy","答錯的題目已加入錯題本。":"Problems you got wrong were added to the mistake book.","回到選單":"Back to menu","重做這次的錯題":"Redo this round's mistakes",
+"先把題目給的條件寫成算式。":"Start by writing the given conditions as equations.","暫時無法取得提示，請再試一次。":"Could not get a hint right now. Please try again.","使用次數暫時太多，請過幾分鐘再試。":"Too many requests right now. Please try again in a few minutes.",
+"完全照正式規則：答對 6 分、空白 1.5 分、答錯 0 分；時間到自動交卷，交卷後才公布答案。":"Exactly like the real rules: correct 6, blank 1.5, wrong 0. It submits automatically when time runs out, and answers are shown only after you submit.",
+"隨便猜一題的期望值只有 6 ÷ 5 = 1.2 分，比空白的 1.5 分低。至少能刪掉 2 個選項再猜。":"A blind guess is worth only 6 ÷ 5 = 1.2 points on average, less than a blank's 1.5. Rule out at least 2 options before guessing.",
+"迷你模擬考":"Mini mock exam","完整模擬考":"Full mock exam",
+"15 題・45 分鐘・滿分 90，題目由易到難（相當於正式考卷前 15 題）。":"15 problems · 45 minutes · out of 90, from easy to hard (like the first 15 of the real paper).",
+"25 題・75 分鐘・滿分 150，題目由易到難，和正式考卷一樣。":"25 problems · 75 minutes · out of 150, from easy to hard, like the real paper.",
+"歷次成績":"Past scores","開始模擬考":"Start mock exam","剩餘時間":"Time left","交卷":"Submit","再按一次確認交卷":"Press again to submit",
+"清除作答（改成空白）":"Clear answer (leave blank)","模擬考成績":"Mock exam score","點上方數字檢討每一題。綠色答對、紅色答錯、灰色空白。":"Tap a number above to review each problem. Green = correct, red = wrong, grey = blank.","回到模擬考首頁":"Back to mock exam home","答對了！（+6）":"Correct! (+6)",
+"錯題本":"Mistake book","練習和模擬考答錯（含模擬考空白）的題目會自動收進來。點一題重做，答對就標為「已訂正」。":"Problems you get wrong in practice or mock exams (including mock-exam blanks) are collected here. Tap one to redo it; a right answer marks it corrected.",
+"待訂正（錯越多次排越前面）":"To correct (most-missed first)","已訂正":"Corrected","清除已訂正紀錄":"Clear corrected records","目前沒有待訂正的錯題。":"No mistakes to correct right now.",
+"考古題怎麼用":"How to use past papers","點「題目」開啟該年試卷，計時 75 分鐘寫在紙上。":"Open the paper with Problems, time yourself for 75 minutes and write on paper.","寫完點「答案」對答案，照 6 / 1.5 / 0 算分，填進自評分數。":"Then open Answers, score yourself 6 / 1.5 / 0 and enter your self-score.","錯的題目點「逐題詳解」看多種解法，把重點寫在筆記。":"For the ones you missed, open Solutions to see several methods and note the key ideas.",
+"試題版權屬 MAA，本站只提供連結與練習紀錄。":"Problems are copyright MAA; this site only links to them and keeps your practice records.",
+"比賽資訊":"Competition information","2022–2026 考古題（近五年）":"2022–2026 past papers (last five years)","2015–2021 考古題":"2015–2021 past papers","2002–2014 考古題":"2002–2014 past papers","2000–2001 考古題":"2000–2001 past papers",
+"共收錄 2000–2026 年 54 份 AMC 10 試卷。":"54 AMC 10 papers from 2000 to 2026.","點「線上計時作答」直接在網路上寫；或點「題目」印出來，計時 75 分鐘寫在紙上。LIVE 另有簡體中文版可對照。":"Use Timed online to work on the web, or open Problems, print it and time yourself for 75 minutes on paper. LIVE also has a Simplified Chinese edition for reference.",
+"線上計時作答（LIVE・英文）":"Timed online (LIVE, English)","簡體中文版（LIVE）":"Simplified Chinese (LIVE)","英文版題庫":"English edition","簡體中文版題庫":"Simplified Chinese edition","MAA":"MAA",
+"近五年題型最接近現在的考試。計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 算分。入門程度先做前 15 題（約 45 分鐘）。":"The last five years are closest to today's exam. 75 minutes, no calculator, score 6 / 1.5 / 0. At beginner level, do the first 15 problems (about 45 minutes).",
+"計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。":"75 minutes, no calculator. Difficulty is close to today's, so these are good for lots of practice.",
+"較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。":"Older papers: the first half suits beginner practice. Question styles and scoring were slightly different then, so treat scores as a rough guide.",
+"AMC 10 最早的兩屆，只有一份試卷，題目偏基礎，適合入門暖身。":"The first two AMC 10s, one paper each; mostly basic problems, good for warming up.",
+"LIVE by Po-Shen Loh：歷屆 AMC 10 線上作答（英文、附提示）":"LIVE by Po-Shen Loh: past AMC 10s online (English, with hints)","中文版題庫":"Chinese edition","依難度找題":"Problems by difficulty",
+"2000–2026 共 54 份試卷，每題有小提示和完整解答，可以計時線上作答或印成 PDF，免費，題目經 MAA 授權。網站的中文版是簡體字，沒有正體中文版；建議以英文版為主，看不懂時再對照中文。":"54 papers from 2000 to 2026, each problem with hints and full solutions; take them online with a timer or print as PDF, free, used with MAA permission. The site's Chinese edition is Simplified only, with no Traditional edition; work mainly in English and check the Chinese when stuck.",
+"Think Academy：AMC 10 分主題練習與考後分析":"Think Academy: AMC 10 topic practice and post-exam analysis","AMC 10 資源中心":"AMC 10 resource hub","2025 AMC 10A 解析（簡體中文）":"2025 AMC 10A analysis (Simplified Chinese)",
+"300 多題依主題分類的練習題，以及每年的題型分布分析。部分內容為簡體中文。":"300+ practice problems by topic and yearly analyses of topic distribution. Some content is in Simplified Chinese.",
+"MAA 官方：範例試卷與教師手冊":"MAA official: sample paper and teacher's manual","2022 AMC 10A 範例":"2022 AMC 10A sample","教師手冊（2025）":"Teacher's manual (2025)",
+"官方範例與考試規則。學生入口網站也有數位版練習考卷，可以先熟悉線上作答介面。":"The official sample and exam rules. The student portal also has digital practice papers for getting used to the online interface.","AMC 10 考古題（AoPS Wiki）":"AMC 10 past papers (AoPS Wiki)","練習資源":"Practice resources",
+"已完成":"Done","已讀過":"Read","未完成":"Not done","自評分數":"Self-score","花了":"Time","分鐘":"min",
+"筆記：錯了哪幾題、是哪個主題、正確想法是什麼":"Notes: which problems you missed, which topic, and the right idea",
+"題目":"Problems","答案":"Answers","逐題詳解":"Solutions",
+"計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 自己算分。入門程度先做前 15 題（約 45 分鐘）。":"75 minutes, no calculator, score yourself 6 / 1.5 / 0. At beginner level, do the first 15 problems (about 45 minutes).",
+"MAA 官方：AMC 10／12 說明與日期":"MAA official: AMC 10/12 information and dates","比賽日期、資格與 AIME 規則以官方公告為準。":"Check dates, eligibility and AIME rules in the official announcements.","AMC 總覽":"AMC overview","報名與日期":"Registration and dates",
+"台灣考區：九九文教基金會":"Taiwan: 99 Cultural and Educational Foundation (九九文教基金會)","官方網站":"Official website","2025 報名簡章（範例）":"2025 rules (example)",
+"2025 年：10A、10B 分別在 11 月 6 日與 14 日晚上考，9 月中下旬報名，每項 700 元，可選中文或英文試卷。成績可登錄學習歷程（AMC10A 代碼 0802、AMC10B 0804）。":"2025: 10A and 10B were on the evenings of November 6 and 14, with registration in mid–late September at NT$700 per paper and a choice of Chinese or English papers. Results can go into the learning portfolio (AMC10A code 0802, AMC10B 0804).",
+"九九文教基金會":"99 Cultural and Educational Foundation",
+"歷年 AIME 門檻與獎項分數":"AIME cutoffs and award scores by year","2025 年 AMC 10A 的 AIME 門檻 105、前 5% 為 112.5；10B 門檻 99、前 5% 為 105。用來設定自己的目標分數。":"2025 AMC 10A: AIME cutoff 105, top 5% 112.5; 10B: cutoff 99, top 5% 105. Use these to set your own target score.",
+"AoPS Wiki：AMC 10 歷屆題目總表（2000 起）":"AoPS Wiki: all AMC 10 papers (from 2000)","總表":"Full list","每題都有多種社群解法，做完一份後挑錯的題目看不同解法。題目版權屬 MAA。":"Every problem has several community solutions; after a paper, read different methods for the ones you missed. Problems are copyright MAA.",
+"AoPS 練習資源：Alcumus 與競賽資源總覽":"AoPS practice resources: Alcumus and a resource list","競賽資源總覽":"Competition resources","Alcumus 會依程度自動出題，適合每天 15 分鐘的零碎練習。":"Alcumus adapts problems to your level; good for 15 minutes of practice a day.",
+"學習紀錄":"Learning record","把模擬考成績、考古題筆記、各主題答對率與錯題本整理成一份 PDF，可以存檔或放進學習歷程。":"Put your mock exam scores, past-paper notes, topic accuracy and mistake book into one PDF to keep or add to your portfolio.",
+"姓名（會印在紀錄上）":"Name (printed on the record)","例如：王小明":"e.g. Alex Wang","下載學習紀錄 PDF":"Download learning record PDF","產生中…":"Creating…","正在產生 PDF…":"Creating the PDF…","已下載 PDF。":"PDF downloaded.","已取消下載。":"Download cancelled.","PDF 工具載入失敗，請確認網路後再試。":"The PDF tools failed to load. Check your connection and try again.","這個環境不能下載檔案，請改用電腦瀏覽器開啟。":"Files can't be downloaded here. Please open this page in a computer browser.","產生 PDF 時發生問題，請再試一次。":"Something went wrong creating the PDF. Please try again.","這個環境不能下載檔案，請用電腦瀏覽器開啟本頁。":"Files can't be downloaded here. Please open this page in a computer browser.",
+"做過的題目":"Problems attempted","最近一次答對率":"Latest accuracy","模擬考最高分":"Best mock score","待訂正錯題":"Mistakes to correct","各主題：最近一次答對 / 做過":"By topic: latest correct / attempted","各難度":"By difficulty",
+"進度只存在這台裝置的瀏覽器裡，建議定期下載學習紀錄 PDF 存檔。":"Progress is saved only in this device's browser. Download the learning record PDF regularly to keep a copy.",
+"清除全部進度":"Clear all progress","再按一次確認清除":"Press again to confirm",
+"AMC 10 練功房・學習紀錄":"AMC 10 Dojo · Learning record","模擬考紀錄":"Mock exam records","還沒有模擬考紀錄。":"No mock exams yet.","日期":"Date","分數":"Score","空白":"Blank","答錯":"Wrong","各主題答對率":"Accuracy by topic","答對 / 做過":"Correct / attempted","考古題紀錄與筆記":"Past-paper records and notes","還沒有考古題紀錄。":"No past-paper records yet.","沒有錯題紀錄。":"No mistakes recorded."
+},[
+[/^符合條件 (\d+) 題（未選＝全部）$/,"$1 problems match (none selected = all)"],[/^開始練習（(\d+) 題）$/,"Start practice ($1 problems)"],[/^重做錯題（(\d+)）$/,"Redo mistakes ($1)"],[/^重做全部錯題（(\d+)）$/,"Redo all mistakes ($1)"],
+[/^練習・(\d+) \/ (\d+)$/,"Practice · $1 / $2"],[/^答錯了・正確答案 ([A-D])$/,"Not quite · Answer $1"],[/^第 (\d+) 題$/,"Problem $1"],
+[/^已作答 (\d+) \/ (\d+)$/,"Answered $1 / $2"],[/^答對 (\d+)・空白 (\d+)・答錯 (\d+)$/,"Correct $1 · Blank $2 · Wrong $3"],
+[/^空白（\+1\.5）・正確答案 ([A-E])$/,"Blank (+1.5) · Answer $1"],[/^答錯了（\+0）・正確答案 ([A-E])$/,"Wrong (+0) · Answer $1"],
+[/^錯 (\d+) 次$/,"Wrong $1×"],[/^待訂正 (\d+) 題・已訂正 (\d+) 題$/,"To correct: $1 · Corrected: $2"],
+[/^(.+)・建議 (\d+) 分鐘$/,(m,a,n)=>I18N.t(a)+" · suggested "+n+" min"],
+[/^(\d+) \/ (\d+)（共 (\d+)）$/,"$1 / $2 (of $3)"],[/^完成 (\d+) \/ (\d+) 份$/,"$1 / $2 done"],[/^(\d+) 項$/,"$1 items"],
+[/^我的進度・(.+)$/,(m,a)=>"My progress · "+I18N.t(a)],
+[/^(\d{4}) (Fall|Spring) AMC 10([AB])$/,"$1 $2 AMC 10$3"],
+[/^姓名：(.*)　程度：(.*)　產出日期：(.*)$/,(m,a,b,c)=>"Name: "+a.replace(/＿+/,"______")+"　Level: "+I18N.t(b)+"　Date: "+c],
+[/^(已完成|未完成)(.*)$/,(m,a,b)=>(a==="已完成"?"Done":"Not done")+b.replace(/・自評 (\S+) \/ (\d+)/,"・self-score $1 / $2").replace(/・花了 (\S+) 分鐘/,"・took $1 min")],
+[/^待訂正・錯 (\d+) 次$/,"To correct · wrong $1×"],
+[/^(物理|化學|生物|跨科整合)：(.*)$/s,(m,a,r)=>I18N.t(a)+": "+r],[/^正確答案：(.*)$/s,"Answer: $1"]
+]);
+
+I18N.add({
+"IJSO 練功房":"IJSO Dojo",
+"國際國中科學奧林匹亞練習站・物理、化學、生物、跨科原創題、計時模擬考、歷屆國際賽、錯題本":"International Junior Science Olympiad practice · original physics, chemistry, biology and integrated questions, timed mocks, past international papers, mistake book",
+"入門（國中課程・初選基礎）":"Beginner (junior-high syllabus · first-round basics)","國手衝刺（初選・國際賽程度）":"Team sprint (first round · international level)",
+"物理":"Physics","化學":"Chemistry","生物":"Biology","跨科整合":"Integrated","科目":"Subjects",
+"基礎（國中課本）":"Basic (textbook level)","中等（初選程度）":"Medium (first-round level)","進階（國際賽程度）":"Advanced (international level)",
+"選科目與難度，一題一頁，作答後立刻看詳解。":"Choose subjects and difficulty. One question per page, with the explanation straight after you answer.",
+"本站題目全部原創，仿照 IJSO 選擇題的題型與難度；計算題的答案都用程式驗算過。歷屆國際賽試題請到「考古題」分頁。":"All questions here are original, modelled on IJSO multiple-choice style and difficulty, and every calculation has been checked by computer. For past international papers, go to the Past papers tab.",
+"右上角可切換中文／English：題目和詳解都會換成英文，國際賽就是用英文出題。":"Use the 中文／English switch at the top right: questions and explanations change to English, the language of the international contest.",
+"照國內初選選擇題的規則：答對 1 分、答錯倒扣 1/4 分、空白 0 分；時間到自動交卷，交卷後才公布答案。":"Scored like Taiwan's first-round multiple choice: 1 point for a correct answer, minus 1/4 for a wrong one, 0 for a blank. The paper is submitted automatically when time runs out, and answers appear only after you submit.",
+"四選一亂猜的期望值是 1/4 − 3/4 × 1/4 = 1/16 分，只比空白多一點；能刪掉 1 個選項時期望值升到 1/6 分，就值得猜。":"A blind guess among four options is worth 1/4 − 3/4 × 1/4 = 1/16 point, only a little more than a blank. Once you can rule out one option it rises to 1/6, so it is worth guessing.",
+"15 題・30 分鐘・滿分 15，物理、化學、生物、跨科隨機混合。":"15 questions · 30 minutes · out of 15, physics, chemistry, biology and integrated questions mixed at random.",
+"30 題・60 分鐘・滿分 30，和國際賽選擇題同樣 30 題，各科隨機混合。":"30 questions · 60 minutes · out of 30, the same number as the international multiple-choice paper, all subjects mixed.",
+"答對了！（+1）":"Correct! (+1)",
+"比賽與選拔資訊":"Competition and selection","國際賽選擇題（中文翻譯）":"International multiple-choice papers (Chinese translations)","國際賽理論題（中文翻譯）":"International theory papers (Chinese translations)","國際賽實驗題（中文翻譯）":"International experimental papers (Chinese translations)",
+"收錄臺師大科學教育中心在《科學教育月刊》刊登的 2005–2024 年國際賽中文翻譯，以及 IJSO 官方英文原卷。":"Includes the 2005–2024 Chinese translations of international papers published by NTNU's Science Education Center in Science Education Monthly, plus the official English papers.",
+"選擇題先從中文翻譯開始：計時寫完再對官方答案，照答對 +1、答錯 −0.25 算分，填進自評分數。":"Start with the Chinese multiple-choice papers: work under time, check the official answers, score +1 / −0.25 and enter your self-score.",
+"理論題、實驗題沒有選項，先讀題、列出要用的公式和步驟，再對照官方答案與評分標準。":"Theory and experimental papers have no options: read the problem, list the formulas and steps you need, then compare with the official answers and marking schemes.",
+"錯的題目寫在筆記，注意是哪一科、哪個觀念。":"Note the questions you missed, with the subject and the concept involved.",
+"試題版權屬 IJSO 與各主辦國，中文翻譯版權屬臺師大科教中心，本站只提供連結與練習紀錄。":"Papers are copyright IJSO and the host countries, and the Chinese translations are copyright NTNU's Science Education Center; this site only provides links and practice records.",
+"把模擬考成績、考古題筆記、各科答對率與錯題本整理成一份 PDF，可以存檔或放進學習歷程。":"Collect your mock scores, past-paper notes, accuracy by subject and mistake book in one PDF to keep or add to your learning portfolio.",
+"各科：最近一次答對 / 做過":"By subject: latest correct / attempted","各科答對率":"Accuracy by subject",
+"IJSO 練功房・學習紀錄":"IJSO Dojo · Learning record",
+"IJSO 官方網站：考試大綱、歷屆試題與答案":"IJSO official website: syllabus, past papers and answers","官方網站":"Official website","考試大綱":"Syllabus","歷屆試題與答案（英文）":"Past papers and answers (English)",
+"國際賽分選擇題、理論題、實驗題三輪。大綱列出物理、化學、生物各要會的主題；2026 年在保加利亞索菲亞舉行。":"The international contest has multiple-choice, theory and experimental rounds. The syllabus lists the physics, chemistry and biology topics to know; 2026 is in Sofia, Bulgaria.",
+"國內選拔：國中科學奧林匹亞（臺師大科學教育中心）":"Taiwan selection: Junior Science Olympiad (NTNU Science Education Center)","臺師大科教中心":"NTNU Science Education Center","國中科學奧林匹亞網站":"Taiwan IJSO website","2026 校內初選辦法範例（弘道國中）":"2026 school selection rules, example (Hongdao JHS)","2025 國家代表隊選拔及培訓辦法":"2025 national team selection and training rules",
+"由各國中依班級數推薦學生參加初選（約每 4 班 1 人，可外加 1 位女學生；分區科展國中組特優、優等可另外推薦）。2026 年初選在 5 月 23 日下午，分選擇題和非選擇題，選擇題答錯倒扣 1/4 題分，錄取 30–35 人進入複選、決選，國家代表隊 6 人。":"Junior high schools nominate students for the first round by number of classes (about 1 per 4 classes, plus 1 extra girl; regional science fair top-prize winners can be added). The 2026 first round was on the afternoon of 23 May, with multiple-choice and written parts; wrong multiple-choice answers lose 1/4 of the marks. 30–35 students go on to the later rounds, and the national team has 6 members.",
+"科學奧林匹亞導覽：IJSO 和其他學科奧林匹亞怎麼銜接":"Science Olympiad guide: how the IJSO leads to the subject olympiads","本作品集":"This portfolio","科學奧林匹亞導覽":"Science Olympiad guide",
+"國中參加 IJSO，上高中後可以接著挑戰物理、化學、生物等學科奧林匹亞；導覽頁整理了各項的選拔流程和時程。":"After the IJSO in junior high, students can move on to the physics, chemistry and biology olympiads in senior high; the guide lists each selection process and timeline.",
+"科學教育月刊":"Science Education Monthly","官方英文原卷與答案":"Official English papers and answers",
+"選擇題":"Multiple choice","選擇題（上）":"Multiple choice (part 1)","選擇題（下）":"Multiple choice (part 2)","選擇題（1）":"Multiple choice (1)","測驗試題":"Test paper",
+"理論題":"Theory","理論題（上）":"Theory (part 1)","理論題（下）":"Theory (part 2)","理論題（3）":"Theory (3)","理論題（4）":"Theory (4)",
+"實驗題":"Experiment","實驗題（上）":"Experiment (part 1)","實驗題（下）":"Experiment (part 2)",
+"國際賽選擇題 30 題、3 小時。計時寫完後到官方網站對答案，照答對 +1、答錯 −0.25 算分。":"30 multiple-choice questions in 3 hours. After timing yourself, check the answers on the official site and score +1 / −0.25.",
+"國際賽理論題通常是 3 題長情境題（物理、化學、生物各一），要寫出計算過程。先挑自己最熟的科目寫。":"The theory paper usually has 3 long scenario problems (one each in physics, chemistry and biology) needing full working. Start with your strongest subject.",
+"實驗題要動手操作，在家無法完整重現；重點是讀懂實驗步驟、數據表與作圖要求，練習處理數據和誤差。":"Experimental papers need hands-on work that cannot be fully repeated at home; focus on reading the procedures, data tables and graphing instructions, and practise handling data and error.",
+"PhET 互動模擬：物理、化學、生物":"PhET interactive simulations: physics, chemistry, biology","PhET 中文版":"PhET (Chinese)",
+"電路、力與運動、光學、酸鹼、分子形狀都有免費模擬，可以自己改變數，像在做實驗。":"Free simulations of circuits, forces and motion, optics, acids and bases and molecular shapes, where you change the variables yourself like an experiment.",
+"均一教育平台：國中自然科":"Junyi Academy: junior-high science","均一教育平台":"Junyi Academy",
+"初選範圍以國中數理課程為主，課本觀念不熟時先回來補基礎。":"The first round is based on the junior-high math and science syllabus; come back here to fix any textbook gaps.",
+"BBO 生物練功房：英文生物題熱身":"BBO Biology Dojo: warm up with English biology questions","BBO 生物練功房":"BBO Biology Dojo",
+"國際賽用英文出題。BBO 的 Biology Challenge 題組適合國中生練英文生物題和實驗推理。":"The international contest is in English. The BBO Biology Challenge sets suit junior high students practising English biology questions and experimental reasoning."
+});
+I18N.add({},[
+[/^空白（0）・正確答案 ([A-D])$/,"Blank (0) · Answer $1"],[/^答錯了（−0\.25）・正確答案 ([A-D])$/,"Wrong (−0.25) · Answer $1"],
+[/^(\d{4}) 第 (\d+) 屆 IJSO (選擇題|理論題|實驗題)$/,(m,y,n,k)=>y+" IJSO (no. "+n+") "+({"選擇題":"multiple choice","理論題":"theory","實驗題":"experiment"})[k]]
+]);
+
+I18N.add({"IJSO 章程：參賽資格與競賽規則（英文）": "IJSO Statutes: eligibility and competition rules (English)", "規定參賽年齡（當年 12 月 31 日未滿 16 歲）、每隊 6 人和三輪考試的基本規則。2007 年第一次修訂就在臺北通過。": "Sets the age limit (under 16 on 31 December of the contest year), teams of 6, and the basic rules for the three rounds. The first amendment was passed in Taipei in 2007.", "IJSO Statutes（PDF）": "IJSO Statutes (PDF)", "IJSO 2025 俄羅斯：三輪考試說明": "IJSO 2025 Russia: the three exam rounds", "IJSO 2025 主辦單位": "IJSO 2025 organisers", "最近一屆主辦單位寫的考試流程：實驗、理論、選擇題三輪各考什麼、怎麼進行，可以先熟悉國際賽的節奏。": "The latest host's description of the experimental, theory and multiple-choice rounds — what each covers and how it runs. Good for getting a feel for the international contest.", "國內補充資料": "Taiwan: extra resources", "國外選拔賽考古題": "Past papers from other countries' selection exams", "歷年國內選拔及培訓辦法（比較推薦名額規則）": "Taiwan selection and training rules by year (compare nomination quotas)", "臺師大科教中心": "NTNU Science Education Center", "除了每 4 班推薦 1 人，前一年有國手的學校可再加推薦至多 5 人；已錄取高中科學班、分區科展特優或優等的學生也不佔校內名額。選拔分初選、複選、決選三階段。": "Besides 1 nominee per 4 classes, schools that had a national team member the previous year may nominate up to 5 more; students admitted to a senior-high science class or with top regional science-fair awards do not count against the school quota. Selection has three stages: first round, second round and final.", "2023 選拔及培訓辦法": "2023 selection and training rules", "2022 選拔及培訓辦法": "2022 selection and training rules", "國手的升學優待：保送高中": "Admission benefit for national team members: direct entry to senior high", "教育部": "Ministry of Education", "國家代表隊可依教育部升學優待辦法第 6 條，申請保送高中或五專。": "National team members may apply for direct admission to a senior high school or five-year junior college under Article 6 of the MOE admission-benefit regulations.", "2025 選拔辦法（含獎勵條文）": "2025 selection rules (incl. awards clause)", "印度 NSEJS（第一階段）考古題與答案": "India NSEJS (stage 1) past papers and answers", "IAPT 印度物理教師協會": "IAPT (Indian Association of Physics Teachers)", "印度選拔 IJSO 國手的第一關：2 小時選擇題，範圍到十年級（約國三），每年 11 月底考，含物理、化學、生物和數學。很適合拿來練初選選擇題。": "India's first stage for IJSO selection: 2 hours of multiple choice, syllabus up to class X (about grade 9), held in late November, covering physics, chemistry, biology and maths. Great practice for first-round multiple choice.", "IAPT 官方網站": "IAPT official website", "印度 INJSO（第二階段）考古題與詳解": "India INJSO (stage 2) past papers and solutions", "HBCSE 霍米巴巴科學教育中心": "HBCSE (Homi Bhabha Centre for Science Education)", "NSEJS 前段班才能考：3 小時、滿分 180 分，有官方完整詳解。題目比 NSEJS 深，適合準備複選的同學。總表在 Junior Science 分頁。": "Only top NSEJS scorers sit it: 3 hours, 180 marks, with full official solutions. Harder than NSEJS — good for students preparing for the second round. The list is under the Junior Science tab.", "歷屆試題與詳解總表": "Past papers and solutions list", "INJSO 2023 試題與詳解": "INJSO 2023 paper and solutions", "INJSO 2020 試題與詳解": "INJSO 2020 paper and solutions", "澳洲 Junior Science Olympiad 考古題（附答案）": "Australia Junior Science Olympiad past exams (with answers)", "澳洲選拔 IJSO 國手的考試，分七八年級、九十年級兩卷，範圍含生物、化學、地球科學、物理，每份都有答案版。題目情境多、英文好讀，適合入門練英文科學題。": "Australia's IJSO selection exam, with separate Years 7–8 and 9–10 papers covering biology, chemistry, earth science and physics, each with an answer version. Context-rich and readable — a good start for English science questions.", "2020–2025 考古題總表": "2020–2025 past exams list", "2024 九、十年級卷": "2024 Years 9–10 paper"});
+
+I18N.add({"收錄 2005–2025 年國際賽中文翻譯：2021–2025 年取自國中科學奧林匹亞官方網站（中英對照），較早年份取自臺師大科教中心《科學教育月刊》。另附 IJSO 官方英文原卷與答案。": "Chinese translations of international papers from 2005 to 2025: 2021–2025 from Taiwan's official IJSO selection website (Chinese and English side by side), earlier years from NTNU's Science Education Monthly. Official IJSO English papers and answers are linked too.", "國中科學奧林匹亞網站": "Taiwan IJSO selection website", "國中科學奧林匹亞網站／科學教育月刊": "Taiwan IJSO website / Science Education Monthly", "官方中文翻譯（國中科學奧林匹亞網站）": "Official Chinese translation (Taiwan IJSO website)", "官方英文原卷": "Official English paper", "國中科學奧林匹亞官方網站": "Taiwan IJSO selection official website", "2026 選拔培訓辦法": "2026 selection and training rules", "重要日程": "Key dates", "競賽命題大綱": "Exam syllabus", "2026 年（第 23 屆）流程：4 月 20 日前由學校報名 → 5 月 23 日下午初選（選擇題 80 分鐘、答錯倒扣 1/4 題分；非選擇題 80 分鐘），錄取 30–35 人 → 7/25–8/6 複選研習營（數學、物理、化學、生物、地球科學，物化生含實驗評量），取 10 人 → 8/22–24 決選，取 6 人為國家代表隊 → 9–11 月培訓 → 12 月 2–9 日到保加利亞索菲亞比賽。推薦名額每 4 班 1 人，另可外加 1 位女學生。": "2026 (23rd IJSO) timeline: schools register students by 20 April → first round on the afternoon of 23 May (80-minute multiple choice with −1/4 for wrong answers; 80-minute written part), 30–35 admitted → second-round camp 25 July–6 August (maths, physics, chemistry, biology, earth science; physics, chemistry and biology include lab assessment), top 10 → final selection 22–24 August, top 6 form the national team → training September–November → contest in Sofia, Bulgaria, 2–9 December. Schools nominate 1 student per 4 classes, plus 1 extra girl."});
+
+I18N.add({"AP 微積分練功房": "AP Calculus Dojo", "AP 微積分練功房・學習紀錄": "AP Calculus Dojo · Learning record", "AP Calculus AB／BC 練習站・十個單元原創題、計時模擬考、歷屆 FRQ、錯題本": "AP Calculus AB/BC practice · original questions for all ten units, timed mock exams, past FRQs, mistake log", "AP Calculus AB（第 1–8 單元）": "AP Calculus AB (Units 1–8)", "AP Calculus BC（第 1–10 單元）": "AP Calculus BC (Units 1–10)", "1 極限與連續": "1 Limits and Continuity", "2 導數定義與基本法則": "2 Differentiation: Definition and Basic Rules", "3 連鎖律・隱函數・反函數": "3 Composite, Implicit and Inverse Functions", "4 導數的情境應用": "4 Contextual Applications of Differentiation", "5 導數的分析應用": "5 Analytical Applications of Differentiation", "6 積分與累積": "6 Integration and Accumulation of Change", "7 微分方程": "7 Differential Equations", "8 積分的應用": "8 Applications of Integration", "9 參數・極座標・向量（BC）": "9 Parametric, Polar and Vector-Valued (BC)", "10 無窮級數（BC）": "10 Infinite Sequences and Series (BC)", "基礎（觀念與基本計算）": "Basic (concepts and routine computation)", "標準（考試程度）": "Standard (exam level)", "進階（陷阱題・FRQ 等級）": "Advanced (trap questions, FRQ level)", "本站題目全部原創，仿照 AP 選擇題（Part A 不可用計算機）的題型；計算題的答案都用程式驗算過。題目用英文，和正式考試一樣；歷屆官方非選擇題請到「考古題」分頁。": "All questions are original, modelled on AP multiple-choice (Part A, no calculator); computed answers are checked by program. Questions are in English, as on the real exam; past official free-response questions are in the Past papers tab.", "右上角可切換中文／English：詳解和介面都會換成英文。選 AB 只會出第 1–8 單元的 AB 範圍；選 BC 會加上 BC 專屬內容（分部積分、部分分式、瑕積分、尤拉法、邏輯斯諦、弧長、參數與極座標、級數）。": "Use the 中文／English switch at the top right to change the explanations and interface. AB covers Units 1–8 only; BC adds BC-only content (integration by parts, partial fractions, improper integrals, Euler’s method, logistic growth, arc length, parametric and polar, series).", "照 AP 選擇題的規則：答對 1 分、答錯和空白都是 0 分，沒有倒扣；時間到自動交卷，交卷後才公布答案。": "AP multiple-choice rules: 1 point for a correct answer, 0 for wrong or blank, no penalty. The test submits automatically when time runs out, and answers are shown only after submission.", "沒有倒扣，所以每題都要填：不會的先刪去法，再猜一個。時間控制約每題 2 分鐘，難題先標記、跳過，最後再回來。": "There is no penalty, so answer every question: eliminate what you can, then guess. Aim for about 2 minutes per question; flag hard ones, skip and come back.", "AB 選擇題模擬（Part A 風格）": "AB multiple-choice mock (Part A style)", "BC 選擇題模擬（Part A 風格）": "BC multiple-choice mock (Part A style)", "20 題・40 分鐘・不可用計算機，第 1–8 單元隨機混合。": "20 questions · 40 minutes · no calculator, Units 1–8 mixed.", "20 題・40 分鐘・不可用計算機，第 1–10 單元隨機混合（含 BC 專屬題）。": "20 questions · 40 minutes · no calculator, Units 1–10 mixed (incl. BC-only questions).", "答錯了（0）・正確答案 ": "Wrong (0) · Answer ", "考試資訊與官方文件": "Exam information and official documents", "AB 歷屆非選擇題（FRQ）": "AB past free-response questions (FRQ)", "BC 歷屆非選擇題（FRQ）": "BC past free-response questions (FRQ)", "收錄 AP Central 公開的 2023–2026 年 AB／BC 非選擇題與評分標準，以及較早年份的 AB 題目。官方選擇題沒有公開，請用本站練習題和 AP Classroom。": "Includes the 2023–2026 AB/BC free-response questions and scoring guidelines released on AP Central, plus some older AB questions. Official multiple-choice questions are not released; use this site’s practice and AP Classroom.", "計時寫：前 2 題 30 分鐘（可用計算機）、後 4 題 60 分鐘（不可用）。": "Time yourself: 30 minutes for the first 2 questions (calculator) and 60 minutes for the last 4 (no calculator).", "寫完對照 Scoring Guidelines，每題 9 分，逐點給分，總分填進自評分數（滿分 54）。": "Mark your work with the Scoring Guidelines, 9 points per question point by point, and enter the total as your self-score (out of 54).", "被扣分的地方寫進筆記：沒寫理由？單位？小數第三位？": "Note where you lost points: missing justification? units? three decimal places?", "試題版權屬 College Board，本站只提供連結與練習紀錄。": "Questions are copyright College Board; this site only provides links and a practice record.", "2025 AB 學生作答範例與分數統計": "2025 AB sample responses and scoring statistics", "2027 年 AP 考試日程": "2027 AP exam schedule", "2027 年起選擇題改為 42 題、1 小時 40 分：Part A 29 題不可用計算機、Part B 13 題部分需要繪圖計算機。非選擇題 6 題、1 小時 30 分：Part A 2 題要用計算機、Part B 4 題不可用。選擇題和非選擇題各占 50%。": "From 2027 the multiple-choice section has 42 questions in 1 hour 40 minutes: Part A, 29 questions, no calculator; Part B, 13 questions, graphing calculator required for some. Free response: 6 questions in 1 hour 30 minutes, Part A 2 with a calculator and Part B 4 without. Each section is 50%.", "6 題、90 分鐘：前 2 題可用計算機（30 分鐘），後 4 題不可用（60 分鐘）。每題 9 分，對照 Scoring Guidelines 自己給分。": "6 questions, 90 minutes: the first 2 with a calculator (30 minutes), the last 4 without (60 minutes). 9 points each; mark yourself with the Scoring Guidelines.", "AB 考試格式（學生版）": "AB exam format (student page)", "AB 考試概覽（教師版）": "AB exam overview (teacher page)", "BC 考試概覽（教師版）": "BC exam overview (teacher page)", "BC 課程與單元配分": "BC course and unit weighting", "AP Calculus AB 和 BC 都在 2027 年 5 月 10 日（週一）上午場。考試是混合數位形式：在 Bluebook 作答選擇題、看非選擇題題目，非選擇題答案手寫在紙本答案本上。": "AP Calculus AB and BC are both on the morning of Monday 10 May 2027. The exam is hybrid digital: multiple choice is answered in Bluebook, where students also view the free-response questions, and free-response answers are handwritten in a paper booklet.", "AP Calculus AB 考試說明（2027 年 5 月）": "AP Calculus AB exam (May 2027)", "AP Calculus BC 考試說明與單元配分": "AP Calculus BC exam and unit weighting", "AP Classroom：單元進度檢測（Personal Progress Check）": "AP Classroom: Personal Progress Checks", "BC 包含 AB 全部內容，再加上第 9 單元（參數、極座標、向量）和第 10 單元（無窮級數），兩者在選擇題各占 10–15% 和 15–20%。AB 和 BC 同一天考，不能同年兩科都考。": "BC includes all of AB plus Unit 9 (parametric, polar and vectors) and Unit 10 (infinite series), weighted 10–15% and 15–20% of the multiple-choice section. AB and BC are on the same day, so students cannot take both in one year.", "Bluebook 介紹": "About Bluebook", "Bluebook 內建 Desmos 繪圖計算機，平常就用它練習，考試時才熟練。": "Bluebook has a built-in Desmos graphing calculator; practise with it so you are fluent on exam day.", "Bluebook 練習：熟悉數位考試介面": "Bluebook practice: get used to the digital interface", "Chief Reader Report（閱卷報告）": "Chief Reader Report", "Course at a Glance 海報（PDF）": "Course at a Glance poster (PDF)", "Desmos 繪圖計算機": "Desmos graphing calculator", "Khan Academy：AP Calculus AB／BC 課程": "Khan Academy: AP Calculus AB/BC courses", "Q1 學生作答範例": "Q1 sample responses", "Scoring Guidelines（評分標準）": "Scoring Guidelines", "TI 計算機：歷屆 FRQ 計算機題解法": "TI calculators: solving past calculator FRQs", "在 Bluebook 的 test preview 先試用內建計算機、標記題目、計時器，考試當天才不會手忙腳亂。": "Try the built-in calculator, question flags and timer in the Bluebook test preview so exam day holds no surprises.", "官方課綱：列出每個單元的主題、技能和範例題，最後附有完整的選擇題和非選擇題樣題與評分標準。": "The official course framework: topics, skills and examples for each unit, with sample multiple-choice and free-response questions and scoring guidelines at the end.", "按照官方 10 個單元編排的免費影片和練習題，適合課堂沒聽懂時補課。": "Free videos and exercises organized by the official 10 units, useful for catching up after class.", "混合數位考試的非選擇題答案本範例": "Sample free-response booklet for the hybrid digital exam", "用繪圖計算機解歷屆計算機題（求交點、數值積分、數值微分）的教學檔，Part A 和 Part B 都用得到。": "Lessons on solving past calculator questions (intersections, numerical integrals and derivatives) with a graphing calculator, useful for both sections.", "看真實學生拿幾分、為什麼被扣分：最常見的是沒寫理由、單位錯、計算機答案沒寫到小數第三位。": "See how real students scored and why they lost points: most often missing justification, wrong units, or calculator answers not given to three decimal places.", "老師開通後可做每單元的 Progress Check（選擇題加部分非選擇題），也是較早年份官方試題的來源。": "Once your teacher sets it up, you can take each unit’s Progress Check (multiple choice plus some free response); it is also the source of older official questions.", "考前先看答案本長什麼樣子：每一小題都有指定的作答空間，要寫在對的位置才會被評分。": "See the booklet before the exam: each part has its own answer space, and work must be in the right place to be scored.", "課程與考試說明（CED）與 Course at a Glance": "Course and Exam Description (CED) and Course at a Glance", "較早年份 AP Central 已不提供評分標準，可請老師從 AP Classroom 取得。題目仍是很好的練習。": "AP Central no longer provides scoring guidelines for older years; ask your teacher for them from AP Classroom. The questions are still good practice."},[[/^(\d{4}) AP Calculus (AB|BC) 非選擇題（題目）$/,"$1 AP Calculus $2 free response (questions)"],[/^(\d{4}) AP Calculus (AB|BC) 非選擇題$/,"$1 AP Calculus $2 free response"]]);
+
+</script>
+<script>
+{
+const LV={basic:"AP Calculus AB（第 1–8 單元）",adv:"AP Calculus BC（第 1–10 單元）"};
+const TOP={u1:"1 極限與連續",u2:"2 導數定義與基本法則",u3:"3 連鎖律・隱函數・反函數",u4:"4 導數的情境應用",u5:"5 導數的分析應用",u6:"6 積分與累積",u7:"7 微分方程",u8:"8 積分的應用",u9:"9 參數・極座標・向量（BC）",u10:"10 無窮級數（BC）"};
+const BCU=["u9","u10"];
+const lvOK=q=>store.lv==="adv"||!q.bc;
+const DIF={1:"基礎（觀念與基本計算）",2:"標準（考試程度）",3:"進階（陷阱題・FRQ 等級）"};
+const EX=q=>store.lang==="en"&&q.ee?q.ee:q.e;
+const L="ABCD";
+const KEY="apcalc-dojo-v1";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let Q=[],A=[],byQ={};
+let store={lv:"basic",lang:"zh",res:{},wrong:{},arc:{},mocks:[],ft:[],fd:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.res)store=Object.assign(store,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const openSec=new Set(["info","ab","bc","learn"]);
+let view="practice",sess=null,mock=null,hints={},busy={},SAMPLE=null,aiOff=false,DL=null,pdfBusy=false,pdfMsg="",tick=null;
+const app=document.getElementById("app");
+const tx=o=>typeof o==="string"?o:(o[store.lang]||o.zh);
+const maxD=()=>3;
+const pool=()=>Q.filter(q=>lvOK(q)&&(!store.ft.length||store.ft.includes(q.t))&&(!store.fd.length||store.fd.includes(q.d)));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function record(id,ok){const r=store.res[id]||{n:0,c:0};r.n++;if(ok)r.c++;r.last=ok;store.res[id]=r;
+  const w=store.wrong[id];if(!ok)store.wrong[id]={times:(w?w.times:0)+1,fixed:false,at:Date.now()};else if(w&&!w.fixed)w.fixed=true}
+function header(){return `<div class="lvbar"><span>程度</span>${Object.keys(LV).map(k=>`<button class="chip" data-lv="${k}" aria-pressed="${store.lv===k}">${LV[k]}</button>`).join("")}</div>`}
+function qCard(q,pick,show,onPick){
+  return `<div class="meta"><span class="tag yr">${TOP[q.t]}</span><span class="tag">${DIF[q.d]}</span></div>
+  <p class="stem">${esc(tx(q.q))}</p>${q.fig?`<figure class="fig">${q.fig}</figure>`:""}
+  <div class="opts four">${q.o.map((o,k)=>{let c="";if(show){if(k===q.a)c="ok";else if(k===pick)c="no"}else if(k===pick)c="pick";
+    return `<button class="opt ${c}" data-${onPick}="${k}" aria-pressed="${k===pick}" ${show?"disabled":""}><b>${L[k]}</b><span>${esc(tx(o))}</span></button>`}).join("")}</div>`;
+}
+/* ---------- practice ---------- */
+function practiceSetup(){
+  const n=pool().length;
+  const chips=(obj,key,arr)=>Object.keys(obj).filter(k=>key==="ft"?(store.lv==="adv"||!BCU.includes(k)):(key!=="fd"||+k<=maxD())).map(k=>`<button class="chip" data-f="${key}" data-k="${k}" aria-pressed="${arr.includes(key==="fd"?+k:k)}">${obj[k]}</button>`).join("");
+  const open=Object.values(store.wrong).filter(w=>!w.fixed).length;
+  return `${header()}<div class="grid"><aside class="side panel"><h2>練習模式</h2><p>選科目與難度，一題一頁，作答後立刻看詳解。</p>
+  <p class="count">本站題目全部原創，仿照 AP 選擇題（Part A 不可用計算機）的題型；計算題的答案都用程式驗算過。題目用英文，和正式考試一樣；歷屆官方非選擇題請到「考古題」分頁。</p>
+  <p class="count">右上角可切換中文／English：詳解和介面都會換成英文。選 AB 只會出第 1–8 單元的 AB 範圍；選 BC 會加上 BC 專屬內容（分部積分、部分分式、瑕積分、尤拉法、邏輯斯諦、弧長、參數與極座標、級數）。</p></aside>
+  <section class="card"><h2 class="h2">開始練習</h2>
+  <h3 class="sh">科目</h3><div class="chips">${chips(TOP,"ft",store.ft)}</div>
+  <h3 class="sh">難度</h3><div class="chips">${chips(DIF,"fd",store.fd)}</div>
+  <p class="count">符合條件 ${n} 題（未選＝全部）</p>
+  <div class="prow"><button class="big" data-act="startPractice" ${n?"":"disabled"}>開始練習（${Math.min(10,n)} 題）</button>
+  ${open?`<button class="ghost" data-act="redoWrong">重做錯題（${open}）</button>`:""}</div></section></div>`;
+}
+function startPractice(ids){sess={ids,i:0,pick:{},shown:{}};hints={};view="practice";render();scrollTo(0,0)}
+function practiceView(){
+  if(!sess)return practiceSetup();
+  if(sess.i>=sess.ids.length)return practiceResult();
+  const id=sess.ids[sess.i],q=byQ[id],pick=sess.pick[id],show=sess.shown[id];
+  const ok=show&&pick===q.a;
+  const ai=SAMPLE&&!aiOff&&!show?`<button class="ghost sm" data-act="hint" ${busy[id]?"disabled":""}>${busy[id]?"想提示中…":"給我一個提示"}</button>`:"";
+  return `<div class="grid"><aside class="side panel"><h2>練習・${sess.i+1} / ${sess.ids.length}</h2>
+  <div class="dots">${sess.ids.map((x,k)=>`<span class="dot ${sess.shown[x]?(sess.pick[x]===byQ[x].a?"ok":"no"):k===sess.i?"cur":""}">${k+1}</span>`).join("")}</div>
+  <button class="ghost" style="width:100%;margin-top:12px" data-act="endPractice">結束並看結果</button></aside>
+  <article class="card">${qCard(q,pick,show,"pick")}
+  <div class="prow">${show?`<button class="big" data-act="next">${sess.i+1<sess.ids.length?"下一題":"看結果"}</button>`:`<button class="big" data-act="check" ${pick===undefined?"disabled":""}>確認答案</button>`}${ai}</div>
+  ${hints[id]&&!show?`<div class="exp ai"><strong>AI 提示</strong><p>${esc(hints[id])}</p></div>`:""}
+  ${show?`<div class="exp ${ok?"":"bad"}"><strong>${ok?"答對了！":"答錯了・正確答案 "+L[q.a]}</strong><p>${esc(EX(q))}</p></div>`:""}</article></div>`;
+}
+function practiceResult(){
+  const ids=sess.ids.filter(x=>sess.shown[x]),ok=ids.filter(x=>sess.pick[x]===byQ[x].a).length;
+  return `<article class="card"><h2 class="h2">練習結果</h2><div class="score"><div><b>${ok} / ${ids.length}</b><span>答對</span></div><div><b>${ids.length?Math.round(ok/ids.length*100):0}%</b><span>答對率</span></div></div>
+  <p class="note">答錯的題目已加入錯題本。</p><div class="nav"><button class="ghost" data-act="home">回到選單</button>${ok<ids.length?`<button class="big" data-act="redoSess">重做這次的錯題</button>`:""}</div></article>`;
+}
+async function hint(){
+  const id=sess.ids[sess.i],q=byQ[id];if(!SAMPLE||busy[id])return;busy[id]=1;render();
+  const prompt=`你是 AP Calculus AB/BC 的家教，學生在台灣的國際學校上課。請給「一個」提示，引導學生自己想出解法：可以提醒相關的定理、公式或第一步，但絕對不要說出答案、選項代號或最後的數值。${store.lang==="en"?"用簡單的英文回答":"用繁體中文"}，兩句以內。
+【題目】${q.q.zh}
+【選項】${q.o.map((o,k)=>L[k]+". "+tx(o)).join("　")}
+【正確答案（不可透露）】${L[q.a]}. ${tx(q.o[q.a])}
+【詳解（不可照抄）】${q.e}`;
+  try{const r=await SAMPLE(prompt,{modelTier:"quick"});hints[id]=String(r.text||"").trim()||"先找出題目給的條件和要求的量。"}
+  catch(e){if(e&&e.code==="not_granted")aiOff=true;else hints[id]=e&&e.code==="rate_limited"?"使用次數暫時太多，請過幾分鐘再試。":"暫時無法取得提示，請再試一次。"}
+  delete busy[id];render();
+}
+/* ---------- mock exam ---------- */
+const MOCK={basic:{n:20,min:40,mix:[[1,6],[2,10],[3,4]]},adv:{n:20,min:40,mix:[[1,5],[2,10],[3,5]]}};
+function startMock(){
+  const cfg=MOCK[store.lv];let ids=[];
+  for(const [d,k] of cfg.mix){const p=shuffle(Q.filter(q=>q.d===d&&lvOK(q)));ids=ids.concat(p.slice(0,k).map(q=>q.id))}
+  ids=shuffle(ids);
+  mock={ids,pick:{},i:0,end:Date.now()+cfg.min*60000,min:cfg.min,done:false};
+  clearInterval(tick);tick=setInterval(()=>{if(!mock||mock.done){clearInterval(tick);return}
+    const c=document.getElementById("mclock");const left=mock.end-Date.now();
+    if(left<=0){submitMock();return}if(c)c.textContent=fmt(left)},1000);
+  view="mock";render();scrollTo(0,0);
+}
+function fmt(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function submitMock(){
+  if(!mock||mock.done)return;mock.done=true;clearInterval(tick);
+  let c=0,b=0,w=0;mock.ids.forEach(id=>{const p=mock.pick[id];if(p===undefined){b++;record(id,false)}else if(p===byQ[id].a){c++;record(id,true)}else{w++;record(id,false)}});
+  mock.score=c;mock.c=c;mock.b=b;mock.w=w;
+  store.mocks.push({at:Date.now(),lv:store.lv,n:mock.ids.length,score:mock.score,c,b,w});save();mock.i=0;render();scrollTo(0,0);
+}
+function mockView(){
+  if(!mock)return `${header()}<div class="grid"><aside class="side panel"><h2>模擬考</h2><p>照 AP 選擇題的規則：答對 1 分、答錯和空白都是 0 分，沒有倒扣；時間到自動交卷，交卷後才公布答案。</p>
+  <p class="count">沒有倒扣，所以每題都要填：不會的先刪去法，再猜一個。時間控制約每題 2 分鐘，難題先標記、跳過，最後再回來。</p></aside>
+  <section class="card"><h2 class="h2">${store.lv==="basic"?"AB 選擇題模擬（Part A 風格）":"BC 選擇題模擬（Part A 風格）"}</h2>
+  <p>${store.lv==="basic"?"20 題・40 分鐘・不可用計算機，第 1–8 單元隨機混合。":"20 題・40 分鐘・不可用計算機，第 1–10 單元隨機混合（含 BC 專屬題）。"}</p>
+  ${store.mocks.filter(m=>m.lv===store.lv).length?`<h3 class="sh">歷次成績</h3><div class="bars">${store.mocks.filter(m=>m.lv===store.lv).slice(-8).map(m=>`<div class="bar"><span>${fmtDate(m.at)}</span><i><s style="width:${Math.max(0,Math.round(m.score/m.n*100))}%"></s></i><em>${m.score} / ${m.n}</em></div>`).join("")}</div>`:""}
+  <div class="prow"><button class="big" data-act="startMock">開始模擬考</button></div></section></div>`;
+  const id=mock.ids[mock.i],q=byQ[id],pick=mock.pick[id];
+  const dots=`<div class="dots">${mock.ids.map((x,k)=>{let c=k===mock.i?"cur":"";if(mock.done)c+=mock.pick[x]===undefined?" bl":mock.pick[x]===byQ[x].a?" ok":" no";else if(mock.pick[x]!==undefined)c+=" ans";return `<button class="dot ${c}" data-go="${k}">${k+1}</button>`}).join("")}</div>`;
+  if(mock.done){
+    return `<div class="grid"><aside class="side panel"><h2>模擬考成績</h2><div class="big-score">${mock.score}<small> / ${mock.ids.length}</small></div>
+    <p class="count">答對 ${mock.c}・空白 ${mock.b}・答錯 ${mock.w}</p>${dots}<p class="count">點上方數字檢討每一題。綠色答對、紅色答錯、灰色空白。</p>
+    <button class="ghost" style="width:100%;margin-top:10px" data-act="mockHome">回到模擬考首頁</button></aside>
+    <article class="card"><h2 class="h2">第 ${mock.i+1} 題</h2>${qCard(q,pick,true,"x")}
+    <div class="exp ${pick===q.a?"":"bad"}"><strong>${pick===undefined?"空白（0）・正確答案 "+L[q.a]:pick===q.a?"答對了！（+1）":"答錯了（0）・正確答案 "+L[q.a]}</strong><p>${esc(EX(q))}</p></div>
+    <div class="nav"><button class="ghost" data-act="mprev" ${mock.i?"":"disabled"}>上一題</button><button class="ghost" data-act="mnext" ${mock.i<mock.ids.length-1?"":"disabled"}>下一題</button></div></article></div>`;
+  }
+  const answered=Object.keys(mock.pick).length;
+  return `<div class="grid"><aside class="side panel sticky"><h2>模擬考</h2><div class="timer"><b id="mclock">${fmt(mock.end-Date.now())}</b><span>剩餘時間</span></div>
+  <p class="count">已作答 ${answered} / ${mock.ids.length}</p>${dots}
+  <button class="big" style="width:100%;margin-top:12px" data-act="submitMock">交卷</button></aside>
+  <article class="card"><h2 class="h2">第 ${mock.i+1} 題</h2>${qCard(q,pick,false,"mpick")}
+  <div class="nav"><button class="ghost" data-act="mprev" ${mock.i?"":"disabled"}>上一題</button>${pick!==undefined?`<button class="ghost" data-act="mclear">清除作答（改成空白）</button>`:""}<button class="ghost" data-act="mnext" ${mock.i<mock.ids.length-1?"":"disabled"}>下一題</button></div></article></div>`;
+}
+/* ---------- wrong book ---------- */
+function wrongView(){
+  const items=Object.entries(store.wrong).filter(([id])=>byQ[id]).map(([id,v])=>({q:byQ[id],v}));
+  const open=items.filter(x=>!x.v.fixed).sort((a,b)=>b.v.times-a.v.times),fixed=items.filter(x=>x.v.fixed);
+  const row=x=>`<button class="row" data-redo="${x.q.id}"><span class="tag yr">${TOP[x.q.t]}</span><span>${esc(tx(x.q.q))}</span><span class="pill ${x.v.fixed?"r":"w"}">${x.v.fixed?"已訂正":"錯 "+x.v.times+" 次"}</span></button>`;
+  return `<div class="grid"><aside class="side panel"><h2>錯題本</h2><p>練習和模擬考答錯（含模擬考空白）的題目會自動收進來。點一題重做，答對就標為「已訂正」。</p>
+  <p class="count">待訂正 ${open.length} 題・已訂正 ${fixed.length} 題</p>
+  ${open.length?`<button class="big" style="width:100%" data-act="redoWrong">重做全部錯題（${open.length}）</button>`:""}
+  ${fixed.length?`<button class="ghost" style="width:100%;margin-top:8px" data-act="clearFixed">清除已訂正紀錄</button>`:""}</aside>
+  <section>${open.length?`<h2 class="sh">待訂正（錯越多次排越前面）</h2><div class="list">${open.map(row).join("")}</div>`:`<div class="panel empty">目前沒有待訂正的錯題。</div>`}
+  ${fixed.length?`<h2 class="sh">已訂正</h2><div class="list">${fixed.map(row).join("")}</div>`:""}</section></div>`;
+}
+/* ---------- archive ---------- */
+function exportBox(){
+  return `<div class="panel exportbox"><h2>學習紀錄</h2><p>把模擬考成績、考古題筆記、各科答對率與錯題本整理成一份 PDF，可以存檔或放進學習歷程。</p>
+  <label for="stuname" class="count">姓名（會印在紀錄上）</label><input id="stuname" class="ans" data-name value="${esc(store.name||"")}" placeholder="例如：王小明" autocomplete="off">
+  ${DL?`<button class="big" style="margin-top:10px" data-act="pdf" ${pdfBusy?"disabled":""}>${pdfBusy?"產生中…":"下載學習紀錄 PDF"}</button>`:`<p class="count">這個環境不能下載檔案，請用電腦瀏覽器開啟本頁。</p>`}
+  ${pdfMsg?`<p class="count">${esc(pdfMsg)}</p>`:""}</div>`;
+}
+function archiveView(){
+  const row=a=>{const r=store.arc[a.id]||{};return `<article class="arc ${r.done?"done":""}"><div class="arch"><div><b>${esc(a.t)}</b><small>${esc(a.src)}${a.m?`・建議 ${a.m} 分鐘`:""}</small></div>
+   <label class="chk"><input type="checkbox" data-done="${a.id}" ${r.done?"checked":""}> ${a.m?"已完成":"已讀過"}</label></div>
+   <p class="note">${esc(a.note)}</p><div class="links">${a.l.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join("")}</div>
+   ${a.m?`<div class="prow"><label for="sc-${a.id}">自評分數</label><input id="sc-${a.id}" class="num" type="number" min="0" max="${a.max||54}" step="1" data-sc="${a.id}" value="${esc(r.sc??"")}"><span class="count">/ ${a.max||54}</span>
+   <label for="mn-${a.id}">花了</label><input id="mn-${a.id}" class="num" type="number" min="0" max="300" data-mn="${a.id}" value="${esc(r.mn??"")}"><span class="count">分鐘</span></div>
+   <textarea data-nt="${a.id}" placeholder="筆記：錯了哪幾題、是哪個主題、正確想法是什麼">${esc(r.nt||"")}</textarea>`:""}</article>`};
+  const SEC=[["info","考試資訊與官方文件"],["ab","AB 歷屆非選擇題（FRQ）"],["bc","BC 歷屆非選擇題（FRQ）"],["learn","練習資源"]];
+  return `<div class="grid"><aside class="side panel"><h2>考古題怎麼用</h2><p class="count">收錄 AP Central 公開的 2023–2026 年 AB／BC 非選擇題與評分標準，以及較早年份的 AB 題目。官方選擇題沒有公開，請用本站練習題和 AP Classroom。</p><ol class="tight"><li>計時寫：前 2 題 30 分鐘（可用計算機）、後 4 題 60 分鐘（不可用）。</li><li>寫完對照 Scoring Guidelines，每題 9 分，逐點給分，總分填進自評分數（滿分 54）。</li><li>被扣分的地方寫進筆記：沒寫理由？單位？小數第三位？</li></ol><p class="count">試題版權屬 College Board，本站只提供連結與練習紀錄。</p>${exportBox()}</aside>
+  <section>${SEC.map(([k,h])=>{const g=A.filter(a=>a.sec===k);if(!g.length)return "";const d=g.filter(a=>(store.arc[a.id]||{}).done).length;
+    return `<details class="secd" data-sec="${k}" ${openSec.has(k)?"open":""}><summary><span class="sh">${h}</span><span class="count">${g[0].m?`完成 ${d} / ${g.length} 份`:`${g.length} 項`}</span></summary>${g.map(row).join("")}</details>`}).join("")}</section></div>`;
+}
+/* ---------- stats ---------- */
+function acc(filter){let d=0,o=0;Q.filter(filter).forEach(q=>{const r=store.res[q.id];if(r){d++;if(r.last)o++}});return{d,o}}
+function statsView(){
+  const all=acc(q=>lvOK(q));
+  const bar=(lab,x,n)=>`<div class="bar"><span>${lab}</span><i><s style="width:${x.d?Math.round(x.o/x.d*100):0}%"></s></i><em>${x.o} / ${x.d}${n?"（共 "+n+"）":""}</em></div>`;
+  const ms=store.mocks.filter(m=>m.lv===store.lv),best=ms.length?Math.max(...ms.map(m=>m.score)):null;
+  return `${header()}<article class="card"><h2 class="h2">我的進度・${LV[store.lv]}</h2>
+  <div class="score"><div><b>${all.d} / ${Q.filter(q=>lvOK(q)).length}</b><span>做過的題目</span></div><div><b>${all.d?Math.round(all.o/all.d*100):0}%</b><span>最近一次答對率</span></div><div><b>${best??"—"}</b><span>模擬考最高分</span></div><div><b>${Object.values(store.wrong).filter(v=>!v.fixed).length}</b><span>待訂正錯題</span></div></div>
+  <h3 class="sh">各科：最近一次答對 / 做過</h3><div class="bars">${Object.keys(TOP).map(t=>bar(TOP[t],acc(q=>q.t===t&&lvOK(q)),Q.filter(q=>q.t===t&&lvOK(q)).length)).join("")}</div>
+  <h3 class="sh">各難度</h3><div class="bars">${[1,2,3].map(d=>bar(DIF[d],acc(q=>q.d===d&&lvOK(q)))).join("")}</div>
+  <p class="note">進度只存在這台裝置的瀏覽器裡，建議定期下載學習紀錄 PDF 存檔。</p>${exportBox()}
+  <div class="nav"><span></span><button class="ghost" data-act="reset">清除全部進度</button></div></article>`;
+}
+/* ---------- PDF ---------- */
+function loadScript(src){return new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>no(new Error("load"));document.head.appendChild(t)})}
+function fmtDate(t){if(!t)return"";const d=new Date(t);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()}
+function reportHTML(){
+  const all=acc(q=>lvOK(q)),ms=store.mocks.filter(m=>m.lv===store.lv);
+  const arcs=A.filter(a=>a.m&&(store.arc[a.id]||{}).done||((store.arc[a.id]||{}).nt)||((store.arc[a.id]||{}).sc!==undefined&&(store.arc[a.id]||{}).sc!==""));
+  const wr=Object.entries(store.wrong).filter(([id])=>byQ[id]).map(([id,v])=>({q:byQ[id],v}));
+  return `<div class="rp">
+  <div class="blk rph"><h1>AP 微積分練功房・學習紀錄</h1><p>姓名：${esc(store.name||"＿＿＿＿＿＿")}　程度：${LV[store.lv]}　產出日期：${fmtDate(Date.now())}</p></div>
+  <div class="blk rps"><div><b>${all.d}</b><span>做過的題目</span></div><div><b>${all.d?Math.round(all.o/all.d*100):0}%</b><span>最近一次答對率</span></div><div><b>${ms.length?Math.max(...ms.map(m=>m.score)):"—"}</b><span>模擬考最高分</span></div><div><b>${wr.filter(x=>!x.v.fixed).length}</b><span>待訂正錯題</span></div></div>
+  <div class="blk"><h2>模擬考紀錄</h2>${ms.length?`<table><thead><tr><th>日期</th><th>分數</th><th>答對</th><th>空白</th><th>答錯</th></tr></thead><tbody>${ms.map(m=>`<tr><td>${fmtDate(m.at)}</td><td>${m.score} / ${m.n}</td><td>${m.c}</td><td>${m.b}</td><td>${m.w}</td></tr>`).join("")}</tbody></table>`:"<p class=\"rpm\">還沒有模擬考紀錄。</p>"}</div>
+  <div class="blk"><h2>各科答對率</h2><table><thead><tr><th>科目</th><th>答對 / 做過</th></tr></thead><tbody>${Object.keys(TOP).map(t=>{const x=acc(q=>q.t===t&&lvOK(q));return `<tr><td>${TOP[t]}</td><td>${x.o} / ${x.d}</td></tr>`}).join("")}</tbody></table></div>
+  <div class="blk"><h2>考古題紀錄與筆記</h2>${arcs.length?"":"<p class=\"rpm\">還沒有考古題紀錄。</p>"}</div>
+  ${arcs.map(a=>{const r=store.arc[a.id]||{};return `<div class="blk rpa"><h3>${esc(a.t)}</h3><p class="rpm">${r.done?"已完成":"未完成"}${r.at?"・"+fmtDate(r.at):""}${r.sc!==undefined&&r.sc!==""?"・自評 "+esc(r.sc)+" / "+(a.max||30):""}${r.mn?"・花了 "+esc(r.mn)+" 分鐘":""}</p>${r.nt?`<p class="rpn">${esc(r.nt)}</p>`:""}</div>`}).join("")}
+  <div class="blk"><h2>錯題本</h2>${wr.length?"":"<p class=\"rpm\">沒有錯題紀錄。</p>"}</div>
+  ${wr.sort((a,b)=>(a.v.fixed-b.v.fixed)||b.v.times-a.v.times).map(x=>`<div class="blk rpw"><b>${x.v.fixed?"已訂正":"待訂正・錯 "+x.v.times+" 次"}</b>　${TOP[x.q.t]}：${esc(tx(x.q.q))}<br><span class="rpm">正確答案：${L[x.q.a]}. ${esc(tx(x.q.o[x.q.a]))}　${esc(EX(x.q))}</span></div>`).join("")}
+  </div>`;
+}
+async function makePDF(){
+  if(pdfBusy||!DL)return;pdfBusy=true;pdfMsg="正在產生 PDF…";render();
+  try{
+    if(!window.html2canvas)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+    if(!window.jspdf)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    const host=document.createElement("div");host.className="rphost";host.innerHTML=reportHTML();document.body.appendChild(host);I18N.apply(host);
+    const root=host.firstElementChild;
+    const canvas=await html2canvas(root,{scale:2,backgroundColor:"#ffffff",useCORS:true});
+    const W=root.offsetWidth,pageH=Math.floor(W*297/210)-80;
+    const blocks=[...root.querySelectorAll(".blk")].map(b=>({top:b.offsetTop,bottom:b.offsetTop+b.offsetHeight}));
+    const pages=[];let start=0;
+    for(const b of blocks){if(b.bottom-start>pageH&&b.top>start){pages.push([start,b.top]);start=b.top}}
+    pages.push([start,root.offsetHeight]);
+    const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:"mm",format:"a4"});const mm=190/W;
+    pages.forEach(([a,b],i)=>{
+      const h=Math.min(b-a,pageH+400);const c=document.createElement("canvas");c.width=canvas.width;c.height=Math.ceil(h*2);
+      c.getContext("2d").drawImage(canvas,0,a*2,canvas.width,h*2,0,0,canvas.width,h*2);
+      if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",10,10,190,h*mm);
+      pdf.setFontSize(8);pdf.text(`${i+1} / ${pages.length}`,200,290,{align:"right"});
+    });
+    host.remove();
+    const d=new Date(),stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+    await DL.save({filename:`AP微積分學習紀錄_${store.name||"學生"}_${stamp}.pdf`,data:pdf.output("blob")});
+    pdfMsg="已下載 PDF。";
+  }catch(e){
+    document.querySelectorAll(".rphost").forEach(x=>x.remove());
+    pdfMsg=e&&e.code==="declined"?"已取消下載。":e&&e.message==="load"?"PDF 工具載入失敗，請確認網路後再試。":e&&(e.code==="host_unavailable"||e.code==="unavailable")?"這個環境不能下載檔案，請改用電腦瀏覽器開啟。":"產生 PDF 時發生問題，請再試一次。";
+  }
+  pdfBusy=false;render();
+}
+/* ---------- render & events ---------- */
+function render(){
+  document.querySelectorAll("#lang span").forEach(s=>s.classList.toggle("on",s.dataset.l===store.lang));
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===view));
+  if(!Q.length)return;
+  if(view==="practice")app.innerHTML=practiceView();
+  else if(view==="mock")app.innerHTML=mockView();
+  else if(view==="archive")app.innerHTML=archiveView();
+  else if(view==="wrong")app.innerHTML=wrongView();
+  else if(view==="keys")app.innerHTML=header()+document.getElementById("keys-"+(store.lang==="en"?"en":"zh")).innerHTML;
+  else app.innerHTML=statsView();
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.v==="practice"&&view==="practice"&&sess&&sess.i>=sess.ids.length)sess=null;
+  view=b.dataset.v;render()});
+document.getElementById("lang").addEventListener("click",()=>{store.lang=store.lang==="zh"?"en":"zh";save();render();I18N.set(store.lang)});
+app.addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.name!==undefined){store.name=t.value.trim().slice(0,20);save();return}
+  const id=t.dataset.sc||t.dataset.mn||t.dataset.nt;if(!id)return;const r=store.arc[id]=store.arc[id]||{};
+  if(t.dataset.sc){const a=A.find(x=>x.id===t.dataset.sc);r.sc=t.value===""?"":Math.max(0,Math.min(a&&a.max||30,+t.value))}
+  if(t.dataset.mn)r.mn=t.value===""?"":Math.max(0,Math.round(+t.value));
+  if(t.dataset.nt)r.nt=t.value;save()});
+app.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.sec){d.open?openSec.add(d.dataset.sec):openSec.delete(d.dataset.sec)}},true);
+app.addEventListener("change",e=>{const t=e.target;if(t.dataset.done){const r=store.arc[t.dataset.done]=store.arc[t.dataset.done]||{};r.done=t.checked;if(t.checked&&!r.at)r.at=Date.now();save();render()}});
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  if(b.dataset.lv){if(mock&&!mock.done)return;store.lv=b.dataset.lv;store.fd=store.fd.filter(d=>d<=maxD());save();sess=null;mock=null;render();return}
+  if(b.dataset.f){const arr=store[b.dataset.f],k=b.dataset.f==="fd"?+b.dataset.k:b.dataset.k,i=arr.indexOf(k);i<0?arr.push(k):arr.splice(i,1);save();render();return}
+  if(b.dataset.pick!==undefined){sess.pick[sess.ids[sess.i]]=+b.dataset.pick;render();return}
+  if(b.dataset.mpick!==undefined){mock.pick[mock.ids[mock.i]]=+b.dataset.mpick;render();return}
+  if(b.dataset.go!==undefined){mock.i=+b.dataset.go;render();return}
+  if(b.dataset.redo){startPractice([b.dataset.redo]);return}
+  const a=b.dataset.act;
+  if(a==="startPractice")startPractice(shuffle(pool().map(q=>q.id)).slice(0,10).sort((x,y)=>byQ[x].d-byQ[y].d));
+  else if(a==="redoWrong")startPractice(Object.keys(store.wrong).filter(id=>byQ[id]&&!store.wrong[id].fixed));
+  else if(a==="redoSess")startPractice(sess.ids.filter(x=>sess.shown[x]&&sess.pick[x]!==byQ[x].a));
+  else if(a==="check"){const id=sess.ids[sess.i];if(sess.pick[id]===undefined)return;sess.shown[id]=true;record(id,sess.pick[id]===byQ[id].a);save();render()}
+  else if(a==="next"){sess.i++;render();scrollTo(0,0)}
+  else if(a==="endPractice"){sess.i=sess.ids.length;render()}
+  else if(a==="home"){sess=null;render()}
+  else if(a==="hint")hint();
+  else if(a==="startMock")startMock();
+  else if(a==="submitMock"){if(b.dataset.sure)submitMock();else{b.dataset.sure="1";b.textContent="再按一次確認交卷"}}
+  else if(a==="mprev"){mock.i--;render()}
+  else if(a==="mnext"){mock.i++;render()}
+  else if(a==="mclear"){delete mock.pick[mock.ids[mock.i]];render()}
+  else if(a==="mockHome"){mock=null;render()}
+  else if(a==="pdf")makePDF();
+  else if(a==="clearFixed"){Object.keys(store.wrong).forEach(k=>{if(store.wrong[k].fixed)delete store.wrong[k]});save();render()}
+  else if(a==="reset"){if(b.dataset.sure){store={lv:store.lv,lang:store.lang,res:{},wrong:{},arc:{},mocks:[],ft:[],fd:[]};sess=null;mock=null;save();render()}else{b.dataset.sure="1";b.textContent="再按一次確認清除"}}
+});
+I18N.start();I18N.set(store.lang);render();
+if(window.claude&&window.claude.use)window.claude.use("sample").then(x=>{SAMPLE=x;render()}).catch(()=>{});
+if(window.claude&&window.claude.use)window.claude.use("downloads").then(x=>{DL=x;render()}).catch(()=>{});
+Promise.all([fetch("questions.json").then(r=>r.json()),fetch("archive.json").then(r=>r.json())]).then(([q,a])=>{Q=q;A=a;Q.forEach(x=>byQ[x.id]=x);render()}).catch(()=>{app.innerHTML='<p class="empty">資料載入失敗，請重新整理頁面。</p>'});
+}
+
+</script>
+</body>
+</html>
