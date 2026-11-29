@@ -412,5 +412,203 @@
    }
   ],
   "note": "Bluebook 內建 Desmos 繪圖計算機，平常就用它練習，考試時才熟練。"
+ },
+ {
+  "id": "twreg",
+  "sec": "dom",
+  "t": "在台灣報考 AP：學校考場、報名時間與費用（以中科實中為例）",
+  "src": "國立中科實驗高中雙語部",
+  "m": 0,
+  "l": [
+   {
+    "n": "2026 校外生報名表（含費用）",
+    "u": "https://www.nehs.tc.edu.tw/wp-content/uploads/sites/95/2025/10/Non-IBSC-Student-Registration-form-1.pdf"
+   },
+   {
+    "n": "AP 考試收費要點",
+    "u": "https://www.nehs.tc.edu.tw/wp-content/uploads/sites/95/2022/10/2023-IBSC-Exam-Fee-Charging-policy.pdf"
+   }
+  ],
+  "note": "台灣的 AP 考場多設在國際學校或雙語部，每年 10–11 月受理報名隔年 5 月的考試。以中科實中 2026 年為例：校內生每科 NT$4,500，校外生每科 NT$4,800 加監考費，逾期訂卷每科加收 NT$1,800。康橋同學請先向學校升學輔導處確認本校的報名時程。"
+ },
+ {
+  "id": "ntuadv",
+  "sec": "dom",
+  "t": "臺大高中生進階課程：微積分上／下（可抵免大學學分）",
+  "src": "國立臺灣大學",
+  "m": 0,
+  "l": [
+   {
+    "n": "115-1 微積分上 課程資訊",
+    "u": "https://www.ttsh.tp.edu.tw/wp-content/uploads/doc/g111/115-1課程資訊(微積分上).pdf"
+   },
+   {
+    "n": "計畫啟動新聞（2025）",
+    "u": "https://www.1111.com.tw/news/162135/amp/"
+   }
+  ],
+  "note": "臺大 2025 年起試辦，讓高二、高三學生到臺大修大學微積分（每門 3 學分，平日傍晚上課），入學臺大後可申請抵免。目前以合作高中推薦為主，和 AP 是兩條不同的路：AP 是給國外大學看的，這個課程是銜接臺大學分。"
+ },
+ {
+  "id": "ntucalc",
+  "sec": "dom",
+  "t": "臺大微積分統一教學網：歷屆會考考古題與考題分析",
+  "src": "臺大數學系",
+  "m": 0,
+  "l": [
+   {
+    "n": "微積分統一教學網",
+    "u": "https://www.math.ntu.edu.tw/~calc/default.html"
+   },
+   {
+    "n": "考古題",
+    "u": "http://www.math.ntu.edu.tw/~calc/cl_n_34455.html"
+   },
+   {
+    "n": "考題分析（依主題分類）",
+    "u": "https://www.math.ntu.edu.tw/~calc/cp_n_34974.html"
+   }
+  ],
+  "note": "臺大大一微積分統一會考的考古題，用英文出題、要寫完整過程，難度比 AP 高，適合想拿 5 分的 BC 同學挑戰。「考題分析」把題目依主題分類，還附每題的鑑別度和平均分數。"
+ },
+ {
+  "id": "ntufcc",
+  "sec": "dom",
+  "t": "臺大基礎學科免修認證考試：微積分 1 試題範例",
+  "src": "臺大教務處",
+  "m": 0,
+  "l": [
+   {
+    "n": "試題範例（PDF）",
+    "u": "https://exam.aca.ntu.edu.tw/fcc/doc/test_example/基礎學科認證考試_微積分1試題範例_2.pdf"
+   }
+  ],
+  "note": "不能用計算機、每題都要寫出理由和過程，和 AP 非選擇題 Part B 的要求很像，可以拿來練「寫理由」。"
+ },
+ {
+  "id": "nycu",
+  "sec": "dom",
+  "t": "陽明交大微積分教學小組：會考試題與解答",
+  "src": "國立陽明交通大學",
+  "m": 0,
+  "l": [
+   {
+    "n": "微積分教學小組網站",
+    "u": "https://calculus.math.nycu.edu.tw/"
+   }
+  ],
+  "note": "每學期微積分會考的試題和解答都公開在「作業與歷屆考古題」，有選擇題也有計算題，可以補充 AP 選擇題的練習量。"
+ },
+ {
+  "id": "ocwtw",
+  "sec": "dom",
+  "t": "中文微積分課程影片：臺大開放式課程與均一",
+  "src": "臺大 OCW／均一教育平台",
+  "m": 0,
+  "l": [
+   {
+    "n": "臺大 OCW 微積分（朱樺，附講義與解答）",
+    "u": "https://ocw.aca.ntu.edu.tw/ntu-ocw/ocw/cou_intro/100S111"
+   },
+   {
+    "n": "均一：微積分（翁秉仁）",
+    "u": "https://www.junyiacademy.org/topics/ntu-ocw-103s121"
+   }
+  ],
+  "note": "英文上課聽不懂的觀念，可以先用中文影片建立直覺，再回來用英文做題。翁秉仁的課程涵蓋極限、微分、積分、函數逼近（泰勒）和微分方程。"
+ },
+ {
+  "id": "apdaily",
+  "sec": "intl",
+  "t": "AP Daily 影片與 AP 官方 YouTube 考前複習",
+  "src": "College Board",
+  "m": 0,
+  "l": [
+   {
+    "n": "AP Daily 說明",
+    "u": "https://apstudents.collegeboard.org/ap-daily"
+   },
+   {
+    "n": "Advanced Placement YouTube 頻道",
+    "u": "https://www.youtube.com/advancedplacement"
+   },
+   {
+    "n": "AB Live Review 課表（PDF）",
+    "u": "https://apcentral.collegeboard.org/media/pdf/ap-daily-live-review-syllabus-ap-calculus-ab.pdf"
+   }
+  ],
+  "note": "AP Daily 是由資深 AP 老師錄的短影片，每個單元的每個主題都有，在 AP Classroom 免費觀看，自學生也能用。考前官方 YouTube 頻道會放 Live Review 和 Practice Sessions，專講選擇題和 FRQ 的解題。"
+ },
+ {
+  "id": "openstax",
+  "sec": "intl",
+  "t": "OpenStax Calculus：免費大學微積分課本",
+  "src": "OpenStax（Rice University）",
+  "m": 0,
+  "l": [
+   {
+    "n": "Calculus Volume 1",
+    "u": "https://openstax.org/details/books/calculus-volume-1"
+   },
+   {
+    "n": "Calculus Volume 2",
+    "u": "https://openstax.org/details/books/calculus-volume-2"
+   }
+  ],
+  "note": "Volume 1 涵蓋函數、極限、導數和積分（約等於 AB），Volume 2 涵蓋積分技巧、微分方程、級數、參數與極座標（BC 加考的部分）。網頁版和 PDF 都免費，每章有大量習題。"
+ },
+ {
+  "id": "mit",
+  "sec": "intl",
+  "t": "MIT OpenCourseWare 18.01SC 單變數微積分",
+  "src": "MIT",
+  "m": 0,
+  "l": [
+   {
+    "n": "18.01SC Single Variable Calculus",
+    "u": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010"
+   }
+  ],
+  "note": "MIT 大一微積分的自學版，有上課影片、習題和考試（附解答），內容涵蓋微分、積分，最後介紹無窮級數。適合學有餘力、想超前的同學。"
+ },
+ {
+  "id": "paul",
+  "sec": "intl",
+  "t": "Paul's Online Math Notes：Calculus I／II 筆記與練習題",
+  "src": "Lamar University",
+  "m": 0,
+  "l": [
+   {
+    "n": "Calculus I",
+    "u": "https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx"
+   },
+   {
+    "n": "Calculus II",
+    "u": "https://tutorial.math.lamar.edu/Classes/CalcII/CalcII.aspx"
+   },
+   {
+    "n": "Calculus I 練習題",
+    "u": "https://tutorial.math.lamar.edu/Problems/CalcI/CalcI.aspx"
+   }
+  ],
+  "note": "大學老師寫的免費講義，例題步驟寫得非常完整，Calculus II 涵蓋分部積分、部分分式和級數。卡在某個計算技巧時很好查。"
+ },
+ {
+  "id": "credit",
+  "sec": "intl",
+  "t": "AP 成績能換哪些大學學分？",
+  "src": "College Board",
+  "m": 0,
+  "l": [
+   {
+    "n": "AP Credit Policy Search",
+    "u": "https://apstudents.collegeboard.org/getting-credit-placement-search-policies"
+   },
+   {
+    "n": "學分抵免建議（ACE）",
+    "u": "https://apcentral.collegeboard.org/about-ap/higher-education/setting-credit-placement-policy/credit-granting-recommendations"
+   }
+  ],
+  "note": "College Board 和 ACE 建議大學對 3 分以上給學分，但每所大學規定不同。用 Credit Policy Search 查目標學校，計畫申請哪間就先查清楚需要幾分。"
  }
 ]
