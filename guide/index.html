@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>競賽導覽｜練功房</title>
+<style>
+:root{--ink:#1f2937;--mute:#5b6472;--line:#e3e7ec;--bg:#f7f6f2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+header{background:#1f2937;color:#fff;padding:48px 24px 40px}
+.wrap{max-width:1040px;margin:0 auto}
+header a{color:#cbd5e1;font-size:.9rem;text-decoration:none}
+h1{margin:10px 0 8px;font-size:clamp(1.8rem,4vw,2.4rem)}
+header p{margin:0;color:#cbd5e1;max-width:760px}
+main{padding:32px 24px 64px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.jump a{padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.92rem}
+h2.sh{font-size:1.4rem;margin:0 0 6px}
+.sd{margin:0 0 16px;color:var(--mute)}
+.tbl{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:20px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f3f4f6;font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td b{white-space:nowrap}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0 0 44px}
+.pick div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.93rem}
+.pick b{display:block;margin-bottom:4px}
+.comp{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:28px}
+.comp .band{height:10px}
+.comp .in{padding:24px 26px}
+.comp h3{margin:0;font-size:1.45rem}
+.comp .en{margin:0 0 14px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.tags span{font-size:.82rem;padding:3px 10px;border-radius:999px;background:#f3f4f6}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.comp h4{margin:0 0 6px;font-size:1.02rem}
+.comp ul,.comp ol{margin:0 0 4px;padding-left:1.2em}
+.comp li{margin-bottom:4px}
+.majors{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.majors span{font-size:.88rem;padding:4px 10px;border-radius:8px;border:1px solid}
+.tw{margin-top:18px;padding:14px 16px;border-radius:12px;background:#f8fafc;border:1px solid var(--line);font-size:.93rem}
+.go{display:inline-block;margin-top:16px;padding:10px 18px;border-radius:10px;color:#fff;text-decoration:none;font-weight:700}
+.src{font-size:.82rem;color:var(--mute);margin-top:10px}
+.src a{color:var(--mute)}
+footer{color:var(--mute);font-size:.85rem;text-align:center;padding:0 24px 40px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.comp .in{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="../dojo/">← 回到練功房</a>
+<h1>競賽導覽</h1>
+<p>五項競賽各考什麼、怎麼準備、適合對哪些科系有興趣的同學。先看總覽表找到適合自己的比賽，再往下看詳細介紹。日期與費用每年都會調整，報名前請以官方簡章為準。</p>
+</div></header>
+<main><div class="wrap">
+<nav class="jump"><a href="#all">總覽</a><a href="#ieo">IEO 經濟</a><a href="#ling">語奧</a><a href="#bbo">BBO 生物</a><a href="#amc">AMC 10</a><a href="#sat">SAT</a></nav>
+
+<section id="all">
+<h2 class="sh">總覽</h2>
+<p class="sd">四項是學科競賽，SAT 是美國大學入學考試，一起放進來給打算出國的同學參考。</p>
+<div class="tbl"><table>
+<thead><tr><th>項目</th><th>考什麼</th><th>適合年級</th><th>語言</th><th>形式</th><th>大約時間</th><th>相關科系</th></tr></thead>
+<tbody>
+<tr><td><b>IEO 國際經濟學奧林匹亞</b></td><td>經濟學、金融素養、商業個案</td><td>高中為主；國三可先熟悉</td><td>英文</td><td>個人筆試＋團體簡報</td><td>國內初賽約 12 月</td><td>經濟、財金、商管、公共政策</td></tr>
+<tr><td><b>語奧 語言學奧林匹亞</b></td><td>從陌生語言的資料找出規律</td><td>國中（鐵人賽）、國高中（初賽）</td><td>中文</td><td>個人筆試；鐵人賽為團體</td><td>國內初賽約 2 月</td><td>語言學、外文、資工、認知科學</td></tr>
+<tr><td><b>BBO 英國生物奧林匹亞</b></td><td>生物知識與實驗推理</td><td>國二、國三考 Biology Challenge；高中考 BBO</td><td>英文</td><td>線上選擇題，學校監考</td><td>BC 4–5 月；BBO 1 月</td><td>醫學、生命科學、生技、農學</td></tr>
+<tr><td><b>AMC 10 美國數學競賽</b></td><td>代數、幾何、數論、計數與機率</td><td>十年級（高一）以下</td><td>中文或英文卷</td><td>25 題選擇、75 分鐘</td><td>11 月</td><td>數學、資工、電機、物理</td></tr>
+<tr><td><b>SAT 美國大學入學考</b></td><td>閱讀寫作、數學</td><td>高中，申請美國大學</td><td>英文</td><td>電腦適性測驗</td><td>台灣一年約 4 次</td><td>不限科系</td></tr>
+</tbody></table></div>
+<div class="pick">
+<div><b>喜歡看新聞、想懂錢怎麼流動</b>IEO：把經濟學原理用在真實議題上。</div>
+<div><b>喜歡解謎、對各國語言好奇</b>語奧：不用先會外語，靠觀察和邏輯。</div>
+<div><b>喜歡生物、想讀醫學或生科</b>BBO：英文生物題，順便練科學英文。</div>
+<div><b>數學題做得快、喜歡挑戰難題</b>AMC 10：國際通用的數學能力證明。</div>
+<div><b>打算申請美國大學</b>SAT：多數美國大學接受的標準化成績。</div>
+</div>
+</section>
+
+<section class="comp" id="ieo"><div class="band" style="background:#1d4ed8"></div><div class="in">
+<h3>IEO 國際經濟學奧林匹亞</h3><p class="en">International Economics Olympiad</p>
+<div class="tags"><span>經濟</span><span>金融</span><span>商業</span><span>全英文</span><span>個人＋團體</span></div>
+<div class="cols">
+<div><h4>比賽內容</h4><ul>
+<li>國際賽有三個項目：經濟學、金融素養（以上為個人），以及商業個案分析（團體）。</li>
+<li>筆試有選擇題與開放題；練功房整理的歷屆格式：選擇題答對 +4、答錯 −1，開放題要寫出推理步驟。</li>
+<li>商業個案：隊伍分析一家真實企業的問題，用英文向評審簡報。</li>
+</ul>
+<h4 style="margin-top:14px">準備方向</h4><ol>
+<li>先讀一本入門經濟學（個體＋總體），弄懂供需、彈性、市場結構、賽局、外部性、GDP 與通膨。</li>
+<li>練英文經濟術語：題目全部英文，讀題速度很重要。</li>
+<li>做歷屆選擇題，錯題整理成觀念表；開放題練習「先下結論、再列理由」。</li>
+<li>補金融素養：利率、複利、股票與債券、風險分散。</li>
+<li>多看財經新聞，練習用經濟學解釋一個事件，為商業個案做準備。</li>
+</ol></div>
+<div><h4>適合誰</h4><ul>
+<li>對社會議題、商業、投資有興趣，英文閱讀不錯的同學。</li>
+<li>以高中生為主；國三可以先從練功房和國內的校際回合熟悉題型。</li>
+</ul>
+<h4 style="margin-top:14px">相關科系</h4>
+<div class="majors" style="color:#1d4ed8"><span>經濟</span><span>財務金融</span><span>企業管理</span><span>國際貿易</span><span>會計</span><span>公共政策</span><span>政治經濟</span></div>
+<div class="tw"><b>台灣怎麼參加</b><br>國內選拔是「台灣經濟學奧林匹亞」，由台灣模擬教育協會主辦，全程英文。流程是初賽筆試 → 前 20 名參加選訓營 → 前 12 名進決賽（商業個案）→ 選出國手參加國際賽。參賽資格包括當年 6 月 30 日未滿 20 歲、不是大專學生。協會另辦可選中文或英文作答的「校際回合」，適合入門。</div>
+</div></div>
+<a class="go" style="background:#1d4ed8" href="../ieo/">進入 IEO 經濟練功房</a>
+<p class="src">資料來源：<a href="https://www.nownews.com/news/6717694" target="_blank" rel="noopener">2025 國際經奧台灣代表隊報導</a>、<a href="https://www.cdjh.hc.edu.tw/uploads/1762837047912aL9AqEZx.pdf" target="_blank" rel="noopener">2026 台灣經濟學奧林匹亞簡章</a>、<a href="https://www.zlsh.tp.edu.tw/wp-content/uploads/doc/t9023/台灣模擬教育協會辦理本年度「經濟學奧林匹亞」（Economics Olympiad）國際回合於我國之校際回合選拔.pdf" target="_blank" rel="noopener">2026 經奧校際回合簡章</a></p>
+</div></section>
+
+<section class="comp" id="ling"><div class="band" style="background:#7c3aed"></div><div class="in">
+<h3>語奧 語言學奧林匹亞</h3><p class="en">Linguistics Olympiad（IOL・APLO）</p>
+<div class="tags"><span>邏輯</span><span>語言</span><span>解謎</span><span>中文作答</span><span>不需先會外語</span></div>
+<div class="cols">
+<div><h4>比賽內容</h4><ul>
+<li>題目給一種你沒學過的語言（數字、文字、句子和翻譯），要從資料中找出規則，再翻譯新的句子。</li>
+<li>常見題型：數字系統、文字解碼、字首字尾、語序、詞形變化。</li>
+<li>國際賽有個人賽和團體賽；國中的「語言解謎鐵人賽」是團體合作解題。</li>
+</ul>
+<h4 style="margin-top:14px">準備方向</h4><ol>
+<li>練「找重複、拆零件、寫規則、回頭驗證」五步驟（練功房有整理）。</li>
+<li>從短題開始：國中先做鐵人賽題本與練功房入門題，每週 1–2 題。</li>
+<li>做完對照解答，寫下自己在哪一步想錯。</li>
+<li>進階做台灣語奧初賽歷屆題、英國 UKLO 題目，練計時。</li>
+<li>複賽要寫推理說明：練習把規則寫清楚、舉例證明。</li>
+</ol></div>
+<div><h4>適合誰</h4><ul>
+<li>喜歡數獨、密碼、推理遊戲，對各國語言和文字好奇的同學。</li>
+<li>數理型和文科型都適合，是少數「文理通吃」的競賽。</li>
+</ul>
+<h4 style="margin-top:14px">相關科系</h4>
+<div class="majors" style="color:#7c3aed"><span>語言學</span><span>外國語文</span><span>中文</span><span>資訊工程（自然語言處理）</span><span>心理與認知科學</span><span>人類學</span></div>
+<div class="tw"><b>台灣怎麼參加</b><br>台灣語奧由臺灣大學語言學研究所等單位主辦。2026 年初賽在 2 月 27 日舉行（報名 1 月中到 2 月初），國高中生都可報名，錄取前 25% 為一階國手，之後經複選、亞太語奧暨決選，選出 8 名國手。另有「臺灣中學生語言科學科展」，表現優異者有機會取得一階國手資格。</div>
+</div></div>
+<a class="go" style="background:#7c3aed" href="../ling/">進入語奧解謎練功房</a>
+<p class="src">資料來源：<a href="https://cloudschool.chc.edu.tw/open-message/074536/get-file/696998f76b51ad6ef93131cd" target="_blank" rel="noopener">2026 台灣語奧國手選拔簡章</a>、<a href="https://sites.google.com/view/scifair-2025" target="_blank" rel="noopener">臺灣中學生語言科學科展</a></p>
+</div></section>
+
+<section class="comp" id="bbo"><div class="band" style="background:#15803d"></div><div class="in">
+<h3>BBO 英國生物奧林匹亞</h3><p class="en">UK Biology Competitions：Biology Challenge・IBO・BBO</p>
+<div class="tags"><span>生物</span><span>實驗推理</span><span>全英文</span><span>線上作答</span><span>學校報名</span></div>
+<div class="cols">
+<div><h4>比賽內容</h4><ul>
+<li>英國生物競賽有三個等級：<b>Biology Challenge</b>（13–15 歲）、<b>Intermediate Biology Olympiad</b>（16–17 歲）、<b>British Biology Olympiad</b>（高中最後一年）。</li>
+<li>都是線上選擇題，只能由學校報名、老師監考；Biology Challenge 是兩卷各 25 分鐘。</li>
+<li>除了課本知識，也考實驗設計、數據判讀和平常對自然的觀察。</li>
+</ul>
+<h4 style="margin-top:14px">準備方向</h4><ol>
+<li>把國中生物觀念讀熟：細胞、遺傳、生理、生態、演化。</li>
+<li>熟練必考計算：放大倍率、遺傳機率、族群倍增、能量傳遞。</li>
+<li>練實驗設計：分清自變因、應變因、控制變因。</li>
+<li>累積英文生物單字（練功房有對照表），做英文題組。</li>
+<li>高中再挑戰 IBO 國際賽中文翻譯題與 USABO 考古題。</li>
+</ol></div>
+<div><h4>適合誰</h4><ul>
+<li>喜歡生物、愛看自然與科普節目的同學。</li>
+<li>國二、國三建議從 Biology Challenge 開始；高中生再考 BBO。</li>
+</ul>
+<h4 style="margin-top:14px">相關科系</h4>
+<div class="majors" style="color:#15803d"><span>醫學</span><span>牙醫</span><span>生命科學</span><span>生物技術</span><span>獸醫</span><span>農學</span><span>公共衛生</span></div>
+<div class="tw"><b>時間與國內管道</b><br>2027 年英國時程：BBO 1 月 15–25 日；Biology Challenge 4 月 28 日–5 月 12 日（2 月 23 日開放報名），英國以外學校也可透過學校報名。國內選拔國手的正式管道是「中華民國生物奧林匹亞競賽」，初賽每年 11 月，由學校團體報名，BBO 可以當英文版熱身。</div>
+</div></div>
+<a class="go" style="background:#15803d" href="../bbo/">進入 BBO 生物練功房</a>
+<p class="src">資料來源：<a href="https://ukbiologycompetitions.org/?p=34" target="_blank" rel="noopener">Biology Challenge 2027</a>、<a href="https://ukbiologycompetitions.org/?p=199" target="_blank" rel="noopener">British Biology Olympiad 2027</a>、<a href="https://www.ttsh.tp.edu.tw/wp-content/uploads/doc/g1141/2026年第37屆初賽報名簡章.pdf" target="_blank" rel="noopener">第 37 屆生物奧林匹亞初賽簡章</a></p>
+</div></section>
+
+<section class="comp" id="amc"><div class="band" style="background:#b45309"></div><div class="in">
+<h3>AMC 10 美國數學競賽</h3><p class="en">MAA American Mathematics Competitions 10</p>
+<div class="tags"><span>數學</span><span>解題速度</span><span>中英文卷可選</span><span>不能用計算機</span></div>
+<div class="cols">
+<div><h4>比賽內容</h4><ul>
+<li>25 題五選一、75 分鐘、不能用計算機；答對 6 分、空白 1.5 分、答錯 0 分，滿分 150。</li>
+<li>範圍：代數、幾何、數論、計數與機率；不考微積分和三角函數。</li>
+<li>分 A、B 兩卷，可以兩卷都考；高分可晉級 AIME（美國數學邀請賽）。</li>
+</ul>
+<h4 style="margin-top:14px">準備方向</h4><ol>
+<li>先把國中數學基礎打穩，再補數論與排列組合。</li>
+<li>做歷屆考古題（2000 年後都有），練 75 分鐘計時。</li>
+<li>前 15 題求全對：只要前 15 題全對就有 90 分。</li>
+<li>學會什麼時候該空白：不能刪掉兩個選項時，空白比亂猜划算。</li>
+<li>每次訂正錯題，整理成「公式＋例題」卡。</li>
+</ol></div>
+<div><h4>適合誰</h4><ul>
+<li>數學基礎紮實、喜歡挑戰非課本題型的同學。</li>
+<li>AMC 10 給十年級（高一）以下；國中生可以先考 AMC 8 或直接挑戰 AMC 10。</li>
+</ul>
+<h4 style="margin-top:14px">相關科系</h4>
+<div class="majors" style="color:#b45309"><span>數學</span><span>資訊工程</span><span>電機</span><span>物理</span><span>統計</span><span>財務工程</span></div>
+<div class="tw"><b>時間與台灣報名</b><br>2026 年 AMC 10A 在 11 月 5 日、AMC 10B 在 11 月 13 日舉行。台灣考區由九九文教基金會承辦，約 9 月中下旬報名，可選中文或英文試卷，成績可登錄學習歷程。</div>
+</div></div>
+<a class="go" style="background:#b45309" href="../amc/">進入 AMC 10 練功房</a>
+<p class="src">資料來源：<a href="https://www.maa.org/AMC" target="_blank" rel="noopener">MAA American Mathematics Competitions</a>、<a href="https://artofproblemsolving.com/wiki/index.php?title=2026_AMC_10B" target="_blank" rel="noopener">AoPS：2026 AMC 10B</a></p>
+</div></section>
+
+<section class="comp" id="sat"><div class="band" style="background:#0f5e63"></div><div class="in">
+<h3>SAT 美國大學入學考試</h3><p class="en">Digital SAT（College Board）</p>
+<div class="tags"><span>升學考試</span><span>閱讀寫作</span><span>數學</span><span>電腦適性測驗</span><span>全英文</span></div>
+<div class="cols">
+<div><h4>考試內容</h4><ul>
+<li>閱讀與寫作 54 題、數學 44 題，共 2 小時 14 分；總分 400–1600，答錯不扣分。</li>
+<li>適性測驗：第一模組表現好，第二模組會比較難、分數上限也較高。</li>
+<li>數學整節都能用內建 Desmos 計算機。</li>
+</ul>
+<h4 style="margin-top:14px">準備方向</h4><ol>
+<li>先做一份 Bluebook 官方模考，找出弱項。</li>
+<li>閱讀寫作：練短文快讀、文法規則（標點、主詞動詞一致）、轉折詞。</li>
+<li>數學：國三到高一的代數、函數、統計為主，練 Desmos 解題。</li>
+<li>每週固定練習，考前至少再做 2–3 份官方模考。</li>
+</ol></div>
+<div><h4>適合誰</h4><ul>
+<li>打算申請美國（或部分其他國家）大學的同學，國際部學生尤其需要。</li>
+<li>通常在高二到高三之間應考，可以考多次。</li>
+</ul>
+<h4 style="margin-top:14px">相關科系</h4>
+<div class="majors" style="color:#0f5e63"><span>不限科系</span><span>申請美國大學各學系</span></div>
+<div class="tw"><b>在台灣報考</b><br>2026–27 年台灣場次：12 月 5 日、2027 年 3 月 6 日、5 月 1 日、6 月 5 日。費用為 68 美元報名費加 43 美元國際費，要自備裝好 Bluebook 的電腦或平板。</div>
+</div></div>
+<a class="go" style="background:#0f5e63" href="../sat/">進入 SAT 練功房</a>
+<p class="src">資料來源：<a href="https://satsuite.collegeboard.org/sat" target="_blank" rel="noopener">College Board SAT</a></p>
+</div></section>
+
+</div></main>
+<footer>設計：黃子欣老師（新北市康橋高級中學）・日期與費用以各競賽官方公告為準</footer>
+</body>
+</html>

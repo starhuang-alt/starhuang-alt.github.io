@@ -23,7 +23,7 @@ main{padding:40px 24px 64px}
 .card p.d{margin:0 0 14px;font-size:.95rem}
 ul.f{margin:0 0 18px;padding-left:1.1em;font-size:.9rem;color:var(--mute)}
 .btns{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
-.btns a{flex:1;white-space:nowrap;white-space:nowrap;text-align:center;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 12px;font-size:.92rem}
+.btns a{flex:1;white-space:nowrap;text-align:center;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 12px;font-size:.92rem}
 .btns a.main{color:#fff}
 .btns a.alt{border:1.5px solid currentColor}
 .common{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
@@ -47,6 +47,7 @@ footer{color:var(--mute);font-size:.85rem;text-align:center;padding:0 24px 40px}
 <footer data-zh="設計：黃子欣老師（新北市康橋高級中學）・題目皆為原創，歷屆試題僅提供官方連結" data-en="Designed by 黃子欣 (Kang Chiao International School, New Taipei) · All questions are original; past papers are linked to their official sources">設計：黃子欣老師（新北市康橋高級中學）・題目皆為原創，歷屆試題僅提供官方連結</footer>
 <script>
 const S=[
+{dir:"guide",c:"#1f2937",zh:"競賽導覽",en:"Competition guide",dzh:"五項競賽各考什麼、怎麼準備、適合對哪些科系有興趣的同學，附台灣參加管道與時程。",den:"What each competition tests, how to prepare, which fields it suits, and how to enter from Taiwan.",fzh:["總覽比較表","準備步驟","相關科系與台灣管道"],fen:["Comparison table","Preparation steps","Related majors and Taiwan routes"]},
 {dir:"ieo",c:"#1d4ed8",zh:"IEO 經濟練功房",en:"International Economics Olympiad",live:"https://claude.ai/artifact/HCqoefxUFEVgiARbLu6er2",
  dzh:"國際經濟奧林匹亞的經濟學選擇題練習，涵蓋個體、總體、金融與商業。",den:"Economics multiple-choice practice for the IEO: micro, macro, finance and business.",
  fzh:["237 題選擇題練習","10 道歷屆開放題與自評","AI 回饋"],fen:["237 multiple-choice questions","10 past open-ended problems with self-scoring","AI feedback"]},
@@ -68,7 +69,7 @@ function draw(){
   document.getElementById("grid").innerHTML=S.map(s=>`<article class="card"><div class="band" style="background:${s.c}"></div><div class="body">
   <h2>${L==="zh"?s.zh:s.en}</h2><p class="en">${L==="zh"?s.en:s.zh}</p><p class="d">${L==="zh"?s.dzh:s.den}</p>
   <ul class="f">${(L==="zh"?s.fzh:s.fen).map(x=>`<li>${x}</li>`).join("")}</ul>
-  <div class="btns"><a class="main" style="background:${s.c}" href="../${s.dir}/">${L==="zh"?"開啟":"Open"}</a><a class="alt" style="color:${s.c}" href="${s.live}" target="_blank" rel="noopener">${L==="zh"?"線上版・含 AI":"Live · with AI"}</a></div></div></article>`).join("");
+  <div class="btns"><a class="main" style="background:${s.c}" href="../${s.dir}/">${L==="zh"?"開啟":"Open"}</a>${s.live?`<a class="alt" style="color:${s.c}" href="${s.live}" target="_blank" rel="noopener">${L==="zh"?"線上版・含 AI":"Live · with AI"}</a>`:""}</div></div></article>`).join("");
   document.querySelectorAll("[data-zh]").forEach(e=>e.textContent=e.dataset[L]);
   document.getElementById("lang").textContent=L==="zh"?"English":"中文";
   document.documentElement.lang=L==="zh"?"zh-Hant":"en";
