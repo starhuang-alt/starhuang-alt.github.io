@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-l="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -44,12 +44,16 @@ td b{white-space:nowrap}
 .go{display:inline-block;margin-top:16px;padding:10px 18px;border-radius:10px;color:#fff;text-decoration:none;font-weight:700}
 .src{font-size:.82rem;color:var(--mute);margin-top:10px}
 .src a{color:var(--mute)}
+.lang{float:right;border:1px solid #64748b;border-radius:999px;background:none;color:#fff;padding:6px 14px;font:inherit;cursor:pointer}
+html[data-l="zh"] .L.en,html[data-l="en"] .L.zh{display:none}
 footer{color:var(--mute);font-size:.85rem;text-align:center;padding:0 24px 40px}
 @media(max-width:760px){.cols{grid-template-columns:1fr}.comp .in{padding:20px}}
 </style>
 </head>
 <body>
+<div class="L zh">
 <header><div class="wrap">
+<button class="lang" onclick="setL(L==='zh'?'en':'zh')">English</button>
 <a href="../dojo/">← 回到練功房</a>
 <h1>競賽導覽</h1>
 <p>五項競賽各考什麼、怎麼準備、適合對哪些科系有興趣的同學。先看總覽表找到適合自己的比賽，再往下看詳細介紹。日期與費用每年都會調整，報名前請以官方簡章為準。</p>
@@ -218,6 +222,185 @@ footer{color:var(--mute);font-size:.85rem;text-align:center;padding:0 24px 40px}
 </div></section>
 
 </div></main>
-<footer>設計：黃子欣老師（新北市康橋高級中學）・日期與費用以各競賽官方公告為準</footer>
+</div>
+<div class="L en">
+<header><div class="wrap">
+<button class="lang" onclick="setL(L==='zh'?'en':'zh')">中文</button>
+<a href="../dojo/">← Back to the dojos</a>
+<h1>Competition Guide</h1>
+<p>What each of the five competitions tests, how to prepare, and which university fields it suits. Start with the overview table to find a good fit, then read the details below. Dates and fees change every year, so check the official notice before you register.</p>
+</div></header>
+<main><div class="wrap">
+<nav class="jump"><a href="#all-en">Overview</a><a href="#ieo-en">IEO</a><a href="#ling-en">Linguistics</a><a href="#bbo-en">BBO</a><a href="#amc-en">AMC 10</a><a href="#sat-en">SAT</a></nav>
+
+<section id="all-en">
+<h2 class="sh">Overview</h2>
+<p class="sd">Four are academic competitions; the SAT is a US university admissions test, included for students planning to study abroad.</p>
+<div class="tbl"><table>
+<thead><tr><th>Competition</th><th>What it tests</th><th>Who it suits</th><th>Language</th><th>Format</th><th>When</th><th>Related majors</th></tr></thead>
+<tbody>
+<tr><td><b>IEO</b><br>International Economics Olympiad</td><td>Economics, financial literacy, business case</td><td>Mainly senior high; G9 can start getting familiar</td><td>English</td><td>Individual written test + team presentation</td><td>Taiwan first round around December</td><td>Economics, finance, business, public policy</td></tr>
+<tr><td><b>Linguistics Olympiad</b><br>IOL・APLO</td><td>Finding patterns in data from unfamiliar languages</td><td>Junior high (team contest); junior and senior high (Taiwan first round)</td><td>Chinese</td><td>Individual written test; junior team contest</td><td>Taiwan first round around February</td><td>Linguistics, foreign languages, computer science, cognitive science</td></tr>
+<tr><td><b>BBO</b><br>UK Biology Competitions</td><td>Biology knowledge and experimental reasoning</td><td>G8–G9: Biology Challenge; senior high: BBO</td><td>English</td><td>Online multiple choice, school-invigilated</td><td>BC Apr–May; BBO January</td><td>Medicine, life sciences, biotechnology, agriculture</td></tr>
+<tr><td><b>AMC 10</b><br>MAA American Mathematics Competitions</td><td>Algebra, geometry, number theory, counting and probability</td><td>Grade 10 and below</td><td>Chinese or English paper</td><td>25 multiple-choice questions, 75 minutes</td><td>November</td><td>Mathematics, computer science, electrical engineering, physics</td></tr>
+<tr><td><b>SAT</b><br>Digital SAT</td><td>Reading and writing, math</td><td>Senior high students applying to US universities</td><td>English</td><td>Adaptive computer test</td><td>About 4 sittings a year in Taiwan</td><td>Any major</td></tr>
+</tbody></table></div>
+<div class="pick">
+<div><b>You follow the news and wonder how money moves</b>IEO: apply economic ideas to real issues.</div>
+<div><b>You love puzzles and are curious about languages</b>Linguistics: no foreign language needed, just observation and logic.</div>
+<div><b>You love biology or want to study medicine</b>BBO: biology questions in English, with science vocabulary as a bonus.</div>
+<div><b>You solve math fast and enjoy hard problems</b>AMC 10: an internationally recognized math credential.</div>
+<div><b>You plan to apply to US universities</b>SAT: the standardized score most US universities accept.</div>
+</div>
+</section>
+
+<section class="comp" id="ieo-en"><div class="band" style="background:#1d4ed8"></div><div class="in">
+<h3>IEO International Economics Olympiad</h3><p class="en">國際經濟學奧林匹亞</p>
+<div class="tags"><span>Economics</span><span>Finance</span><span>Business</span><span>All in English</span><span>Individual + team</span></div>
+<div class="cols">
+<div><h4>What it tests</h4><ul>
+<li>The international final has three parts: economics and financial literacy (individual) and a business case (team).</li>
+<li>Written papers have multiple-choice and open questions. In past papers covered by the dojo, a correct answer scores +4 and a wrong one −1; open questions need step-by-step reasoning.</li>
+<li>Business case: teams analyse a real company's problem and present to judges in English.</li>
+</ul>
+<h4 style="margin-top:14px">How to prepare</h4><ol>
+<li>Read an introductory economics textbook (micro and macro): supply and demand, elasticity, market structure, game theory, externalities, GDP and inflation.</li>
+<li>Build English economics vocabulary: every question is in English, and reading speed matters.</li>
+<li>Do past multiple-choice papers and turn mistakes into a concept list; for open questions, practise stating the conclusion first, then the reasons.</li>
+<li>Add financial literacy: interest, compounding, stocks and bonds, diversification.</li>
+<li>Follow business news and practise explaining an event with economics, as preparation for the business case.</li>
+</ol></div>
+<div><h4>Who it suits</h4><ul>
+<li>Students interested in social issues, business or investing, with good English reading.</li>
+<li>Mainly for senior high; G9 students can get familiar through the dojo and the domestic school round.</li>
+</ul>
+<h4 style="margin-top:14px">Related majors</h4>
+<div class="majors" style="color:#1d4ed8"><span>Economics</span><span>Finance</span><span>Business administration</span><span>International trade</span><span>Accounting</span><span>Public policy</span><span>Political economy</span></div>
+<div class="tw"><b>Entering from Taiwan</b><br>The national selection is the Taiwan Economics Olympiad, run by the Taiwan Association for Simulation Education (台灣模擬教育協會) entirely in English. The route: written first round → the top 20 join a training camp → the top 12 reach the final (business case) → the national team goes to the IEO. Entrants must be under 20 on 30 June of that year and not be university students. The association also runs a school round that can be taken in Chinese or English, a good starting point.</div>
+</div></div>
+<a class="go" style="background:#1d4ed8" href="../ieo/">Open the IEO dojo</a>
+<p class="src">Sources: <a href="https://www.nownews.com/news/6717694" target="_blank" rel="noopener">report on Taiwan's 2025 IEO team</a>, <a href="https://www.cdjh.hc.edu.tw/uploads/1762837047912aL9AqEZx.pdf" target="_blank" rel="noopener">2026 Taiwan Economics Olympiad rules</a>, <a href="https://www.zlsh.tp.edu.tw/wp-content/uploads/doc/t9023/台灣模擬教育協會辦理本年度「經濟學奧林匹亞」（Economics Olympiad）國際回合於我國之校際回合選拔.pdf" target="_blank" rel="noopener">2026 school round rules</a></p>
+</div></section>
+
+<section class="comp" id="ling-en"><div class="band" style="background:#7c3aed"></div><div class="in">
+<h3>Linguistics Olympiad</h3><p class="en">語言學奧林匹亞（IOL・APLO）</p>
+<div class="tags"><span>Logic</span><span>Language</span><span>Puzzles</span><span>Answer in Chinese</span><span>No foreign language needed</span></div>
+<div class="cols">
+<div><h4>What it tests</h4><ul>
+<li>Each problem gives data from a language you have never studied (numbers, scripts, sentences with translations). You work out the rules and translate new sentences.</li>
+<li>Common types: number systems, script decoding, prefixes and suffixes, word order, inflection.</li>
+<li>The international contest has individual and team rounds; Taiwan's junior-high puzzle contest (語言解謎鐵人賽) is solved in teams.</li>
+</ul>
+<h4 style="margin-top:14px">How to prepare</h4><ol>
+<li>Practise the five steps covered in the dojo: spot repeats, split into parts, write rules, check them against the data.</li>
+<li>Start short: junior high students begin with the team-contest booklets and the dojo's starter problems, one or two a week.</li>
+<li>After each problem, compare with the solution and note where your reasoning went wrong.</li>
+<li>Move on to past Taiwan first-round papers and UKLO problems, timed.</li>
+<li>The second round asks for written reasoning: practise stating rules clearly and backing them with examples.</li>
+</ol></div>
+<div><h4>Who it suits</h4><ul>
+<li>Students who enjoy sudoku, codes and logic games, and are curious about languages and scripts.</li>
+<li>Suits both science-minded and humanities-minded students, which is rare among competitions.</li>
+</ul>
+<h4 style="margin-top:14px">Related majors</h4>
+<div class="majors" style="color:#7c3aed"><span>Linguistics</span><span>Foreign languages</span><span>Chinese</span><span>Computer science (NLP)</span><span>Psychology and cognitive science</span><span>Anthropology</span></div>
+<div class="tw"><b>Entering from Taiwan</b><br>The Taiwan Linguistics Olympiad is organized by the Graduate Institute of Linguistics at National Taiwan University and partners. The 2026 first round was on 27 February (registration mid-January to early February) and is open to junior and senior high students. The top 25% become first-stage team candidates, followed by a second round and the APLO/final selection, which picks 8 team members. Strong entries in the Taiwan Secondary School Language Science Fair can also earn a first-stage place.</div>
+</div></div>
+<a class="go" style="background:#7c3aed" href="../ling/">Open the Linguistics dojo</a>
+<p class="src">Sources: <a href="https://cloudschool.chc.edu.tw/open-message/074536/get-file/696998f76b51ad6ef93131cd" target="_blank" rel="noopener">2026 Taiwan Linguistics Olympiad selection rules</a>, <a href="https://sites.google.com/view/scifair-2025" target="_blank" rel="noopener">Taiwan Secondary School Language Science Fair</a></p>
+</div></section>
+
+<section class="comp" id="bbo-en"><div class="band" style="background:#15803d"></div><div class="in">
+<h3>BBO British Biology Olympiad</h3><p class="en">UK Biology Competitions: Biology Challenge・IBO・BBO</p>
+<div class="tags"><span>Biology</span><span>Experimental reasoning</span><span>All in English</span><span>Online</span><span>School registration</span></div>
+<div class="cols">
+<div><h4>What it tests</h4><ul>
+<li>The UK runs three levels: <b>Biology Challenge</b> (ages 13–15), <b>Intermediate Biology Olympiad</b> (ages 16–17) and the <b>British Biology Olympiad</b> (final year before university).</li>
+<li>All are online multiple choice; only schools can register students, and a teacher invigilates. Biology Challenge is two 25-minute papers.</li>
+<li>Besides textbook knowledge, questions test experimental design, data reading and everyday observation of nature.</li>
+</ul>
+<h4 style="margin-top:14px">How to prepare</h4><ol>
+<li>Master junior-high biology: cells, genetics, physiology, ecology, evolution.</li>
+<li>Practise the standard calculations: magnification, genetic probability, population doubling, energy transfer.</li>
+<li>Practise experimental design: tell independent, dependent and controlled variables apart.</li>
+<li>Build English biology vocabulary (the dojo has a word list) and do English question sets.</li>
+<li>In senior high, move on to translated IBO papers and past USABO exams.</li>
+</ol></div>
+<div><h4>Who it suits</h4><ul>
+<li>Students who love biology, nature and science programmes.</li>
+<li>G8–G9 students should start with Biology Challenge; senior high students can take the BBO.</li>
+</ul>
+<h4 style="margin-top:14px">Related majors</h4>
+<div class="majors" style="color:#15803d"><span>Medicine</span><span>Dentistry</span><span>Life sciences</span><span>Biotechnology</span><span>Veterinary medicine</span><span>Agriculture</span><span>Public health</span></div>
+<div class="tw"><b>Dates and the Taiwan route</b><br>2027 UK dates: BBO 15–25 January; Biology Challenge 28 April–12 May (registration opens 23 February). Schools outside the UK can also register their students. Taiwan's official route to the national team is the Biology Olympiad of the Republic of China (中華民國生物奧林匹亞競賽), whose first round is held every November with schools registering as groups; the BBO makes a good English warm-up.</div>
+</div></div>
+<a class="go" style="background:#15803d" href="../bbo/">Open the BBO dojo</a>
+<p class="src">Sources: <a href="https://ukbiologycompetitions.org/?p=34" target="_blank" rel="noopener">Biology Challenge 2027</a>, <a href="https://ukbiologycompetitions.org/?p=199" target="_blank" rel="noopener">British Biology Olympiad 2027</a>, <a href="https://www.ttsh.tp.edu.tw/wp-content/uploads/doc/g1141/2026年第37屆初賽報名簡章.pdf" target="_blank" rel="noopener">37th Biology Olympiad first-round rules</a></p>
+</div></section>
+
+<section class="comp" id="amc-en"><div class="band" style="background:#b45309"></div><div class="in">
+<h3>AMC 10</h3><p class="en">MAA American Mathematics Competitions 10・美國數學競賽</p>
+<div class="tags"><span>Mathematics</span><span>Speed</span><span>Chinese or English paper</span><span>No calculator</span></div>
+<div class="cols">
+<div><h4>What it tests</h4><ul>
+<li>25 five-option questions in 75 minutes, no calculator. Correct 6 points, blank 1.5, wrong 0; maximum 150.</li>
+<li>Topics: algebra, geometry, number theory, counting and probability. No calculus or trigonometry.</li>
+<li>There are two papers, A and B, and you may take both. High scorers qualify for the AIME (American Invitational Mathematics Examination).</li>
+</ul>
+<h4 style="margin-top:14px">How to prepare</h4><ol>
+<li>Secure junior-high math first, then add number theory and combinatorics.</li>
+<li>Work through past papers (every year since 2000 is available) under 75-minute timing.</li>
+<li>Aim to get the first 15 right: that alone is 90 points.</li>
+<li>Know when to leave a blank: unless you can rule out two options, a blank beats a guess.</li>
+<li>After each paper, turn mistakes into "formula + example" cards.</li>
+</ol></div>
+<div><h4>Who it suits</h4><ul>
+<li>Students with solid math foundations who enjoy problems beyond the textbook.</li>
+<li>AMC 10 is for grade 10 and below; junior high students can start with AMC 8 or go straight to AMC 10.</li>
+</ul>
+<h4 style="margin-top:14px">Related majors</h4>
+<div class="majors" style="color:#b45309"><span>Mathematics</span><span>Computer science</span><span>Electrical engineering</span><span>Physics</span><span>Statistics</span><span>Financial engineering</span></div>
+<div class="tw"><b>Dates and registering in Taiwan</b><br>In 2026 the AMC 10A is on 5 November and the AMC 10B on 13 November. The Taiwan test centre is run by the 99 Cultural and Educational Foundation (九九文教基金會); registration is around mid-to-late September, you can choose a Chinese or English paper, and scores can go into the learning portfolio (學習歷程).</div>
+</div></div>
+<a class="go" style="background:#b45309" href="../amc/">Open the AMC 10 dojo</a>
+<p class="src">Sources: <a href="https://www.maa.org/AMC" target="_blank" rel="noopener">MAA American Mathematics Competitions</a>, <a href="https://artofproblemsolving.com/wiki/index.php?title=2026_AMC_10B" target="_blank" rel="noopener">AoPS: 2026 AMC 10B</a></p>
+</div></section>
+
+<section class="comp" id="sat-en"><div class="band" style="background:#0f5e63"></div><div class="in">
+<h3>SAT</h3><p class="en">Digital SAT（College Board）・美國大學入學考試</p>
+<div class="tags"><span>Admissions test</span><span>Reading and writing</span><span>Math</span><span>Adaptive</span><span>All in English</span></div>
+<div class="cols">
+<div><h4>What it tests</h4><ul>
+<li>54 reading and writing questions and 44 math questions, 2 hours 14 minutes in total. Scores range from 400 to 1600, with no penalty for wrong answers.</li>
+<li>Adaptive: doing well in the first module leads to a harder second module with a higher score ceiling.</li>
+<li>The built-in Desmos calculator is available for the whole math section.</li>
+</ul>
+<h4 style="margin-top:14px">How to prepare</h4><ol>
+<li>Take one official Bluebook practice test to find your weak areas.</li>
+<li>Reading and writing: practise reading short passages quickly, grammar rules (punctuation, subject–verb agreement) and transition words.</li>
+<li>Math: mostly G9–G10 algebra, functions and statistics; practise solving with Desmos.</li>
+<li>Practise every week, and take at least 2–3 more official practice tests before test day.</li>
+</ol></div>
+<div><h4>Who it suits</h4><ul>
+<li>Students planning to apply to universities in the US (or some other countries), especially international-section students.</li>
+<li>Usually taken in G11–G12; you can sit it more than once.</li>
+</ul>
+<h4 style="margin-top:14px">Related majors</h4>
+<div class="majors" style="color:#0f5e63"><span>Any major</span><span>All US university programmes</span></div>
+<div class="tw"><b>Taking it in Taiwan</b><br>2026–27 Taiwan dates: 5 December, 6 March 2027, 1 May and 5 June. The fee is a 68 USD registration fee plus a 43 USD international fee, and you bring your own computer or tablet with Bluebook installed.</div>
+</div></div>
+<a class="go" style="background:#0f5e63" href="../sat/">Open the SAT dojo</a>
+<p class="src">Source: <a href="https://satsuite.collegeboard.org/sat" target="_blank" rel="noopener">College Board SAT</a></p>
+</div></section>
+
+</div></main>
+</div>
+
+<footer><span class="L zh">設計：黃子欣老師（新北市康橋高級中學）・日期與費用以各競賽官方公告為準</span><span class="L en">Designed by 黃子欣 (Kang Chiao International School, New Taipei) · Check each competition's official notice for dates and fees</span></footer>
+<script>
+var L="zh";try{L=localStorage.getItem("pf-lang")||"zh"}catch(e){}
+function setL(l){L=l;document.documentElement.dataset.l=l;document.documentElement.lang=l==="zh"?"zh-Hant":"en";document.title=l==="zh"?"競賽導覽｜練功房":"Competition Guide | Practice Dojos";try{localStorage.setItem("pf-lang",l)}catch(e){}}
+setL(L);
+</script>
 </body>
 </html>
