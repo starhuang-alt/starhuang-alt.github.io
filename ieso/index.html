@@ -213,6 +213,7 @@ table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
 .secd{margin:0 0 14px}.secd>summary{display:flex;align-items:baseline;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;padding:10px 4px;border-bottom:1px solid var(--line);margin-bottom:10px}.secd>summary::-webkit-details-marker{display:none}.secd>summary .sh{margin:0}.secd>summary::before{content:"▸";color:var(--co);margin-right:6px}.secd[open]>summary::before{content:"▾"}.secd>summary{justify-content:flex-start}.secd>summary .count{margin-left:auto}
 .fig{margin:0 0 16px;color:var(--ink);display:flex;justify-content:center}.fig svg{max-width:100%;height:auto}
 .big-score{font:800 52px "Inter Tight",sans-serif;color:var(--co);line-height:1.1;margin:6px 0}.big-score small{font-size:20px;color:var(--mute)}
+.tag.multi{background:var(--co);color:#fff;border-color:var(--co)}
 </style>
 </head>
 <body>
@@ -344,6 +345,7 @@ table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
 </div>
 </article>
 </template>
+
 
 
 
@@ -642,6 +644,17 @@ I18N.add({},[[/^選擇題每題 2 分（滿分 (\d+)），自評填選擇題得�
 
 I18N.add({"公告選擇題 5 題、問答題 1 題。選擇題每題 2 分（滿分 10），自評填選擇題得分；問答題寫完對照課本或請老師批改。": "Published: 5 multiple-choice questions and 1 written question. Each multiple-choice question is worth 2 points (out of 10); enter your multiple-choice score, and check the written answer against your textbook or with a teacher.", "公告選擇題 5 題，另附問答題。選擇題每題 2 分（滿分 10），自評填選擇題得分；問答題寫完對照課本或請老師批改。": "Published: 5 multiple-choice questions plus written questions. Each multiple-choice question is worth 2 points (out of 10); enter your multiple-choice score, and check the written answer against your textbook or with a teacher.", "公告選擇題 6 題、問答題 1 題。選擇題每題 2 分（滿分 12），自評填選擇題得分；問答題寫完對照課本或請老師批改。": "Published: 6 multiple-choice questions and 1 written question. Each multiple-choice question is worth 2 points (out of 12); enter your multiple-choice score, and check the written answer against your textbook or with a teacher.", "公告選擇題 10 題、問答題 1 題，是近年公告題數最多的一份。選擇題每題 2 分（滿分 20），自評填選擇題得分；問答題寫完對照課本或請老師批改。": "Published: 10 multiple-choice questions and 1 written question — the most of recent years. Each multiple-choice question is worth 2 points (out of 20); enter your multiple-choice score, and check the written answer against your textbook or with a teacher.", "公告選擇題 5 題、問答題 1 題：望遠鏡與赤道儀操作、從照片判斷雲與天空顏色、安山岩、海水物理性質、月球內部構造；問答題要畫赫羅圖並說明如何用星團赫羅圖推定年齡。選擇題每題 2 分（滿分 10），自評填選擇題得分；問答題寫完對照課本或請老師批改。": "Published: 5 multiple-choice and 1 written question — telescope and equatorial-mount use, reading cloud type and sky colour from a photo, andesite, physical properties of seawater, the Moon's interior; the written question asks you to draw an H-R diagram and explain how a cluster's H-R diagram gives its age. Each multiple-choice question is worth 2 points (out of 10); enter your multiple-choice score, and check the written answer against your textbook or with a teacher.", "公告選擇題 8 題、問答題 1 題：2020 年夏至日環食、海洋聲學應用、聖嬰與沃克環流等，題組閱讀量大。選擇題每題 2 分（滿分 16），自評填選擇題得分；問答題寫完對照課本或請老師批改。": "Published: 8 multiple-choice and 1 written question — the 2020 solstice annular eclipse, ocean acoustics, El Niño and the Walker circulation, with long reading passages. Each multiple-choice question is worth 2 points (out of 16); enter your multiple-choice score, and check the written answer against your textbook or with a teacher.", "公告選擇題 5 題、問答題 1 題：矮行星的定義、CTD 測量水深、大氣垂直溫度結構、疊層石的地質意義。不得使用計算機，計算要寫過程和單位。選擇題每題 2 分（滿分 10），自評填選擇題得分；問答題寫完對照課本或請老師批改。": "Published: 5 multiple-choice and 1 written question — defining dwarf planets, measuring depth with a CTD, the atmosphere's vertical temperature structure, the meaning of stromatolites. No calculators; show working and units. Each multiple-choice question is worth 2 points (out of 10); enter your multiple-choice score, and check the written answer against your textbook or with a teacher.", "當年正式初選為 50 題選擇題、1 小時、滿分 100 分；公告題含岩石應力應變實驗、大洋輸送帶、溫帶與熱帶氣旋、太陽年觀測、集集地震斷層滑移與震度，以及一題 10 分的野外露頭環境變遷重建。選擇題每題 2 分（滿分 10），自評填選擇題得分；問答題寫完對照課本或請老師批改。": "That year's real first round was 50 multiple-choice questions in 1 hour, out of 100. Published items cover rock stress–strain experiments, the ocean conveyor belt, extratropical vs tropical cyclones, measuring the solar year, Chi-Chi fault slip and shaking intensity, and a 10-point field question reconstructing environmental history from outcrops. Each multiple-choice question is worth 2 points (out of 10); enter your multiple-choice score, and check the written answer against your textbook or with a teacher.", "公告綜合測驗 5 題、綜合問答 1 題：火山監測、地溫梯度、艾克曼螺旋、木衛一的潮汐加熱、地形抬升與雲；問答題是米蘭科維奇循環。選擇題每題 2 分（滿分 10），自評填選擇題得分；問答題寫完對照課本或請老師批改。": "Published: 5 objective and 1 written question — volcano monitoring, geothermal gradient, the Ekman spiral, tidal heating of Io, orographic lifting and cloud; the written question is on Milankovitch cycles. Each multiple-choice question is worth 2 points (out of 10); enter your multiple-choice score, and check the written answer against your textbook or with a teacher."});
 
+I18N.add({
+"複選題：點選所有正確的選項，全部選對才給分。":"Multiple-select: choose every correct option; you score only if all are right.",
+"複選・應選 2 項":"Multiple-select · choose 2","複選・應選 3 項":"Multiple-select · choose 3",
+},[
+[/^答錯了・正確答案 ([A-E]+)$/,"Not quite · Answer $1"],
+[/^空白（0）・正確答案 ([A-E]+)$/,"Blank (0) · answer $1"],
+[/^答錯了（0）・正確答案 ([A-E]+)$/,"Wrong (0) · answer $1"],
+]);
+
+I18N.add({"正式初選下午先考綜合測驗 90 分鐘，休息 30 分鐘再考綜合問答 90 分鐘（要寫出推理）。正式考試有不少複選題（「應選 2 項」等，全對才給分），本站的練習和模擬考也混入了複選題；綜合問答請用「考古題」分頁的歷屆初選參考題型練習。":"The real first round is a 90-minute objective test, a 30-minute break, then a 90-minute written-response test (show your reasoning). Many real questions are multiple-select (\"choose 2\" etc., all must be right to score), and this site's practice and mocks include them too; practise written questions with the past first-round sample papers in the Past papers tab."});
+
 </script>
 <script>
 {
@@ -649,7 +662,13 @@ const LV={basic:"入門（國中地科・高一基礎）",adv:"國手衝刺（�
 const TOP={geo:"地質與地球物理",atm:"大氣",ocn:"海洋與水圈",ast:"天文",env:"地球系統與環境"};
 const DIF={1:"基礎（國中・高一課本）",2:"中等（初選程度）",3:"進階（選訓營・國際賽程度）"};
 const EX=q=>store.lang==="en"&&q.ee?q.ee:q.e;
-const L="ABCD";
+const L="ABCDE";
+const isM=q=>Array.isArray(q.a);
+const right=(q,p)=>isM(q)?Array.isArray(p)&&p.length===q.a.length&&q.a.every(x=>p.includes(x)):p===q.a;
+const has=(p,k)=>Array.isArray(p)?p.includes(k):p===k;
+const ansL=q=>isM(q)?q.a.map(k=>L[k]).join(""):L[q.a];
+const ansT=q=>isM(q)?q.a.map(k=>L[k]+". "+tx(q.o[k])).join("；"):L[q.a]+". "+tx(q.o[q.a]);
+function toggle(q,p,k){if(!isM(q))return k;let a=Array.isArray(p)?p.slice():[];const i=a.indexOf(k);i<0?a.push(k):a.splice(i,1);a.sort();return a.length?a:undefined}
 const KEY="ieso-dojo-v1";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let Q=[],A=[],byQ={};
@@ -667,10 +686,10 @@ function record(id,ok){const r=store.res[id]||{n:0,c:0};r.n++;if(ok)r.c++;r.last
   const w=store.wrong[id];if(!ok)store.wrong[id]={times:(w?w.times:0)+1,fixed:false,at:Date.now()};else if(w&&!w.fixed)w.fixed=true}
 function header(){return `<div class="lvbar"><span>程度</span>${Object.keys(LV).map(k=>`<button class="chip" data-lv="${k}" aria-pressed="${store.lv===k}">${LV[k]}</button>`).join("")}</div>`}
 function qCard(q,pick,show,onPick){
-  return `<div class="meta"><span class="tag yr">${TOP[q.t]}</span><span class="tag">${DIF[q.d]}</span></div>
+  return `<div class="meta"><span class="tag yr">${TOP[q.t]}</span><span class="tag">${DIF[q.d]}</span>${isM(q)?`<span class="tag multi">複選・應選 ${q.a.length} 項</span>`:""}</div>${isM(q)&&!show?`<p class="count">複選題：點選所有正確的選項，全部選對才給分。</p>`:""}
   <p class="stem">${esc(tx(q.q))}</p>${q.fig?`<figure class="fig">${q.fig}</figure>`:""}
-  <div class="opts four">${q.o.map((o,k)=>{let c="";if(show){if(k===q.a)c="ok";else if(k===pick)c="no"}else if(k===pick)c="pick";
-    return `<button class="opt ${c}" data-${onPick}="${k}" aria-pressed="${k===pick}" ${show?"disabled":""}><b>${L[k]}</b><span>${esc(tx(o))}</span></button>`}).join("")}</div>`;
+  <div class="opts four">${q.o.map((o,k)=>{let c="";if(show){if(isM(q)?q.a.includes(k):k===q.a)c="ok";else if(has(pick,k))c="no"}else if(has(pick,k))c="pick";
+    return `<button class="opt ${c}" data-${onPick}="${k}" aria-pressed="${has(pick,k)}" ${show?"disabled":""}><b>${L[k]}</b><span>${esc(tx(o))}</span></button>`}).join("")}</div>`;
 }
 /* ---------- practice ---------- */
 function practiceSetup(){
@@ -692,18 +711,18 @@ function practiceView(){
   if(!sess)return practiceSetup();
   if(sess.i>=sess.ids.length)return practiceResult();
   const id=sess.ids[sess.i],q=byQ[id],pick=sess.pick[id],show=sess.shown[id];
-  const ok=show&&pick===q.a;
+  const ok=show&&right(q,pick);
   const ai=SAMPLE&&!aiOff&&!show?`<button class="ghost sm" data-act="hint" ${busy[id]?"disabled":""}>${busy[id]?"想提示中…":"給我一個提示"}</button>`:"";
   return `<div class="grid"><aside class="side panel"><h2>練習・${sess.i+1} / ${sess.ids.length}</h2>
-  <div class="dots">${sess.ids.map((x,k)=>`<span class="dot ${sess.shown[x]?(sess.pick[x]===byQ[x].a?"ok":"no"):k===sess.i?"cur":""}">${k+1}</span>`).join("")}</div>
+  <div class="dots">${sess.ids.map((x,k)=>`<span class="dot ${sess.shown[x]?(right(byQ[x],sess.pick[x])?"ok":"no"):k===sess.i?"cur":""}">${k+1}</span>`).join("")}</div>
   <button class="ghost" style="width:100%;margin-top:12px" data-act="endPractice">結束並看結果</button></aside>
   <article class="card">${qCard(q,pick,show,"pick")}
   <div class="prow">${show?`<button class="big" data-act="next">${sess.i+1<sess.ids.length?"下一題":"看結果"}</button>`:`<button class="big" data-act="check" ${pick===undefined?"disabled":""}>確認答案</button>`}${ai}</div>
   ${hints[id]&&!show?`<div class="exp ai"><strong>AI 提示</strong><p>${esc(hints[id])}</p></div>`:""}
-  ${show?`<div class="exp ${ok?"":"bad"}"><strong>${ok?"答對了！":"答錯了・正確答案 "+L[q.a]}</strong><p>${esc(EX(q))}</p></div>`:""}</article></div>`;
+  ${show?`<div class="exp ${ok?"":"bad"}"><strong>${ok?"答對了！":"答錯了・正確答案 "+ansL(q)}</strong><p>${esc(EX(q))}</p></div>`:""}</article></div>`;
 }
 function practiceResult(){
-  const ids=sess.ids.filter(x=>sess.shown[x]),ok=ids.filter(x=>sess.pick[x]===byQ[x].a).length;
+  const ids=sess.ids.filter(x=>sess.shown[x]),ok=ids.filter(x=>right(byQ[x],sess.pick[x])).length;
   return `<article class="card"><h2 class="h2">練習結果</h2><div class="score"><div><b>${ok} / ${ids.length}</b><span>答對</span></div><div><b>${ids.length?Math.round(ok/ids.length*100):0}%</b><span>答對率</span></div></div>
   <p class="note">答錯的題目已加入錯題本。</p><div class="nav"><button class="ghost" data-act="home">回到選單</button>${ok<ids.length?`<button class="big" data-act="redoSess">重做這次的錯題</button>`:""}</div></article>`;
 }
@@ -712,7 +731,7 @@ async function hint(){
   const prompt=`你是國際地球科學奧林匹亞（IESO）的地球科學家教，學生是準備地科奧林匹亞的台灣國高中生。請給「一個」提示，引導學生自己想出解法：可以提醒相關的科學概念、公式或第一步，但絕對不要說出答案、選項代號或最後的數值。${store.lang==="en"?"用簡單的英文回答":"用繁體中文"}，兩句以內。
 【題目】${q.q.zh}
 【選項】${q.o.map((o,k)=>L[k]+". "+tx(o)).join("　")}
-【正確答案（不可透露）】${L[q.a]}. ${tx(q.o[q.a])}
+【正確答案（不可透露）】${ansT(q)}${isM(q)?"（複選題，應選 "+q.a.length+" 項）":""}
 【詳解（不可照抄）】${q.e}`;
   try{const r=await SAMPLE(prompt,{modelTier:"quick"});hints[id]=String(r.text||"").trim()||"先想想這題屬於地質、大氣、海洋還是天文，用到哪個基本原理。"}
   catch(e){if(e&&e.code==="not_granted")aiOff=true;else hints[id]=e&&e.code==="rate_limited"?"使用次數暫時太多，請過幾分鐘再試。":"暫時無法取得提示，請再試一次。"}
@@ -733,25 +752,25 @@ function startMock(){
 function fmt(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function submitMock(){
   if(!mock||mock.done)return;mock.done=true;clearInterval(tick);
-  let c=0,b=0,w=0;mock.ids.forEach(id=>{const p=mock.pick[id];if(p===undefined){b++;record(id,false)}else if(p===byQ[id].a){c++;record(id,true)}else{w++;record(id,false)}});
+  let c=0,b=0,w=0;mock.ids.forEach(id=>{const p=mock.pick[id];if(p===undefined){b++;record(id,false)}else if(right(byQ[id],p)){c++;record(id,true)}else{w++;record(id,false)}});
   mock.score=c;mock.c=c;mock.b=b;mock.w=w;
   store.mocks.push({at:Date.now(),lv:store.lv,n:mock.ids.length,score:mock.score,c,b,w});save();mock.i=0;render();scrollTo(0,0);
 }
 function mockView(){
   if(!mock)return `${header()}<div class="grid"><aside class="side panel"><h2>模擬考</h2><p>模擬國內初選的「綜合測驗」：答對 1 分、答錯和空白 0 分（正式初選每題 2 分、同樣不倒扣）；時間到自動交卷，交卷後才公布答案。</p>
-  <p class="count">正式初選下午先考綜合測驗 90 分鐘，休息 30 分鐘再考綜合問答 90 分鐘（要寫出推理）。正式考試有不少複選題（「應選 2 項」等，全對才給分），本站模擬考練單選的速度和廣度，複選題和綜合問答請用「考古題」分頁的歷屆初選參考題型練習。</p></aside>
+  <p class="count">正式初選下午先考綜合測驗 90 分鐘，休息 30 分鐘再考綜合問答 90 分鐘（要寫出推理）。正式考試有不少複選題（「應選 2 項」等，全對才給分），本站的練習和模擬考也混入了複選題；綜合問答請用「考古題」分頁的歷屆初選參考題型練習。</p></aside>
   <section class="card"><h2 class="h2">${store.lv==="basic"?"迷你模擬考":"完整模擬考"}</h2>
   <p>${store.lv==="basic"?"15 題・30 分鐘・滿分 15，地質、大氣、海洋、天文、環境隨機混合。":"30 題・60 分鐘・滿分 30，含選訓營與國際賽程度的計算和圖表判讀題，各領域隨機混合。"}</p>
   ${store.mocks.filter(m=>m.lv===store.lv).length?`<h3 class="sh">歷次成績</h3><div class="bars">${store.mocks.filter(m=>m.lv===store.lv).slice(-8).map(m=>`<div class="bar"><span>${fmtDate(m.at)}</span><i><s style="width:${Math.max(0,Math.round(m.score/m.n*100))}%"></s></i><em>${m.score} / ${m.n}</em></div>`).join("")}</div>`:""}
   <div class="prow"><button class="big" data-act="startMock">開始模擬考</button></div></section></div>`;
   const id=mock.ids[mock.i],q=byQ[id],pick=mock.pick[id];
-  const dots=`<div class="dots">${mock.ids.map((x,k)=>{let c=k===mock.i?"cur":"";if(mock.done)c+=mock.pick[x]===undefined?" bl":mock.pick[x]===byQ[x].a?" ok":" no";else if(mock.pick[x]!==undefined)c+=" ans";return `<button class="dot ${c}" data-go="${k}">${k+1}</button>`}).join("")}</div>`;
+  const dots=`<div class="dots">${mock.ids.map((x,k)=>{let c=k===mock.i?"cur":"";if(mock.done)c+=mock.pick[x]===undefined?" bl":right(byQ[x],mock.pick[x])?" ok":" no";else if(mock.pick[x]!==undefined)c+=" ans";return `<button class="dot ${c}" data-go="${k}">${k+1}</button>`}).join("")}</div>`;
   if(mock.done){
     return `<div class="grid"><aside class="side panel"><h2>模擬考成績</h2><div class="big-score">${mock.score}<small> / ${mock.ids.length}</small></div>
     <p class="count">答對 ${mock.c}・空白 ${mock.b}・答錯 ${mock.w}</p>${dots}<p class="count">點上方數字檢討每一題。綠色答對、紅色答錯、灰色空白。</p>
     <button class="ghost" style="width:100%;margin-top:10px" data-act="mockHome">回到模擬考首頁</button></aside>
     <article class="card"><h2 class="h2">第 ${mock.i+1} 題</h2>${qCard(q,pick,true,"x")}
-    <div class="exp ${pick===q.a?"":"bad"}"><strong>${pick===undefined?"空白（0）・正確答案 "+L[q.a]:pick===q.a?"答對了！（+1）":"答錯了（0）・正確答案 "+L[q.a]}</strong><p>${esc(EX(q))}</p></div>
+    <div class="exp ${right(q,pick)?"":"bad"}"><strong>${pick===undefined?"空白（0）・正確答案 "+ansL(q):right(q,pick)?"答對了！（+1）":"答錯了（0）・正確答案 "+ansL(q)}</strong><p>${esc(EX(q))}</p></div>
     <div class="nav"><button class="ghost" data-act="mprev" ${mock.i?"":"disabled"}>上一題</button><button class="ghost" data-act="mnext" ${mock.i<mock.ids.length-1?"":"disabled"}>下一題</button></div></article></div>`;
   }
   const answered=Object.keys(mock.pick).length;
@@ -820,7 +839,7 @@ function reportHTML(){
   <div class="blk"><h2>考古題紀錄與筆記</h2>${arcs.length?"":"<p class=\"rpm\">還沒有考古題紀錄。</p>"}</div>
   ${arcs.map(a=>{const r=store.arc[a.id]||{};return `<div class="blk rpa"><h3>${esc(a.t)}</h3><p class="rpm">${r.done?"已完成":"未完成"}${r.at?"・"+fmtDate(r.at):""}${r.sc!==undefined&&r.sc!==""?"・自評 "+esc(r.sc)+" / "+(a.max||30):""}${r.mn?"・花了 "+esc(r.mn)+" 分鐘":""}</p>${r.nt?`<p class="rpn">${esc(r.nt)}</p>`:""}</div>`}).join("")}
   <div class="blk"><h2>錯題本</h2>${wr.length?"":"<p class=\"rpm\">沒有錯題紀錄。</p>"}</div>
-  ${wr.sort((a,b)=>(a.v.fixed-b.v.fixed)||b.v.times-a.v.times).map(x=>`<div class="blk rpw"><b>${x.v.fixed?"已訂正":"待訂正・錯 "+x.v.times+" 次"}</b>　${TOP[x.q.t]}：${esc(tx(x.q.q))}<br><span class="rpm">正確答案：${L[x.q.a]}. ${esc(tx(x.q.o[x.q.a]))}　${esc(EX(x.q))}</span></div>`).join("")}
+  ${wr.sort((a,b)=>(a.v.fixed-b.v.fixed)||b.v.times-a.v.times).map(x=>`<div class="blk rpw"><b>${x.v.fixed?"已訂正":"待訂正・錯 "+x.v.times+" 次"}</b>　${TOP[x.q.t]}：${esc(tx(x.q.q))}<br><span class="rpm">正確答案：${esc(ansT(x.q))}　${esc(EX(x.q))}</span></div>`).join("")}
   </div>`;
 }
 async function makePDF(){
@@ -881,15 +900,15 @@ app.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.disabled)return;
   if(b.dataset.lv){if(mock&&!mock.done)return;store.lv=b.dataset.lv;store.fd=store.fd.filter(d=>d<=maxD());save();sess=null;mock=null;render();return}
   if(b.dataset.f){const arr=store[b.dataset.f],k=b.dataset.f==="fd"?+b.dataset.k:b.dataset.k,i=arr.indexOf(k);i<0?arr.push(k):arr.splice(i,1);save();render();return}
-  if(b.dataset.pick!==undefined){sess.pick[sess.ids[sess.i]]=+b.dataset.pick;render();return}
-  if(b.dataset.mpick!==undefined){mock.pick[mock.ids[mock.i]]=+b.dataset.mpick;render();return}
+  if(b.dataset.pick!==undefined){const id=sess.ids[sess.i];sess.pick[id]=toggle(byQ[id],sess.pick[id],+b.dataset.pick);render();return}
+  if(b.dataset.mpick!==undefined){const id=mock.ids[mock.i];const v=toggle(byQ[id],mock.pick[id],+b.dataset.mpick);if(v===undefined)delete mock.pick[id];else mock.pick[id]=v;render();return}
   if(b.dataset.go!==undefined){mock.i=+b.dataset.go;render();return}
   if(b.dataset.redo){startPractice([b.dataset.redo]);return}
   const a=b.dataset.act;
   if(a==="startPractice")startPractice(shuffle(pool().map(q=>q.id)).slice(0,10).sort((x,y)=>byQ[x].d-byQ[y].d));
   else if(a==="redoWrong")startPractice(Object.keys(store.wrong).filter(id=>byQ[id]&&!store.wrong[id].fixed));
-  else if(a==="redoSess")startPractice(sess.ids.filter(x=>sess.shown[x]&&sess.pick[x]!==byQ[x].a));
-  else if(a==="check"){const id=sess.ids[sess.i];if(sess.pick[id]===undefined)return;sess.shown[id]=true;record(id,sess.pick[id]===byQ[id].a);save();render()}
+  else if(a==="redoSess")startPractice(sess.ids.filter(x=>sess.shown[x]&&!right(byQ[x],sess.pick[x])));
+  else if(a==="check"){const id=sess.ids[sess.i];if(sess.pick[id]===undefined)return;sess.shown[id]=true;record(id,right(byQ[id],sess.pick[id]));save();render()}
   else if(a==="next"){sess.i++;render();scrollTo(0,0)}
   else if(a==="endPractice"){sess.i=sess.ids.length;render()}
   else if(a==="home"){sess=null;render()}
