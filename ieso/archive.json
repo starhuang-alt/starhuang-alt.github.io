@@ -1,0 +1,430 @@
+[
+{
+"id": "tw",
+"sec": "info",
+"t": "國內選拔：地球科學奧林匹亞（臺師大地球科學系）",
+"src": "中華民國地球科學奧林匹亞委員會",
+"m": 0,
+"l": [
+{
+"n": "地球科學奧林匹亞官方網站",
+"u": "https://tpmso.org/ieso/"
+},
+{
+"n": "2026 第 19 屆初選報名簡章（PDF）",
+"u": "https://www.bmsh.tn.edu.tw/uploads/1766053992287lpJXehcm.pdf"
+}
+],
+"note": "主辦國教署，承辦臺師大地球科學系與中華民國地球科學奧林匹亞委員會。2026 年流程：全國初選 3 月 7 日（六）下午，13:30–15:00 綜合測驗、15:30–17:00 綜合問答，全國 13 區考場 → 參考初選和全國地球科學學科能力競賽成績錄取 20–50 人進選訓決賽營（單一生理性別不低於 20%，同分時綜合問答高分者優先）→ 國家代表隊選拔營 → 4 人出國比賽。命題範圍：地質、地球物理、大氣、海洋、天文，以國際大綱為參考。對象為高中（職）學生，由學校推薦報名。"
+},
+{
+"id": "igeo",
+"sec": "info",
+"t": "IGEO 國際地球科學教育組織：IESO 大綱與章程",
+"src": "IGEO",
+"m": 0,
+"l": [
+{
+"n": "IGEO 官方網站",
+"u": "https://www.igeoscied.org/"
+},
+{
+"n": "IESO 考試大綱",
+"u": "http://www.igeoscied.org/activities/ieso-2/syllabus/"
+},
+{
+"n": "IESO 大綱 PDF（英文）",
+"u": "https://www.ucm.es/data/cont/docs/877-2014-05-05-Syllabus.pdf"
+}
+],
+"note": "IESO 由 IGEO 主辦，對象是未滿 18 歲的中學生。大綱以「地球系統」為主軸：岩石圈、水圈、大氣、生物圈，加上天文（地球在太陽系中的位置）。國際賽分個人筆試、實作（室內與野外），以及跨國分組的團隊活動 ITFI（國際團隊野外調查）和 ESP（地球系統專題）。"
+},
+{
+"id": "ieso26",
+"sec": "info",
+"t": "IESO 2026 義大利杜林：第 19 屆國際賽",
+"src": "IESO 2026 主辦單位／教育部",
+"m": 0,
+"l": [
+{
+"n": "IESO 2026 官方網站",
+"u": "https://www.ieso2026-to.com"
+},
+{
+"n": "臺灣代表隊成績報導（聯合報）",
+"u": "https://udn.com/news/story/6898/9719680"
+}
+],
+"note": "2026 年 8 月 20–27 日在義大利杜林舉行，41 國參賽。臺灣 4 位選手拿下 2 金 2 銀、國際排名第 3；個人第 2 名的選手從小喜歡天文，另一位金牌選手國中時就以颱風做科展。選手要經過全國初選、選訓決賽營、國家代表隊選拔營三關。"
+},
+{
+"id": "guide",
+"sec": "info",
+"t": "科學奧林匹亞導覽：地球科學奧林匹亞",
+"src": "本作品集",
+"m": 0,
+"l": [
+{
+"n": "科學奧林匹亞導覽",
+"u": "https://starhuang-alt.github.io/olympiad/#ieso"
+}
+],
+"note": "國中生還不能報名地科奧林匹亞，但國中自然的地科單元、科展和天文社活動都是基礎。導覽頁比較了各學科奧林匹亞的範圍、年級和選拔時程。"
+},
+{
+"id": "twpast",
+"sec": "dom",
+"t": "國內初選歷屆試題",
+"src": "地球科學奧林匹亞官方網站",
+"m": 180,
+"max": 100,
+"l": [
+{
+"n": "歷屆初選試題（官方網站）",
+"u": "https://tpmso.org/ieso/index.php/archeology/"
+}
+],
+"note": "簡章指定的初選試題範例。照正式考試計時：綜合測驗 90 分鐘、休息後綜合問答 90 分鐘。寫完用百分比自評，把不會的觀念記在筆記，回到本站同主題的題目加強。"
+},
+{
+"id": "twcomp",
+"sec": "dom",
+"t": "全國地球科學學科能力競賽",
+"src": "教育部國教署",
+"m": 0,
+"l": [
+{
+"n": "2026 初選簡章（含錄取方式）",
+"u": "https://www.dghs.ptc.edu.tw/uploads/1766029233897L8OSItXb.PDF"
+}
+],
+"note": "選訓決賽營錄取會參考全國地球科學學科能力競賽成績。校內學科能力競賽 → 區賽 → 全國賽，也是另一條累積實力和被看見的路。"
+},
+{
+"id": "ntnuin",
+"sec": "dom",
+"t": "臺師大原住民族學生地球科學人才培訓",
+"src": "臺師大科學教育中心",
+"m": 0,
+"l": [
+{
+"n": "計畫介紹（中央社訊息平台）",
+"u": "https://www.cna.com.tw/postwrite/chi/440784"
+}
+],
+"note": "國教署委託臺師大辦理，寒暑假開入門研習，包含理論課、實驗、場館參訪和野外考察，涵蓋地科五大領域。原住民族高中生可以參加。"
+},
+{
+"id": "iesoall",
+"sec": "intl",
+"t": "IESO 歷屆國際賽試題彙編（USESO 整理）",
+"src": "USESO 美國地球科學奧林匹亞",
+"m": 0,
+"l": [
+{
+"n": "USESO 考古題頁面",
+"u": "https://useso.org/resources/past-exams/"
+},
+{
+"n": "IESO 歷屆試題彙編（Google Drive）",
+"u": "https://drive.google.com/drive/folders/1fiUJwWXanUj2JO80wqdtiJGwr8dqupCA?usp=drive_link"
+}
+],
+"note": "美國隊把歷屆 IESO 筆試和實作題整理成方便下載的版本。每屆內容差很多，先瀏覽題型：地質圖剖面、天氣圖與探空圖判讀、星圖、海洋數據都常出現。"
+},
+{
+"id": "ieso2012",
+"sec": "intl",
+"t": "IESO 2012 阿根廷：筆試與實作題",
+"src": "馬德里大學（UCM）存檔",
+"m": 180,
+"max": 100,
+"l": [
+{
+"n": "筆試與實作題（PDF）",
+"u": "https://www.ucm.es/data/cont/docs/877-2014-06-03-IESO_2012.pdf"
+},
+{
+"n": "實作題彙編（PDF）",
+"u": "https://cdn.bc-pf.org/olympiads/geography/ieso/2012/ieso-pt-compiled.pdf"
+}
+],
+"note": "內容有天文筆試、大氣實作（在探空圖上作圖）、地質實作（畫地質剖面、判斷岩層和地形的關係）。適合練本站的探空圖、地質剖面題之後挑戰。"
+},
+{
+"id": "useso2026",
+"sec": "intl",
+"t": "2026 美國 USESO 全國公開賽",
+"src": "USESO 美國地球科學奧林匹亞",
+"m": 120,
+"max": 100,
+"l": [
+{
+"n": "Section I 試題",
+"u": "https://www.useso.org/wp-content/uploads/2026/04/2026_USESO_Open_Section-I.pdf"
+},
+{
+"n": "Section I 答案",
+"u": "https://www.useso.org/wp-content/uploads/2026/04/2026_USESO_Open_Section-I_KEY.pdf"
+},
+{
+"n": "Section II 試題",
+"u": "https://www.useso.org/wp-content/uploads/2026/04/2026_USESO_Open_Section-II.pdf"
+},
+{
+"n": "Section II 答案",
+"u": "https://www.useso.org/wp-content/uploads/2026/04/2026_USESO_Open_Section-II_KEY.pdf"
+}
+],
+"note": "美國選拔 IESO 國手的第一關，全英文選擇題，範圍和國際大綱一致：地質、大氣、海洋、天文、環境。附官方答案，寫完用百分比自評。題目情境豐富，很適合練英文地科題。"
+},
+{
+"id": "useso2025",
+"sec": "intl",
+"t": "2025 美國 USESO 全國公開賽",
+"src": "USESO 美國地球科學奧林匹亞",
+"m": 120,
+"max": 100,
+"l": [
+{
+"n": "Section I 試題",
+"u": "https://www.useso.org/wp-content/uploads/2025/04/S1_2025_USESO_Open_Exam.pdf"
+},
+{
+"n": "Section I 答案",
+"u": "https://www.useso.org/wp-content/uploads/2025/04/S1_Key_2025_USESO_Open_Exam.pdf"
+},
+{
+"n": "Section II 試題",
+"u": "https://www.useso.org/wp-content/uploads/2025/04/S2_2025_USESO_Open_Exam.pdf"
+},
+{
+"n": "Section II 答案",
+"u": "https://www.useso.org/wp-content/uploads/2025/04/S2_Key_2025_USESO_Open_Exam.pdf"
+}
+],
+"note": "美國選拔 IESO 國手的第一關，全英文選擇題，範圍和國際大綱一致：地質、大氣、海洋、天文、環境。附官方答案，寫完用百分比自評。題目情境豐富，很適合練英文地科題。"
+},
+{
+"id": "useso2024",
+"sec": "intl",
+"t": "2024 美國 USESO 全國公開賽",
+"src": "USESO 美國地球科學奧林匹亞",
+"m": 120,
+"max": 100,
+"l": [
+{
+"n": "Section I 試題",
+"u": "https://www.useso.org/wp-content/uploads/2024/03/2024_USESO_Open_Section-I_Test_Color.pdf"
+},
+{
+"n": "Section I 答案",
+"u": "https://www.useso.org/wp-content/uploads/2024/03/2024_USESO_Open_Section-I_KEY.pdf"
+},
+{
+"n": "Section II 試題",
+"u": "https://www.useso.org/wp-content/uploads/2024/03/2024_USESO_Open_Section-II_Test_Color.pdf"
+},
+{
+"n": "Section II 答案",
+"u": "https://www.useso.org/wp-content/uploads/2024/03/2024_USESO_Open_Section-II_KEY-1.pdf"
+}
+],
+"note": "美國選拔 IESO 國手的第一關，全英文選擇題，範圍和國際大綱一致：地質、大氣、海洋、天文、環境。附官方答案，寫完用百分比自評。題目情境豐富，很適合練英文地科題。"
+},
+{
+"id": "useso2023",
+"sec": "intl",
+"t": "2023 美國 USESO 全國公開賽",
+"src": "USESO 美國地球科學奧林匹亞",
+"m": 120,
+"max": 100,
+"l": [
+{
+"n": "Section I 試題",
+"u": "https://www.useso.org/wp-content/uploads/2023/03/2023_USESO_Open_Exam_Section_I.pdf"
+},
+{
+"n": "Section I 答案",
+"u": "https://www.useso.org/wp-content/uploads/2023/03/2023_USESO_Open_Exam_Section_I_KEY.pdf"
+},
+{
+"n": "Section II 試題",
+"u": "https://www.useso.org/wp-content/uploads/2023/03/2023_USESO_Open_Exam_Section-II.pdf"
+},
+{
+"n": "Section II 答案",
+"u": "https://www.useso.org/wp-content/uploads/2023/03/2023_USESO_Open_Exam_Section_II_KEY.pdf"
+}
+],
+"note": "美國選拔 IESO 國手的第一關，全英文選擇題，範圍和國際大綱一致：地質、大氣、海洋、天文、環境。附官方答案，寫完用百分比自評。題目情境豐富，很適合練英文地科題。"
+},
+{
+"id": "useso2022",
+"sec": "intl",
+"t": "2022 美國 USESO 全國公開賽",
+"src": "USESO 美國地球科學奧林匹亞",
+"m": 120,
+"max": 100,
+"l": [
+{
+"n": "Section I 試題",
+"u": "https://www.useso.org/wp-content/uploads/2022/04/2022_USESO_Open_Exam_Section_I.pdf"
+},
+{
+"n": "Section I 答案",
+"u": "https://www.useso.org/wp-content/uploads/2022/04/2022_USESO_Open_Exam_Section_I_KEY.pdf"
+},
+{
+"n": "Section II 試題",
+"u": "https://www.useso.org/wp-content/uploads/2022/04/2022_USESO_Open_Exam.pdf"
+},
+{
+"n": "Section II 答案",
+"u": "https://www.useso.org/wp-content/uploads/2022/04/2022_USESO_Open_Exam_KEY.pdf"
+}
+],
+"note": "美國選拔 IESO 國手的第一關，全英文選擇題，範圍和國際大綱一致：地質、大氣、海洋、天文、環境。附官方答案，寫完用百分比自評。題目情境豐富，很適合練英文地科題。"
+},
+{
+"id": "useso2021",
+"sec": "intl",
+"t": "2021 美國 USESO 全國公開賽",
+"src": "USESO 美國地球科學奧林匹亞",
+"m": 120,
+"max": 100,
+"l": [
+{
+"n": "試題",
+"u": "https://www.useso.org/wp-content/uploads/2021/08/2021_USESO_Open.pdf"
+},
+{
+"n": "答案",
+"u": "https://www.useso.org/wp-content/uploads/2021/08/2021_USESO_Open_KEY.pdf"
+}
+],
+"note": "美國選拔 IESO 國手的第一關，全英文選擇題，範圍和國際大綱一致：地質、大氣、海洋、天文、環境。附官方答案，寫完用百分比自評。題目情境豐富，很適合練英文地科題。"
+},
+{
+"id": "useso2020",
+"sec": "intl",
+"t": "2020 美國 USESO 全國公開賽",
+"src": "USESO 美國地球科學奧林匹亞",
+"m": 120,
+"max": 100,
+"l": [
+{
+"n": "試題",
+"u": "https://www.useso.org/wp-content/uploads/2020/06/2020_open_EXAM_published.pdf"
+},
+{
+"n": "答案",
+"u": "https://www.useso.org/wp-content/uploads/2020/06/2020_open_KEY.pdf"
+}
+],
+"note": "美國選拔 IESO 國手的第一關，全英文選擇題，範圍和國際大綱一致：地質、大氣、海洋、天文、環境。附官方答案，寫完用百分比自評。題目情境豐富，很適合練英文地科題。"
+},
+{
+"id": "useso2018",
+"sec": "intl",
+"t": "2018 美國 USESO 全國公開賽",
+"src": "USESO 美國地球科學奧林匹亞",
+"m": 120,
+"max": 100,
+"l": [
+{
+"n": "試題",
+"u": "https://www.useso.org/wp-content/uploads/2018/06/USESO-2018.pdf"
+},
+{
+"n": "答案",
+"u": "https://www.useso.org/wp-content/uploads/2018/06/USESO-2018-Key.pdf"
+}
+],
+"note": "美國選拔 IESO 國手的第一關，全英文選擇題，範圍和國際大綱一致：地質、大氣、海洋、天文、環境。附官方答案，寫完用百分比自評。題目情境豐富，很適合練英文地科題。"
+},
+{
+"id": "india",
+"sec": "intl",
+"t": "印度 IESO 選拔考試考古題",
+"src": "印度地質學會 GSI",
+"m": 0,
+"l": [
+{
+"n": "印度 IESO 選拔頁面（含考古題與參考資料）",
+"u": "https://www.geosocindia.org/index.php/ieso"
+}
+],
+"note": "印度以全國筆試選拔 IESO 國手，網站提供大綱、參考讀物和歷屆試題，範圍包含地質、地球物理、氣象、海洋、天文與環境科學。"
+},
+{
+"id": "geosyl",
+"sec": "learn",
+"t": "國際地球科學基礎大綱（16 歲以前應學會的內容）",
+"src": "IGEO／IUGS",
+"m": 0,
+"l": [
+{
+"n": "International Geoscience Syllabus（PDF）",
+"u": "https://earthsciencescanada.com/cgen/uploads/International_Geoscience_Syllabus_Jan_2014.pdf"
+}
+],
+"note": "國際組織整理的地科基礎清單：岩石循環、板塊、地質年代、水循環、大氣、地球系統交互作用。用來檢查國中、高一的地科基礎有沒有漏洞。"
+},
+{
+"id": "asisyl",
+"sec": "learn",
+"t": "澳洲地球與環境科學奧林匹亞考試大綱",
+"src": "Australian Science Innovations",
+"m": 0,
+"l": [
+{
+"n": "考試大綱（PDF）",
+"u": "https://asi.edu.au/wp-content/uploads/2024/06/Earth-and-Environmental-Science-Exam-Syllabus.pdf"
+}
+],
+"note": "澳洲選拔考試列出要先會的物理、化學基礎（力、能量、波），以及大氣、生物圈、岩石圈、水圈、太空科學各主題。可以當作自學順序參考。"
+},
+{
+"id": "cwa",
+"sec": "learn",
+"t": "中央氣象署：天氣圖、衛星雲圖與探空資料",
+"src": "中央氣象署",
+"m": 0,
+"l": [
+{
+"n": "中央氣象署",
+"u": "https://www.cwa.gov.tw/"
+}
+],
+"note": "每天看一次地面天氣圖和衛星雲圖，練習指出高低壓、鋒面、颱風位置，再對照當天的天氣。地科奧林匹亞很常考實際觀測資料的判讀。"
+},
+{
+"id": "ccs",
+"sec": "learn",
+"t": "中央氣象署地震測報中心：認識臺灣的地震",
+"src": "中央氣象署地震測報中心",
+"m": 0,
+"l": [
+{
+"n": "地震測報中心",
+"u": "https://scweb.cwa.gov.tw/"
+}
+],
+"note": "查最近的地震報告，練習讀震央、震源深度、規模與震度分布；配合本站「S−P 時間差求距離」的題目，理解震央是怎麼定出來的。"
+},
+{
+"id": "tam",
+"sec": "learn",
+"t": "臺北市立天文科學教育館",
+"src": "臺北市立天文科學教育館",
+"m": 0,
+"l": [
+{
+"n": "天文館網站",
+"u": "https://www.tam.gov.taipei/"
+}
+],
+"note": "有每月星空、天象預報與天文教育資源。觀測月相、行星和恆星的週日運動，是天文題的最佳練習。"
+}
+]
