@@ -29,6 +29,7 @@ ul.f{margin:0 0 18px;padding-left:1.1em;font-size:.9rem;color:var(--mute)}
 .common{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
 .common h3{margin:0 0 8px}
 footer{color:var(--mute);font-size:.85rem;text-align:center;padding:0 24px 40px}
+.note{font-size:.82rem;color:#64748b;margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -65,14 +66,15 @@ const S=[
 {dir:"sat",c:"#0f5e63",zh:"SAT 練功房",en:"Digital SAT",live:"https://claude.ai/artifact/61pHWdtQ5HYx392Bemrfqc",
  dzh:"數位 SAT 八大領域原創題、適性模組模擬、官方資源與 Bluebook 成績追蹤。",den:"Original questions in all eight digital SAT domains, adaptive module mocks, official resources and Bluebook score tracking.",
  fzh:["128 題（含 24 題挑戰題）","中英文詳解","適性模組模擬"],fen:["128 questions incl. 24 challenge","Explanations in Chinese and English","Adaptive module mocks"]},
-{dir:"apcalc",c:"#1e3a8a",zh:"AP 微積分練功房",en:"AP Calculus AB/BC",live:"https://claude.ai/artifact/NVBdhgZd65hmyNrLty87G7",dzh:"國際學校 AP Calculus AB／BC 課程練習：十個單元原創題、計時模擬考、歷屆官方 FRQ 與評分標準。",den:"Practice for AP Calculus AB/BC: original questions for all ten units, timed mocks, and past official FRQs with scoring guidelines.",fzh:["154 題原創題（含圖表題與 Part B 計算機題）","中英文詳解","歷屆官方 FRQ 與評分標準"],fen:["154 original questions incl. graph, table and Part B calculator items","Explanations in Chinese and English","Past official FRQs and scoring guidelines"]}
+{dir:"apcalc",c:"#1e3a8a",zh:"AP 微積分練功房",en:"AP Calculus AB/BC",live:"https://claude.ai/artifact/NVBdhgZd65hmyNrLty87G7",dzh:"國際學校 AP Calculus AB／BC 課程練習：十個單元原創題、計時模擬考、歷屆官方 FRQ 與評分標準。",den:"Practice for AP Calculus AB/BC: original questions for all ten units, timed mocks, and past official FRQs with scoring guidelines.",fzh:["154 題原創題（含圖表題與 Part B 計算機題）","中英文詳解","歷屆官方 FRQ 與評分標準"],fen:["154 original questions incl. graph, table and Part B calculator items","Explanations in Chinese and English","Past official FRQs and scoring guidelines"]},
+{dir:null,c:"#9333ea",zh:"會考升級地圖",en:"CAP exam level-up map",live:"https://claude.ai/artifact/JKPYxNuvA2Ztuesu7gxUMV",dzh:"國文、英語、數學、社會、自然五科，111–115 年會考題目依減 C／增 A／A++ 分層複習。",den:"Five-subject review of 2022–2026 CAP exam questions, tiered by target level.",fzh:["五科 111–115 年會考題","依等級分層","老師檢核"],fen:["Five subjects, 2022–2026","Tiered by target level","Teacher checking"],note:"題目圖檔較多，只在 Claude 上提供",noteEn:"Image-heavy; available on Claude only"}
 ];
 let L=localStorage.getItem("pf-lang")||"zh";
 function draw(){
   document.getElementById("grid").innerHTML=S.map(s=>`<article class="card"><div class="band" style="background:${s.c}"></div><div class="body">
   <h2>${L==="zh"?s.zh:s.en}</h2><p class="en">${L==="zh"?s.en:s.zh}</p><p class="d">${L==="zh"?s.dzh:s.den}</p>
   <ul class="f">${(L==="zh"?s.fzh:s.fen).map(x=>`<li>${x}</li>`).join("")}</ul>
-  <div class="btns"><a class="main" style="background:${s.c}" href="../${s.dir}/">${L==="zh"?"開啟":"Open"}</a>${s.live?`<a class="alt" style="color:${s.c}" href="${s.live}" target="_blank" rel="noopener">${L==="zh"?"線上版・含 AI":"Live · with AI"}</a>`:""}</div></div></article>`).join("");
+  ${s.note?`<p class="note">${L==="zh"?s.note:s.noteEn}</p>`:""}<div class="btns">${s.dir?`<a class="main" style="background:${s.c}" href="../${s.dir}/">${L==="zh"?"開啟":"Open"}</a>`:`<a class="main" style="background:${s.c}" href="${s.live}" target="_blank" rel="noopener">${L==="zh"?"在 Claude 開啟":"Open on Claude"}</a>`}${s.live&&s.dir?`<a class="alt" style="color:${s.c}" href="${s.live}" target="_blank" rel="noopener">${L==="zh"?"線上版・含 AI":"Live · with AI"}</a>`:""}</div></div></article>`).join("");
   document.querySelectorAll("[data-zh]").forEach(e=>e.textContent=e.dataset[L]);
   document.getElementById("lang").textContent=L==="zh"?"English":"中文";
   document.documentElement.lang=L==="zh"?"zh-Hant":"en";
