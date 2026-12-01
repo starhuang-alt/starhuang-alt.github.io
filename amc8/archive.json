@@ -13,9 +13,13 @@
 {
 "n": "報名與日期",
 "u": "https://maa.org/amcreg"
+},
+{
+"n": "2026 AMC 8 教師手冊（PDF）",
+"u": "https://maa.org/wp-content/uploads/2025/08/2026-AMC-8-Teachers-Manual.pdf"
 }
 ],
-"note": "AMC 8 給 8 年級（國二）以下、考試當天未滿 14.5 歲的學生參加：25 題單選、40 分鐘、不能用計算機，答對 1 分、不倒扣。2027 年的考試期間是 1 月 21–27 日。"
+"note": "依 MAA 2026 年教師手冊，AMC 8 給 8 年級（國二）以下、考試當天未滿 15.5 歲的學生參加：25 題單選、40 分鐘，答對 1 分、不倒扣，每人在競賽週只能考一次。考試可用紙本或電腦作答，都要在現場監考。2027 年的競賽週是 1 月 21–27 日。"
 },
 {
 "id": "tw99",
@@ -29,11 +33,15 @@
 "u": "https://www.99cef.org.tw"
 },
 {
-"n": "2026 AMC 8 報名簡章（範例）",
+"n": "2026 AMC 8 報名簡章",
 "u": "https://www.cjjh.ptc.edu.tw/uploads/1765152156336DSX48JTd.pdf"
+},
+{
+"n": "2025 AMC 8 報名簡章",
+"u": "https://jr.hs.ntnu.edu.tw/wp-content/uploads/2024/11/活動簡章.pdf"
 }
 ],
-"note": "2026 年：12 月 5–12 日報名，1 月 23 日（五）晚上 18:00–18:40 考試，每人 700 元，國二以下可報名。考場有台北、桃園、新竹、台中、南投、嘉義、高雄；可選中文或英文試卷，沒勾選就是中文卷。每位考生都有英文證書和中文成績單。"
+"note": "2026 年：12 月 5–12 日報名，1 月 23 日（五）晚上 18:00–18:40 考試，每人 700 元，國二以下可報名。考場有台北、桃園、新竹、台中、南投、嘉義、高雄；可選中文或英文試卷，沒勾選就是中文卷。每位考生都有英文證書和中文成績單。考試時間每年不同：2025 年是 1 月 23 日（四）上午 10:50–11:30，2026 年改在星期五晚上，請以當年簡章為準。2027 年簡章公布後，報名時間大約在 12 月上旬。"
 },
 {
 "id": "cut",
@@ -52,6 +60,42 @@
 }
 ],
 "note": "2026 年約 8.1 萬人參加，平均 12.42 分；前 5%（Honor Roll）21 分、前 1%（Distinguished Honor Roll）24 分。2025 年分別是 19、23 分，2024 年 18、22 分。6 年級以下考到 15 分可得 Achievement Roll。"
+},
+{
+"id": "trend",
+"sec": "info",
+"t": "近年出題趨勢：幾何與文字題最多",
+"src": "Think Academy",
+"m": 0,
+"l": [
+{
+"n": "2026 AMC 8 題目分析",
+"u": "https://www.thethinkacademy.com/blog/?p=19163"
+},
+{
+"n": "2025 AMC 8 題目分析",
+"u": "https://www.thethinkacademy.com/blog/?p=4574"
+}
+],
+"note": "近五年幾何和文字應用題一直是占比最高的兩大類，2025 年幾何約占 36%。2026 年數論題變少，代數、計數與機率增加；第 21–25 題比往年稍微容易。本站題庫也以幾何和代數文字題最多。"
+},
+{
+"id": "twother",
+"sec": "info",
+"t": "國內其他適合國中生的數學測驗",
+"src": "九九文教基金會／學習成就測驗協會",
+"m": 0,
+"l": [
+{
+"n": "TMT 臺灣中小學數學能力檢定（2026 簡章）",
+"u": "https://ctbchs.tn.edu.tw/wp-content/uploads/2026/04/第十屆臺灣中小學數學能力檢定考試TMT.pdf"
+},
+{
+"n": "澳洲 AMC 數學分級能力測驗（2026 簡章）",
+"u": "https://jr.hs.ntnu.edu.tw/wp-content/uploads/2026/05/活動簡章-1.pdf"
+}
+],
+"note": "TMT8 給 8 年級以下，2026 年在 6 月 13 日考；澳洲 AMC 的 J 級給國一、國二，2026 年在 8 月 4 日考，75 分鐘，試卷一律中英雙語。可以和 1 月的 AMC 8 錯開，一年多一次練習。"
 },
 {
 "id": "p2026",
@@ -977,11 +1021,11 @@
 "m": 0,
 "l": [
 {
-"n": "AMC 8 說明",
-"u": "https://maa.org/student-programs/amc/"
+"n": "2026 AMC 8 教師手冊（PDF）",
+"u": "https://maa.org/wp-content/uploads/2025/08/2026-AMC-8-Teachers-Manual.pdf"
 }
 ],
-"note": "官方規則：25 題、40 分鐘、不能用計算機；只有鉛筆、橡皮擦、尺和方格紙可以使用。"
+"note": "官方規則：可以帶的只有筆、空白計算紙、尺和橡皮擦；計算機、手機、智慧手錶、圓規、量角器和方格紙都不能用。考後到隔天美東時間早上 8 點前，不能在網路或公開場合討論題目。"
 },
 {
 "id": "alcumus",
@@ -1000,6 +1044,34 @@
 }
 ],
 "note": "Alcumus 會依你的程度出題，可以選「Prealgebra」「Introduction to Counting & Probability」等主題慢慢練。"
+},
+{
+"id": "livediff",
+"sec": "learn",
+"t": "LIVE by Po-Shen Loh：AMC 題目難度分級",
+"src": "LIVE by Po-Shen Loh",
+"m": 0,
+"l": [
+{
+"n": "依難度瀏覽 AMC 8 題目",
+"u": "https://live.poshenloh.com/past-contests/difficulty"
+}
+],
+"note": "依真實作答紀錄替每一題 AMC 8、AMC 10、AMC 12 題目估難度，可以挑跟自己程度相近的題目練習，也能依概念瀏覽。"
+},
+{
+"id": "mathcounts",
+"sec": "learn",
+"t": "MATHCOUNTS 題目：和 AMC 8 難度相近",
+"src": "MATHCOUNTS",
+"m": 0,
+"l": [
+{
+"n": "MATHCOUNTS 官方網站",
+"u": "https://www.mathcounts.org/"
+}
+],
+"note": "美國國中數學競賽 MATHCOUNTS 的 Sprint、Target 回合題目，難度大約落在 AMC 8 中後段，很多準備 AMC 8 的學生會一起練。"
 },
 {
 "id": "amc10",
