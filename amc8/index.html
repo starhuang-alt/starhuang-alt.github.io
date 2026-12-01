@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMC 8 練功房</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE focused contest-prep tool for AMC 8, calm and exact
+   IDEA an answer sheet: lettered bubbles A–E, a ticking clock, a score out of 150
+   PICTURE the problem in large type with five option bubbles beneath
+   COLOUR white paper, ink-blue #0e7490 cover, green for right, coral for wrong */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f1f);--paper:light-dark(#f1f4fb,#0f1730);--ink:light-dark(#10131f,#eef1ff);--mute:light-dark(#4b5368,#b4c0dc);--line:light-dark(#d3dcf1,#2b3a63);--co:#0e7490;--co2:light-dark(#0e7490,#67e8f9);--ok:light-dark(#0f8a6a,#3fd2a5);--okbg:light-dark(#e3f6ef,#0f2f28);--no:light-dark(#d4321c,#ff7a66);--nobg:light-dark(#fde9e5,#3a1712)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.top{background:var(--co);color:#fff;padding:14px max(4vw,16px) 0}
+.top h1{margin:0;font:700 clamp(24px,3.4vw,34px)/1.1 "Inter Tight","Noto Sans TC",sans-serif;letter-spacing:-.02em}
+.top p{margin:4px 0 12px;opacity:.85;font-size:14px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;color:#fff;padding:10px 16px;min-height:44px;border-radius:10px 10px 0 0;opacity:.8;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 8px;font-size:15px}
+.panel h2+p{margin:-4px 0 10px;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.big{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--co);color:#fff;font-weight:700;font-size:16px}
+.ghost{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 16px;font-weight:500}
+.count{font:600 13px "Inter Tight",sans-serif;color:var(--mute);margin:8px 0 0}
+.bubbles{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
+.bubbles button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font:600 11px "Inter Tight",sans-serif;padding:0}
+.bubbles .cur{border-color:var(--co2);box-shadow:0 0 0 2px var(--co2)}
+.bubbles .r{background:var(--ok);border-color:var(--ok);color:#fff}
+.bubbles .w{background:var(--no);border-color:var(--no);color:#fff}
+.bubbles .d{background:var(--co);border-color:var(--co);color:#fff}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:12px}
+.tag{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.tag.yr{background:var(--co);color:#fff;border-color:var(--co);font:600 13px "Inter Tight",sans-serif}
+.star{margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px}
+.star[aria-pressed=true]{background:#ffd84d;color:#10131f;border-color:#e0b800}
+.stem{font:500 clamp(18px,2.1vw,21px)/1.5 "Inter Tight",sans-serif;margin:0 0 10px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 14px}
+.hint button{border:0;background:none;color:var(--co2);font-weight:700;padding:4px 0;min-height:32px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:52px;font:16px/1.45 "Inter Tight","Noto Sans TC",sans-serif}
+.opt b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--co2)}
+.opt.pick b{background:var(--co);border-color:var(--co);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.no b{background:var(--no);border-color:var(--no);color:#fff}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--paper);border-left:5px solid var(--ok)}
+.exp.bad{border-left-color:var(--no)}
+.exp strong{display:block;margin-bottom:4px}
+.exp p{margin:0}
+.src{font-size:12px;color:var(--mute);margin-top:6px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.nav .big{width:auto;padding:0 24px}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:12px 0 18px}
+.score div{background:var(--paper);border-radius:12px;padding:12px 14px}
+.score b{display:block;font:700 clamp(26px,4vw,40px)/1.1 "Inter Tight",sans-serif}
+.score span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar i s{display:block;height:100%;background:var(--co2);text-decoration:none}
+.bar em{font:600 13px "Inter Tight",sans-serif;font-style:normal;text-align:right;white-space:nowrap}
+.list{display:grid;gap:8px;margin:12px 0}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);text-align:left;width:100%}
+.row small{color:var(--mute)}
+.pill{font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.w{background:var(--nobg);color:var(--no)}
+.pill.r{background:var(--okbg);color:var(--ok)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.hide{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+@media(max-width:600px){.tabs button{padding:8px 10px;font-size:14px}.bar{grid-template-columns:7em minmax(0,1fr) 4em}.nav .big,.nav .ghost{flex:1}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lang{border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;min-height:40px;padding:0 6px;display:flex;align-items:center;gap:2px;font-weight:700}
+.lang span{padding:4px 12px;border-radius:999px}
+.lang span.on{background:#fff;color:var(--co)}
+.seg{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.oqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.oqcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:120px;display:grid;gap:6px;align-content:start}
+.oqcard b{font-size:17px}
+.oqcard small{color:var(--mute)}
+.scen{background:var(--paper);border-radius:12px;padding:14px 16px;margin:0 0 16px;font:16px/1.6 "Inter Tight","Noto Sans TC",sans-serif}
+.part{border-top:1px solid var(--line);padding:16px 0}
+.part h3{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:baseline}
+.part h3 span{font:600 13px "Inter Tight",sans-serif;color:var(--co2);white-space:nowrap}
+.part p.q{margin:0 0 10px;font:16px/1.55 "Inter Tight","Noto Sans TC",sans-serif}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:16px/1.5 "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--co2);outline-offset:1px}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.prow label{font-size:14px;color:var(--mute)}
+.prow input{width:5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.kp section{background:var(--paper);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.kp h3{margin:0 0 8px;font-size:17px}
+.kp ul{margin:0;padding-left:1.2em}
+.kp li{margin:4px 0}
+.kp code{font:600 14px "Inter Tight",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px;white-space:nowrap}
+.fmt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 18px}
+.fmt th,.fmt td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.fmt th{font-weight:700}
+
+.lvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.lvbar>span{font-weight:700;margin-right:4px}
+.sh{font-size:17px;margin:4px 0 10px}
+.h2{margin:0 0 8px;font-size:24px}
+.lead{color:var(--mute);margin:0 0 14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:18px}
+.pcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.pcard b{font-size:17px}
+.pcard small{color:var(--mute)}
+.pl{justify-self:start;font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:2px 9px;color:#fff;background:var(--co)}
+.pl.basic{background:#0f8a6a}.pl.challenge{background:#3b2a6b}
+.meter{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--co2)}
+em.bad{color:var(--no);font-style:normal;font-weight:700}
+table.data{border-collapse:collapse;min-width:60%;margin:10px 0;font:16px/1.4 "Inter Tight","Noto Sans TC",sans-serif}
+table.data th{background:var(--paper);text-align:left;padding:8px 12px;border-bottom:2px solid var(--line)}
+table.data td{padding:7px 12px;border-bottom:1px solid var(--line)}
+table.data.bigtxt td:first-child,.opt.bigtxt span{font-size:30px;line-height:1.2}
+.qrow{border-top:1px solid var(--line);padding:14px 0}
+.qhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.qhead .pill{margin-left:auto}
+input.ans{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:18px "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
+input.ans:focus{outline:3px solid var(--co2);outline-offset:1px}
+input.ans.okb{border-color:var(--ok);background:var(--okbg)}
+input.ans.nob{border-color:var(--no);background:var(--nobg)}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.big.sm,.ghost.sm{min-height:40px;padding:0 16px;width:auto;font-size:15px}
+.timer{display:flex;align-items:baseline;gap:10px;margin:6px 0 8px}
+.timer b{font:700 34px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.timer span{color:var(--mute);font-size:14px}
+@media(min-width:861px){.sticky{position:sticky;top:12px}}
+.arc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--bg)}
+.arc.done{background:var(--paper)}
+.arch{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.arch b{display:block;font-size:16px}
+.arch small{color:var(--mute)}
+.chk{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:14px}
+.chk input{width:20px;height:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);color:var(--co2);font-weight:600;text-decoration:none;background:var(--bg)}
+.links a:hover{border-color:var(--co2)}
+.num{width:5.5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.arc textarea{min-height:64px;margin-top:8px}
+ol.tight{margin:0;padding-left:1.2em;font-size:14px;line-height:1.7}
+.kp ol{margin:0;padding-left:1.2em}.kp ol li{margin:4px 0}
+.brl{display:inline-block;width:.9em;height:1.35em;vertical-align:middle;margin-right:.18em}
+.brl .on{fill:currentColor}.brl .off{fill:var(--line)}
+table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
+
+.exportbox{margin-top:14px;background:var(--bg)}
+.exportbox input.ans{max-width:100%;margin-top:4px}
+.rphost{position:fixed;left:-10000px;top:0}
+.rp{width:760px;background:#fff;color:#111;padding:8px 4px;font:15px/1.6 "Noto Sans TC","Inter Tight",sans-serif}
+.rp h1{font-size:24px;margin:0 0 4px;color:#0e7490}
+.rp h2{font-size:18px;margin:18px 0 6px;border-bottom:2px solid #0e7490;padding-bottom:4px}
+.rp h3{font-size:16px;margin:0 0 2px}
+.rp .rph p{margin:0;color:#444}
+.rps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.rps div{background:#f1f4fb;border-radius:8px;padding:8px 10px}
+.rps b{display:block;font-size:22px}.rps span{font-size:12px;color:#555}
+.rpa{border-bottom:1px solid #d3dcf1;padding:8px 0}
+.rpm{color:#555;font-size:13px;margin:0}
+.rpn{white-space:pre-wrap;margin:4px 0 0;background:#faf7f8;border-radius:6px;padding:6px 8px}
+.rp table{width:100%;border-collapse:collapse;font-size:13px}
+.rp th,.rp td{border-bottom:1px solid #d3dcf1;padding:5px 6px;text-align:left}
+.rpw{border-bottom:1px solid #d3dcf1;padding:6px 0;font-size:13px}
+.rp .brl .off{fill:#e5d5db}
+
+.pl.bbo{background:#9a3412}.pl.bc{background:#0e7490}
+.langsw{display:inline-flex;gap:6px;margin-left:auto}
+.kind{font:600 12px "Inter Tight",sans-serif;font-style:normal;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:8px;color:var(--mute)}
+.opt.sq b{border-radius:7px}
+.tfs{display:grid;gap:8px}
+.tfr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.tfr.ok{border-color:var(--ok);background:var(--okbg)}.tfr.no{border-color:var(--no);background:var(--nobg)}
+.tfn{font:700 14px "Inter Tight",sans-serif;color:var(--mute)}
+.tfb{display:flex;gap:6px}
+.tfbtn{min-width:52px;min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700}
+.tfbtn.on{background:var(--co);border-color:var(--co);color:#fff}
+.tfbtn.key:not(.on){border-color:var(--ok);color:var(--ok)}
+.numrow{display:flex;align-items:center;gap:10px}.numrow .ans{max-width:220px}
+.unit{font-weight:700;color:var(--mute)}
+.count.bad{color:var(--no)}
+@media (max-width:560px){.tfr{grid-template-columns:22px minmax(0,1fr)}.tfb{grid-column:2}.langsw{margin-left:0}}
+
+.stem{font-size:20px;line-height:1.6;margin:10px 0 16px}
+.opts.five{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.opts.five .opt span{font:600 18px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font:600 13px "Inter Tight",sans-serif;color:var(--mute);padding:0}
+.dot.cur{border-color:var(--co);color:var(--co);box-shadow:0 0 0 2px var(--co) inset}
+.dot.ans{background:var(--co);border-color:var(--co);color:#fff}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}.dot.no{background:var(--no);border-color:var(--no);color:#fff}.dot.bl{background:var(--line);color:var(--ink)}
+.secd{margin:0 0 14px}.secd>summary{display:flex;align-items:baseline;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;padding:10px 4px;border-bottom:1px solid var(--line);margin-bottom:10px}.secd>summary::-webkit-details-marker{display:none}.secd>summary .sh{margin:0}.secd>summary::before{content:"▸";color:var(--co);margin-right:6px}.secd[open]>summary::before{content:"▾"}.secd>summary{justify-content:flex-start}.secd>summary .count{margin-left:auto}
+.fig{margin:0 0 16px;color:var(--ink);display:flex;justify-content:center}.fig svg{max-width:100%;height:auto}
+.big-score{font:800 52px "Inter Tight",sans-serif;color:var(--co);line-height:1.1;margin:6px 0}.big-score small{font-size:20px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="topbar"><div><h1>AMC 8 練功房</h1>
+<p>美國數學競賽 AMC 8 練習站・原創題（中英文詳解）、計時模擬考、41 份考古題、錯題本</p></div>
+<button class="lang" id="lang" aria-label="切換語言"><span data-l="zh" class="on">中文</span><span data-l="en">English</span></button></div>
+<nav class="tabs" role="tablist">
+<button role="tab" data-v="practice" aria-selected="true">練習</button>
+<button role="tab" data-v="mock" aria-selected="false">模擬考</button>
+<button role="tab" data-v="archive" aria-selected="false">考古題</button>
+<button role="tab" data-v="wrong" aria-selected="false">錯題本</button>
+<button role="tab" data-v="keys" aria-selected="false">考前重點</button>
+<button role="tab" data-v="stats" aria-selected="false">我的進度</button>
+</nav>
+</header>
+<main id="app"><p class="empty">題目載入中…</p></main>
+<template id="keys-zh">
+<article class="card">
+<h2 class="h2">考前重點</h2>
+<p class="lead">AMC 8：25 題單選（A–E）、40 分鐘、不能用計算機。答對 1 分，答錯和空白都是 0 分，滿分 25。8 年級（國二）以下、考試當天未滿 14.5 歲可以參加。</p>
+<div class="kp">
+<section><h3>計分與作答策略</h3><ul>
+<li><b>不倒扣</b>：最後一定要把每題都填上，亂猜也有 1/5 的機會答對。</li>
+<li>能刪掉 2 個選項再猜，答對機率就提高到 1/3。</li>
+<li>2026 年平均 12.42 分；前 5%（Honor Roll）21 分、前 1% 24 分。</li>
+<li>6 年級（國小六年級）以下考到 15 分可得 Achievement Roll。</li>
+</ul></section>
+<section><h3>時間分配（40 分鐘）</h3><ul>
+<li>第 1–10 題：約 10 分鐘，每題 1 分鐘左右。</li>
+<li>第 11–20 題：約 18 分鐘，卡住 2 分鐘就先跳過。</li>
+<li>第 21–25 題：剩下的時間挑最有把握的題目。</li>
+<li>最後 1 分鐘：把空白題全部填上答案。</li>
+</ul></section>
+<section><h3>代數與文字題</h3><ul>
+<li>平均 = 總和 ÷ 個數；「再考一次要幾分」先算需要的總和。</li>
+<li>連續百分比相乘：漲 25% 再降 20% = 1.25 × 0.8 = 1。</li>
+<li>平均速度 = 總距離 ÷ 總時間；相向而行看速度和。</li>
+<li>工作問題：每小時做幾分之幾再相加；人天 = 人數 × 天數。</li>
+<li>雞兔同籠：先假設全是同一種，再看差多少。</li>
+<li>望遠鏡和：1/(n(n+1)) = 1/n − 1/(n+1)。</li>
+<li>時鐘：分針每分 6°，時針每分 0.5°。</li>
+</ul></section>
+<section><h3>幾何</h3><ul>
+<li>常見直角三角形：3-4-5、5-12-13、6-8-10、8-15-17。</li>
+<li>n 邊形內角和 180° × (n − 2)；外角等於不相鄰兩內角和。</li>
+<li>同底等高的三角形面積相等；三角形面積可用兩組底和高。</li>
+<li>座標面積：外接長方形減掉角落的直角三角形。</li>
+<li>相似：對應邊成比例，影長問題用相似三角形。</li>
+<li>長方體對角線 √(a² + b² + c²)；正六邊形 = 6 個正三角形。</li>
+<li>圓面積 πr²、周長 2πr；小心直徑和半徑。</li>
+</ul></section>
+<section><h3>數論</h3><ul>
+<li>n = p^a q^b ⇒ 因數個數 (a + 1)(b + 1)；完全平方數的因數個數是奇數。</li>
+<li>最大公因數、最小公倍數用質因數分解。</li>
+<li>個位數循環：2、3、7、8 的週期是 4；4、9 的週期是 2。</li>
+<li>n! 末尾 0 的個數 = ⌊n/5⌋ + ⌊n/25⌋ + …</li>
+<li>「除以 2、3、4… 都餘 1」⇒ 減 1 是公倍數。</li>
+<li>倍數判別：3、9 看數字和，4 看末兩位，8 看末三位，11 看奇偶位數字和的差。</li>
+</ul></section>
+<section><h3>計數與機率</h3><ul>
+<li>乘法原理、加法原理；「至少一個」用 1 − 一個都沒有。</li>
+<li>握手、選人用 C(n, k)；排列有重複字母要除以重複數的階乘。</li>
+<li>不相鄰：全部 − 綁在一起；分糖果每人至少 1 顆：隔板法 C(n − 1, k − 1)。</li>
+<li>格子路徑：C(總步數, 向上步數)。</li>
+<li>兩顆骰子：36 種結果，和為 7 最常見。</li>
+<li>排容原理：|A ∪ B| = |A| + |B| − |A ∩ B|。</li>
+<li>爬樓梯、不相鄰的選法 ⇒ 費氏數列。</li>
+</ul></section>
+<section><h3>台灣考區報名</h3><ul>
+<li>由九九文教基金會承辦；2026 年 12 月上旬報名，1 月下旬星期五晚上考試，每人 700 元。</li>
+<li>可選中文或英文試卷，報名時就要決定；沒勾選就是中文卷。</li>
+<li>考場：台北、桃園、新竹、台中、南投、嘉義、高雄。</li>
+<li>每位考生都有英文證書和中文成績單。</li>
+</ul></section>
+</div></article>
+</template>
+<template id="keys-en">
+<article class="card">
+<h2 class="h2">Key points</h2>
+<p class="lead">AMC 8: 25 multiple-choice questions (A–E) in 40 minutes, no calculators. 1 point per correct answer, 0 for wrong or blank, out of 25. Open to students in grade 8 or below who are under 14.5 on the test day.</p>
+<div class="kp">
+<section><h3>Scoring and strategy</h3><ul>
+<li><b>No penalty</b>: fill in every answer before time runs out — a blind guess still has a 1-in-5 chance.</li>
+<li>Eliminate 2 options and a guess is right 1 time in 3.</li>
+<li>In 2026 the average was 12.42; the top 5% (Honor Roll) needed 21 and the top 1% needed 24.</li>
+<li>Students in grade 6 or below who score 15 or more earn the Achievement Roll.</li>
+</ul></section>
+<section><h3>Timing (40 minutes)</h3><ul>
+<li>Questions 1–10: about 10 minutes, roughly 1 minute each.</li>
+<li>Questions 11–20: about 18 minutes; skip anything that stalls you for 2 minutes.</li>
+<li>Questions 21–25: use the rest on the ones you can crack.</li>
+<li>Last minute: fill in every blank.</li>
+</ul></section>
+<section><h3>Algebra and word problems</h3><ul>
+<li>Average = total ÷ count; for "what score is needed", work out the total first.</li>
+<li>Chain percentages by multiplying: up 25% then down 20% = 1.25 × 0.8 = 1.</li>
+<li>Average speed = total distance ÷ total time; objects moving toward each other close at the sum of their speeds.</li>
+<li>Work problems: add the fractions done per hour; worker-days = workers × days.</li>
+<li>Heads-and-legs problems: assume they are all one kind, then fix the difference.</li>
+<li>Telescoping: 1/(n(n+1)) = 1/n − 1/(n+1).</li>
+<li>Clocks: the minute hand moves 6° per minute, the hour hand 0.5°.</li>
+</ul></section>
+<section><h3>Geometry</h3><ul>
+<li>Common right triangles: 3-4-5, 5-12-13, 6-8-10, 8-15-17.</li>
+<li>Angle sum of an n-gon is 180° × (n − 2); an exterior angle equals the two remote interior angles.</li>
+<li>Triangles with the same base and height have equal areas; compute an area two ways.</li>
+<li>Coordinate areas: enclose in a rectangle and subtract corner right triangles.</li>
+<li>Similarity: corresponding sides are proportional — shadows give similar triangles.</li>
+<li>Box diagonal √(a² + b² + c²); a regular hexagon is 6 equilateral triangles.</li>
+<li>Circle area πr², circumference 2πr — watch diameter versus radius.</li>
+</ul></section>
+<section><h3>Number theory</h3><ul>
+<li>n = p^a q^b has (a + 1)(b + 1) divisors; only perfect squares have an odd number.</li>
+<li>Use prime factorisations for gcd and lcm.</li>
+<li>Units-digit cycles: 2, 3, 7, 8 repeat every 4; 4 and 9 every 2.</li>
+<li>Trailing zeros of n! = ⌊n/5⌋ + ⌊n/25⌋ + …</li>
+<li>"Remainder 1 when divided by 2, 3, 4, …" ⇒ subtract 1 to get a common multiple.</li>
+<li>Divisibility: 3 and 9 by digit sum, 4 by the last two digits, 8 by the last three, 11 by the alternating digit sum.</li>
+</ul></section>
+<section><h3>Counting and probability</h3><ul>
+<li>Multiplication and addition principles; "at least one" = 1 − "none".</li>
+<li>Handshakes and committees use C(n, k); for repeated letters divide by the factorials of the repeats.</li>
+<li>Not adjacent: total − together; candies with at least one each: stars and bars C(n − 1, k − 1).</li>
+<li>Grid paths: C(total steps, up steps).</li>
+<li>Two dice: 36 outcomes, and 7 is the most common sum.</li>
+<li>Inclusion–exclusion: |A ∪ B| = |A| + |B| − |A ∩ B|.</li>
+<li>Staircases and non-adjacent choices ⇒ Fibonacci numbers.</li>
+</ul></section>
+<section><h3>Taking it in Taiwan</h3><ul>
+<li>Run by the 99 Cultural and Educational Foundation; registration in early December 2026 and the test on a Friday evening in late January, NT$700 per student.</li>
+<li>Choose a Chinese or English paper when registering; Chinese is the default.</li>
+<li>Test centres: Taipei, Taoyuan, Hsinchu, Taichung, Nantou, Chiayi, Kaohsiung.</li>
+<li>Every candidate receives an English certificate and a Chinese score report.</li>
+</ul></section>
+</div></article>
+</template>
+
+
+
+
+
+<script>
+/* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
+if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
+</script>
+<script>
+/* UI language layer: translates interface text nodes and a few attributes to English
+   from a dictionary (exact strings) plus regex rules; restores Chinese on switch back.
+   Content outside the dictionary (questions, explanations) is left as it is. */
+const I18N=(()=>{
+  const HAN=/[㐀-鿿（）、。：]/;
+  const ATTRS=["placeholder","aria-label","title"];
+  let lang="zh",D={},R=[];
+  function tr(t){
+    if(Object.prototype.hasOwnProperty.call(D,t))return D[t];
+    for(const [re,f] of R){if(re.test(t))return t.replace(re,typeof f==="function"?(...m)=>f(...m):f)}
+    return null;
+  }
+  function trText(s){
+    const t=s.trim();if(!t||!/[㐀-鿿]/.test(t))return null;
+    const r=tr(t);if(r==null)return null;
+    return s.slice(0,s.indexOf(t))+r+s.slice(s.indexOf(t)+t.length);
+  }
+  function skip(el){return el&&el.closest&&el.closest("[data-i18n-skip],script,style,textarea,template")}
+  function doText(n){
+    if(skip(n.parentElement))return;
+    if(n.__zh===undefined||(n.nodeValue!==n.__zh&&n.nodeValue!==n.__en)){n.__zh=n.nodeValue;n.__en=undefined}
+    if(lang==="en"){if(n.__en===undefined){const r=trText(n.__zh);n.__en=r==null?n.__zh:r}if(n.nodeValue!==n.__en)n.nodeValue=n.__en}
+    else if(n.nodeValue!==n.__zh)n.nodeValue=n.__zh;
+  }
+  function doAttrs(el){
+    if(el.closest("[data-i18n-skip],template"))return;
+    const z=el.__zhA||(el.__zhA={}),e=el.__enA||(el.__enA={});
+    for(const a of ATTRS){if(!el.hasAttribute(a))continue;const v=el.getAttribute(a);
+      if(z[a]===undefined||(v!==z[a]&&v!==e[a])){z[a]=v;e[a]=undefined}
+      let want=z[a];if(lang==="en"){if(e[a]===undefined){const r=trText(z[a]);e[a]=r==null?z[a]:r}want=e[a]}
+      if(v!==want)el.setAttribute(a,want)}
+  }
+  function walk(n){
+    if(n.nodeType===3){doText(n);return}
+    if(n.nodeType!==1)return;
+    doAttrs(n);
+    for(let c=n.firstChild;c;c=c.nextSibling)walk(c);
+  }
+  const mo=new MutationObserver(ms=>{
+    for(const m of ms){
+      if(m.type==="characterData")doText(m.target);
+      else if(m.type==="attributes")doAttrs(m.target);
+      else m.addedNodes.forEach(walk);
+    }
+  });
+  function start(){mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS})}
+  return{
+    add(dict,rules){Object.assign(D,dict||{});if(rules)R=R.concat(rules)},
+    set(l){lang=l==="en"?"en":"zh";document.documentElement.lang=lang==="en"?"en":"zh-Hant";walk(document.body)},
+    get lang(){return lang},
+    apply(root){walk(root||document.body)},
+    t(s){return lang==="en"?(tr(s)??s):s},
+    start
+  };
+})();
+
+I18N.add({
+"AMC 10 練功房":"AMC 10 Dojo",
+"美國數學競賽 AMC 10 練習站・原創題、計時模擬考、考古題、錯題本":"AMC 10 practice · original problems, timed mock exams, past papers, mistake book",
+"切換語言":"Switch language",
+"練習":"Practice","模擬考":"Mock exam","考古題":"Past papers","錯題本":"Mistake book","考前重點":"Key points","我的進度":"My progress",
+"題目載入中…":"Loading problems…","資料載入失敗，請重新整理頁面。":"Could not load the data. Please reload the page.",
+"程度":"Level","入門（國中・AMC 8 升 AMC 10）":"Beginner (junior high · AMC 8 to AMC 10)","AMC 10 衝刺":"AMC 10 sprint",
+"代數":"Algebra","幾何":"Geometry","數論":"Number theory","計數與機率":"Counting and probability",
+"基礎（第 1–10 題程度）":"Basic (like Q1–10)","中等（第 11–18 題程度）":"Medium (like Q11–18)","進階（第 19–25 題程度）":"Advanced (like Q19–25)",
+"練習模式":"Practice mode","選主題與難度，一題一頁，作答後立刻看詳解。":"Choose topics and difficulty. One problem per page, with the solution straight after you answer.",
+"本站題目全部原創，仿照 AMC 10 的題型與難度；答案都用程式驗算過。真正的考古題請到「考古題」分頁。":"All problems here are original, modelled on AMC 10 style and difficulty, and every answer has been checked by computer. For real past papers, go to the Past papers tab.",
+"右上角可切換中文／English 題目；台灣考區可選中文或英文試卷。":"Switch between 中文 and English at the top right. In Taiwan you can choose a Chinese or English paper.",
+"開始練習":"Start practice","主題":"Topics","難度":"Difficulty",
+"確認答案":"Check answer","下一題":"Next","上一題":"Previous","看結果":"See results","結束並看結果":"Finish and see results","給我一個提示":"Give me a hint","想提示中…":"Thinking of a hint…","AI 提示":"AI hint","答對了！":"Correct!",
+"練習結果":"Practice results","答對":"Correct","答對率":"Accuracy","答錯的題目已加入錯題本。":"Problems you got wrong were added to the mistake book.","回到選單":"Back to menu","重做這次的錯題":"Redo this round's mistakes",
+"先把題目給的條件寫成算式。":"Start by writing the given conditions as equations.","暫時無法取得提示，請再試一次。":"Could not get a hint right now. Please try again.","使用次數暫時太多，請過幾分鐘再試。":"Too many requests right now. Please try again in a few minutes.",
+"完全照正式規則：答對 6 分、空白 1.5 分、答錯 0 分；時間到自動交卷，交卷後才公布答案。":"Exactly like the real rules: correct 6, blank 1.5, wrong 0. It submits automatically when time runs out, and answers are shown only after you submit.",
+"隨便猜一題的期望值只有 6 ÷ 5 = 1.2 分，比空白的 1.5 分低。至少能刪掉 2 個選項再猜。":"A blind guess is worth only 6 ÷ 5 = 1.2 points on average, less than a blank's 1.5. Rule out at least 2 options before guessing.",
+"迷你模擬考":"Mini mock exam","完整模擬考":"Full mock exam",
+"15 題・45 分鐘・滿分 90，題目由易到難（相當於正式考卷前 15 題）。":"15 problems · 45 minutes · out of 90, from easy to hard (like the first 15 of the real paper).",
+"25 題・75 分鐘・滿分 150，題目由易到難，和正式考卷一樣。":"25 problems · 75 minutes · out of 150, from easy to hard, like the real paper.",
+"歷次成績":"Past scores","開始模擬考":"Start mock exam","剩餘時間":"Time left","交卷":"Submit","再按一次確認交卷":"Press again to submit",
+"清除作答（改成空白）":"Clear answer (leave blank)","模擬考成績":"Mock exam score","點上方數字檢討每一題。綠色答對、紅色答錯、灰色空白。":"Tap a number above to review each problem. Green = correct, red = wrong, grey = blank.","回到模擬考首頁":"Back to mock exam home","答對了！（+6）":"Correct! (+6)",
+"錯題本":"Mistake book","練習和模擬考答錯（含模擬考空白）的題目會自動收進來。點一題重做，答對就標為「已訂正」。":"Problems you get wrong in practice or mock exams (including mock-exam blanks) are collected here. Tap one to redo it; a right answer marks it corrected.",
+"待訂正（錯越多次排越前面）":"To correct (most-missed first)","已訂正":"Corrected","清除已訂正紀錄":"Clear corrected records","目前沒有待訂正的錯題。":"No mistakes to correct right now.",
+"考古題怎麼用":"How to use past papers","點「題目」開啟該年試卷，計時 75 分鐘寫在紙上。":"Open the paper with Problems, time yourself for 75 minutes and write on paper.","寫完點「答案」對答案，照 6 / 1.5 / 0 算分，填進自評分數。":"Then open Answers, score yourself 6 / 1.5 / 0 and enter your self-score.","錯的題目點「逐題詳解」看多種解法，把重點寫在筆記。":"For the ones you missed, open Solutions to see several methods and note the key ideas.",
+"試題版權屬 MAA，本站只提供連結與練習紀錄。":"Problems are copyright MAA; this site only links to them and keeps your practice records.",
+"比賽資訊":"Competition information","2022–2026 考古題（近五年）":"2022–2026 past papers (last five years)","2015–2021 考古題":"2015–2021 past papers","2002–2014 考古題":"2002–2014 past papers","2000–2001 考古題":"2000–2001 past papers",
+"共收錄 2000–2026 年 54 份 AMC 10 試卷。":"54 AMC 10 papers from 2000 to 2026.","點「線上計時作答」直接在網路上寫；或點「題目」印出來，計時 75 分鐘寫在紙上。LIVE 另有簡體中文版可對照。":"Use Timed online to work on the web, or open Problems, print it and time yourself for 75 minutes on paper. LIVE also has a Simplified Chinese edition for reference.",
+"線上計時作答（LIVE・英文）":"Timed online (LIVE, English)","簡體中文版（LIVE）":"Simplified Chinese (LIVE)","英文版題庫":"English edition","簡體中文版題庫":"Simplified Chinese edition","MAA":"MAA",
+"近五年題型最接近現在的考試。計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 算分。入門程度先做前 15 題（約 45 分鐘）。":"The last five years are closest to today's exam. 75 minutes, no calculator, score 6 / 1.5 / 0. At beginner level, do the first 15 problems (about 45 minutes).",
+"計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。":"75 minutes, no calculator. Difficulty is close to today's, so these are good for lots of practice.",
+"較早的考卷，前半部題目適合入門練習；當年的題型和計分方式與現在略有不同，分數僅供參考。":"Older papers: the first half suits beginner practice. Question styles and scoring were slightly different then, so treat scores as a rough guide.",
+"AMC 10 最早的兩屆，只有一份試卷，題目偏基礎，適合入門暖身。":"The first two AMC 10s, one paper each; mostly basic problems, good for warming up.",
+"LIVE by Po-Shen Loh：歷屆 AMC 10 線上作答（英文、附提示）":"LIVE by Po-Shen Loh: past AMC 10s online (English, with hints)","中文版題庫":"Chinese edition","依難度找題":"Problems by difficulty",
+"2000–2026 共 54 份試卷，每題有小提示和完整解答，可以計時線上作答或印成 PDF，免費，題目經 MAA 授權。網站的中文版是簡體字，沒有正體中文版；建議以英文版為主，看不懂時再對照中文。":"54 papers from 2000 to 2026, each problem with hints and full solutions; take them online with a timer or print as PDF, free, used with MAA permission. The site's Chinese edition is Simplified only, with no Traditional edition; work mainly in English and check the Chinese when stuck.",
+"Think Academy：AMC 10 分主題練習與考後分析":"Think Academy: AMC 10 topic practice and post-exam analysis","AMC 10 資源中心":"AMC 10 resource hub","2025 AMC 10A 解析（簡體中文）":"2025 AMC 10A analysis (Simplified Chinese)",
+"300 多題依主題分類的練習題，以及每年的題型分布分析。部分內容為簡體中文。":"300+ practice problems by topic and yearly analyses of topic distribution. Some content is in Simplified Chinese.",
+"MAA 官方：範例試卷與教師手冊":"MAA official: sample paper and teacher's manual","2022 AMC 10A 範例":"2022 AMC 10A sample","教師手冊（2025）":"Teacher's manual (2025)",
+"官方範例與考試規則。學生入口網站也有數位版練習考卷，可以先熟悉線上作答介面。":"The official sample and exam rules. The student portal also has digital practice papers for getting used to the online interface.","AMC 10 考古題（AoPS Wiki）":"AMC 10 past papers (AoPS Wiki)","練習資源":"Practice resources",
+"已完成":"Done","已讀過":"Read","未完成":"Not done","自評分數":"Self-score","花了":"Time","分鐘":"min",
+"筆記：錯了哪幾題、是哪個主題、正確想法是什麼":"Notes: which problems you missed, which topic, and the right idea",
+"題目":"Problems","答案":"Answers","逐題詳解":"Solutions",
+"計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 自己算分。入門程度先做前 15 題（約 45 分鐘）。":"75 minutes, no calculator, score yourself 6 / 1.5 / 0. At beginner level, do the first 15 problems (about 45 minutes).",
+"MAA 官方：AMC 10／12 說明與日期":"MAA official: AMC 10/12 information and dates","比賽日期、資格與 AIME 規則以官方公告為準。":"Check dates, eligibility and AIME rules in the official announcements.","AMC 總覽":"AMC overview","報名與日期":"Registration and dates",
+"台灣考區：九九文教基金會":"Taiwan: 99 Cultural and Educational Foundation (九九文教基金會)","官方網站":"Official website","2025 報名簡章（範例）":"2025 rules (example)",
+"2025 年：10A、10B 分別在 11 月 6 日與 14 日晚上考，9 月中下旬報名，每項 700 元，可選中文或英文試卷。成績可登錄學習歷程（AMC10A 代碼 0802、AMC10B 0804）。":"2025: 10A and 10B were on the evenings of November 6 and 14, with registration in mid–late September at NT$700 per paper and a choice of Chinese or English papers. Results can go into the learning portfolio (AMC10A code 0802, AMC10B 0804).",
+"九九文教基金會":"99 Cultural and Educational Foundation",
+"歷年 AIME 門檻與獎項分數":"AIME cutoffs and award scores by year","2025 年 AMC 10A 的 AIME 門檻 105、前 5% 為 112.5；10B 門檻 99、前 5% 為 105。用來設定自己的目標分數。":"2025 AMC 10A: AIME cutoff 105, top 5% 112.5; 10B: cutoff 99, top 5% 105. Use these to set your own target score.",
+"AoPS Wiki：AMC 10 歷屆題目總表（2000 起）":"AoPS Wiki: all AMC 10 papers (from 2000)","總表":"Full list","每題都有多種社群解法，做完一份後挑錯的題目看不同解法。題目版權屬 MAA。":"Every problem has several community solutions; after a paper, read different methods for the ones you missed. Problems are copyright MAA.",
+"AoPS 練習資源：Alcumus 與競賽資源總覽":"AoPS practice resources: Alcumus and a resource list","競賽資源總覽":"Competition resources","Alcumus 會依程度自動出題，適合每天 15 分鐘的零碎練習。":"Alcumus adapts problems to your level; good for 15 minutes of practice a day.",
+"學習紀錄":"Learning record","把模擬考成績、考古題筆記、各主題答對率與錯題本整理成一份 PDF，可以存檔或放進學習歷程。":"Put your mock exam scores, past-paper notes, topic accuracy and mistake book into one PDF to keep or add to your portfolio.",
+"姓名（會印在紀錄上）":"Name (printed on the record)","例如：王小明":"e.g. Alex Wang","下載學習紀錄 PDF":"Download learning record PDF","產生中…":"Creating…","正在產生 PDF…":"Creating the PDF…","已下載 PDF。":"PDF downloaded.","已取消下載。":"Download cancelled.","PDF 工具載入失敗，請確認網路後再試。":"The PDF tools failed to load. Check your connection and try again.","這個環境不能下載檔案，請改用電腦瀏覽器開啟。":"Files can't be downloaded here. Please open this page in a computer browser.","產生 PDF 時發生問題，請再試一次。":"Something went wrong creating the PDF. Please try again.","這個環境不能下載檔案，請用電腦瀏覽器開啟本頁。":"Files can't be downloaded here. Please open this page in a computer browser.",
+"做過的題目":"Problems attempted","最近一次答對率":"Latest accuracy","模擬考最高分":"Best mock score","待訂正錯題":"Mistakes to correct","各主題：最近一次答對 / 做過":"By topic: latest correct / attempted","各難度":"By difficulty",
+"進度只存在這台裝置的瀏覽器裡，建議定期下載學習紀錄 PDF 存檔。":"Progress is saved only in this device's browser. Download the learning record PDF regularly to keep a copy.",
+"清除全部進度":"Clear all progress","再按一次確認清除":"Press again to confirm",
+"AMC 10 練功房・學習紀錄":"AMC 10 Dojo · Learning record","模擬考紀錄":"Mock exam records","還沒有模擬考紀錄。":"No mock exams yet.","日期":"Date","分數":"Score","空白":"Blank","答錯":"Wrong","各主題答對率":"Accuracy by topic","答對 / 做過":"Correct / attempted","考古題紀錄與筆記":"Past-paper records and notes","還沒有考古題紀錄。":"No past-paper records yet.","沒有錯題紀錄。":"No mistakes recorded."
+},[
+[/^符合條件 (\d+) 題（未選＝全部）$/,"$1 problems match (none selected = all)"],[/^開始練習（(\d+) 題）$/,"Start practice ($1 problems)"],[/^重做錯題（(\d+)）$/,"Redo mistakes ($1)"],[/^重做全部錯題（(\d+)）$/,"Redo all mistakes ($1)"],
+[/^練習・(\d+) \/ (\d+)$/,"Practice · $1 / $2"],[/^答錯了・正確答案 ([A-E])$/,"Not quite · Answer $1"],[/^第 (\d+) 題$/,"Problem $1"],
+[/^已作答 (\d+) \/ (\d+)$/,"Answered $1 / $2"],[/^答對 (\d+)・空白 (\d+)・答錯 (\d+)$/,"Correct $1 · Blank $2 · Wrong $3"],
+[/^空白（\+1\.5）・正確答案 ([A-E])$/,"Blank (+1.5) · Answer $1"],[/^答錯了（\+0）・正確答案 ([A-E])$/,"Wrong (+0) · Answer $1"],
+[/^錯 (\d+) 次$/,"Wrong $1×"],[/^待訂正 (\d+) 題・已訂正 (\d+) 題$/,"To correct: $1 · Corrected: $2"],
+[/^(.+)・建議 (\d+) 分鐘$/,(m,a,n)=>I18N.t(a)+" · suggested "+n+" min"],
+[/^(\d+) \/ (\d+)（共 (\d+)）$/,"$1 / $2 (of $3)"],[/^完成 (\d+) \/ (\d+) 份$/,"$1 / $2 done"],[/^(\d+) 項$/,"$1 items"],
+[/^我的進度・(.+)$/,(m,a)=>"My progress · "+I18N.t(a)],
+[/^(\d{4}) (Fall|Spring) AMC 10([AB])$/,"$1 $2 AMC 10$3"],
+[/^姓名：(.*)　程度：(.*)　產出日期：(.*)$/,(m,a,b,c)=>"Name: "+a.replace(/＿+/,"______")+"　Level: "+I18N.t(b)+"　Date: "+c],
+[/^(已完成|未完成)(.*)$/,(m,a,b)=>(a==="已完成"?"Done":"Not done")+b.replace(/・自評 (\S+) \/ 150/,"・self-score $1 / 150").replace(/・花了 (\S+) 分鐘/,"・took $1 min")],
+[/^待訂正・錯 (\d+) 次$/,"To correct · wrong $1×"],
+[/^(代數|幾何|數論|計數與機率)：(.*)$/s,(m,a,r)=>I18N.t(a)+": "+r],[/^正確答案：(.*)$/s,"Answer: $1"]
+]);
+
+I18N.add({"共收錄 2000–2026 年 55 份 AMC 10 試卷（含 2002 年臺灣專用的 10P）。": "55 AMC 10 papers from 2000 to 2026 (incl. the 2002 10P written for Taiwan).", "計時 75 分鐘、不用計算機，照 6 / 1.5 / 0 算分。題目比近年基礎一些，前半部適合入門練習。": "75 minutes, no calculator, scored 6 / 1.5 / 0. A bit more basic than recent papers; the first half suits beginners.", "較早的考卷，前半部適合入門練習。2007 年以前的考卷，空白題給 2～2.5 分（2007 年起才改成 1.5 分），早年也允許使用計算機。寫的時候照現在規則 6 / 1.5 / 0 自評、不用計算機，分數才能和近年比較。": "Older paper; the first half suits beginners. Before 2007 a blank was worth 2–2.5 points (1.5 from 2007 on), and calculators were allowed in the early years. Score yourself by today's 6 / 1.5 / 0 rule without a calculator so you can compare with recent years.", "AMC 10 最早的兩屆，只有一份試卷，題目偏基礎，適合入門暖身。2007 年以前的考卷，空白題給 2～2.5 分（2007 年起才改成 1.5 分），早年也允許使用計算機。寫的時候照現在規則 6 / 1.5 / 0 自評、不用計算機，分數才能和近年比較。": "The first two AMC 10s, one paper each; mostly basic problems, good for warming up. Before 2007 a blank was worth 2–2.5 points (1.5 from 2007 on), and calculators were allowed in the early years. Score yourself by today's 6 / 1.5 / 0 rule without a calculator so you can compare with recent years.", "2021 年考了兩次：2 月的 Spring 和 11 月的 Fall，所以這一年有四份試卷。計時 75 分鐘、不用計算機。這幾年的難度和現在相近，適合大量練習。": "There were two sittings in 2021 — Spring in February and Fall in November — so the year has four papers. 75 minutes, no calculator. Difficulty is close to today's, so these are good for lots of practice.", "2002 AMC 10P（臺灣專用練習卷）": "2002 AMC 10P (practice paper written for Taiwan)", "AMC 出題委員為臺灣學校特別出的一份卷子，2002 年 1 月 5 日在臺灣考，約 3 萬人參加，之後公開當作練習題。當年空白題給 2.5 分；照現在規則 6 / 1.5 / 0 自評即可。": "A paper the AMC staff wrote specially for schools in Taiwan, taken there on 5 January 2002 by about 30,000 students and later released as practice. Blanks were worth 2.5 then; just score yourself by today's 6 / 1.5 / 0."});
+
+I18N.add({"AMC 8 練功房": "AMC 8 Dojo", "美國數學競賽 AMC 8 練習站・原創題（中英文詳解）、計時模擬考、41 份考古題、錯題本": "AMC 8 practice · original problems with explanations in Chinese and English, timed mocks, 41 past papers, mistake book", "入門（國小高年級・國一）": "Beginner (grades 5–7)", "AMC 8 衝刺（拿 Honor Roll）": "AMC 8 sprint (aim for the Honor Roll)", "代數與文字題": "Algebra & word problems", "本站題目全部原創，仿照 AMC 8 的題型與難度，每題都有中英文詳解；答案都用程式驗算過。真正的考古題請到「考古題」分頁。": "All problems here are original, modelled on AMC 8 style and difficulty, with explanations in Chinese and English; every answer has been checked by computer. For real past papers, see the Past papers tab.", "完全照正式規則：答對 1 分、答錯和空白都是 0 分，不倒扣；時間到自動交卷，交卷後才公布答案。": "Exactly the official rules: 1 point per correct answer, 0 for wrong or blank — no penalty. The test submits itself when time runs out, and answers appear only afterwards.", "不倒扣，所以最後一定要每題都填：亂猜也有 1/5 的機會答對。": "There's no penalty, so fill in every answer at the end: even a blind guess has a 1-in-5 chance.", "15 題・24 分鐘・滿分 15，題目由易到難（相當於正式考卷前 15 題）。": "15 questions · 24 minutes · out of 15, easy to hard (like the first 15 of the real paper).", "25 題・40 分鐘・滿分 25，題目由易到難，和正式考卷一樣。": "25 questions · 40 minutes · out of 25, easy to hard, just like the real paper.", "2022–2026 考古題（近五屆）": "2022–2026 papers (latest five)", "2010–2020 考古題": "2010–2020 papers", "1999–2009 考古題": "1999–2009 papers", "1985–1998 AJHSME（AMC 8 前身）": "1985–1998 AJHSME (the AMC 8's predecessor)", "共收錄 1985–2026 年 41 份試卷：AMC 8 共 27 份（2021 年沒有舉辦）和前身 AJHSME 14 份。": "41 papers from 1985 to 2026: 27 AMC 8s (none was held in 2021) and 14 of its predecessor, the AJHSME.", "點「題目」印出來或直接在螢幕上寫，計時 40 分鐘、不用計算機。": "Open Problems to print or work on screen; time yourself for 40 minutes with no calculator.", "寫完點「答案」對答案，答對 1 題 1 分，填進自評分數（滿分 25）。": "Check with the Answer key, scoring 1 per correct answer, and enter your score (out of 25).", "AMC 8 練功房・學習紀錄": "AMC 8 Dojo · Learning record", "空白（0）・正確答案 ": "Blank (0) · answer ", "答對了！（+1）": "Correct! (+1)", "答錯了（0）・正確答案 ": "Wrong (0) · answer ", "題目": "Problems", "答案": "Answer key", "逐題詳解": "Solutions", "總表": "Full list", "MAA 官方：AMC 8 說明與日期": "MAA official: AMC 8 information and dates", "AMC 8 給 8 年級（國二）以下、考試當天未滿 14.5 歲的學生參加：25 題單選、40 分鐘、不能用計算機，答對 1 分、不倒扣。2027 年的考試期間是 1 月 21–27 日。": "The AMC 8 is for students in grade 8 or below who are under 14.5 on test day: 25 multiple-choice questions, 40 minutes, no calculators, 1 point per correct answer, no penalty. The 2027 testing window is 21–27 January.", "2026 AMC 8 報名簡章（範例）": "2026 AMC 8 entry guide (example)", "2026 年：12 月 5–12 日報名，1 月 23 日（五）晚上 18:00–18:40 考試，每人 700 元，國二以下可報名。考場有台北、桃園、新竹、台中、南投、嘉義、高雄；可選中文或英文試卷，沒勾選就是中文卷。每位考生都有英文證書和中文成績單。": "2026: registration 5–12 December, test on Friday 23 January, 18:00–18:40, NT$700, open to grade 8 and below. Centres in Taipei, Taoyuan, Hsinchu, Taichung, Nantou, Chiayi and Kaohsiung; choose a Chinese or English paper (Chinese by default). Every candidate gets an English certificate and a Chinese score report.", "歷年獎項分數線與平均": "Award cutoffs and averages by year", "AMC 8 歷年成績": "AMC 8 results by year", "2026 年約 8.1 萬人參加，平均 12.42 分；前 5%（Honor Roll）21 分、前 1%（Distinguished Honor Roll）24 分。2025 年分別是 19、23 分，2024 年 18、22 分。6 年級以下考到 15 分可得 Achievement Roll。": "About 81,000 students took the 2026 AMC 8; the average was 12.42, the top 5% (Honor Roll) needed 21 and the top 1% (Distinguished Honor Roll) 24. In 2025 the lines were 19 and 23; in 2024, 18 and 22. Grade 6 and below scoring 15 earn the Achievement Roll.", "近五屆，題型最接近現在的考試。計時 40 分鐘、不用計算機，答對 1 題 1 分。入門程度先做前 15 題（約 24 分鐘）。": "One of the latest five — closest to today's exam. 40 minutes, no calculator, 1 point per correct answer. Beginners can start with the first 15 (about 24 minutes).", "2026 年 1 月的最新試卷：約 8.1 萬人參加，平均 12.42 分，Honor Roll 21 分、Distinguished Honor Roll 24 分，是歷年最高。": "The latest paper, January 2026: about 81,000 students, average 12.42; Honor Roll 21 and Distinguished Honor Roll 24 — the highest cutoffs yet.", "計時 40 分鐘。第 1–10 題要又快又準，第 20 題以後是拉開差距的關鍵。": "40 minutes. Questions 1–10 must be quick and accurate; question 20 onward is where scores separate.", "題目偏基礎、計算量較大，適合入門程度整份練習或拿來練速度。": "More basic with more arithmetic — good as full practice for beginners or for building speed.", "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。": "The AJHSME (American Junior High School Mathematics Examination), the AMC 8's predecessor: also 25 questions in 40 minutes. Mostly basic — a good warm-up for upper primary students.", "AoPS Wiki：AMC 8 與 AJHSME 歷屆題目總表": "AoPS Wiki: all AMC 8 and AJHSME papers", "每題都有多種社群解法，做完一份後看別人的想法，常常能學到更快的解題方式。": "Each problem has several community solutions; reading them after a paper often shows faster methods.", "MAA 官方：教師手冊與考試規則": "MAA official: rules and teacher information", "AMC 8 說明": "AMC 8 information", "官方規則：25 題、40 分鐘、不能用計算機；只有鉛筆、橡皮擦、尺和方格紙可以使用。": "Official rules: 25 questions, 40 minutes, no calculators; only pencils, erasers, rulers and graph paper are allowed.", "AoPS 練習資源：Alcumus 與 MATHCOUNTS 題庫": "AoPS practice: Alcumus and more", "Alcumus（免費自適應練習）": "Alcumus (free adaptive practice)", "AMC 8 介紹（AoPS Wiki）": "About the AMC 8 (AoPS Wiki)", "Alcumus 會依你的程度出題，可以選「Prealgebra」「Introduction to Counting & Probability」等主題慢慢練。": "Alcumus adapts to your level; pick topics such as Prealgebra or Introduction to Counting & Probability and work through them.", "下一步：AMC 10 練功房": "Next step: the AMC 10 Dojo", "AMC 10 練功房": "AMC 10 Dojo", "本作品集": "This portfolio", "AMC 8 能穩定拿到 20 分以上，就可以開始挑戰 AMC 10（國三、高一可以考）。AMC 10 的前 10 題大約是 AMC 8 後半段的難度。": "Once you score 20+ on the AMC 8 consistently, start on the AMC 10 (open to grades 9–10). Its first 10 questions are about as hard as the second half of the AMC 8.", "九九文教基金會": "99 Cultural and Educational Foundation"},[[/^(\d{4}) (AMC 8|AJHSME)$/,"$1 $2"]]);
+
+</script>
+<script>
+{
+const LV={basic:"入門（國小高年級・國一）",adv:"AMC 8 衝刺（拿 Honor Roll）"};
+const TOP={alg:"代數與文字題",geo:"幾何",nt:"數論",cp:"計數與機率"};
+const DIF={1:"基礎（第 1–10 題程度）",2:"中等（第 11–18 題程度）",3:"進階（第 19–25 題程度）"};
+const L="ABCDE";
+const KEY="amc8-dojo-v1";
+const EX=q=>store.lang==="en"&&q.ee?q.ee:q.e;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let Q=[],A=[],byQ={};
+let store={lv:"basic",lang:"zh",res:{},wrong:{},arc:{},mocks:[],ft:[],fd:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.res)store=Object.assign(store,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const openSec=new Set(["info","p1","learn"]);
+let view="practice",sess=null,mock=null,hints={},busy={},SAMPLE=null,aiOff=false,DL=null,pdfBusy=false,pdfMsg="",tick=null;
+const app=document.getElementById("app");
+const tx=o=>typeof o==="string"?o:(o[store.lang]||o.zh);
+const maxD=()=>store.lv==="basic"?2:3;
+const pool=()=>Q.filter(q=>q.d<=maxD()&&(!store.ft.length||store.ft.includes(q.t))&&(!store.fd.length||store.fd.includes(q.d)));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function record(id,ok){const r=store.res[id]||{n:0,c:0};r.n++;if(ok)r.c++;r.last=ok;store.res[id]=r;
+  const w=store.wrong[id];if(!ok)store.wrong[id]={times:(w?w.times:0)+1,fixed:false,at:Date.now()};else if(w&&!w.fixed)w.fixed=true}
+function header(){return `<div class="lvbar"><span>程度</span>${Object.keys(LV).map(k=>`<button class="chip" data-lv="${k}" aria-pressed="${store.lv===k}">${LV[k]}</button>`).join("")}</div>`}
+function qCard(q,pick,show,onPick){
+  return `<div class="meta"><span class="tag yr">${TOP[q.t]}</span><span class="tag">${DIF[q.d]}</span></div>
+  <p class="stem">${esc(tx(q.q))}</p>${q.fig?`<figure class="fig">${q.fig}</figure>`:""}
+  <div class="opts five">${q.o.map((o,k)=>{let c="";if(show){if(k===q.a)c="ok";else if(k===pick)c="no"}else if(k===pick)c="pick";
+    return `<button class="opt ${c}" data-${onPick}="${k}" aria-pressed="${k===pick}" ${show?"disabled":""}><b>${L[k]}</b><span>${esc(tx(o))}</span></button>`}).join("")}</div>`;
+}
+/* ---------- practice ---------- */
+function practiceSetup(){
+  const n=pool().length;
+  const chips=(obj,key,arr)=>Object.keys(obj).filter(k=>key!=="fd"||+k<=maxD()).map(k=>`<button class="chip" data-f="${key}" data-k="${k}" aria-pressed="${arr.includes(key==="fd"?+k:k)}">${obj[k]}</button>`).join("");
+  const open=Object.values(store.wrong).filter(w=>!w.fixed).length;
+  return `${header()}<div class="grid"><aside class="side panel"><h2>練習模式</h2><p>選主題與難度，一題一頁，作答後立刻看詳解。</p>
+  <p class="count">本站題目全部原創，仿照 AMC 8 的題型與難度，每題都有中英文詳解；答案都用程式驗算過。真正的考古題請到「考古題」分頁。</p>
+  <p class="count">右上角可切換中文／English 題目；台灣考區可選中文或英文試卷。</p></aside>
+  <section class="card"><h2 class="h2">開始練習</h2>
+  <h3 class="sh">主題</h3><div class="chips">${chips(TOP,"ft",store.ft)}</div>
+  <h3 class="sh">難度</h3><div class="chips">${chips(DIF,"fd",store.fd)}</div>
+  <p class="count">符合條件 ${n} 題（未選＝全部）</p>
+  <div class="prow"><button class="big" data-act="startPractice" ${n?"":"disabled"}>開始練習（${Math.min(10,n)} 題）</button>
+  ${open?`<button class="ghost" data-act="redoWrong">重做錯題（${open}）</button>`:""}</div></section></div>`;
+}
+function startPractice(ids){sess={ids,i:0,pick:{},shown:{}};hints={};view="practice";render();scrollTo(0,0)}
+function practiceView(){
+  if(!sess)return practiceSetup();
+  if(sess.i>=sess.ids.length)return practiceResult();
+  const id=sess.ids[sess.i],q=byQ[id],pick=sess.pick[id],show=sess.shown[id];
+  const ok=show&&pick===q.a;
+  const ai=SAMPLE&&!aiOff&&!show?`<button class="ghost sm" data-act="hint" ${busy[id]?"disabled":""}>${busy[id]?"想提示中…":"給我一個提示"}</button>`:"";
+  return `<div class="grid"><aside class="side panel"><h2>練習・${sess.i+1} / ${sess.ids.length}</h2>
+  <div class="dots">${sess.ids.map((x,k)=>`<span class="dot ${sess.shown[x]?(sess.pick[x]===byQ[x].a?"ok":"no"):k===sess.i?"cur":""}">${k+1}</span>`).join("")}</div>
+  <button class="ghost" style="width:100%;margin-top:12px" data-act="endPractice">結束並看結果</button></aside>
+  <article class="card">${qCard(q,pick,show,"pick")}
+  <div class="prow">${show?`<button class="big" data-act="next">${sess.i+1<sess.ids.length?"下一題":"看結果"}</button>`:`<button class="big" data-act="check" ${pick===undefined?"disabled":""}>確認答案</button>`}${ai}</div>
+  ${hints[id]&&!show?`<div class="exp ai"><strong>AI 提示</strong><p>${esc(hints[id])}</p></div>`:""}
+  ${show?`<div class="exp ${ok?"":"bad"}"><strong>${ok?"答對了！":"答錯了・正確答案 "+L[q.a]}</strong><p>${esc(EX(q))}</p></div>`:""}</article></div>`;
+}
+function practiceResult(){
+  const ids=sess.ids.filter(x=>sess.shown[x]),ok=ids.filter(x=>sess.pick[x]===byQ[x].a).length;
+  return `<article class="card"><h2 class="h2">練習結果</h2><div class="score"><div><b>${ok} / ${ids.length}</b><span>答對</span></div><div><b>${ids.length?Math.round(ok/ids.length*100):0}%</b><span>答對率</span></div></div>
+  <p class="note">答錯的題目已加入錯題本。</p><div class="nav"><button class="ghost" data-act="home">回到選單</button>${ok<ids.length?`<button class="big" data-act="redoSess">重做這次的錯題</button>`:""}</div></article>`;
+}
+async function hint(){
+  const id=sess.ids[sess.i],q=byQ[id];if(!SAMPLE||busy[id])return;busy[id]=1;render();
+  const prompt=`你是 AMC 8 數學競賽的家教，學生是台灣的國小高年級或國中生。請給「一個」提示，引導學生自己想出解法：可以提醒該用的概念、公式或第一步，但絕對不要說出答案、選項代號或最後的數值。${store.lang==="en"?"用簡單的英文回答":"用繁體中文"}，兩句以內。
+【題目】${q.q.zh}
+【選項】${q.o.map((o,k)=>L[k]+". "+o).join("　")}
+【正確答案（不可透露）】${L[q.a]}. ${tx(q.o[q.a])}
+【詳解（不可照抄）】${q.e}`;
+  try{const r=await SAMPLE(prompt,{modelTier:"quick"});hints[id]=String(r.text||"").trim()||"先把題目給的條件寫成算式。"}
+  catch(e){if(e&&e.code==="not_granted")aiOff=true;else hints[id]=e&&e.code==="rate_limited"?"使用次數暫時太多，請過幾分鐘再試。":"暫時無法取得提示，請再試一次。"}
+  delete busy[id];render();
+}
+/* ---------- mock exam ---------- */
+const MOCK={basic:{n:15,min:24,mix:[[1,8],[2,7]]},adv:{n:25,min:40,mix:[[1,10],[2,8],[3,7]]}};
+function startMock(){
+  const cfg=MOCK[store.lv];let ids=[];
+  for(const [d,k] of cfg.mix){const p=shuffle(Q.filter(q=>q.d===d));ids=ids.concat(p.slice(0,k).map(q=>q.id))}
+  mock={ids,pick:{},i:0,end:Date.now()+cfg.min*60000,min:cfg.min,done:false};
+  clearInterval(tick);tick=setInterval(()=>{if(!mock||mock.done){clearInterval(tick);return}
+    const c=document.getElementById("mclock");const left=mock.end-Date.now();
+    if(left<=0){submitMock();return}if(c)c.textContent=fmt(left)},1000);
+  view="mock";render();scrollTo(0,0);
+}
+function fmt(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function submitMock(){
+  if(!mock||mock.done)return;mock.done=true;clearInterval(tick);
+  let c=0,b=0,w=0;mock.ids.forEach(id=>{const p=mock.pick[id];if(p===undefined){b++;record(id,false)}else if(p===byQ[id].a){c++;record(id,true)}else{w++;record(id,false)}});
+  mock.score=c;mock.c=c;mock.b=b;mock.w=w;
+  store.mocks.push({at:Date.now(),lv:store.lv,n:mock.ids.length,score:mock.score,c,b,w});save();mock.i=0;render();scrollTo(0,0);
+}
+function mockView(){
+  if(!mock)return `${header()}<div class="grid"><aside class="side panel"><h2>模擬考</h2><p>完全照正式規則：答對 1 分、答錯和空白都是 0 分，不倒扣；時間到自動交卷，交卷後才公布答案。</p>
+  <p class="count">不倒扣，所以最後一定要每題都填：亂猜也有 1/5 的機會答對。</p></aside>
+  <section class="card"><h2 class="h2">${store.lv==="basic"?"迷你模擬考":"完整模擬考"}</h2>
+  <p>${store.lv==="basic"?"15 題・24 分鐘・滿分 15，題目由易到難（相當於正式考卷前 15 題）。":"25 題・40 分鐘・滿分 25，題目由易到難，和正式考卷一樣。"}</p>
+  ${store.mocks.filter(m=>m.lv===store.lv).length?`<h3 class="sh">歷次成績</h3><div class="bars">${store.mocks.filter(m=>m.lv===store.lv).slice(-8).map(m=>`<div class="bar"><span>${fmtDate(m.at)}</span><i><s style="width:${Math.round(m.score/m.n*100)}%"></s></i><em>${m.score} / ${m.n}</em></div>`).join("")}</div>`:""}
+  <div class="prow"><button class="big" data-act="startMock">開始模擬考</button></div></section></div>`;
+  const id=mock.ids[mock.i],q=byQ[id],pick=mock.pick[id];
+  const dots=`<div class="dots">${mock.ids.map((x,k)=>{let c=k===mock.i?"cur":"";if(mock.done)c+=mock.pick[x]===undefined?" bl":mock.pick[x]===byQ[x].a?" ok":" no";else if(mock.pick[x]!==undefined)c+=" ans";return `<button class="dot ${c}" data-go="${k}">${k+1}</button>`}).join("")}</div>`;
+  if(mock.done){
+    return `<div class="grid"><aside class="side panel"><h2>模擬考成績</h2><div class="big-score">${mock.score}<small> / ${mock.ids.length}</small></div>
+    <p class="count">答對 ${mock.c}・空白 ${mock.b}・答錯 ${mock.w}</p>${dots}<p class="count">點上方數字檢討每一題。綠色答對、紅色答錯、灰色空白。</p>
+    <button class="ghost" style="width:100%;margin-top:10px" data-act="mockHome">回到模擬考首頁</button></aside>
+    <article class="card"><h2 class="h2">第 ${mock.i+1} 題</h2>${qCard(q,pick,true,"x")}
+    <div class="exp ${pick===q.a?"":"bad"}"><strong>${pick===undefined?"空白（0）・正確答案 "+L[q.a]:pick===q.a?"答對了！（+1）":"答錯了（0）・正確答案 "+L[q.a]}</strong><p>${esc(EX(q))}</p></div>
+    <div class="nav"><button class="ghost" data-act="mprev" ${mock.i?"":"disabled"}>上一題</button><button class="ghost" data-act="mnext" ${mock.i<mock.ids.length-1?"":"disabled"}>下一題</button></div></article></div>`;
+  }
+  const answered=Object.keys(mock.pick).length;
+  return `<div class="grid"><aside class="side panel sticky"><h2>模擬考</h2><div class="timer"><b id="mclock">${fmt(mock.end-Date.now())}</b><span>剩餘時間</span></div>
+  <p class="count">已作答 ${answered} / ${mock.ids.length}</p>${dots}
+  <button class="big" style="width:100%;margin-top:12px" data-act="submitMock">交卷</button></aside>
+  <article class="card"><h2 class="h2">第 ${mock.i+1} 題</h2>${qCard(q,pick,false,"mpick")}
+  <div class="nav"><button class="ghost" data-act="mprev" ${mock.i?"":"disabled"}>上一題</button>${pick!==undefined?`<button class="ghost" data-act="mclear">清除作答（改成空白）</button>`:""}<button class="ghost" data-act="mnext" ${mock.i<mock.ids.length-1?"":"disabled"}>下一題</button></div></article></div>`;
+}
+/* ---------- wrong book ---------- */
+function wrongView(){
+  const items=Object.entries(store.wrong).filter(([id])=>byQ[id]).map(([id,v])=>({q:byQ[id],v}));
+  const open=items.filter(x=>!x.v.fixed).sort((a,b)=>b.v.times-a.v.times),fixed=items.filter(x=>x.v.fixed);
+  const row=x=>`<button class="row" data-redo="${x.q.id}"><span class="tag yr">${TOP[x.q.t]}</span><span>${esc(tx(x.q.q))}</span><span class="pill ${x.v.fixed?"r":"w"}">${x.v.fixed?"已訂正":"錯 "+x.v.times+" 次"}</span></button>`;
+  return `<div class="grid"><aside class="side panel"><h2>錯題本</h2><p>練習和模擬考答錯（含模擬考空白）的題目會自動收進來。點一題重做，答對就標為「已訂正」。</p>
+  <p class="count">待訂正 ${open.length} 題・已訂正 ${fixed.length} 題</p>
+  ${open.length?`<button class="big" style="width:100%" data-act="redoWrong">重做全部錯題（${open.length}）</button>`:""}
+  ${fixed.length?`<button class="ghost" style="width:100%;margin-top:8px" data-act="clearFixed">清除已訂正紀錄</button>`:""}</aside>
+  <section>${open.length?`<h2 class="sh">待訂正（錯越多次排越前面）</h2><div class="list">${open.map(row).join("")}</div>`:`<div class="panel empty">目前沒有待訂正的錯題。</div>`}
+  ${fixed.length?`<h2 class="sh">已訂正</h2><div class="list">${fixed.map(row).join("")}</div>`:""}</section></div>`;
+}
+/* ---------- archive ---------- */
+function exportBox(){
+  return `<div class="panel exportbox"><h2>學習紀錄</h2><p>把模擬考成績、考古題筆記、各主題答對率與錯題本整理成一份 PDF，可以存檔或放進學習歷程。</p>
+  <label for="stuname" class="count">姓名（會印在紀錄上）</label><input id="stuname" class="ans" data-name value="${esc(store.name||"")}" placeholder="例如：王小明" autocomplete="off">
+  ${DL?`<button class="big" style="margin-top:10px" data-act="pdf" ${pdfBusy?"disabled":""}>${pdfBusy?"產生中…":"下載學習紀錄 PDF"}</button>`:`<p class="count">這個環境不能下載檔案，請用電腦瀏覽器開啟本頁。</p>`}
+  ${pdfMsg?`<p class="count">${esc(pdfMsg)}</p>`:""}</div>`;
+}
+function archiveView(){
+  const row=a=>{const r=store.arc[a.id]||{};return `<article class="arc ${r.done?"done":""}"><div class="arch"><div><b>${esc(a.t)}</b><small>${esc(a.src)}${a.m?`・建議 ${a.m} 分鐘`:""}</small></div>
+   <label class="chk"><input type="checkbox" data-done="${a.id}" ${r.done?"checked":""}> ${a.m?"已完成":"已讀過"}</label></div>
+   <p class="note">${esc(a.note)}</p><div class="links">${a.l.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join("")}</div>
+   ${a.m?`<div class="prow"><label for="sc-${a.id}">自評分數</label><input id="sc-${a.id}" class="num" type="number" min="0" max="25" step="1" data-sc="${a.id}" value="${esc(r.sc??"")}"><span class="count">/ 25</span>
+   <label for="mn-${a.id}">花了</label><input id="mn-${a.id}" class="num" type="number" min="0" max="300" data-mn="${a.id}" value="${esc(r.mn??"")}"><span class="count">分鐘</span></div>
+   <textarea data-nt="${a.id}" placeholder="筆記：錯了哪幾題、是哪個主題、正確想法是什麼">${esc(r.nt||"")}</textarea>`:""}</article>`};
+  const SEC=[["info","比賽資訊"],["p1","2022–2026 考古題（近五屆）"],["p2","2010–2020 考古題"],["p3","1999–2009 考古題"],["p4","1985–1998 AJHSME（AMC 8 前身）"],["learn","練習資源"]];
+  return `<div class="grid"><aside class="side panel"><h2>考古題怎麼用</h2><p class="count">共收錄 1985–2026 年 41 份試卷：AMC 8 共 27 份（2021 年沒有舉辦）和前身 AJHSME 14 份。</p><ol class="tight"><li>點「題目」印出來或直接在螢幕上寫，計時 40 分鐘、不用計算機。</li><li>寫完點「答案」對答案，答對 1 題 1 分，填進自評分數（滿分 25）。</li><li>錯的題目點「逐題詳解」看多種解法，把重點寫在筆記。</li></ol><p class="count">試題版權屬 MAA，本站只提供連結與練習紀錄。</p>${exportBox()}</aside>
+  <section>${SEC.map(([k,h])=>{const g=A.filter(a=>a.sec===k);if(!g.length)return "";const d=g.filter(a=>(store.arc[a.id]||{}).done).length;
+    return `<details class="secd" data-sec="${k}" ${openSec.has(k)?"open":""}><summary><span class="sh">${h}</span><span class="count">${g[0].m?`完成 ${d} / ${g.length} 份`:`${g.length} 項`}</span></summary>${g.map(row).join("")}</details>`}).join("")}</section></div>`;
+}
+/* ---------- stats ---------- */
+function acc(filter){let d=0,o=0;Q.filter(filter).forEach(q=>{const r=store.res[q.id];if(r){d++;if(r.last)o++}});return{d,o}}
+function statsView(){
+  const all=acc(q=>q.d<=maxD());
+  const bar=(lab,x,n)=>`<div class="bar"><span>${lab}</span><i><s style="width:${x.d?Math.round(x.o/x.d*100):0}%"></s></i><em>${x.o} / ${x.d}${n?"（共 "+n+"）":""}</em></div>`;
+  const ms=store.mocks.filter(m=>m.lv===store.lv),best=ms.length?Math.max(...ms.map(m=>m.score)):null;
+  return `${header()}<article class="card"><h2 class="h2">我的進度・${LV[store.lv]}</h2>
+  <div class="score"><div><b>${all.d} / ${Q.filter(q=>q.d<=maxD()).length}</b><span>做過的題目</span></div><div><b>${all.d?Math.round(all.o/all.d*100):0}%</b><span>最近一次答對率</span></div><div><b>${best??"—"}</b><span>模擬考最高分</span></div><div><b>${Object.values(store.wrong).filter(v=>!v.fixed).length}</b><span>待訂正錯題</span></div></div>
+  <h3 class="sh">各主題：最近一次答對 / 做過</h3><div class="bars">${Object.keys(TOP).map(t=>bar(TOP[t],acc(q=>q.t===t&&q.d<=maxD()),Q.filter(q=>q.t===t&&q.d<=maxD()).length)).join("")}</div>
+  <h3 class="sh">各難度</h3><div class="bars">${[1,2,3].filter(d=>d<=maxD()).map(d=>bar(DIF[d],acc(q=>q.d===d))).join("")}</div>
+  <p class="note">進度只存在這台裝置的瀏覽器裡，建議定期下載學習紀錄 PDF 存檔。</p>${exportBox()}
+  <div class="nav"><span></span><button class="ghost" data-act="reset">清除全部進度</button></div></article>`;
+}
+/* ---------- PDF ---------- */
+function loadScript(src){return new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>no(new Error("load"));document.head.appendChild(t)})}
+function fmtDate(t){if(!t)return"";const d=new Date(t);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()}
+function reportHTML(){
+  const all=acc(q=>q.d<=maxD()),ms=store.mocks.filter(m=>m.lv===store.lv);
+  const arcs=A.filter(a=>a.m&&(store.arc[a.id]||{}).done||((store.arc[a.id]||{}).nt)||((store.arc[a.id]||{}).sc!==undefined&&(store.arc[a.id]||{}).sc!==""));
+  const wr=Object.entries(store.wrong).filter(([id])=>byQ[id]).map(([id,v])=>({q:byQ[id],v}));
+  return `<div class="rp">
+  <div class="blk rph"><h1>AMC 8 練功房・學習紀錄</h1><p>姓名：${esc(store.name||"＿＿＿＿＿＿")}　程度：${LV[store.lv]}　產出日期：${fmtDate(Date.now())}</p></div>
+  <div class="blk rps"><div><b>${all.d}</b><span>做過的題目</span></div><div><b>${all.d?Math.round(all.o/all.d*100):0}%</b><span>最近一次答對率</span></div><div><b>${ms.length?Math.max(...ms.map(m=>m.score)):"—"}</b><span>模擬考最高分</span></div><div><b>${wr.filter(x=>!x.v.fixed).length}</b><span>待訂正錯題</span></div></div>
+  <div class="blk"><h2>模擬考紀錄</h2>${ms.length?`<table><thead><tr><th>日期</th><th>分數</th><th>答對</th><th>空白</th><th>答錯</th></tr></thead><tbody>${ms.map(m=>`<tr><td>${fmtDate(m.at)}</td><td>${m.score} / ${m.n}</td><td>${m.c}</td><td>${m.b}</td><td>${m.w}</td></tr>`).join("")}</tbody></table>`:"<p class=\"rpm\">還沒有模擬考紀錄。</p>"}</div>
+  <div class="blk"><h2>各主題答對率</h2><table><thead><tr><th>主題</th><th>答對 / 做過</th></tr></thead><tbody>${Object.keys(TOP).map(t=>{const x=acc(q=>q.t===t&&q.d<=maxD());return `<tr><td>${TOP[t]}</td><td>${x.o} / ${x.d}</td></tr>`}).join("")}</tbody></table></div>
+  <div class="blk"><h2>考古題紀錄與筆記</h2>${arcs.length?"":"<p class=\"rpm\">還沒有考古題紀錄。</p>"}</div>
+  ${arcs.map(a=>{const r=store.arc[a.id]||{};return `<div class="blk rpa"><h3>${esc(a.t)}</h3><p class="rpm">${r.done?"已完成":"未完成"}${r.at?"・"+fmtDate(r.at):""}${r.sc!==undefined&&r.sc!==""?"・自評 "+esc(r.sc)+" / 25":""}${r.mn?"・花了 "+esc(r.mn)+" 分鐘":""}</p>${r.nt?`<p class="rpn">${esc(r.nt)}</p>`:""}</div>`}).join("")}
+  <div class="blk"><h2>錯題本</h2>${wr.length?"":"<p class=\"rpm\">沒有錯題紀錄。</p>"}</div>
+  ${wr.sort((a,b)=>(a.v.fixed-b.v.fixed)||b.v.times-a.v.times).map(x=>`<div class="blk rpw"><b>${x.v.fixed?"已訂正":"待訂正・錯 "+x.v.times+" 次"}</b>　${TOP[x.q.t]}：${esc(tx(x.q.q))}<br><span class="rpm">正確答案：${L[x.q.a]}. ${esc(tx(x.q.o[x.q.a]))}　${esc(x.q.e)}</span></div>`).join("")}
+  </div>`;
+}
+async function makePDF(){
+  if(pdfBusy||!DL)return;pdfBusy=true;pdfMsg="正在產生 PDF…";render();
+  try{
+    if(!window.html2canvas)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+    if(!window.jspdf)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    const host=document.createElement("div");host.className="rphost";host.innerHTML=reportHTML();document.body.appendChild(host);I18N.apply(host);
+    const root=host.firstElementChild;
+    const canvas=await html2canvas(root,{scale:2,backgroundColor:"#ffffff",useCORS:true});
+    const W=root.offsetWidth,pageH=Math.floor(W*297/210)-80;
+    const blocks=[...root.querySelectorAll(".blk")].map(b=>({top:b.offsetTop,bottom:b.offsetTop+b.offsetHeight}));
+    const pages=[];let start=0;
+    for(const b of blocks){if(b.bottom-start>pageH&&b.top>start){pages.push([start,b.top]);start=b.top}}
+    pages.push([start,root.offsetHeight]);
+    const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:"mm",format:"a4"});const mm=190/W;
+    pages.forEach(([a,b],i)=>{
+      const h=Math.min(b-a,pageH+400);const c=document.createElement("canvas");c.width=canvas.width;c.height=Math.ceil(h*2);
+      c.getContext("2d").drawImage(canvas,0,a*2,canvas.width,h*2,0,0,canvas.width,h*2);
+      if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",10,10,190,h*mm);
+      pdf.setFontSize(8);pdf.text(`${i+1} / ${pages.length}`,200,290,{align:"right"});
+    });
+    host.remove();
+    const d=new Date(),stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+    await DL.save({filename:`AMC8學習紀錄_${store.name||"學生"}_${stamp}.pdf`,data:pdf.output("blob")});
+    pdfMsg="已下載 PDF。";
+  }catch(e){
+    document.querySelectorAll(".rphost").forEach(x=>x.remove());
+    pdfMsg=e&&e.code==="declined"?"已取消下載。":e&&e.message==="load"?"PDF 工具載入失敗，請確認網路後再試。":e&&(e.code==="host_unavailable"||e.code==="unavailable")?"這個環境不能下載檔案，請改用電腦瀏覽器開啟。":"產生 PDF 時發生問題，請再試一次。";
+  }
+  pdfBusy=false;render();
+}
+/* ---------- render & events ---------- */
+function render(){
+  document.querySelectorAll("#lang span").forEach(s=>s.classList.toggle("on",s.dataset.l===store.lang));
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===view));
+  if(!Q.length)return;
+  if(view==="practice")app.innerHTML=practiceView();
+  else if(view==="mock")app.innerHTML=mockView();
+  else if(view==="archive")app.innerHTML=archiveView();
+  else if(view==="wrong")app.innerHTML=wrongView();
+  else if(view==="keys")app.innerHTML=header()+document.getElementById("keys-"+(store.lang==="en"?"en":"zh")).innerHTML;
+  else app.innerHTML=statsView();
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.v==="practice"&&view==="practice"&&sess&&sess.i>=sess.ids.length)sess=null;
+  view=b.dataset.v;render()});
+document.getElementById("lang").addEventListener("click",()=>{store.lang=store.lang==="zh"?"en":"zh";save();render();I18N.set(store.lang)});
+app.addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.name!==undefined){store.name=t.value.trim().slice(0,20);save();return}
+  const id=t.dataset.sc||t.dataset.mn||t.dataset.nt;if(!id)return;const r=store.arc[id]=store.arc[id]||{};
+  if(t.dataset.sc)r.sc=t.value===""?"":Math.max(0,Math.min(25,+t.value));
+  if(t.dataset.mn)r.mn=t.value===""?"":Math.max(0,Math.round(+t.value));
+  if(t.dataset.nt)r.nt=t.value;save()});
+app.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.sec){d.open?openSec.add(d.dataset.sec):openSec.delete(d.dataset.sec)}},true);
+app.addEventListener("change",e=>{const t=e.target;if(t.dataset.done){const r=store.arc[t.dataset.done]=store.arc[t.dataset.done]||{};r.done=t.checked;if(t.checked&&!r.at)r.at=Date.now();save();render()}});
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  if(b.dataset.lv){if(mock&&!mock.done)return;store.lv=b.dataset.lv;store.fd=store.fd.filter(d=>d<=maxD());save();sess=null;mock=null;render();return}
+  if(b.dataset.f){const arr=store[b.dataset.f],k=b.dataset.f==="fd"?+b.dataset.k:b.dataset.k,i=arr.indexOf(k);i<0?arr.push(k):arr.splice(i,1);save();render();return}
+  if(b.dataset.pick!==undefined){sess.pick[sess.ids[sess.i]]=+b.dataset.pick;render();return}
+  if(b.dataset.mpick!==undefined){mock.pick[mock.ids[mock.i]]=+b.dataset.mpick;render();return}
+  if(b.dataset.go!==undefined){mock.i=+b.dataset.go;render();return}
+  if(b.dataset.redo){startPractice([b.dataset.redo]);return}
+  const a=b.dataset.act;
+  if(a==="startPractice")startPractice(shuffle(pool().map(q=>q.id)).slice(0,10).sort((x,y)=>byQ[x].d-byQ[y].d));
+  else if(a==="redoWrong")startPractice(Object.keys(store.wrong).filter(id=>byQ[id]&&!store.wrong[id].fixed));
+  else if(a==="redoSess")startPractice(sess.ids.filter(x=>sess.shown[x]&&sess.pick[x]!==byQ[x].a));
+  else if(a==="check"){const id=sess.ids[sess.i];if(sess.pick[id]===undefined)return;sess.shown[id]=true;record(id,sess.pick[id]===byQ[id].a);save();render()}
+  else if(a==="next"){sess.i++;render();scrollTo(0,0)}
+  else if(a==="endPractice"){sess.i=sess.ids.length;render()}
+  else if(a==="home"){sess=null;render()}
+  else if(a==="hint")hint();
+  else if(a==="startMock")startMock();
+  else if(a==="submitMock"){if(b.dataset.sure)submitMock();else{b.dataset.sure="1";b.textContent="再按一次確認交卷"}}
+  else if(a==="mprev"){mock.i--;render()}
+  else if(a==="mnext"){mock.i++;render()}
+  else if(a==="mclear"){delete mock.pick[mock.ids[mock.i]];render()}
+  else if(a==="mockHome"){mock=null;render()}
+  else if(a==="pdf")makePDF();
+  else if(a==="clearFixed"){Object.keys(store.wrong).forEach(k=>{if(store.wrong[k].fixed)delete store.wrong[k]});save();render()}
+  else if(a==="reset"){if(b.dataset.sure){store={lv:store.lv,lang:store.lang,res:{},wrong:{},arc:{},mocks:[],ft:[],fd:[]};sess=null;mock=null;save();render()}else{b.dataset.sure="1";b.textContent="再按一次確認清除"}}
+});
+I18N.start();I18N.set(store.lang);render();
+if(window.claude&&window.claude.use)window.claude.use("sample").then(x=>{SAMPLE=x;render()}).catch(()=>{});
+if(window.claude&&window.claude.use)window.claude.use("downloads").then(x=>{DL=x;render()}).catch(()=>{});
+Promise.all([fetch("questions.json").then(r=>r.json()),fetch("archive.json").then(r=>r.json())]).then(([q,a])=>{Q=q;A=a;Q.forEach(x=>byQ[x.id]=x);render()}).catch(()=>{app.innerHTML='<p class="empty">資料載入失敗，請重新整理頁面。</p>'});
+}
+
+</script>
+</body>
+</html>

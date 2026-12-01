@@ -12,6 +12,7 @@
 | IJSO 國中科學練功房 | `ijso/` |
 | AP 微積分練功房 | `apcalc/` |
 | 地科奧林匹亞練功房 | `ieso/` |
+| AMC 8 練功房 | `amc8/` |
 
 首頁是 `index.html`。
 

@@ -1,0 +1,1018 @@
+[
+{
+"id": "maa",
+"sec": "info",
+"t": "MAA 官方：AMC 8 說明與日期",
+"src": "MAA",
+"m": 0,
+"l": [
+{
+"n": "AMC 總覽",
+"u": "https://maa.org/student-programs/amc/"
+},
+{
+"n": "報名與日期",
+"u": "https://maa.org/amcreg"
+}
+],
+"note": "AMC 8 給 8 年級（國二）以下、考試當天未滿 14.5 歲的學生參加：25 題單選、40 分鐘、不能用計算機，答對 1 分、不倒扣。2027 年的考試期間是 1 月 21–27 日。"
+},
+{
+"id": "tw99",
+"sec": "info",
+"t": "台灣考區：九九文教基金會",
+"src": "九九文教基金會",
+"m": 0,
+"l": [
+{
+"n": "官方網站",
+"u": "https://www.99cef.org.tw"
+},
+{
+"n": "2026 AMC 8 報名簡章（範例）",
+"u": "https://www.cjjh.ptc.edu.tw/uploads/1765152156336DSX48JTd.pdf"
+}
+],
+"note": "2026 年：12 月 5–12 日報名，1 月 23 日（五）晚上 18:00–18:40 考試，每人 700 元，國二以下可報名。考場有台北、桃園、新竹、台中、南投、嘉義、高雄；可選中文或英文試卷，沒勾選就是中文卷。每位考生都有英文證書和中文成績單。"
+},
+{
+"id": "cut",
+"sec": "info",
+"t": "歷年獎項分數線與平均",
+"src": "AoPS Wiki",
+"m": 0,
+"l": [
+{
+"n": "AMC 8 歷年成績",
+"u": "https://artofproblemsolving.com/wiki/index.php/AMC_8"
+},
+{
+"n": "AMC historical results",
+"u": "https://artofproblemsolving.com/wiki/index.php/AMC_historical_results"
+}
+],
+"note": "2026 年約 8.1 萬人參加，平均 12.42 分；前 5%（Honor Roll）21 分、前 1%（Distinguished Honor Roll）24 分。2025 年分別是 19、23 分，2024 年 18、22 分。6 年級以下考到 15 分可得 Achievement Roll。"
+},
+{
+"id": "p2026",
+"sec": "p1",
+"t": "2026 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2026_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2026_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2026_AMC_8"
+}
+],
+"note": "2026 年 1 月的最新試卷：約 8.1 萬人參加，平均 12.42 分，Honor Roll 21 分、Distinguished Honor Roll 24 分，是歷年最高。"
+},
+{
+"id": "p2025",
+"sec": "p1",
+"t": "2025 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2025_AMC_8"
+}
+],
+"note": "近五屆，題型最接近現在的考試。計時 40 分鐘、不用計算機，答對 1 題 1 分。入門程度先做前 15 題（約 24 分鐘）。"
+},
+{
+"id": "p2024",
+"sec": "p1",
+"t": "2024 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2024_AMC_8"
+}
+],
+"note": "近五屆，題型最接近現在的考試。計時 40 分鐘、不用計算機，答對 1 題 1 分。入門程度先做前 15 題（約 24 分鐘）。"
+},
+{
+"id": "p2023",
+"sec": "p1",
+"t": "2023 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_8"
+}
+],
+"note": "近五屆，題型最接近現在的考試。計時 40 分鐘、不用計算機，答對 1 題 1 分。入門程度先做前 15 題（約 24 分鐘）。"
+},
+{
+"id": "p2022",
+"sec": "p1",
+"t": "2022 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2022_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2022_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2022_AMC_8"
+}
+],
+"note": "近五屆，題型最接近現在的考試。計時 40 分鐘、不用計算機，答對 1 題 1 分。入門程度先做前 15 題（約 24 分鐘）。"
+},
+{
+"id": "p2020",
+"sec": "p2",
+"t": "2020 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2020_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2020_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2020_AMC_8"
+}
+],
+"note": "計時 40 分鐘。第 1–10 題要又快又準，第 20 題以後是拉開差距的關鍵。"
+},
+{
+"id": "p2019",
+"sec": "p2",
+"t": "2019 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2019_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2019_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2019_AMC_8"
+}
+],
+"note": "計時 40 分鐘。第 1–10 題要又快又準，第 20 題以後是拉開差距的關鍵。"
+},
+{
+"id": "p2018",
+"sec": "p2",
+"t": "2018 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2018_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2018_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2018_AMC_8"
+}
+],
+"note": "計時 40 分鐘。第 1–10 題要又快又準，第 20 題以後是拉開差距的關鍵。"
+},
+{
+"id": "p2017",
+"sec": "p2",
+"t": "2017 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2017_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2017_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2017_AMC_8"
+}
+],
+"note": "計時 40 分鐘。第 1–10 題要又快又準，第 20 題以後是拉開差距的關鍵。"
+},
+{
+"id": "p2016",
+"sec": "p2",
+"t": "2016 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_8"
+}
+],
+"note": "計時 40 分鐘。第 1–10 題要又快又準，第 20 題以後是拉開差距的關鍵。"
+},
+{
+"id": "p2015",
+"sec": "p2",
+"t": "2015 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2015_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2015_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2015_AMC_8"
+}
+],
+"note": "計時 40 分鐘。第 1–10 題要又快又準，第 20 題以後是拉開差距的關鍵。"
+},
+{
+"id": "p2014",
+"sec": "p2",
+"t": "2014 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2014_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2014_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2014_AMC_8"
+}
+],
+"note": "計時 40 分鐘。第 1–10 題要又快又準，第 20 題以後是拉開差距的關鍵。"
+},
+{
+"id": "p2013",
+"sec": "p2",
+"t": "2013 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2013_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2013_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2013_AMC_8"
+}
+],
+"note": "計時 40 分鐘。第 1–10 題要又快又準，第 20 題以後是拉開差距的關鍵。"
+},
+{
+"id": "p2012",
+"sec": "p2",
+"t": "2012 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2012_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2012_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2012_AMC_8"
+}
+],
+"note": "計時 40 分鐘。第 1–10 題要又快又準，第 20 題以後是拉開差距的關鍵。"
+},
+{
+"id": "p2011",
+"sec": "p2",
+"t": "2011 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2011_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2011_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2011_AMC_8"
+}
+],
+"note": "計時 40 分鐘。第 1–10 題要又快又準，第 20 題以後是拉開差距的關鍵。"
+},
+{
+"id": "p2010",
+"sec": "p2",
+"t": "2010 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2010_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2010_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2010_AMC_8"
+}
+],
+"note": "計時 40 分鐘。第 1–10 題要又快又準，第 20 題以後是拉開差距的關鍵。"
+},
+{
+"id": "p2009",
+"sec": "p3",
+"t": "2009 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2009_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2009_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2009_AMC_8"
+}
+],
+"note": "題目偏基礎、計算量較大，適合入門程度整份練習或拿來練速度。"
+},
+{
+"id": "p2008",
+"sec": "p3",
+"t": "2008 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2008_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2008_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2008_AMC_8"
+}
+],
+"note": "題目偏基礎、計算量較大，適合入門程度整份練習或拿來練速度。"
+},
+{
+"id": "p2007",
+"sec": "p3",
+"t": "2007 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2007_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2007_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2007_AMC_8"
+}
+],
+"note": "題目偏基礎、計算量較大，適合入門程度整份練習或拿來練速度。"
+},
+{
+"id": "p2006",
+"sec": "p3",
+"t": "2006 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2006_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2006_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2006_AMC_8"
+}
+],
+"note": "題目偏基礎、計算量較大，適合入門程度整份練習或拿來練速度。"
+},
+{
+"id": "p2005",
+"sec": "p3",
+"t": "2005 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2005_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2005_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2005_AMC_8"
+}
+],
+"note": "題目偏基礎、計算量較大，適合入門程度整份練習或拿來練速度。"
+},
+{
+"id": "p2004",
+"sec": "p3",
+"t": "2004 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2004_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2004_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2004_AMC_8"
+}
+],
+"note": "題目偏基礎、計算量較大，適合入門程度整份練習或拿來練速度。"
+},
+{
+"id": "p2003",
+"sec": "p3",
+"t": "2003 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2003_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2003_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2003_AMC_8"
+}
+],
+"note": "題目偏基礎、計算量較大，適合入門程度整份練習或拿來練速度。"
+},
+{
+"id": "p2002",
+"sec": "p3",
+"t": "2002 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2002_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2002_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2002_AMC_8"
+}
+],
+"note": "題目偏基礎、計算量較大，適合入門程度整份練習或拿來練速度。"
+},
+{
+"id": "p2001",
+"sec": "p3",
+"t": "2001 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2001_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2001_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2001_AMC_8"
+}
+],
+"note": "題目偏基礎、計算量較大，適合入門程度整份練習或拿來練速度。"
+},
+{
+"id": "p2000",
+"sec": "p3",
+"t": "2000 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/2000_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/2000_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/2000_AMC_8"
+}
+],
+"note": "題目偏基礎、計算量較大，適合入門程度整份練習或拿來練速度。"
+},
+{
+"id": "p1999",
+"sec": "p3",
+"t": "1999 AMC 8",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1999_AMC_8_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1999_AMC_8_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1999_AMC_8"
+}
+],
+"note": "題目偏基礎、計算量較大，適合入門程度整份練習或拿來練速度。"
+},
+{
+"id": "p1998",
+"sec": "p4",
+"t": "1998 AJHSME",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1998_AJHSME_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1998_AJHSME_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1998_AJHSME"
+}
+],
+"note": "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。"
+},
+{
+"id": "p1997",
+"sec": "p4",
+"t": "1997 AJHSME",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1997_AJHSME_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1997_AJHSME_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1997_AJHSME"
+}
+],
+"note": "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。"
+},
+{
+"id": "p1996",
+"sec": "p4",
+"t": "1996 AJHSME",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1996_AJHSME_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1996_AJHSME_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1996_AJHSME"
+}
+],
+"note": "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。"
+},
+{
+"id": "p1995",
+"sec": "p4",
+"t": "1995 AJHSME",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1995_AJHSME_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1995_AJHSME_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1995_AJHSME"
+}
+],
+"note": "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。"
+},
+{
+"id": "p1994",
+"sec": "p4",
+"t": "1994 AJHSME",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1994_AJHSME_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1994_AJHSME_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1994_AJHSME"
+}
+],
+"note": "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。"
+},
+{
+"id": "p1993",
+"sec": "p4",
+"t": "1993 AJHSME",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1993_AJHSME_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1993_AJHSME_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1993_AJHSME"
+}
+],
+"note": "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。"
+},
+{
+"id": "p1992",
+"sec": "p4",
+"t": "1992 AJHSME",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1992_AJHSME_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1992_AJHSME_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1992_AJHSME"
+}
+],
+"note": "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。"
+},
+{
+"id": "p1991",
+"sec": "p4",
+"t": "1991 AJHSME",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1991_AJHSME_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1991_AJHSME_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1991_AJHSME"
+}
+],
+"note": "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。"
+},
+{
+"id": "p1990",
+"sec": "p4",
+"t": "1990 AJHSME",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1990_AJHSME_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1990_AJHSME_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1990_AJHSME"
+}
+],
+"note": "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。"
+},
+{
+"id": "p1989",
+"sec": "p4",
+"t": "1989 AJHSME",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1989_AJHSME_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1989_AJHSME_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1989_AJHSME"
+}
+],
+"note": "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。"
+},
+{
+"id": "p1988",
+"sec": "p4",
+"t": "1988 AJHSME",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1988_AJHSME_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1988_AJHSME_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1988_AJHSME"
+}
+],
+"note": "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。"
+},
+{
+"id": "p1987",
+"sec": "p4",
+"t": "1987 AJHSME",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1987_AJHSME_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1987_AJHSME_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1987_AJHSME"
+}
+],
+"note": "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。"
+},
+{
+"id": "p1986",
+"sec": "p4",
+"t": "1986 AJHSME",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1986_AJHSME_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1986_AJHSME_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1986_AJHSME"
+}
+],
+"note": "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。"
+},
+{
+"id": "p1985",
+"sec": "p4",
+"t": "1985 AJHSME",
+"src": "MAA",
+"m": 40,
+"l": [
+{
+"n": "題目",
+"u": "https://artofproblemsolving.com/wiki/index.php/1985_AJHSME_Problems"
+},
+{
+"n": "答案",
+"u": "https://artofproblemsolving.com/wiki/index.php/1985_AJHSME_Answer_Key"
+},
+{
+"n": "逐題詳解",
+"u": "https://artofproblemsolving.com/wiki/index.php/1985_AJHSME"
+}
+],
+"note": "AMC 8 的前身 AJHSME（美國國中數學考試），也是 25 題、40 分鐘。題目較基礎，適合國小高年級暖身。"
+},
+{
+"id": "aopsall",
+"sec": "learn",
+"t": "AoPS Wiki：AMC 8 與 AJHSME 歷屆題目總表",
+"src": "AoPS",
+"m": 0,
+"l": [
+{
+"n": "總表",
+"u": "https://artofproblemsolving.com/wiki/index.php/AMC_8_Problems_and_Solutions"
+}
+],
+"note": "每題都有多種社群解法，做完一份後看別人的想法，常常能學到更快的解題方式。"
+},
+{
+"id": "maasample",
+"sec": "learn",
+"t": "MAA 官方：教師手冊與考試規則",
+"src": "MAA",
+"m": 0,
+"l": [
+{
+"n": "AMC 8 說明",
+"u": "https://maa.org/student-programs/amc/"
+}
+],
+"note": "官方規則：25 題、40 分鐘、不能用計算機；只有鉛筆、橡皮擦、尺和方格紙可以使用。"
+},
+{
+"id": "alcumus",
+"sec": "learn",
+"t": "AoPS 練習資源：Alcumus 與 MATHCOUNTS 題庫",
+"src": "AoPS",
+"m": 0,
+"l": [
+{
+"n": "Alcumus（免費自適應練習）",
+"u": "https://artofproblemsolving.com/alcumus"
+},
+{
+"n": "AMC 8 介紹（AoPS Wiki）",
+"u": "https://artofproblemsolving.com/wiki/index.php/AMC_8"
+}
+],
+"note": "Alcumus 會依你的程度出題，可以選「Prealgebra」「Introduction to Counting & Probability」等主題慢慢練。"
+},
+{
+"id": "amc10",
+"sec": "learn",
+"t": "下一步：AMC 10 練功房",
+"src": "本作品集",
+"m": 0,
+"l": [
+{
+"n": "AMC 10 練功房",
+"u": "https://starhuang-alt.github.io/amc/"
+}
+],
+"note": "AMC 8 能穩定拿到 20 分以上，就可以開始挑戰 AMC 10（國三、高一可以考）。AMC 10 的前 10 題大約是 AMC 8 後半段的難度。"
+}
+]
