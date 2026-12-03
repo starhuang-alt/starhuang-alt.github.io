@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青志獎提案站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday learning tool for high-school volunteer teams, warm and practical
+   IDEA a volunteer service record booklet: each station is a stamped page, from knowing the award to writing the portfolio
+   PICTURE the stamped route band on a volunteer-vest orange field; the active page opens below
+   COLOUR white ground, vest orange dominant field, deep ink, teal accent for awards and good marks, red for warnings
+   TYPE Noto Sans TC 900 titles, 400/500 text
+   LAYOUT laptop: route band full width then content max 1180px; phone: route scrolls sideways, content one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14110f);--ink:light-dark(#1c1714,#f1ebe6);--mute:light-dark(#62574f,#ad9f94);--main:light-dark(#d4520f,#f0692a);--tint:light-dark(#fdf0e7,#2a1d15);--line:light-dark(#eadbd0,#3a2d24);--acc:light-dark(#0b7a75,#3cc9c1);--red:light-dark(#c42b2b,#ff6b6b);--card:light-dark(#ffffff,#1b1613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{background:var(--main);color:#fff;padding:clamp(22px,3.5vw,40px) max(5vw,16px) 0}
+header.top h1{font-size:clamp(30px,4.6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:900;text-wrap:balance}
+header.top p{margin:0;max-width:64ch;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;align-items:center}
+.meta b{font-weight:700}
+.count{background:#fff;color:var(--main);border-radius:99px;padding:3px 12px;font-weight:900;white-space:nowrap}
+.route{margin-top:22px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.stn{flex:1 0 140px;scroll-snap-align:start;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:14px 10px 18px;text-align:left;position:relative;border-radius:14px 14px 0 0}
+.stn::before{content:"";position:absolute;left:10px;right:0;top:30px;border-top:2px dashed rgba(255,255,255,.5)}
+.stn:last-child::before{width:0;right:auto}
+.stamp{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--main);font-weight:900;font-size:15px;box-shadow:0 0 0 4px rgba(255,255,255,.28)}
+.stn .t{display:block;margin-top:8px;font-weight:700}
+.stn .s{display:block;font-size:13px;opacity:.88}
+.stn[aria-current=true]{background:var(--bg);color:var(--ink)}
+.stn[aria-current=true] .stamp{background:var(--acc);color:#fff;box-shadow:none}
+.stn[aria-current=true]::before{border-color:var(--line)}
+.stn:focus-visible{outline:3px solid #ffe0c9;outline-offset:-3px}
+section.view{display:none}section.view.on{display:block}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:900;text-wrap:balance}
+h3{font-size:19px;margin:0 0 8px;line-height:1.35}
+.lead{color:var(--mute);max-width:72ch;margin:0 0 22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tint{background:var(--tint);border-color:transparent}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin:6px 0 24px}
+.fg{border-top:3px solid var(--ink);padding-top:8px}
+.fg b{display:block;font-size:clamp(28px,3.6vw,40px);font-weight:900;line-height:1.1;white-space:nowrap}
+.fg span{font-size:14px;color:var(--mute)}
+.fg.hot{border-color:var(--main)}.fg.hot b{color:var(--main)}
+ul.clean{margin:0;padding-left:1.2em}ul.clean li{margin:5px 0}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--tint);color:var(--main);font-weight:500;white-space:nowrap}
+.tag.acc{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.tag.red{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+.tag.ink{background:var(--ink);color:var(--bg)}
+.bars .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bars .trk{height:22px;background:var(--tint);border-radius:6px;overflow:hidden}
+.bars .fill{height:100%;background:var(--main);border-radius:6px}
+.bars .fill.a{background:var(--acc)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:14px;color:var(--mute);font-weight:500}
+.tbl td.n{white-space:nowrap;font-weight:700}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.tl li b{white-space:nowrap}.tl li.now b{color:var(--main)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+input,select,textarea{font-size:16px;line-height:1.5;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 25%,transparent)}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 200px;width:auto}
+button.b{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--main);background:var(--main);color:#fff;cursor:pointer}
+button.b.ghost{background:transparent;color:var(--main)}
+button.b:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 35%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font:inherit;font-size:14px;min-height:38px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.case{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.case h4{margin:0;font-size:16px;line-height:1.45}
+.case .where{font-size:14px;color:var(--mute)}
+.case .out{font-size:14px;border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+.case .tg{display:flex;flex-wrap:wrap;gap:6px}
+.note{font-size:13px;color:var(--mute)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:4px}
+.field .hint{font-size:13px;color:var(--mute);margin-top:4px}
+.out-box{background:var(--tint);border-radius:14px;padding:18px;position:sticky;top:12px}
+.warn{color:var(--red);font-size:14px;margin:4px 0}
+.good{color:var(--acc);font-size:14px;margin:4px 0}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.crit{margin-bottom:14px}
+.crit summary{cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:10px;list-style:none;padding:12px 0;border-bottom:2px solid var(--ink)}
+.crit summary::-webkit-details-marker{display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:3px;accent-color:var(--main)}
+.dial{display:grid;place-items:center;margin:4px 0 10px}.dial svg{width:180px;height:180px}
+.cnt{font-size:13px;color:var(--mute);text-align:right}.cnt.over{color:var(--red);font-weight:700}
+.draft{white-space:pre-wrap;margin:8px 0 12px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.out-box{position:static}}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}.bars .row{grid-template-columns:6.8em minmax(0,1fr) 3em;font-size:14px}.stn{flex-basis:124px}.tl li{grid-template-columns:6.2em minmax(0,1fr)}.tbl{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="series-css">.series{background:#11161c;color:#e8edf3;font:14px/1.4 "Noto Sans TC",system-ui,sans-serif;padding:8px max(5vw,16px);display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}.series b{font-weight:700;margin-right:4px;white-space:nowrap}.series a{color:#e8edf3;text-decoration:none;padding:6px 10px;border-radius:99px;white-space:nowrap;min-height:32px;display:inline-flex;align-items:center}.series a:hover{background:rgba(255,255,255,.12)}.series a[aria-current=page]{background:#fff;color:#11161c;font-weight:700}.series a:focus-visible{outline:2px solid #9cc4ff}</style></head>
+<body>
+<nav class="series" aria-label="獎學金與計畫申請系列"><b>獎學金與計畫申請</b><a href="../dream/">海外圓夢提案站</a><a href="../volunteer/" aria-current="page">青志獎提案站</a><a href="../ysd/">青培計畫提案站</a><a href="../apply/">全部總覽</a></nav>
+<header class="top">
+ <div class="wrap">
+  <h1>青志獎：把志工服務變成得獎紀錄</h1>
+  <p>給高中志工團隊的提案引導站。走完七站：看懂規則、觀摩 24 支得獎的高中隊伍、找出評審喜歡的服務，再把你們的服務整理成能進決選的報名資料，最後寫進學習歷程。</p>
+  <div class="meta"><span class="count" id="countdown">第 4 屆收件中</span><span><b>截止</b> 115/12/21（一）中午 12:00</span><span><b>報名</b> <a style="color:#fff" href="https://youthvolunteer.yda.gov.tw">youthvolunteer.yda.gov.tw</a></span></div>
+  <nav class="route" id="route" aria-label="七站路線"></nav>
+ </div>
+</header>
+
+<main>
+<section class="view band" id="v-about"><div class="wrap">
+ <h2>獎勵「已經做過的服務」，6 人以上組隊報名</h2>
+ <p class="lead">青志獎是教育部青年發展署主辦的青年志工團隊競賽，看的是團隊當年度（115/1/1–12/20）在國內做的志願服務成果，不是還沒做的計畫。第 4 屆新增高中職、大專、社會青年三組，最高獎金提高到 10 萬元。</p>
+ <div class="figs">
+  <div class="fg hot"><b>39%</b><span>第 3 屆獲獎率（146 組報名，57 組獲獎）</span></div>
+  <div class="fg"><b>24 隊</b><span>第 3 屆高中職組進入決選，全數獲獎</span></div>
+  <div class="fg"><b>10 萬</b><span>第 4 屆最高獎金（深耕典範獎）</span></div>
+  <div class="fg"><b>6 分鐘</b><span>決選簡報，另有 4 分鐘詢答</span></div>
+ </div>
+ <div class="grid2">
+  <div class="panel">
+   <h3>誰可以報名</h3>
+   <ul class="clean">
+    <li>成員 15–35 歲（民國 80/1/1–100/12/31 出生），至少 6 人</li>
+    <li>指導老師不算團隊成員；成員名單送出後不能再改</li>
+    <li>高中職組以 15–未滿 18 歲學生為主；跨校混合隊依多數成員身分分組</li>
+    <li>服務面向：教育、環境、科技、健康、文化、社區</li>
+    <li>同一學校每組最多 3 隊通過初選（跨校團隊不受限）</li>
+    <li>國三生多半未滿 15 歲，請先確認出生年；不符年齡者不能列為成員</li>
+   </ul>
+  </div>
+  <div class="panel">
+   <h3>獎項與獎金（第 4 屆）</h3>
+   <table class="tbl"><thead><tr><th>獎項</th><th>獎金</th><th>名額與條件</th></tr></thead><tbody id="awardRows"></tbody></table>
+   <p class="note" style="margin-top:8px">獎金以學校或所屬組織名義請領，扣 10% 稅款；同一團隊不重複得獎。</p>
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel">
+   <h3>時程</h3>
+   <ul class="tl">
+    <li><b>115/11/1</b><span>開放線上報名，先註冊並下載新版檔案</span></li>
+    <li class="now"><b>12/20</b><span>服務成果計算到這天為止</span></li>
+    <li class="now"><b>12/21 12:00</b><span>報名截止，逾期或補件逾期都視同放棄</span></li>
+    <li><b>116 年 1–2 月</b><span>公布決選入圍名單</span></li>
+    <li><b>116 年 3 月上中旬</b><span>決選簡報與頒獎</span></li>
+   </ul>
+  </div>
+  <div class="panel">
+   <h3>要準備的文件</h3>
+   <ul class="clean">
+    <li>檢核表、封面、報名表（含指導老師、聯絡人、成員男女人數）</li>
+    <li>服務計畫內容摘要表：團隊介紹、服務緣起、內容與作法、評分項目說明</li>
+    <li>團隊成員一覽表（至少 6 人）</li>
+    <li>服務紀實照片 5–10 張，1280×720 以上、每張 1MB 以上，附說明</li>
+    <li>個資同意書暨切結書（全體成員與指導老師簽名）</li>
+    <li>加分資料：媒體報導、影音紀錄、過去志願服務得獎證明</li>
+   </ul>
+   <p class="note" style="margin-top:8px">承辦人：教育部黃先生 (02) 7736-5178；操作說明 reurl.cc/gaAznR</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-cases"><div class="wrap">
+ <h2>第 3 屆高中職組 24 支決選隊伍與得獎結果</h2>
+ <p class="lead">依青年署公告的入選名單和得獎名單整理。服務面向與「專長運用」「跨校」標籤由本站依隊名與方案名稱判讀。</p>
+ <div class="tools"><input id="q" type="search" placeholder="搜尋：急救、古蹟、偏鄉、宜蘭…" aria-label="搜尋隊伍"><select id="aw" aria-label="獎項"><option value="">全部獎項</option></select></div>
+ <div class="chips" id="areaChips"></div>
+ <p class="note" id="caseCount"></p>
+ <div class="cases" id="caseList"></div>
+</div></section>
+
+<section class="view band" id="v-news"><div class="wrap">
+ <h2>新聞裡的得獎隊伍：做得久、用專長、讓學弟妹接手</h2>
+ <p class="lead">挑出報導中對高中團隊最有參考價值的內容，每則附上原始報導連結。</p>
+ <div class="cases" id="newsList" style="margin-bottom:22px"></div>
+ <div class="grid2">
+  <div class="panel tint"><h3>三屆規模</h3><div class="bars" id="yearBars"></div><p class="note">第 2 屆 106 組報名、55 組獲獎；第 3 屆 146 組報名、57 組獲獎。</p></div>
+  <div class="panel"><h3>從新聞看見的共同點</h3>
+   <ul class="clean">
+    <li>連續多年服務同一群人：內農連兩屆拿下高中職組最高獎</li>
+    <li>把科別專長變成服務：汽車科修輔具、戲曲學生唱歌仔戲、工農學生教無人機</li>
+    <li>建立傳承：希望工程團隊招收剛考完會考的國三生，一屆接一屆</li>
+    <li>經費自己想辦法：義賣自籌，讓評審看到團隊主導性</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-analysis"><div class="wrap">
+ <h2>進得了決選就有獎；拿到前三等獎項的隊伍，多半用了專長</h2>
+ <p class="lead">以下依 24 支決選隊伍即時計算。第 3 屆決選隊伍沒有拿到其他獎項的，都獲頒佳行獎，所以關鍵在先擠進決選（各組至多錄取一半的報名隊伍）。</p>
+ <div class="grid2">
+  <div class="panel"><h3>決選隊伍的服務面向</h3><div class="bars" id="areaBars"></div></div>
+  <div class="panel"><h3>得獎等級 × 隊伍特徵</h3><div class="bars" id="featBars"></div><p class="note">「前三等獎」指青年志霸、績優服務、志能運用三獎，共 11 隊。</p></div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel"><h3>評分比重</h3><div class="bars" id="wBars"></div><p class="note">「具體成果」和「社會影響力」合計占 50%，報名資料要有數字。</p></div>
+  <div class="panel"><h3>決選簡報怎麼進行</h3>
+   <ul class="clean">
+    <li>簡報 6 分鐘、詢答 4 分鐘，委員統問統答</li>
+    <li>最多 6 人上台，都必須是名單上的成員</li>
+    <li>建議一人講需求與緣起、一人講做法、一人講數據成果、一人講反思與傳承</li>
+   </ul>
+  </div>
+ </div>
+ <div class="grid3" style="margin-top:18px">
+  <div class="panel"><h3><span class="tag acc">較易得獎</span> 專長型</h3><p>科別或社團專長直接解決需求：修機車輔具、急救教學、程式營隊、古蹟解說、無人機。評審容易看見「只有你們做得到」。</p></div>
+  <div class="panel"><h3><span class="tag acc">較易得獎</span> 長期陪伴型</h3><p>固定服務同一所偏鄉小學、同一個社區或族群，逐年改版。深耕典範獎甚至要求連續服務 3 年。</p></div>
+  <div class="panel"><h3><span class="tag acc">較易得獎</span> 議題創新型</h3><p>切入少有人做的對象：自閉症兒童的西洋棋社交課、印尼移工清真文化、蝙蝠保育、手作肥皂推廣洗手。</p></div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3><span class="tag red">容易落選</span> 常見問題</h3>
+  <ul class="clean">
+   <li>只列活動流水帳，沒寫服務對象「需要什麼」和怎麼知道的</li>
+   <li>一次性活動，看不出今年和去年有什麼改進或延續</li>
+   <li>老師主導、學生只是出席，團隊主導性不足</li>
+   <li>只有時數，沒有受益人數、前後測、回饋等成果證據</li>
+   <li>照片解析度不足、缺說明，或成員名單漏人、文件不齊</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="view band" id="v-ideate"><div class="wrap">
+ <h2>把你們的服務整理成一句話方案</h2>
+ <p class="lead">已經有服務經驗的團隊，用這張卡整理今年的內容；還沒開始的團隊，用它設計明年的服務。右邊會即時組出摘要並提示缺口。內容只存在這台裝置的瀏覽器。</p>
+ <div class="split">
+  <div>
+   <div class="field"><label for="i-team">團隊與專長</label><input id="i-team" placeholder="例：12 位化學社學生，會手作皂與基礎微生物檢測"></div>
+   <div class="field"><label for="i-who">服務對象與需求（附上你們怎麼知道）</label><textarea id="i-who" placeholder="例：偏鄉國小學童洗手率低，校護統計腸胃炎請假一學期 40 人次"></textarea></div>
+   <div class="field"><label for="i-how">做法、頻率與期間</label><textarea id="i-how" placeholder="例：每月一次到校帶洗手科學課，學童自製肥皂帶回家，共 8 次"></textarea></div>
+   <div class="field"><label for="i-res">合作資源</label><input id="i-res" placeholder="例：國小校護、在地肥皂工坊捐原料、學校家長會補助"></div>
+   <div class="field"><label for="i-out">具體成果（數字）</label><textarea id="i-out" placeholder="例：服務 180 人次，洗手正確率由 35% 提升到 82%，製作 300 塊皂"></textarea></div>
+   <div class="field"><label for="i-imp">影響力與延續</label><textarea id="i-imp" placeholder="例：教案交給國小自行延續，明年由高一學弟妹接手並擴到第 2 校"></textarea></div>
+   <div class="grid2">
+    <div class="field"><label for="i-area">服務面向</label><select id="i-area"></select></div>
+    <div class="field"><label for="i-n">成員人數</label><input id="i-n" type="number" min="1" inputmode="numeric" placeholder="12"></div>
+   </div>
+   <button class="b ghost" type="button" id="i-reset">清空重填</button>
+  </div>
+  <aside class="out-box" aria-live="polite">
+   <span class="tag">服務方案摘要</span>
+   <p class="draft" id="o-sum"></p>
+   <div id="o-check"></div>
+   <button class="b" type="button" id="o-copy" style="margin-top:10px">複製到摘要表</button>
+  </aside>
+ </div>
+</div></section>
+
+<section class="view band" id="v-revise"><div class="wrap">
+ <h2>對照 5 項評分，修到進決選</h2>
+ <p class="lead">勾選報名資料已經寫到的項目，右邊依官方比重（20／20／10／25／25）估算完整度。這是自我檢核，不代表評審結果。</p>
+ <div class="split">
+  <div id="critList"></div>
+  <aside class="out-box">
+   <div class="dial"><svg viewBox="0 0 180 180" id="dial" role="img" aria-label="完整度"></svg></div>
+   <div id="dialMsg" style="text-align:center;font-weight:700"></div>
+   <div class="bars" id="critBars" style="margin-top:10px"></div>
+  </aside>
+ </div>
+ <div class="grid2" style="margin-top:22px">
+  <div class="panel">
+   <h3>12/21 前的倒數工作</h3>
+   <ul class="tl" id="todo"></ul>
+  </div>
+  <div class="panel">
+   <h3>照片怎麼選</h3>
+   <ul class="clean">
+    <li>挑能證明 5 個評分項目的畫面：需求訪談、服務過程、受服務者參與、成果展示、學弟妹傳承</li>
+    <li>每張寫一句說明：時間、地點、在做什麼、有多少人</li>
+    <li>以學生為主角，避免整排合照；涉及兒少要先取得同意並避免拍到正臉</li>
+    <li>解析度至少 1280×720，檔案 1MB 以上</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-record"><div class="wrap">
+ <h2>把青志獎寫進學習歷程</h2>
+ <p class="lead">不論有沒有得獎，一年的服務都是很好的多元表現。填完下面欄位，會組出多元表現簡述（100 字以內）和反思草稿。</p>
+ <div class="split">
+  <div>
+   <div class="field"><label for="r-role">我的角色</label><input id="r-role" placeholder="例：Soap 志工隊副隊長，負責課程設計"></div>
+   <div class="field"><label for="r-what">我們做了什麼</label><input id="r-what" placeholder="例：到偏鄉國小帶 8 次洗手科學課"></div>
+   <div class="field"><label for="r-me">我個人負責與遇到的困難</label><textarea id="r-me" placeholder="例：第一次上課學童聽不懂界面活性劑，我改用泡泡實驗示範"></textarea></div>
+   <div class="field"><label for="r-num">成果數字與獎項</label><input id="r-num" placeholder="例：服務 180 人次，獲第 4 屆青志獎績優服務獎"></div>
+   <div class="field"><label for="r-learn">我學到什麼</label><textarea id="r-learn" placeholder="例：服務要先問對方需要什麼，而不是我想給什麼"></textarea></div>
+   <div class="field"><label for="r-next">和未來科系的連結</label><input id="r-next" placeholder="例：想讀公共衛生，研究兒童健康促進"></div>
+  </div>
+  <aside class="out-box" aria-live="polite">
+   <span class="tag">多元表現簡述</span>
+   <p class="draft" id="r-short"></p>
+   <div class="cnt" id="r-cnt"></div>
+   <span class="tag" style="margin-top:12px">反思草稿</span>
+   <p class="draft" id="r-long"></p>
+   <button class="b" type="button" id="r-copy">複製兩段文字</button>
+  </aside>
+ </div>
+ <div class="grid3" style="margin-top:22px">
+  <div class="panel"><h3>每次服務後</h3><ul class="clean"><li>記錄日期、時數、人數、受益人數</li><li>拍 3 張以上照片並寫一句說明</li><li>收集受服務者的回饋單或一句話</li></ul></div>
+  <div class="panel"><h3>報名與決選</h3><ul class="clean"><li>保存摘要表各版本，記下改了什麼</li><li>錄下排練簡報，留作口說練習證據</li><li>記下評審提問與自己的回答</li></ul></div>
+  <div class="panel"><h3>結束後</h3><ul class="clean"><li>獎狀、新聞報導存成 PDF</li><li>寫交接手冊給學弟妹，這也是傳承證據</li><li>挑一張最能說明影響的照片放進歷程</li></ul></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">資料整理自教育部青年發展署青志獎簡章（115.09.30 修訂）、第 3 屆入選與得獎名單，以及教育部、自由時報、聯合報、國語日報、Yahoo 新聞等報導（2026 年 12 月整理）。請以 <a href="https://www.yda.gov.tw/plan.aspx?p=1053">青年署計畫頁</a> 最新公告為準。</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const AREAS=["教育","環境","科技","健康","文化","社區"];
+const AW=[["深耕典範獎","10 萬","至多 2 組；曾獲志能運用獎以上且連續服務 3 年"],["青年志霸獎","5 萬","每組 1 名，含海外與國內參訪"],["績優服務獎","4 萬","每組 3–4 名，含海外與國內參訪"],["志能運用獎","3 萬","每組 3–5 名，含國內參訪；把專長用在服務"],["樂苗新秀獎","2 萬","每組 1–3 名；近 3 年未曾獲獎的新團隊"],["佳行獎","1 萬","不限名額；決選未獲上述獎項者"]];
+// [隊名, 方案, 學校, 面向, 獎項, 專長, 跨校, 說明]
+const T=[
+["希望工程學習輔導團隊","服務學習的路上、書寫陪伴的詩篇","彰化高中等 13 所高中職","教育","佳行獎",0,1,"18 年跨校團隊，義賣自籌經費，寒暑假到偏鄉辦營隊與課輔"],
+["2025內農修修志工服務隊","內農修修志工服務隊","國立內埔農工","社區","青年志霸獎",1,0,"汽車科學生替長者修機車、身障輔具、農具，成立單車再生站"],
+["協同紅十字青少年服務隊","向下扎根，向上關懷：菁埔國小偏鄉教育與若竹兒關懷深耕計畫","嘉義協同高中、紅十字會嘉義縣支會","教育","佳行獎",0,1,""],
+["華僑高中根與芽志願服務社團","年輪裡的「新」芽","國立華僑高中","環境","志能運用獎",0,0,""],
+["屏榮高中多媒體設計科設計志工團隊","媒你不可","屏東屏榮高中","社區","佳行獎",1,0,""],
+["弘文高中古蹟解說服務隊","「古蹟」與它們的產地","臺中弘文高中","文化","志能運用獎",1,0,""],
+["台灣青少年西洋棋志工團","棋思愛語：自閉症譜系兒童社交技巧促進計畫","跨校學生組織","健康","績優服務獎",1,1,""],
+["奎山暖核食物銀行","食物銀行•暖心行動","臺北奎山實驗高中","社區","佳行獎",0,0,""],
+["高雄高商救護隊","頂呱呱急救學習營","高雄高商","健康","佳行獎",1,0,""],
+["嘉科實中扶少團","一起長大的海洋冒險","國立嘉科實中","環境","績優服務獎",0,0,""],
+["青春共振","花蓮X台北 青春共振","臺北靜心高中","教育","績優服務獎",0,0,""],
+["電力特攻隊","匠心修護，讓溫暖再次亮起","宜鼎國際教育基金會","社區","佳行獎",1,1,""],
+["建中使節團暨敦化扶輪社扶少團","看不見的距離，看得見的學習：攜手計畫與澎湖海洋永續教育營隊","臺北建國高中","教育","績優服務獎",0,0,""],
+["復旦高中科技服務志工-未來之翼","程式入魂，與科技共舞！","桃園復旦高中","科技","佳行獎",1,0,""],
+["修蛋吉咧青年志工團","2025樂學島計畫","臺中高工、水源地文教基金會","教育","佳行獎",1,1,""],
+["微羽星空青少年志工團","不同帆想育樂營、飛轉田肚暑假育樂營","高雄高中","教育","志能運用獎",0,0,""],
+["跟著我做絕對隊","果凍花待放 越冷越芬芳","羅東高商等 8 校（含國中、特教學校）","社區","佳行獎",0,1,""],
+["松山工農無人機志工團隊","2025年無人機志工服務營","臺北松山工農","科技","樂苗新秀獎",1,0,""],
+["青真情志工隊","心心相印：印尼清真文化推廣與共融","蘭陽女中等 7 校","文化","佳行獎",0,1,"多元文化背景青年，在南方澳清真寺辦營隊"],
+["蘭Young唱歌仔志工隊","青春戲台•蘭陽傳愛","師大附中、臺灣戲曲學院等 7 校","文化","樂苗新秀獎",1,1,""],
+["後山好靚青年志工隊","環保、永續、迎向幸「蝠」","慈大附中、花蓮高中等 4 校","環境","志能運用獎",0,1,""],
+["High School Soap Lab","Wash Well, We Care","成功高中、康橋（秀岡、林口）、北一女等 7 校＋日本 NIC","健康","績優服務獎",1,1,""],
+["松山高中紅十字青少年服務隊","因為有愛，點亮紅十的生命光彩","臺北松山高中","健康","佳行獎",0,0,""],
+["展心計畫","STEAM 偏鄉教育推廣活動","南科實中、南光高中等 9 校","教育","志能運用獎",1,1,""]];
+const RANK=["青年志霸獎","績優服務獎","志能運用獎","樂苗新秀獎","佳行獎"];
+const NEWS=[
+["內農修修志工服務隊｜連兩屆最高獎","汽車科學生走進屏東社區與原民部落，修機車、電風扇、電鍋、農機具，也修復廢棄腳踏車。第 2 屆以「內農機車志工服務隊」拿下同一獎項。","國語日報 2026/5/12","https://www.mdnkids.com/content.asp?Link_String_=245C00000IGAKGB"],
+["希望工程學習輔導團隊｜18 年跨校傳承","由國小校長發起、70 名高中職生組成的校外團隊，課餘義賣籌經費，寒暑假到偏鄉辦營隊與課輔；每年招收剛考完會考的國三生。","自由時報 2025/5/20","https://news.ltn.com.tw/news/Changhua/paper/1707571"],
+["宜蘭 5 隊獲獎｜國高中生跨校","蘭Young唱歌仔獲樂苗新秀獎，青真情、跟著我做絕對隊、借物少年、蕃薯球獲佳行獎，成員涵蓋國高中生，也有連續 2 年獲獎的隊伍。","宜蘭大新聞 2026/4","https://www.bignews.tw/%E7%AC%AC3%E5%B1%86%E3%80%8C%E9%9D%92%E5%BF%97%E7%8D%8E%E3%80%8D%E5%AE%9C%E8%98%AD%E7%B8%A35%E9%9A%8A%E7%8D%B2%E7%8D%8E-%E4%BB%A3%E7%90%86%E7%B8%A3%E9%95%B7%E8%A1%A8%E6%8F%9A-134039.html"],
+["嘉科實中扶少團｜績優服務獎","老師指出學生在活動規劃、資源整合與公共參與都有表現，證明高中生能回應社會需求。","自由時報 2026/3/26","https://news.ltn.com.tw/news/life/breakingnews/5383283"],
+["北醫楓杏服務隊｜帶高中生一起服務","大專組最高獎，18 年在澎湖與偏鄉義診衛教，並透過「天人菊計畫」帶在地高中生投入服務。高中團隊也可以找大學服務隊合作。","Yahoo 新聞 2026/5","https://tw.news.yahoo.com/%E9%9D%92%E5%B9%B4%E5%BF%97%E5%B7%A5%E5%AF%A6%E7%8F%BE%E7%A4%BE%E6%9C%83%E5%85%B1%E5%A5%BD-%E8%B3%B4%E7%B8%BD%E7%B5%B1%E6%8E%A5%E8%A6%8B%E9%9D%92%E5%BF%97%E7%8D%8E%E5%9C%98%E9%9A%8A%E8%82%AF%E5%AE%9A%E5%89%B5%E6%96%B0%E8%A1%8C%E5%8B%95-235726603.html"]];
+const W=[["需求掌握",20],["永續投入與資源",20],["團隊主導性",10],["具體成果",25],["社會影響力",25]];
+const CRIT=[["受服務對象需求掌握度",20,["寫出服務對象是誰、在哪裡、有多少人","用訪談、問卷或統計說明需求從哪裡來","說明服務方案如何對應這個需求"]],["服務永續投入及資源結合",20,["服務持續多次，寫出期間與頻率","說明和去年相比改進了什麼","列出合作單位、捐助或在地夥伴","有學弟妹接手或交接機制"]],["團隊主導性",10,["企劃、聯繫、執行由學生負責","寫出成員分工與各自負責的部分"]],["服務具體成果",25,["列出服務時數、人次、受益人數","有前後比較（前後測、改變的數字）","附 5–10 張高解析照片並寫說明"]],["社會影響力",25,["說明受服務者或社區的具體改變","有媒體報導、影音或外部肯定","寫出成員自身的反思與成長"]]];
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("qzj:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("qzj:"+k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1600)};
+const copy=async x=>{try{await navigator.clipboard.writeText(x);toast("已複製")}catch(e){toast("無法自動複製，請手動選取")}};
+const bar=(rows,max,acc)=>rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><div class="trk"><div class="fill${acc?" a":""}" style="width:${(r[1]/max*100).toFixed(1)}%"></div></div><span class="v">${esc(r[1])}${esc(r[2]||"")}</span></div>`).join("");
+
+// 倒數
+{const d=Math.ceil((new Date("2026-12-21T12:00:00+08:00")-new Date())/864e5);$("#countdown").textContent=d>0?`報名倒數 ${d} 天`:"第 4 屆報名已截止";}
+
+// 路線
+const ST=[["about","認識青志獎","規則與獎項"],["cases","學長姐隊伍","24 支決選隊"],["news","新聞報導","得獎故事"],["analysis","可行性分析","哪類容易得獎"],["ideate","整理方案","一句話摘要"],["revise","修正檢核","對照評分"],["record","歷程撰寫","留下學習歷程"]];
+$("#route").innerHTML=ST.map((s,i)=>`<button class="stn" type="button" data-v="${s[0]}"><span class="stamp">${i+1}</span><span class="t">${s[1]}</span><span class="s">${s[2]}</span></button>`).join("");
+const show=()=>{const h=(location.hash||"#about").slice(1),v=ST.some(s=>s[0]==h)?h:"about";document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id=="v-"+v));document.querySelectorAll(".stn").forEach(b=>{const on=b.dataset.v==v;b.setAttribute("aria-current",on);if(on)b.scrollIntoView({block:"nearest",inline:"nearest"})})};
+$("#route").addEventListener("click",e=>{const b=e.target.closest(".stn");if(!b)return;location.hash=b.dataset.v;window.scrollTo({top:0})});
+$("#route").addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;const i=Math.max(0,ST.findIndex(s=>"#"+s[0]==(location.hash||"#about"))),n=Math.max(0,Math.min(ST.length-1,i+(e.key=="ArrowRight"?1:-1)));location.hash=ST[n][0];document.querySelectorAll(".stn")[n].focus()});
+window.addEventListener("hashchange",show);show();
+
+$("#awardRows").innerHTML=AW.map(a=>`<tr><td>${esc(a[0])}</td><td class="n">${esc(a[1])}</td><td>${esc(a[2])}</td></tr>`).join("");
+
+// 隊伍
+let area="";
+$("#aw").innerHTML+=RANK.map(r=>`<option>${r}</option>`).join("");
+$("#areaChips").innerHTML=`<button class="chip" data-a="" aria-pressed="true">全部面向</button>`+AREAS.map(a=>`<button class="chip" data-a="${a}" aria-pressed="false">${a}</button>`).join("");
+const sorted=[...T].sort((a,b)=>RANK.indexOf(a[4])-RANK.indexOf(b[4]));
+const renderCases=()=>{const q=$("#q").value.trim(),w=$("#aw").value;const L=sorted.filter(t=>(!area||t[3]==area)&&(!w||t[4]==w)&&(!q||t.join(" ").includes(q)));
+$("#caseCount").textContent=`顯示 ${L.length} 隊`;
+$("#caseList").innerHTML=L.length?L.map(t=>`<article class="case"><div class="tg"><span class="tag ${RANK.indexOf(t[4])<3?"acc":""}">${esc(t[4])}</span><span class="tag">${esc(t[3])}</span>${t[5]?'<span class="tag ink">專長運用</span>':""}${t[6]?'<span class="tag">跨校</span>':""}</div><h4>${esc(t[0])}</h4><div class="where">${esc(t[2])}</div><div class="out"><b>方案：</b>${esc(t[1])}${t[7]?`<br>${esc(t[7])}`:""}</div></article>`).join(""):'<p class="note">沒有符合的隊伍，換個條件試試。</p>'};
+$("#areaChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;area=b.dataset.a;document.querySelectorAll("#areaChips .chip").forEach(x=>x.setAttribute("aria-pressed",x==b));renderCases()});
+$("#q").addEventListener("input",renderCases);$("#aw").addEventListener("change",renderCases);renderCases();
+
+// 新聞
+$("#newsList").innerHTML=NEWS.map(n=>`<article class="case"><h4>${esc(n[0])}</h4><div class="where" style="color:var(--ink)">${esc(n[1])}</div><div class="out note"><a href="${esc(n[3])}">${esc(n[2])}</a></div></article>`).join("");
+$("#yearBars").innerHTML=bar([["第 2 屆報名",106],["第 2 屆獲獎",55],["第 3 屆報名",146],["第 3 屆獲獎",57]],146);
+
+// 分析
+const ac={};T.forEach(t=>ac[t[3]]=(ac[t[3]]||0)+1);
+$("#areaBars").innerHTML=bar(Object.entries(ac).sort((a,b)=>b[1]-a[1]).map(r=>[r[0],r[1]," 隊"]),Math.max(...Object.values(ac)));
+const top=T.filter(t=>RANK.indexOf(t[4])<3),rest=T.filter(t=>RANK.indexOf(t[4])>=3),pct=(L,i)=>Math.round(L.filter(t=>t[i]).length/L.length*100);
+$("#featBars").innerHTML=bar([["前三等：專長",pct(top,5),"%"],["其他：專長",pct(rest,5),"%"],["前三等：跨校",pct(top,6),"%"],["其他：跨校",pct(rest,6),"%"]],100,1);
+$("#wBars").innerHTML=bar(W.map(w=>[w[0],w[1],"%"]),25);
+
+// 整理方案
+$("#i-area").innerHTML=AREAS.map(a=>`<option>${a}</option>`).join("");
+const IK=["team","who","how","res","out","imp","area","n"];
+const idea=store.get("idea",{team:"12 位化學社學生，會手作皂與基礎微生物檢測",who:"偏鄉國小學童洗手率低，校護統計腸胃炎請假一學期 40 人次",how:"每月一次到校帶洗手科學課，學童自製肥皂帶回家，共 8 次",res:"國小校護、在地肥皂工坊捐原料、學校家長會補助",out:"服務 180 人次，洗手正確率由 35% 提升到 82%，製作 300 塊皂",imp:"教案交給國小自行延續，明年由高一學弟妹接手並擴到第 2 校",area:"健康",n:"12"});
+IK.forEach(k=>{const el=$("#i-"+k);el.value=idea[k]||"";el.addEventListener("input",()=>{idea[k]=el.value;store.set("idea",idea);renderIdea()})});
+const renderIdea=()=>{const v=k=>(idea[k]||"").trim();const b=x=>v(x)||"＿＿";
+$("#o-sum").textContent=`【團隊介紹】${b("team")}。\n【服務緣起】${b("who")}。\n【內容與作法】${b("how")}；合作夥伴：${b("res")}。\n【具體成果】${b("out")}。\n【影響與延續】${b("imp")}。`;
+const w=[],g=[],n=+v("n");
+if(n&&n<6)w.push("成員少於 6 人，不符資格");else if(n>=6)g.push(`成員 ${n} 人，符合至少 6 人`);
+if(!/\d/.test(v("who")))w.push("需求沒有數字或來源，補上訪談、問卷或統計");else g.push("需求有具體證據");
+if(!/\d/.test(v("how")))w.push("做法沒寫次數或期間，評審看不出持續投入");
+if(!/\d/.test(v("out")))w.push("成果沒有數字：補上人次、受益人數或前後比較");else if(/提升|由|從|前後/.test(v("out")))g.push("成果有前後比較，對應「具體成果」25%");else w.push("成果有數字，但缺前後比較");
+if(!v("res"))w.push("沒有合作資源，「永續投入與資源」20% 會失分");
+if(!/學弟|學妹|接手|延續|傳承|明年/.test(v("imp")))w.push("寫出延續或傳承計畫，對應社會影響力");else g.push("有延續與傳承規劃");
+$("#o-check").innerHTML=g.map(x=>`<p class="good">✓ ${esc(x)}</p>`).join("")+w.map(x=>`<p class="warn">！${esc(x)}</p>`).join("")};
+renderIdea();
+$("#i-reset").addEventListener("click",()=>{IK.forEach(k=>{idea[k]=k=="area"?"教育":"";$("#i-"+k).value=idea[k]});store.set("idea",idea);renderIdea()});
+$("#o-copy").addEventListener("click",()=>copy(`服務面向：${idea.area||""}\n`+$("#o-sum").textContent));
+
+// 檢核
+const ck=store.get("chk",{});
+$("#critList").innerHTML=CRIT.map((c,i)=>`<details class="crit" open><summary><span>${esc(c[0])}</span><span class="tag">${c[1]}%</span></summary>${c[2].map((t,j)=>`<label class="chk"><input type="checkbox" id="ck-${i}-${j}" ${ck[i+"-"+j]?"checked":""}><span>${esc(t)}</span></label>`).join("")}</details>`).join("");
+const renderDial=()=>{let tot=0;const rows=CRIT.map((c,i)=>{const p=c[2].filter((_,j)=>ck[i+"-"+j]).length/c[2].length;tot+=p*c[1];return[W[i][0],Math.round(p*c[1]),"/"+c[1]]});
+const s=Math.round(tot),R=72,L=2*Math.PI*R,col=s>=80?"var(--acc)":s>=60?"var(--main)":"var(--red)";
+$("#dial").innerHTML=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--line)" stroke-width="16"/><circle cx="90" cy="90" r="${R}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${L*s/100} ${L}" transform="rotate(-90 90 90)" style="transition:stroke-dasharray .4s"/><text x="90" y="98" text-anchor="middle" font-size="40" font-weight="900" fill="var(--ink)">${s}</text><text x="90" y="124" text-anchor="middle" font-size="14" fill="var(--mute)">/ 100</text>`;
+$("#dialMsg").textContent=s>=80?"資料完整，開始練 6 分鐘簡報":s>=60?"有基礎，先補成果數字與影響力":"先把需求證據和服務紀錄整理出來";
+$("#critBars").innerHTML=bar(rows,25,1)};
+$("#critList").addEventListener("change",e=>{const m=e.target.id.match(/ck-(\d+)-(\d+)/);if(!m)return;ck[m[1]+"-"+m[2]]=e.target.checked;store.set("chk",ck);renderDial()});
+renderDial();
+$("#todo").innerHTML=[["今天","到青年志工網站註冊，下載新版報名檔"],["12/7 前","收齊全體成員出生日期，確認都滿 15 歲，定下名單"],["12/10 前","整理今年所有服務紀錄：日期、時數、人次、受益人數"],["12/14 前","用「整理方案」寫好摘要表初稿，請指導老師修改"],["12/18 前","選 5–10 張照片寫說明；收齊個資同意書簽名"],["12/20","補上最後一次服務的數據，全員再檢查一次"],["12/21 上午","上傳並確認收到完成通知，別拖到中午"]].map((t,i)=>`<li class="${i>=5?"now":""}"><b>${t[0]}</b><span>${esc(t[1])}</span></li>`).join("");
+
+// 歷程
+const RK=["role","what","me","num","learn","next"];
+const rec=store.get("rec",{role:"Soap 志工隊副隊長，負責課程設計",what:"到偏鄉國小帶 8 次洗手科學課",me:"第一次上課學童聽不懂界面活性劑，我改用泡泡實驗示範",num:"服務 180 人次，洗手正確率提升到 82%",learn:"服務要先問對方需要什麼，而不是我想給什麼",next:"想讀公共衛生，研究兒童健康促進"});
+RK.forEach(k=>{const el=$("#r-"+k);el.value=rec[k]||"";el.addEventListener("input",()=>{rec[k]=el.value;store.set("rec",rec);renderRec()})});
+const renderRec=()=>{const v=k=>(rec[k]||"").trim()||"＿＿";
+const sh=`擔任${v("role")}，${v("what")}。${v("num")}。`;
+$("#r-short").textContent=sh;const n=[...sh].length,c=$("#r-cnt");c.textContent=`${n} / 100 字`;c.classList.toggle("over",n>100);
+$("#r-long").textContent=`【我的角色】${v("role")}。\n【做了什麼】${v("what")}。\n【困難與調整】${v("me")}。\n【成果】${v("num")}。\n【反思】${v("learn")}。\n【未來】${v("next")}。`};
+renderRec();
+$("#r-copy").addEventListener("click",()=>copy($("#r-short").textContent+"\n\n"+$("#r-long").textContent));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青培計畫提案站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday learning tool for junior-high and senior-high researchers, precise and encouraging
+   IDEA a lab notebook: grid-paper header, each station a numbered experiment page from reading the rules to writing the portfolio
+   PICTURE the route band over a grid-paper teal field; active page opens below
+   COLOUR white ground, lab teal dominant, deep ink, coral accent for pass marks and key numbers, red for warnings
+   TYPE Noto Sans TC 900 titles, 400/500 text
+   LAYOUT laptop: band then content max 1180px; phone: route scrolls sideways, one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1517);--ink:light-dark(#142024,#e6f0f2);--mute:light-dark(#53656b,#97aab0);--main:light-dark(#0b6b86,#2aa7c9);--tint:light-dark(#e8f4f8,#13262d);--line:light-dark(#d3e3e9,#26383f);--acc:light-dark(#e2553a,#ff7a5c);--red:light-dark(#c0262d,#ff6b6b);--ok:light-dark(#127a4c,#45c98d);--card:light-dark(#ffffff,#121c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--main)}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{background-color:var(--main);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px;color:#fff;padding:clamp(22px,3.5vw,40px) max(5vw,16px) 0}
+header.top h1{font-size:clamp(30px,4.6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:900;text-wrap:balance}
+header.top p{margin:0;max-width:66ch;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;align-items:center}
+.meta b{font-weight:700}
+.count{background:#fff;color:var(--main);border-radius:99px;padding:3px 12px;font-weight:900;white-space:nowrap}
+.route{margin-top:22px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.stn{flex:1 0 150px;scroll-snap-align:start;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:14px 10px 18px;text-align:left;position:relative;border-radius:14px 14px 0 0}
+.stn::before{content:"";position:absolute;left:10px;right:0;top:30px;border-top:2px dashed rgba(255,255,255,.5)}
+.stn:last-child::before{width:0;right:auto}
+.stamp{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#fff;color:var(--main);font-weight:900;font-size:15px;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.stn .t{display:block;margin-top:8px;font-weight:700}
+.stn .s{display:block;font-size:13px;opacity:.88}
+.stn[aria-current=true]{background:var(--bg);color:var(--ink)}
+.stn[aria-current=true] .stamp{background:var(--acc);color:#fff;box-shadow:none}
+.stn[aria-current=true]::before{border-color:var(--line)}
+.stn:focus-visible{outline:3px solid #cdeefa;outline-offset:-3px}
+section.view{display:none}section.view.on{display:block}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:900;text-wrap:balance}
+h3{font-size:19px;margin:0 0 8px;line-height:1.35}
+.lead{color:var(--mute);max-width:72ch;margin:0 0 22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tint{background:var(--tint);border-color:transparent}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin:6px 0 24px}
+.fg{border-top:3px solid var(--ink);padding-top:8px}
+.fg b{display:block;font-size:clamp(28px,3.6vw,40px);font-weight:900;line-height:1.1;white-space:nowrap}
+.fg span{font-size:14px;color:var(--mute)}
+.fg.hot{border-color:var(--acc)}.fg.hot b{color:var(--acc)}
+ul.clean,ol.clean{margin:0;padding-left:1.3em}ul.clean li,ol.clean li{margin:5px 0}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--tint);color:var(--main);font-weight:500;white-space:nowrap}
+.tag.acc{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.tag.red{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+.tag.ink{background:var(--ink);color:var(--bg)}
+.bars .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bars .trk{height:22px;background:var(--tint);border-radius:6px;overflow:hidden;position:relative}
+.bars .fill{height:100%;background:var(--main);border-radius:6px}
+.bars .fill.a{background:var(--acc)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:14px;color:var(--mute);font-weight:500}
+.tbl td.n{white-space:nowrap;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.tl li b{white-space:nowrap}.tl li.now b{color:var(--acc)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+input,select,textarea{font-size:16px;line-height:1.5;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 25%,transparent)}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 210px;width:auto}
+button.b{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--main);background:var(--main);color:#fff;cursor:pointer}
+button.b.ghost{background:transparent;color:var(--main)}
+button.b:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 35%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font:inherit;font-size:14px;min-height:38px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.case{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.case h4{margin:0;font-size:15.5px;line-height:1.5;font-weight:700}
+.case .tg{display:flex;flex-wrap:wrap;gap:6px}
+.note{font-size:13px;color:var(--mute)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:4px}
+.field .hint{font-size:13px;color:var(--mute);margin-top:4px}
+.out-box{background:var(--tint);border-radius:14px;padding:18px;position:sticky;top:12px}
+.warn{color:var(--red);font-size:14px;margin:4px 0}
+.good{color:var(--ok);font-size:14px;margin:4px 0}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.crit{margin-bottom:14px}
+.crit summary{cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:10px;list-style:none;padding:12px 0;border-bottom:2px solid var(--ink)}
+.crit summary::-webkit-details-marker{display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:3px;accent-color:var(--main)}
+.dial{display:grid;place-items:center;margin:4px 0 10px}.dial svg{width:180px;height:180px}
+.cnt{font-size:13px;color:var(--mute);text-align:right}.cnt.over{color:var(--red);font-weight:700}
+.draft{white-space:pre-wrap;margin:8px 0 12px;font-size:15px}
+.big{font-size:20px;font-weight:900;line-height:1.4;margin:6px 0 12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.out-box{position:static}}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}.bars .row{grid-template-columns:6.6em minmax(0,1fr) 3.2em;font-size:14px}.stn{flex-basis:128px}.tl li{grid-template-columns:6em minmax(0,1fr)}.tbl{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="series-css">.series{background:#11161c;color:#e8edf3;font:14px/1.4 "Noto Sans TC",system-ui,sans-serif;padding:8px max(5vw,16px);display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}.series b{font-weight:700;margin-right:4px;white-space:nowrap}.series a{color:#e8edf3;text-decoration:none;padding:6px 10px;border-radius:99px;white-space:nowrap;min-height:32px;display:inline-flex;align-items:center}.series a:hover{background:rgba(255,255,255,.12)}.series a[aria-current=page]{background:#fff;color:#11161c;font-weight:700}.series a:focus-visible{outline:2px solid #9cc4ff}</style></head>
+<body>
+<nav class="series" aria-label="獎學金與計畫申請系列"><b>獎學金與計畫申請</b><a href="../dream/">海外圓夢提案站</a><a href="../volunteer/">青志獎提案站</a><a href="../ysd/" aria-current="page">青培計畫提案站</a><a href="../apply/">全部總覽</a></nav>
+<header class="top">
+ <div class="wrap">
+  <h1>青培計畫：讓你的科學問題遇見大學教授</h1>
+  <p>給國二到高二學生的提案引導站。科教館「青少年科學人才培育計畫」為通過的研究配對大學教授，提供經費並安排研習營，最後一路送上臺灣國際科展。走完七站：看懂規則、讀過三年的通過題目、看學長姐的成果與經驗、找出可行的研究類型、寫出自己的研究計畫、修到能過初審與複審，最後寫進學習歷程。</p>
+  <div class="meta"><span class="count" id="countdown">116 年預計 2 月底開放申請</span><span><b>主辦</b> 國立臺灣科學教育館</span><span><b>官網</b> <a style="color:#fff" href="https://twsf.ntsec.gov.tw/Article.aspx?a=364&lang=1">twsf.ntsec.gov.tw</a></span></div>
+  <nav class="route" id="route" aria-label="七站路線"></nav>
+ </div>
+</header>
+
+<main>
+<section class="view band" id="v-about"><div class="wrap">
+ <h2>一年期的科研培訓：3 月申請，5 月定案，配對教授後做到國際科展</h2>
+ <p class="lead">青培計畫從民國 85 年開辦，採專題導向學習：學生個人或 3 人以內小組提出研究計畫，通過兩階段審查後，由科教館洽聘大學或研究機構的教授指導，學生利用週末、寒暑假到實驗室做研究。</p>
+ <div class="figs">
+  <div class="fg hot"><b>34 件</b><span>115 年通過複審、正式培育</span></div>
+  <div class="fg"><b>55%</b><span>115 年初審通過者再通過複審的比例（62→34）</span></div>
+  <div class="fg"><b>1 萬</b><span>每件研究經費上限，憑正本發票核銷</span></div>
+  <div class="fg"><b>13 科</b><span>數學到行為社會科學，比照國際科展</span></div>
+ </div>
+ <div class="grid2">
+  <div class="panel">
+   <h3>誰可以申請</h3>
+   <ul class="clean">
+    <li>國內公私立國二到高二在校生，須經學校同意與法定代理人同意</li>
+    <li>每人每年限申請 1 件；每件最多 3 人；報名後不能新增或更換學生作者</li>
+    <li>跨校團隊由第一作者的學校申請，指導老師須是該校正職教師</li>
+    <li>國三生通過後升高中，可增列高中指導老師；經費仍由原國中核銷</li>
+    <li>研究保育類動植物，須先取得主管機關同意書</li>
+   </ul>
+  </div>
+  <div class="panel tint">
+   <h3>特殊名額（審查酌予加分）</h3>
+   <ul class="clean">
+    <li><b>偏才生</b>：數學、物理與天文、化學各加開 3 名，限單人；另寄成績單、該領域資優證明或得獎證明到 ysdpf@mail.ntsec.gov.tw</li>
+    <li><b>原住民生</b>：加開 3 件，鼓勵結合文化智慧的科學研究</li>
+    <li><b>偏遠地區學生</b>：加開 3 件，依教育部偏遠地區學校認定</li>
+    <li>不可同一計畫同時申請一般生和偏才生名額</li>
+   </ul>
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel">
+   <h3>全年時程（依 115 年簡章推估 116 年）</h3>
+   <ul class="tl" id="tlRows"></ul>
+  </div>
+  <div class="panel">
+   <h3>通過後的權利與義務</h3>
+   <ul class="clean">
+    <li>科教館協助洽聘指導教授；申請時沒有教授可留白，通過複審後由評審推薦</li>
+    <li>教授輔導費由科教館支付，每次 2,000 元、以 10 次為原則</li>
+    <li>參加期初、期中、期末研習營：繳進度報告書與實驗紀錄本，由專家給修改意見，期末模擬國際科展</li>
+    <li><b>必須報名隔年臺灣國際科展</b>，未報名視同中途退出，須繳回所有經費</li>
+    <li>完成後頒結業證書，指導老師所屬學校函請核記嘉獎一次</li>
+   </ul>
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel">
+   <h3>通過後的一年（115 年執行注意事項）</h3>
+   <ul class="tl">
+    <li><b>5/13</b><span>公告正式名單，研究與經費計算從這天開始</span></li>
+    <li><b>6/12 前</b><span>寄出輔導教授簽章單；沒有教授的由科教館媒合</span></li>
+    <li><b>6/16 前</b><span>繳現階段進度報告書</span></li>
+    <li class="now"><b>6/20</b><span>第一次研習營：帶進度報告書與實驗紀錄本，接受考核並上工作坊</span></li>
+    <li class="now"><b>8/22</b><span>期中研習營</span></li>
+    <li class="now"><b>10/18</b><span>期末研習營：帶報告與實驗日誌，模擬國際科展（半天）</span></li>
+    <li><b>11/5 前</b><span>繳成果報告書、10 次輔導紀錄、成果審查表，並完成國際科展報名</span></li>
+    <li><b>12/31 前</b><span>核發結業證書給學生與指導老師</span></li>
+   </ul>
+  </div>
+  <div class="panel tint">
+   <h3>研究經費怎麼花（每件約 1 萬元）</h3>
+   <ul class="clean">
+    <li><b>可以買</b>：和研究直接相關的消耗性器材、實驗藥品、郵寄、印刷；文具請集中購買</li>
+    <li><b>例外可買</b>：存資料的隨身碟 1 個（上限 1,000 元）、參考書籍</li>
+    <li><b>不能買</b>：非消耗品與設備；研習營交通費另由科教館支付，不可重複報</li>
+    <li>只能付現，不可刷卡；購買日須在名單公告後到 11/5 之間</li>
+    <li>買之前先跑學校請購單或簽呈；發票要有學校全銜與統編</li>
+    <li>中途退出要繳回所有經費，且一年內不得參加科教館人才培育活動</li>
+   </ul>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>13 個科別</h3>
+  <p style="margin:0" id="subjList"></p>
+  <p class="note" style="margin-top:6px">科別不符時，評審可決定轉科。</p>
+ </div>
+</div></section>
+
+<section class="view band" id="v-cases"><div class="wrap">
+ <h2>學長姐的題目：113–115 年三份名冊，共 <span id="nCases"></span> 題</h2>
+ <p class="lead">題目全部來自科教館公告的名冊：115 年通過複審、114 與 113 年通過初審。「研究類型」是本站依題目判讀的五類，用來看出沒有大學實驗室的學生，可以從哪裡切入。</p>
+ <div class="tools"><input id="q" type="search" placeholder="搜尋：AI、微塑膠、圖論、果蠅…" aria-label="搜尋題目"><select id="yr" aria-label="名冊"><option value="">全部名冊</option><option value="115">115 通過複審</option><option value="114">114 通過初審</option><option value="113">113 通過初審</option></select><select id="sj" aria-label="科別"><option value="">全部科別</option></select></div>
+ <div class="chips" id="typeChips"></div>
+ <p class="note" id="caseCount"></p>
+ <div class="cases" id="caseList"></div>
+</div></section>
+
+<section class="view band" id="v-stories"><div class="wrap">
+ <h2>青培的終點是國際科展，起點是一本完整的實驗紀錄</h2>
+ <p class="lead">整理青培學生後續的得獎成果與學長姐經驗。得獎名單來自長期贊助青培的單位公告，個資已遮蔽。</p>
+ <div class="figs">
+  <div class="fg hot"><b>1,454 位</b><span>贊助單位 25 年間輔導的學生數</span></div>
+  <div class="fg"><b>百餘件</b><span>青培學生在國內外大型競賽的得獎作品</span></div>
+  <div class="fg"><b>5 項</b><span>2026 ISEF 臺灣代表團獎項（18 人、12 件）</span></div>
+  <div class="fg"><b>8 成以上</b><span>113 年初審通過件數來自北區</span></div>
+ </div>
+ <h3>青培學生走上國際舞台</h3>
+ <div class="cases" id="isefList" style="margin:10px 0 24px"></div>
+ <h3>青培學生在臺灣國際科展得獎（某屆，贊助單位公告）</h3>
+ <div class="scroll" style="margin:10px 0 24px"><table class="tbl" id="tisfTbl"></table></div>
+ <div class="grid2">
+  <div class="panel">
+   <h3>學長姐的經驗</h3>
+   <ul class="clean" id="lessons"></ul>
+  </div>
+  <div class="panel tint">
+   <h3>從青培到 ISEF 的路徑</h3>
+   <ul class="tl">
+    <li><b>3–5 月</b><span>申請青培並通過複審</span></li>
+    <li><b>5–12 月</b><span>在教授指導下做研究，參加三次研習營</span></li>
+    <li><b>隔年 2 月</b><span>臺灣國際科展：2026 年有 32 國參賽，國內 80 件獲獎，選出 36 件作品、55 名學生代表出國</span></li>
+    <li><b>隔年 5 月</b><span>ISEF 等國際賽：代表團出發前接受教授訓練研究方法、英語表達與海報展示</span></li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-analysis"><div class="wrap">
+ <h2>約四成題目需要大學實驗室，其餘近六成是數學推導、程式、自製量測與調查，國高中生也做得到</h2>
+ <p class="lead">以下圖表依名冊資料即時計算。研究類型是本站判讀，科別件數則是官方名冊的數字。</p>
+ <div class="grid2">
+  <div class="panel"><h3>115 年各科：初審→複審</h3><div class="scroll"><table class="tbl" id="passTbl"></table></div></div>
+  <div class="panel"><h3>入選題目的研究類型</h3><div class="bars" id="typeBars"></div><p class="note">合計 113–115 年三份名冊，共 <span id="nAll"></span> 件。</p></div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel"><h3>歷年通過初審件數</h3><div class="bars" id="yearBars"></div><p class="note">115 年另有 34 件通過複審。數字來自名冊統計，114 年公告列有 58 件。</p></div>
+  <div class="panel"><h3>113 年初審通過件數：依地區</h3><div class="bars" id="regionBars"></div><p class="note">北區占絕大多數，可能和北部大學實驗室較多有關。中南東部學生建議善用「數學推導」「程式與資料」「自製量測」類題目，或主動聯繫在地大學。</p></div>
+ </div>
+ <div class="grid3" style="margin-top:18px" id="typeCards"></div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel"><h3>好題目的共同點</h3>
+   <ul class="clean">
+    <li><b>題目精確</b>：寫出研究對象、變因或方法，例如「高中教室二氧化碳濃度對學生認知表現影響之預測模型」</li>
+    <li><b>接軌前沿</b>：AI、MXene、MOF、微塑膠、深偽等議題，搭配明確的應用</li>
+    <li><b>延續既有作品</b>：計畫目的之一是讓科展優秀學生延續研究，申請表也要列出曾參加的科展</li>
+    <li><b>已有初步結果</b>：計畫書第伍節要寫預期與已有的初步結果，複審也要報告可行性自評</li>
+   </ul>
+  </div>
+  <div class="panel"><h3><span class="tag red">容易落選</span> 常見問題</h3>
+   <ul class="clean">
+    <li>題目太大，例如「探討氣候變遷」，看不出要量什麼</li>
+    <li>需要高階儀器，卻沒說明誰提供、怎麼取得</li>
+    <li>只有構想，沒有初步數據或推導</li>
+    <li>進度表沒有對應期初、期中、期末研習營</li>
+    <li>和去年的科展作品完全相同，沒有新的研究問題</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-ideate"><div class="wrap">
+ <h2>從一個好奇，長成一份研究計畫</h2>
+ <p class="lead">依序填寫，右邊會即時組出題目草稿和計畫骨架，並依研究類型提示風險。內容只存在這台裝置的瀏覽器。</p>
+ <div class="split">
+  <div>
+   <div class="field"><label for="i-base">我已有的基礎</label><input id="i-base" placeholder="例：國二科展做過教室 CO₂ 量測，會用 Arduino 與 Python"><div class="hint">科展作品、競賽、會用的工具都算</div></div>
+   <div class="field"><label for="i-q">研究問題（一句話，要能量測或證明）</label><textarea id="i-q" placeholder="例：教室 CO₂ 濃度升高時，學生的專注測驗分數會下降多少？"></textarea></div>
+   <div class="field"><label for="i-var">要量的變因或要證的命題</label><input id="i-var" placeholder="例：自變因 CO₂ 濃度；應變因 反應時間與正確率；控制 時段、科目"></div>
+   <div class="field"><label for="i-method">研究方法與步驟</label><textarea id="i-method" placeholder="例：在 6 間教室放感測器 8 週，每週兩次線上注意力測驗，用迴歸建立預測模型"></textarea></div>
+   <div class="field"><label for="i-pre">已有的初步結果</label><textarea id="i-pre" placeholder="例：前測 2 間教室，CO₂ 超過 1500 ppm 時反應時間平均慢 11%"></textarea></div>
+   <div class="field"><label for="i-new">創見性與未來應用</label><input id="i-new" placeholder="例：用低成本感測器建立校園換氣提醒系統"></div>
+   <div class="grid2">
+    <div class="field"><label for="i-type">研究類型</label><select id="i-type"></select></div>
+    <div class="field"><label for="i-subj">科別</label><select id="i-subj"></select></div>
+   </div>
+   <div class="grid2">
+    <div class="field"><label for="i-n">學生人數</label><input id="i-n" type="number" min="1" inputmode="numeric" placeholder="2"></div>
+    <div class="field"><label for="i-prof">是否已有指導教授或實驗室</label><select id="i-prof"><option value="">尚未</option><option value="1">已有</option></select></div>
+   </div>
+   <button class="b ghost" type="button" id="i-reset">清空重填</button>
+  </div>
+  <aside class="out-box" aria-live="polite">
+   <span class="tag">題目草稿</span>
+   <div class="big" id="o-title"></div>
+   <span class="tag">計畫骨架</span>
+   <p class="draft" id="o-sk"></p>
+   <div id="o-check"></div>
+   <button class="b" type="button" id="o-copy" style="margin-top:10px">複製到計畫書</button>
+  </aside>
+ </div>
+</div></section>
+
+<section class="view band" id="v-revise"><div class="wrap">
+ <h2>修到能過初審，再練好 10 分鐘複審</h2>
+ <p class="lead">科教館沒有公布評分比重。下面的權重是本站依計畫書格式與複審注意事項整理的自我檢核，用來找出還沒寫到的地方。</p>
+ <div class="split">
+  <div id="critList"></div>
+  <aside class="out-box">
+   <div class="dial"><svg viewBox="0 0 180 180" id="dial" role="img" aria-label="完整度"></svg></div>
+   <div id="dialMsg" style="text-align:center;font-weight:700"></div>
+   <div class="bars" id="critBars" style="margin-top:10px"></div>
+  </aside>
+ </div>
+ <div class="grid2" style="margin-top:22px">
+  <div class="panel">
+   <h3>研究計畫書格式（A4，PDF 10MB 內）</h3>
+   <ol class="clean" style="list-style:none;padding-left:0" id="fmt"></ol>
+  </div>
+  <div class="panel tint">
+   <h3>複審面談（115 年規定）</h3>
+   <ul class="clean">
+    <li>每件 10 分鐘：口頭簡報 3–5 分鐘，問答 5–7 分鐘；剩 1 分鐘響一聲，時間到響兩聲</li>
+    <li>簡報存 PDF、10MB 內，不可有轉場動畫或特殊字體；面談前幾天 email 繳交</li>
+    <li>簡報與檔名不可出現校名或個資；學生不可穿制服，只限學生進場</li>
+    <li>簡報順序：編號題目與 3 個關鍵詞 → 研究目標 → 方法 → 進度 → 預期與初步結果、可行性自評 → 預期困難與解決辦法</li>
+    <li>帶實驗紀錄本給評審翻閱，USB 備份簡報</li>
+    <li>當天未到且未事先請假，視同放棄；不接受當天請假</li>
+   </ul>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>寫給教授的第一封信</h3>
+  <p class="note" style="margin-top:0">申請時不一定要有教授，但先找到願意指導的教授，實驗室型題目的可行性會高很多。</p>
+  <pre class="draft" id="mail" style="background:var(--tint);padding:14px;border-radius:12px;font-size:14px;overflow-x:auto">○○教授您好：
+
+我是○○國中／高中○年級的學生○○○，指導老師是○○○老師。我們在 ○○ 年科展做了「○○○○」，發現 ○○○○（一句話說明結果）。
+
+拜讀教授的論文〈○○○○〉後，我們想進一步研究 ○○○○，並打算申請科教館「青少年科學人才培育計畫」。這個計畫由科教館支付教授輔導費，也補助學生研究經費。
+
+附上兩頁研究構想與初步數據。不知道教授是否方便撥 20 分鐘，讓我們線上或到研究室請教？若時間不允許，也懇請推薦合適的老師。
+
+敬祝 研安
+○○○ 敬上
+聯絡信箱：○○○</pre>
+  <button class="b ghost" type="button" id="mailCopy">複製信件範本</button>
+ </div>
+</div></section>
+
+<section class="view band" id="v-record"><div class="wrap">
+ <h2>把青培研究寫進學習歷程</h2>
+ <p class="lead">青培的實驗紀錄本、研習營回饋與國際科展報告，都是「探究與實作」最有力的證據。填完下列欄位，會組出多元表現簡述（100 字以內）和自主學習反思草稿。</p>
+ <div class="split">
+  <div>
+   <div class="field"><label for="r-title">研究題目與角色</label><input id="r-title" placeholder="例：〈教室 CO₂ 與認知表現〉第一作者，負責感測器與資料分析"></div>
+   <div class="field"><label for="r-q">我想解決的問題</label><input id="r-q" placeholder="例：教室換氣不足會不會讓我們上課變遲鈍"></div>
+   <div class="field"><label for="r-do">我做了什麼</label><textarea id="r-do" placeholder="例：在臺大○○實驗室學統計建模，8 週收集 1,200 筆數據"></textarea></div>
+   <div class="field"><label for="r-fail">失敗與修正</label><textarea id="r-fail" placeholder="例：期中研習營評審指出樣本受時段影響，我改成同一時段重測"></textarea></div>
+   <div class="field"><label for="r-res">成果</label><input id="r-res" placeholder="例：完成青培結業，入選 2027 臺灣國際科展"></div>
+   <div class="field"><label for="r-next">和未來科系的連結</label><input id="r-next" placeholder="例：想讀環境工程，研究室內空氣品質"></div>
+  </div>
+  <aside class="out-box" aria-live="polite">
+   <span class="tag">多元表現簡述</span>
+   <p class="draft" id="r-short"></p>
+   <div class="cnt" id="r-cnt"></div>
+   <span class="tag" style="margin-top:12px">反思草稿</span>
+   <p class="draft" id="r-long"></p>
+   <button class="b" type="button" id="r-copy">複製兩段文字</button>
+  </aside>
+ </div>
+ <div class="grid3" style="margin-top:22px">
+  <div class="panel"><h3>申請階段</h3><ul class="clean"><li>研究計畫書各版本與修改理由</li><li>寄給教授的信與回覆</li><li>複審簡報 PDF 與評審提問筆記</li></ul></div>
+  <div class="panel"><h3>研究期間</h3><ul class="clean"><li>實驗紀錄本每次寫日期、目的、步驟、結果、下一步</li><li>期初、期中、期末研習營的評審意見與修正</li><li>拍下儀器操作與實驗室工作照片</li></ul></div>
+  <div class="panel"><h3>結束後</h3><ul class="clean"><li>成果報告書（國際科展格式）</li><li>青培結業證書與國際科展結果</li><li>寫一段：這次研究改變了我對科學的什麼看法</li></ul></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">資料整理自國立臺灣科學教育館「青少年科學人才培育計畫」計畫緣起頁、115 年簡章、115 年複審面試注意事項，115 年執行計畫注意事項、113–115 年通過初審與複審名冊，以及贊助單位成果公告、科教館 60 年特刊、國語日報、緯來新聞與學長姐部落格（2026 年 12 月整理）。116 年的日期為依往年推估，請以 <a href="https://twsf.ntsec.gov.tw/Article.aspx?a=45&lang=1">科教館文件下載頁</a> 最新公告為準。</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const SUBJ=["數學","物理與天文學","化學","地球與環境科學","動物學","植物學","微生物學","生物化學","醫學與健康科學","工程學","電腦科學與資訊工程","環境工程","行為與社會科學"];
+const TYPES={T:["數學推導","紙筆與電腦就能做，最適合偏才生與沒有實驗室的學生"],A:["程式與資料","用 AI、模擬或公開資料庫；需要程式能力與運算資源"],S:["自製量測實驗","學校實驗室或自製裝置可完成，器材費在 1 萬元內"],F:["調查與田野","問卷、行為實驗或野外觀察，重點在抽樣設計與統計"],L:["大學實驗室","需要分子生物、合成或材料儀器，要先找到教授"]};
+// [年, 科別, 題目, 類型]
+const C=[
+[115,"數學","不同生成元下特定漢明距離之排列建構","T"],[115,"數學","瀚海星塵-多球面上之多面體幾何特性極值研究","T"],[115,"數學","冪函數在有限域下的統計特徵與圖論結構探討","T"],[115,"數學","探討豬羊變色的可行性","T"],[115,"數學","手風琴圖之歐拉有向子圖計數研究","T"],
+[115,"化學","「脂」達肺部：新穎性陽離子LNP之肺部靶向遞送系統","L"],[115,"化學","基於MXene/Au-DTC奈米複合材料之抗菌效能與機制研究：細胞膜破壞與氧化壓力誘導的雙重作用","L"],[115,"化學","開發功能性多孔材料於磷鹽資源的選擇性與應用","L"],[115,"化學","高官能基耐受度之銠金屬催化系統：建構具四級碳立體中心掌性茚化合物之不對稱合成策略研究","L"],[115,"化學","開發結合黑色素與重組蜘蛛絲蛋白質之複合材料與抗紫外光性質評估","L"],
+[115,"動物學","探究影響紅火蟻單蟻后與多蟻后社會型態之物質","L"],[115,"植物學","探索時鐘失序的機制─尋找植物特有轉錄因子BPC之目標基因","L"],[115,"微生物學","台灣雞傳染性支氣管炎病毒基因型與血清中和效力之相關性研究","L"],[115,"生物化學","二氫乳清酸脫氫酶抑制與脂滴—粒線體接觸：從現象到機制研究","L"],
+[115,"醫學與健康科學","抗癌藥物促進細胞自噬應用於阿茲海默症之治療","L"],[115,"醫學與健康科學","微醺後的血色時裝：酒精不耐受與選擇性裁切對癌症轉移之機制探討","L"],
+[115,"工程學","從MOF篩選到三元材料建構：開發具高生物相容性與大孔徑之新型骨修復材料","L"],[115,"工程學","以碳酸二甲酯甲基化幾丁聚醣進行Layer-by-Layer自組裝藥錠包膜","L"],[115,"工程學","高擬真鼻竇手術模擬材料之開發：魚膠–PEG複合光敏樹脂於仿人體組織積層製造模型之建構與性能研究","L"],[115,"工程學","One-Step Electrochemical Intercalation of Heteroatom-Doped Carbon Dots into MXene for Ultra-Stable Supercapacitors","L"],
+[115,"行為與社會科學","虛擬現實的記憶入侵：AI深偽證據對高中生目擊證人之記憶干擾","F"],[115,"行為與社會科學","高中教室二氧化碳濃度對學生認知表現影響之預測模型","F"],
+[115,"物理與天文學","AI反向設計工程：探討可應用於太赫茲通訊之高穩定性C型環共振結構","A"],[115,"物理與天文學","簡易漸變週期光柵之光譜量測","S"],[115,"物理與天文學","蒸發–擴散–反應耦合系統中表面成膜之臨界條件與尺度分析","S"],
+[115,"地球與環境科學","麻醉下的地球呼吸：從ESG的觀點出發","F"],[115,"地球與環境科學","利用海陸源指標與粒徑分析重建南沖繩海槽三萬四千年代之碳埋藏機制","L"],[115,"地球與環境科學","探討地形與熱力條件下之臺灣風力發電效率","A"],
+[115,"電腦科學與資訊工程","探討文字提示對醫學影像分割之影響：基於大型語言模型之提示詞優化與分析","A"],[115,"電腦科學與資訊工程","AiEyeforBlind：基於人工智慧之視障輔助系統","A"],[115,"電腦科學與資訊工程","賦能邊緣運算：基於動態粒度與幾何映射之輕量化否定語意分析","A"],[115,"電腦科學與資訊工程","排球比賽自動計分系統","A"],
+[115,"環境工程","淺層地熱潛勢的節能應用研究","S"],[115,"環境工程","誰偷走了「碳鎖」微塑膠干擾海洋雪花的沉降祕密","S"],
+[114,"數學","隨機矩陣中廣義共變異矩陣特徵值範圍的研究","T"],[114,"數學","探討置換圖及其補圖的獨立數之分布","T"],[114,"數學","探討二維結的浸入的幾何意義與對周圍環境的影響","T"],[114,"數學","最少投藥數與特定類型拼圖的最少拼圖數的關聯","T"],[114,"數學","在k-塗色棋盤上確認所選格之顏色的最佳問法策略與次數探討","T"],[114,"數學","披薩圖及其他圖的點容錯漢密頓性質探討","T"],[114,"數學","探討「散步的費波那契」中的最小最大偏移量及其移動方法數","T"],[114,"數學","隨機生成數列的長度探討","T"],[114,"數學","用對偶探討四邊形的角平分線和中垂線的共圓性質","T"],
+[114,"化學","海藻酸鈉水凝膠及明膠水凝膠性質探討","S"],[114,"化學","具有三氮一氧配體的鈷錯合物：合成策略與反應性研究","L"],[114,"化學","藉由改變Pyrene及NDI側鍊影響自組裝行為之研究","L"],[114,"化學","發展高生物可利用率與低毒性岩藻糖報告子應用於醣基化細胞影像與生物標記","L"],[114,"化學","開發唾液酸轉移酶抑制劑及唾液酸探針並應用於Salla Disease及癌症轉移偵測和治療","L"],[114,"化學","人工智慧引導MOF合成預測：融合MOF資料庫篩選、結構比對與大型語言模型文本分析","A"],[114,"化學","雜化奈米酶應用於刺激響應性藥物傳遞","L"],[114,"化學","磁場是否影響靛胭脂的反應與BR反應的探討","S"],[114,"化學","以深度共晶溶劑萃取發芽黃豆渣中γ-胺基丁酸之研究","S"],[114,"化學","利用類芬頓反應合成環保螢光量子點及其光學性能的調控","S"],
+[114,"動物學","探討高糖飲食下性別與腸道區域對果蠅腸道幹細胞粒線體的影響","L"],[114,"動物學","表觀調控因子組蛋白N端乙醯酶Naa40對小鼠胚胎幹細胞神經管形成探討","L"],[114,"動物學","探討促使Argonaute蛋白csr-1進入細胞核的重要結構域","L"],[114,"動物學","體色對東方白點花金龜的性擇之影響","F"],
+[114,"植物學","與光接收體光敏素合作的蛋白：發現與驗證","L"],
+[114,"微生物學","探討Rad54促進雜交減數分裂同源染色體重組交換的分子機制","L"],[114,"微生物學","痤瘡丙酸桿菌二次代謝物極性分離與化合物鑑定研究","L"],[114,"微生物學","仿孢子膠囊：腫瘤微環境響應型藥物載體的開發","L"],
+[114,"生物化學","開發生物性降解食品中玉米赤霉烯酮新途徑","L"],[114,"生物化學","脂滴自噬受體的鑑定與功能解析","L"],
+[114,"醫學與健康科學","建立深度學習整合BCD患者之iPS細胞平台以進行CYP4V2基因修復之評估","L"],[114,"醫學與健康科學","Predicting Health Risks with Epigenetic Aging Using the Taiwanese CpG Methylation Clock","A"],[114,"醫學與健康科學","客製化腫瘤胞外體內部生物分子以應用於藥物遞送","L"],[114,"醫學與健康科學","以奈米疫苗誘導高量抗原專一性T細胞逆轉MHC失調之癌症免疫逃逸現象","L"],[114,"醫學與健康科學","CD36抗體功能性開發與結合位測定","L"],[114,"醫學與健康科學","探究高壓氧治療逆轉肺腺癌進程及對抗藥性影響之研究","L"],[114,"醫學與健康科學","Biomimetic Microfluidic Chip for Dynamic Isolation of Antigen-Specific T Cells","L"],
+[114,"工程學","共價金屬有機框架之異質薄膜應用於鹽差發電","L"],[114,"工程學","以雷射都卜勒震動儀結合深度學習辨認聲音的方向","A"],[114,"工程學","新穎抗癌藥香茅精油在合成多孔性氫氧基磷灰石-生物高分子複合微米球之藥物乘載與釋放對癌細胞之影響","L"],[114,"工程學","2.5D觸覺顯示器與GenAI助盲生探索世界，突破傳統學習","A"],[114,"工程學","可重複利用火箭返降模式之模擬與探究","S"],
+[114,"行為與社會科學","翻頁革命：獨立書店的故事","F"],
+[114,"物理與天文學","彎曲之美-薄層二硫化鉬受應力時的光譜變化","L"],[114,"物理與天文學","大質量恆星形成區 6.7 GHz Class II（名冊原文至此）","A"],[114,"物理與天文學","利用AI模擬找出第四代夸克的存在證據","A"],[114,"物理與天文學","隱形斗篷-超聲波在水下光導之探討","S"],[114,"物理與天文學","金屬表面親疏水分布情形與相變熱傳","S"],[114,"物理與天文學","以可量化氣球模型重現血管病變與不自然膨脹","S"],
+[114,"地球與環境科學","探討影響臺灣周遭海域波浪能蘊藏量的關鍵因素","A"],
+[114,"電腦科學與資訊工程","超參數nu在IPG演算法中動態調整政策之設計與應用","A"],[114,"電腦科學與資訊工程","晶格密碼學中的演算法研究","A"],[114,"電腦科學與資訊工程","探討不同演算法於矩形中分割正方形之應用","A"],[114,"電腦科學與資訊工程","基於機器學習之伺服器附載預測輔助節能效率研究：以Minecraft為例","A"],[114,"電腦科學與資訊工程","神「機」妙算：腦機晶片腦電波訊號與人工智慧模型動物行為運算分析","A"],[114,"電腦科學與資訊工程","結合平行化束搜索與貪婪策略的嵌入式NNUE西洋棋人工智慧對弈棋盤","A"],[114,"電腦科學與資訊工程","開發小物體偵測模型進行鳥類影像辨識","A"],
+[114,"環境工程","探討利用Engyodontium album降解不同種類塑膠效率差異及降解聚苯乙烯過程優化方法","L"],[114,"環境工程","回收牡蠣殼製作重金屬吸收發泡煉石濾心之研究","S"],
+[113,"數學","歐式空間中固定圖形在整數格點的最大行列式和","T","北"],[113,"數學","關於Repunit數列之餘數性質探討","T","北"],[113,"數學","探討二項式係數模質數的冪之判定整除定理及巴斯卡三角形中的自我相似圖形","T","北"],[113,"數學","連通圖上行走路徑經過邊數期望值之研究","T","北"],[113,"數學","方格之旅--由最左上格至最右下格之路徑數","T","北"],[113,"數學","Wrong seating around the table","T","北"],[113,"數學","n個未知數之連續兩兩相減再相乘最小值問題","T","北"],[113,"數學","著色棋盤中的格點三角形性質","T","北"],[113,"數學","「餘」霞成綺：利用組合數探討Stirling Number of the Second Kind Triangle Fractal與質數同餘性質","T","北"],[113,"數學","層層疊疊 三消遊戲疊珠研究","T","北"],[113,"數學","類心臟線—探討行星在單恆星系統中的運動","T","北"],
+[113,"化學","利用有機膦試劑催化pyrrolidine-2,3-dione衍生物之β-醯化反應","L","北"],[113,"化學","ZIFs作為充電電池陰極之輔助材料","L","北"],[113,"化學","噻唑烷二酮類化合物與聯烯酸酯的催化反應探討","L","北"],[113,"化學","以廢棄高粱稈自製含碳量子點電極應用於海水產氫","S","南"],[113,"化學","探討手性有機硒催化劑合成與性質","L","北"],[113,"化學","探討硫化物固態電解質應用於自組裝鋰電池之效能","L","北"],[113,"化學","多孔性電紡絲奈米碳纖維摻雜鉍金屬之製備及二氧化碳催化之研究","L","北"],[113,"化學","法拉第波應用於奈米粒子之製備","S","南"],[113,"化學","金屬多酚配位奈米顆粒應用於癌症治療","L","北"],[113,"化學","電催化羥甲基糠醛氧化及二氧化碳還原","L","北"],[113,"化學","一價銠金屬催化肉桂胺衍生物進行不對稱氫芳基化反應","L","北"],[113,"化學","開發回收PET合成UiO-66並應用於分解塑膠","L","北"],
+[113,"動物學","褐飛蝨齒輪運動的生物物理研究","L","中"],[113,"動物學","探討秀麗隱桿線蟲的擇偶影響因素及趨勢","L","北"],[113,"動物學","探討秀麗隱桿線蟲中IFE-1經由sRNA路徑對於精子生成機制的影響","L","北"],
+[113,"植物學","植物溝通師-探討植物在不同環境下與其發出聲音的關聯","S","北"],[113,"植物學","高山生態群聚植物集中開花與昆蟲交互作用網絡之研究","F","北"],[113,"植物學","探討候選基因對角質層與氣孔發育的調控之影響","L","北"],
+[113,"微生物學","探討黏菌碎形結構","S","中"],[113,"微生物學","探討酵母菌雜交菌株中DNA錯配修復基因對減數分裂染色體交叉次數及孢子存活率之影響","L","北"],[113,"微生物學","萊萊地質區岩岸真菌相調查","F","北"],
+[113,"生物化學","探討粒線體蛋白質GATD3A的結構、功能以及去糖化機制","L","北"],[113,"生物化學","粒線體內鈣離子閃爍現象與粒線體-內質網動態平衡的關聯","L","北"],[113,"生物化學","Investigation of Recombination Events around the Putative Complementary Sex Determination Locus in Solenopsis invicta","L","北"],[113,"生物化學","枯草桿菌生物膜之細胞分化與其斑紋形成","S","北"],[113,"生物化學","探討CTEN影響NF-κB路徑與細胞遷移之關聯性","L","北"],[113,"生物化學","探討藉由隧道奈米管(TNTs)傳遞Chromogranin-A對神經母細胞瘤細胞的影響及其相關機制","L","北"],[113,"生物化學","應用同位素標識技術開發一鍋化檢測GHB之定量分析法","L","北"],
+[113,"醫學與健康科學","建立Verapamil引發斑馬魚胚胎心衰竭模式並探討臨床心衰竭用藥Valsartan和Dapagliflozin之成效與機制","L","北"],[113,"醫學與健康科學","運用姿勢偵測系統評估上背肩胛間疼痛與姿勢的關聯性","A","北"],[113,"醫學與健康科學","探究高壓氧治療逆轉肺腺癌進程及對抗藥性影響之研究","L","北"],[113,"醫學與健康科學","探討環形RNA circACTN4在非小細胞肺癌中的特性及功能","L","北"],[113,"醫學與健康科學","探討不同食用糖對於肺癌細胞生長與侵襲轉移能力之影響","L","北"],[113,"醫學與健康科學","以蛹蟲草誘導脂肪間質幹細胞產生的外泌體對神經細胞的功效及分子機制之研究","L","北"],[113,"醫學與健康科學","以果蠅為模式生物探討表皮水皰症(EBS)之機制、病徵表現並進行藥物篩選","L","南"],[113,"醫學與健康科學","探討不同佐劑對於誘導性多功能幹細胞篩選之新生抗原在大腸直腸癌之抗癌效果","L","北"],
+[113,"工程學","非對稱反摺溝槽陣列過熱表面之液滴自推性能及冷卻效率","L","北"],[113,"工程學","長效聚陰離子型正極材料於鈉電池應用之研究","L","北"],[113,"工程學","透過橋梁震盪能量以壓電材料之正壓電效應進行能量擷取應用於感測器","S","北"],[113,"工程學","自組裝系統在CO2RR產物選擇性的轉化工程與應用","L","北"],[113,"工程學","光熱薄膜－讓海水變淡的「膜」法","S","北"],[113,"工程學","不同機翼型態的無人機飛行效率比較研究","S","北"],[113,"工程學","高效點吸收式波浪能轉換器設計開發與研究","S","北"],[113,"工程學","開發影像辨識系統應用於離岸流偵測預警","A","南"],[113,"工程學","沉積Al2O3於明膠基電阻式記憶體的製程與效能之研究","L","南"],
+[113,"行為與社會科學","探討自我參照和社會訊息對不同年齡、性別與連結記憶的影響","F","北"],[113,"行為與社會科學","心理韌性的個別差異與心流、生理、認知方面之間關聯","F","北"],
+[113,"物理與天文學","在量子(物理)電腦上模擬玻色子/量子諧振子隨時間之演化","A","北"],[113,"物理與天文學","以分子動力學模擬探討溫度對乳清蛋白與免疫球蛋白E結合之影響","A","北"],[113,"物理與天文學","HDBSCAN分群演算法在磁星短X射線爆發的應用研究","A","北"],[113,"物理與天文學","探討微帶貼片天線的面積對發射頻率的影響","S","北"],[113,"物理與天文學","滴肆縱橫－探討液池移動速度對液滴反彈與融合邊界的影響","S","北"],[113,"物理與天文學","創神星之洛希極限外緻密行星環形成原因之探討","A","北"],[113,"物理與天文學","物理系統中振盪型積分的研究","T","北"],
+[113,"地球與環境科學","基於雲端運算與多光譜遙感技術探測四草區域碳匯","A","南"],[113,"地球與環境科學","臺灣紅樹林與鹽沼土壤碳封存能力差異：以新竹新豐地區與高美溼地為例","F","北"],[113,"地球與環境科學","以3D模型沉降實驗探討有孔蟲Globigerinoidesella fistulosa的消失","S","北"],[113,"地球與環境科學","探本「塑」源-探討高屏溪中塑膠微粒的多寡","F","南"],[113,"地球與環境科學","日本南海海槽長微震特性比較及其與環境參數之關聯","A","北"],
+[113,"電腦科學與資訊工程","昆蟲中心點定位技術：基於數學方法和影像處理的優化","A","北"],[113,"電腦科學與資訊工程","多語言資料集模型性能之比較","A","北"],[113,"電腦科學與資訊工程","提高車牌號碼辨識準確率之研究","A","北"],[113,"電腦科學與資訊工程","建構舞蹈姿勢評分系統","A","北"],[113,"電腦科學與資訊工程","語音模型逆向攻擊實現與分析","A","中"],[113,"電腦科學與資訊工程","提高動態影像辨識系統追蹤球體精準度研究","A","北"],[113,"電腦科學與資訊工程","Minecraft伺服器紀錄型擴充套件開發以及其在教育上之應用探討","A","北"],[113,"電腦科學與資訊工程","英文腔調辨識之研究","A","北"],[113,"電腦科學與資訊工程","利用機器學習分析圖像異常","A","北"],[113,"電腦科學與資訊工程","力回饋系統結合VR神經外科模擬手術","A","北"],[113,"電腦科學與資訊工程","情感分析生成器—自動生成文字感染情緒","A","北"],[113,"電腦科學與資訊工程","化合物特徵挑選及性質預測暨基於性質反向預測化合物種類","A","北"],
+[113,"環境工程","「蔓」草難除，何不竭「澤」而漁：探討小花蔓澤蘭及其他外來入侵種植物轉換生質酒精之可行性","S","中"],[113,"環境工程","血桐葉生物炭吸附鉛離子能力之探究","S","北"],[113,"環境工程","咖啡渣吸附及脫附重金屬之研究","S","北"],[113,"環境工程","奈米MPC材料應用於電阻式有機氣體感測器","L","北"],[113,"環境工程","開發共聚凝膠應用於金屬離子之富集吸附與回收","L","北"],[113,"環境工程","蚊蟲翅音的定性與防治應用","S","北"],[113,"環境工程","市售碳電極對於微生物燃料電池的影響","S","北"]];
+const YL={115:"115 通過複審",114:"114 通過初審",113:"113 通過初審"};
+// 青培代表出國參賽（2022，贊助單位公告）
+const ISEF=[["特殊定向圖的歐拉子圖數量及其應用","突尼西亞 I-FEST² 2022 金牌，入選 TOP 10"],["以非金屬催化劑降解rPLA應用於合成類玻璃高分子","2022 ISEF 化學科三等獎"],["以菸草探討電擊對植物免疫的影響","2022 ISEF 植物科三等獎"],["10公斤級聚甲基丙烯酸甲酯—氣態氧混合式火箭引擎混和效率提升之初步探討","2022 ISEF 工程及動力科學科三等獎"],["平流層極地渦旋及北極震盪與區域極端寒冷事件之關係","2022 ISEF 地球與環境科學科四等獎、美國氣象學會三等獎"]];
+const TISF=[["生物化學","二等獎","探討粒線體如何參與調控細胞內鈣離子訊息傳遞"],["環境工程","二等獎","以空氣盒子探討台灣環境中懸浮微粒的潮解膨脹現象"],["醫學與健康科學","三等獎","探討組蛋白脫乙醯酶HDAC7對於癌細胞DNA損傷修復機制之影響"],["工程學","四等獎","開發低水體高水壓養殖系統以優化養殖成果"],["行為與社會科學","四等獎","探討紅綠色盲族群對不同顏色赫曼方格的視錯覺現象"],["物理與天文學","四等獎","介電潤濕機制探討及應用-水電車"],["環境工程","四等獎","將廢矽泥製成奈米矽以及進一步應用於鋰離子電池負極材料之研究"],["數學","四等獎","空間中的福特球"]];
+const LES=[["每一步都要完整記在實驗紀錄簿，比賽時要能拿出來說明；論點和實驗細節交代不清，結果再好也可能拿不到獎。","學長回顧青培與國際科展參賽，Medium"],["「青培等於得獎保證」只是傳聞：青培給的是資源與訓練，研究深度和表達仍要自己撐起來。","同上"],["青培讓人遇見一群志同道合的朋友，彼此是科展對手，卻會在遇到困難時互相給最實用的建議。","科教館 60 年特刊：青培校友訪談"],["研習營要全程參加，重大傷病須附就醫證明；期末未通過要補件，經書面審核通過才能結案。","113 年簡章"]];
+// 115 初審→複審（官方名冊件數）
+const PASS=[["數學",9,5],["化學",9,5],["電腦科學與資訊工程",9,4],["物理與天文學",6,3],["工程學",6,4],["醫學與健康科學",4,2],["行為與社會科學",4,2],["環境工程",4,2],["地球與環境科學",3,3],["動物學",2,1],["植物學",2,1],["微生物學",2,1],["生物化學",2,1]];
+const TL=[["116 年 1–2 月","科教館發函並公告簡章（115 年為 1/6 發函）"],["約 2 月底–3 月底","申請帳號（一校一組）並線上上傳申請表、封面、計畫內容 PDF；學校寄紙本清冊"],["約 4 月中","初審（書面）→ 公告初審名單"],["約 5 月上旬","複審面談（簡報＋問答）→ 公告正式培育名單"],["6 月","繳交指導教授簽章單"],["7–8 月","期中研習營"],["9–10 月","期末研習營；報名隔年臺灣國際科展"],["11–12 月","繳成果報告、經費核銷、核發結業證書"]];
+const FMT=["中文摘要、英文摘要","壹、研究動機","貳、研究目的及研究問題","參、研究設備及器材","肆、研究過程或方法及進行步驟","伍、預期結果、已有之初步結果","陸、本計畫之創見性及其未來應用","柒、結論","捌、參考資料（文獻）及其他","玖、研究計畫執行進度表（附件）","另附：申請表、研究計畫封面；標題次序用壹、一、（一）、1、（1）"];
+const CRIT=[["研究問題與創見",25,["題目寫出研究對象與變因（或要證的命題）","研究問題拆成 2–4 個可回答的子問題","說明和既有文獻或作品的差異","寫出未來應用"]],["方法可行性",25,["步驟寫到別人能照做的程度","列出設備器材與來源（學校、教授、自製）","需要大學儀器時，已聯繫教授或說明替代方案","經費明細控制在 1 萬元內"]],["初步結果",20,["已有初步數據、圖表或推導","說明初步結果如何支持後續研究"]],["進度與表達",15,["進度表對應期初、期中、期末研習營","中英文摘要完整、格式符合簡章","參考文獻格式一致"]],["複審準備",15,["3–5 分鐘簡報依官方六段順序","準備 3 個關鍵詞與可行性自評","實驗紀錄本完整，可給評審翻閱","演練過 5–7 分鐘問答（預期困難、替代方案）"]]];
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("ysd:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("ysd:"+k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1600)};
+const copy=async x=>{try{await navigator.clipboard.writeText(x);toast("已複製")}catch(e){toast("無法自動複製，請手動選取")}};
+const bar=(rows,max,acc)=>rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><div class="trk"><div class="fill${acc?" a":""}" style="width:${(r[1]/max*100).toFixed(1)}%"></div></div><span class="v">${esc(r[1])}${esc(r[2]||"")}</span></div>`).join("");
+
+{const d=Math.ceil((new Date("2027-02-25T00:00:00+08:00")-new Date())/864e5);if(d>0)$("#countdown").textContent=`距預計開放申請約 ${d} 天`;}
+
+const ST=[["about","認識計畫","資格與時程"],["cases","學長姐題目","三年通過題目"],["stories","成果與經驗","得獎與心得"],["analysis","可行性分析","哪類題目可行"],["ideate","發想題目","研究計畫骨架"],["revise","修正檢核","初審與複審"],["record","歷程撰寫","留下學習歷程"]];
+$("#route").innerHTML=ST.map((s,i)=>`<button class="stn" type="button" data-v="${s[0]}"><span class="stamp">${i+1}</span><span class="t">${s[1]}</span><span class="s">${s[2]}</span></button>`).join("");
+const show=()=>{const h=(location.hash||"#about").slice(1),v=ST.some(s=>s[0]==h)?h:"about";document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id=="v-"+v));document.querySelectorAll(".stn").forEach(b=>{const on=b.dataset.v==v;b.setAttribute("aria-current",on);if(on)b.scrollIntoView({block:"nearest",inline:"nearest"})})};
+$("#route").addEventListener("click",e=>{const b=e.target.closest(".stn");if(!b)return;location.hash=b.dataset.v;window.scrollTo({top:0})});
+$("#route").addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;const i=Math.max(0,ST.findIndex(s=>"#"+s[0]==(location.hash||"#about"))),n=Math.max(0,Math.min(ST.length-1,i+(e.key=="ArrowRight"?1:-1)));location.hash=ST[n][0];document.querySelectorAll(".stn")[n].focus()});
+window.addEventListener("hashchange",show);show();
+
+$("#tlRows").innerHTML=TL.map((t,i)=>`<li class="${i==1?"now":""}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join("");
+$("#subjList").textContent=SUBJ.join("、");
+$("#fmt").innerHTML=FMT.map(f=>`<li style="padding:5px 0;border-bottom:1px solid var(--line)">${esc(f)}</li>`).join("");
+
+// 題目
+let ty="";
+$("#sj").innerHTML+=SUBJ.map(s=>`<option>${s}</option>`).join("");
+$("#typeChips").innerHTML=`<button class="chip" data-t="" aria-pressed="true">全部類型</button>`+Object.entries(TYPES).map(([k,v])=>`<button class="chip" data-t="${k}" aria-pressed="false">${v[0]}</button>`).join("");
+const renderCases=()=>{const q=$("#q").value.trim().toLowerCase(),y=$("#yr").value,s=$("#sj").value;const L=C.filter(c=>(!ty||c[3]==ty)&&(!y||c[0]==y)&&(!s||c[1]==s)&&(!q||c[2].toLowerCase().includes(q)||c[1].includes(q)));
+$("#caseCount").textContent=`顯示 ${L.length} 件`;
+$("#caseList").innerHTML=L.length?L.map(c=>`<article class="case"><div class="tg"><span class="tag ${c[0]==115?"acc":""}">${YL[c[0]]}</span><span class="tag">${esc(c[1])}</span>${c[4]?`<span class="tag">${esc(c[4])}區</span>`:""}<span class="tag ${c[3]=="L"?"ink":"ok"}">${esc(TYPES[c[3]][0])}</span></div><h4>${esc(c[2])}</h4></article>`).join(""):'<p class="note">沒有符合的題目，換個條件試試。</p>'};
+$("#typeChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ty=b.dataset.t;document.querySelectorAll("#typeChips .chip").forEach(x=>x.setAttribute("aria-pressed",x==b));renderCases()});
+["#q","#yr","#sj"].forEach(id=>$(id).addEventListener(id=="#q"?"input":"change",renderCases));renderCases();
+
+// 分析
+$("#passTbl").innerHTML=`<thead><tr><th>科別</th><th style="text-align:right">初審</th><th style="text-align:right">複審</th><th style="text-align:right">通過率</th></tr></thead><tbody>`+[...PASS].sort((a,b)=>b[2]/b[1]-a[2]/a[1]).map(p=>`<tr><td>${esc(p[0])}</td><td class="n">${p[1]}</td><td class="n">${p[2]}</td><td class="n">${Math.round(p[2]/p[1]*100)}%</td></tr>`).join("")+`<tr><td><b>合計</b></td><td class="n">${PASS.reduce((s,p)=>s+p[1],0)}</td><td class="n">${PASS.reduce((s,p)=>s+p[2],0)}</td><td class="n">${Math.round(PASS.reduce((s,p)=>s+p[2],0)/PASS.reduce((s,p)=>s+p[1],0)*100)}%</td></tr></tbody>`;
+const tc={};C.forEach(c=>tc[c[3]]=(tc[c[3]]||0)+1);$("#nAll").textContent=C.length;$("#nCases").textContent=C.length;
+$("#yearBars").innerHTML=bar([["113 年",89," 件"],["114 年",58," 件"],["115 年",62," 件"]],89);
+$("#regionBars").innerHTML=bar([["北區",78," 件"],["南區",7," 件"],["中區",4," 件"],["東區",0," 件"]],78,1);
+$("#isefList").innerHTML=ISEF.map(x=>`<article class="case"><div class="tg"><span class="tag acc">青培代表出國</span></div><h4>${esc(x[0])}</h4><div class="note">${esc(x[1])}</div></article>`).join("");
+$("#tisfTbl").innerHTML=`<thead><tr><th>科別</th><th>獎項</th><th>作品名稱</th></tr></thead><tbody>`+TISF.map(t=>`<tr><td style="white-space:nowrap">${esc(t[0])}</td><td style="white-space:nowrap">${esc(t[1])}</td><td>${esc(t[2])}</td></tr>`).join("")+`</tbody>`;
+$("#lessons").innerHTML=LES.map(l=>`<li>${esc(l[0])}<span class="note">（${esc(l[1])}）</span></li>`).join("");
+$("#typeBars").innerHTML=Object.keys(TYPES).map(k=>[TYPES[k][0],Math.round((tc[k]||0)/C.length*100),"%",k]).sort((a,b)=>b[1]-a[1]).map(r=>`<div class="row"><span>${esc(r[0])}</span><div class="trk"><div class="fill${r[3]=="L"?"":" a"}" style="width:${r[1]}%"></div></div><span class="v">${r[1]}%</span></div>`).join("");
+$("#typeCards").innerHTML=["T","A","S"].map(k=>{const ex=C.filter(c=>c[3]==k).slice(0,2).map(c=>c[2]);return`<div class="panel"><h3><span class="tag ok">不需大學實驗室</span> ${TYPES[k][0]}</h3><p style="margin:0 0 6px">${esc(TYPES[k][1])}。</p><p class="note" style="margin:0">例：${ex.map(esc).join("；")}</p></div>`}).join("");
+
+// 發想
+$("#i-type").innerHTML=Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
+$("#i-subj").innerHTML=SUBJ.map(s=>`<option>${s}</option>`).join("");
+const IK=["base","q","var","method","pre","new","type","subj","n","prof"];
+const idea=store.get("idea",{base:"國二科展做過教室 CO₂ 量測，會用 Arduino 與 Python",q:"教室 CO₂ 濃度升高時，學生的專注測驗分數會下降多少？",var:"自變因 CO₂ 濃度；應變因 反應時間與正確率；控制 時段、科目",method:"在 6 間教室放感測器 8 週，每週兩次線上注意力測驗，用迴歸建立預測模型",pre:"前測 2 間教室，CO₂ 超過 1500 ppm 時反應時間平均慢 11%",new:"用低成本感測器建立校園換氣提醒系統",type:"F",subj:"行為與社會科學",n:"2",prof:""});
+IK.forEach(k=>{const el=$("#i-"+k);el.value=idea[k]||"";el.addEventListener(el.tagName=="SELECT"?"change":"input",()=>{idea[k]=el.value;store.set("idea",idea);renderIdea()})});
+const renderIdea=()=>{const v=k=>(idea[k]||"").trim(),b=k=>v(k)||"＿＿";
+const core=v("q").replace(/[？?。]$/,"");
+$("#o-title").textContent=core?`探討${core.replace(/^(探討|研究)/,"").slice(0,34)}`:"＿＿";
+$("#o-sk").textContent=`科別：${b("subj")}｜類型：${TYPES[idea.type||"S"][0]}\n壹、研究動機：${b("base")}\n貳、研究問題：${b("q")}\n　變因／命題：${b("var")}\n肆、方法步驟：${b("method")}\n伍、初步結果：${b("pre")}\n陸、創見與應用：${b("new")}`;
+const w=[],g=[],n=+v("n");
+if(n>3)w.push("學生超過 3 人，不符資格");else if(n>=1)g.push(`${n} 人，符合每件至多 3 人`);
+if(n>1&&["數學","物理與天文學","化學"].includes(v("subj")))g.push("若有該科資優證明，可考慮由 1 人申請偏才生名額（加分）");
+if(idea.type=="L"&&!idea.prof)w.push("大學實驗室型題目還沒找到教授：先寄信聯繫，或寫明可在學校完成的替代步驟");
+if(!/\d/.test(v("method")))w.push("方法沒有數量或期間，評審看不出規模與可行性");
+if(!v("pre"))w.push("還沒有初步結果：至少做一次前測、推導一個小例子或跑一次程式");else if(/\d/.test(v("pre")))g.push("已有量化初步結果");
+if(!v("var"))w.push("寫出要量的變因或要證的命題，題目才夠精確");
+if(v("q").length<12)w.push("研究問題太短，寫出對象與要比較的東西");
+if(!v("new"))w.push("補上創見性：和別人做過的有什麼不同");
+$("#o-check").innerHTML=g.map(x=>`<p class="good">✓ ${esc(x)}</p>`).join("")+w.map(x=>`<p class="warn">！${esc(x)}</p>`).join("")};
+renderIdea();
+$("#i-reset").addEventListener("click",()=>{IK.forEach(k=>{idea[k]=k=="type"?"S":k=="subj"?"數學":"";$("#i-"+k).value=idea[k]});store.set("idea",idea);renderIdea()});
+$("#o-copy").addEventListener("click",()=>copy(`題目：${$("#o-title").textContent}\n${$("#o-sk").textContent}`));
+
+// 檢核
+const ck=store.get("chk",{});
+$("#critList").innerHTML=CRIT.map((c,i)=>`<details class="crit" open><summary><span>${esc(c[0])}</span><span class="tag">${c[1]}%</span></summary>${c[2].map((t,j)=>`<label class="chk"><input type="checkbox" id="ck-${i}-${j}" ${ck[i+"-"+j]?"checked":""}><span>${esc(t)}</span></label>`).join("")}</details>`).join("");
+const renderDial=()=>{let tot=0;const rows=CRIT.map((c,i)=>{const p=c[2].filter((_,j)=>ck[i+"-"+j]).length/c[2].length;tot+=p*c[1];return[c[0],Math.round(p*c[1]),"/"+c[1]]});
+const s=Math.round(tot),R=72,L=2*Math.PI*R,col=s>=80?"var(--ok)":s>=60?"var(--main)":"var(--red)";
+$("#dial").innerHTML=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--line)" stroke-width="16"/><circle cx="90" cy="90" r="${R}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${L*s/100} ${L}" transform="rotate(-90 90 90)" style="transition:stroke-dasharray .4s"/><text x="90" y="98" text-anchor="middle" font-size="40" font-weight="900" fill="var(--ink)">${s}</text><text x="90" y="124" text-anchor="middle" font-size="14" fill="var(--mute)">/ 100</text>`;
+$("#dialMsg").textContent=s>=80?"計畫完整，開始練複審簡報":s>=60?"有基礎，先補初步結果與可行性":"先把研究問題與方法寫具體";
+$("#critBars").innerHTML=bar(rows,25,1)};
+$("#critList").addEventListener("change",e=>{const m=e.target.id.match(/ck-(\d+)-(\d+)/);if(!m)return;ck[m[1]+"-"+m[2]]=e.target.checked;store.set("chk",ck);renderDial()});
+renderDial();
+$("#mailCopy").addEventListener("click",()=>copy($("#mail").textContent));
+
+// 歷程
+const RK=["title","q","do","fail","res","next"];
+const rec=store.get("rec",{title:"〈教室 CO₂ 與認知表現〉第一作者，負責感測器與資料分析",q:"教室換氣不足會不會讓我們上課變遲鈍",do:"在大學實驗室學統計建模，8 週收集 1,200 筆數據",fail:"期中研習營評審指出樣本受時段影響，我改成同一時段重測",res:"完成青培結業，報名 2027 臺灣國際科展",next:"想讀環境工程，研究室內空氣品質"});
+RK.forEach(k=>{const el=$("#r-"+k);el.value=rec[k]||"";el.addEventListener("input",()=>{rec[k]=el.value;store.set("rec",rec);renderRec()})});
+const renderRec=()=>{const v=k=>(rec[k]||"").trim()||"＿＿";
+const sh=`參加科教館青培計畫，擔任${v("title")}。${v("do")}。${v("res")}。`;
+$("#r-short").textContent=sh;const n=[...sh].length,c=$("#r-cnt");c.textContent=`${n} / 100 字`;c.classList.toggle("over",n>100);
+$("#r-long").textContent=`【問題】我好奇${v("q")}。\n【行動】${v("do")}。\n【失敗與修正】${v("fail")}。\n【成果】${v("res")}。\n【未來】${v("next")}。這段研究讓我學會把好奇心變成可以驗證的問題。`};
+renderRec();
+$("#r-copy").addEventListener("click",()=>copy($("#r-short").textContent+"\n\n"+$("#r-long").textContent));
+}
+</script>
+</body>
+</html>

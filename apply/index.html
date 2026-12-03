@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>獎學金與計畫申請｜黃子欣</title>
+<style>
+:root{--ink:#1f2937;--mute:#5b6472;--line:#e3e7ec;--bg:#f7f6f2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+header{background:#1f2937;color:#fff;padding:56px 24px 48px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{margin:0 0 8px;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:.02em}
+header p{margin:0;color:#cbd5e1;max-width:720px}
+header a.back{color:#cbd5e1;font-size:.9rem;text-decoration:none;display:inline-block;margin-bottom:14px}
+.lang{float:right;border:1px solid #64748b;border-radius:999px;background:none;color:#fff;padding:6px 14px;font:inherit;cursor:pointer}
+main{padding:40px 24px 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.band{height:10px}
+.body{padding:22px 22px 18px;flex:1;display:flex;flex-direction:column}
+.card h2{margin:0 0 4px;font-size:1.3rem}
+.en{color:var(--mute);font-size:.9rem;margin:0 0 12px}
+.card p.d{margin:0 0 14px;font-size:.95rem}
+.when{font-size:.88rem;font-weight:700;margin:0 0 12px}
+ul.f{margin:0 0 18px;padding-left:1.1em;font-size:.9rem;color:var(--mute)}
+.btns{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.btns a{flex:1;white-space:nowrap;text-align:center;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 12px;font-size:.92rem}
+.btns a.main{color:#fff}
+.btns a.alt{border:1.5px solid currentColor}
+.common{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.common h3{margin:0 0 8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.steps div{border-top:3px solid #1f2937;padding-top:8px;font-size:.92rem}
+.steps b{display:block}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:12px}
+.tbl th,.tbl td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--mute);font-weight:500}
+.scroll{overflow-x:auto}
+footer{color:var(--mute);font-size:.85rem;text-align:center;padding:0 24px 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<button class="lang" id="lang">English</button>
+<a class="back" href="../" data-zh="← 教學作品集" data-en="← Teaching portfolio">← 教學作品集</a>
+<h1 data-zh="獎學金與計畫申請" data-en="Scholarships and Programs">獎學金與計畫申請</h1>
+<p data-zh="帶學生從認識計畫、觀摩學長姐、發想題目，一路修到能入選，最後寫成學習歷程。每個提案站都整理了官方規則、歷屆入選名單、新聞報導與可行性分析。" data-en="Guides that take students from understanding a program and studying past winners, through ideation and revision, to a portfolio entry. Each site gathers the official rules, past selections, news coverage and a feasibility analysis.">帶學生從認識計畫、觀摩學長姐、發想題目，一路修到能入選，最後寫成學習歷程。每個提案站都整理了官方規則、歷屆入選名單、新聞報導與可行性分析。</p>
+</div></header>
+<main><div class="wrap">
+<div class="grid" id="grid"></div>
+<section class="common">
+<h3 data-zh="每個提案站都有" data-en="Every site includes">每個提案站都有</h3>
+<div class="steps" id="steps"></div>
+</section>
+<section class="common">
+<h3 data-zh="三個計畫怎麼選" data-en="Which program fits">三個計畫怎麼選</h3>
+<div class="scroll"><table class="tbl" id="cmp"></table></div>
+</section>
+</div></main>
+<footer data-zh="設計：黃子欣老師（新北市康橋高級中學）・資料整理自各計畫官網、簡章、入選名單與新聞報導，日期以官方最新公告為準" data-en="Designed by 黃子欣 (Kang Chiao International School, New Taipei) · Compiled from official sites, guidelines, selection lists and news; check the latest official notices for dates">設計：黃子欣老師（新北市康橋高級中學）・資料整理自各計畫官網、簡章、入選名單與新聞報導，日期以官方最新公告為準</footer>
+<script>
+const S=[
+{dir:"dream",c:"#1f5bd6",zh:"海外圓夢提案站",en:"Overseas dream fund guide",live:"https://claude.ai/artifact/76cZfnetGkmtooLY8esvR1",wzh:"第 2 梯次預計 116 年上半年開放",wen:"Round 2 expected in the first half of 2027",dzh:"教育部青年署「青年百億海外圓夢基金計畫」：築夢工場組自主提案出國蹲點，海外翱翔組參加開好的行程。",den:"The Ministry of Education's NT$10 billion overseas dream fund: self-proposed overseas placements or ready-made group programs.",fzh:["40 個築夢工場入選案","新聞報導、官員提醒與 116 年新制","一句話企劃、評分檢核、寫給海外機構的信"],fen:["40 selected self-proposed projects","News, officials' tips and 2027 rule changes","One-line pitch, scoring checklist, outreach email"]},
+{dir:"volunteer",c:"#d4520f",zh:"青志獎提案站",en:"Youth volunteer award guide",live:"https://claude.ai/artifact/5MUiPEnZL35JZg6jgDErDe",wzh:"第 4 屆收件至 115/12/21 中午",wen:"Round 4 closes 21 Dec 2026, noon",dzh:"教育部青年署「青年志工行動競賽表揚計畫」：6 人以上志工團隊以當年度服務成果參賽，最高獎金 10 萬元。",den:"The Youth Development Administration's volunteer team award: teams of six or more compete on the year's service, with prizes up to NT$100,000.",fzh:["第 3 屆高中職組 24 支決選隊與獎項","評分比重與決選簡報規則","服務方案摘要、12/21 前倒數清單"],fen:["24 senior-high finalists and their awards","Scoring weights and final presentation rules","Service summary builder, countdown checklist"]},
+{dir:"ysd",c:"#0b6b86",zh:"青培計畫提案站",en:"Youth science talent program guide",live:"https://claude.ai/artifact/DZkKF8M4zZbGJDcsWZu3q2",wzh:"116 年預計 2 月底–3 月底申請",wen:"2027 applications expected late Feb–late Mar",dzh:"科教館「青少年科學人才培育計畫」：國二到高二提出研究計畫，通過後配對大學教授，一路做到臺灣國際科展。",den:"The National Taiwan Science Education Center's program: grade 8–11 students propose research, get a university mentor and go on to the Taiwan International Science Fair.",fzh:["113–115 年 181 個通過題目","青培學生的國際科展與 ISEF 成績","研究計畫骨架、複審簡報、寫給教授的信"],fen:["181 accepted topics, 2024–2026","Past students' fair and ISEF results","Proposal skeleton, interview prep, letter to a professor"]}];
+const STEP=[["認識計畫","Know the program","資格、時程、獎勵與規則","Eligibility, dates, rewards, rules"],["觀摩學長姐","Study past winners","歷屆入選名單可搜尋篩選","Searchable past selections"],["可行性分析","Feasibility","哪類題目較容易入選","Which projects get selected"],["發想","Ideate","填欄位即時組出草稿與缺口提醒","Live drafts with gap warnings"],["修正檢核","Revise","對照評分項目算完整度","Score against the criteria"],["歷程撰寫","Portfolio","100 字簡述與反思草稿","100-character summary and reflection"]];
+const CMP={head:[["","",""],["海外圓夢","Overseas dream fund"],["青志獎","Volunteer award"],["青培計畫","Science talent program"]],rows:[
+[["對象","Who"],["15–30 歲；高中生可團進團出或個人提案","Ages 15–30; high schoolers join groups or propose alone"],["15–35 歲，6 人以上團隊","Ages 15–35, teams of 6+"],["國二到高二，每件至多 3 人","Grades 8–11, up to 3 per project"]],
+[["交什麼","What you submit"],["未來的海外計畫","A plan to go abroad"],["今年已完成的服務成果","This year's completed service"],["未來的科學研究計畫","A research proposal"]],
+[["得到什麼","What you get"],["出國經費與孵化輔導","Funding and mentoring abroad"],["1–10 萬元獎金與參訪","NT$10k–100k and study visits"],["大學教授指導與研究經費","A university mentor and research funds"]],
+[["適合誰","Best for"],["有專長、想把海外經驗帶回台灣","Students with a skill to take abroad and bring back"],["長期經營志工服務的團隊","Teams with ongoing volunteer service"],["有科展基礎、想做深入研究","Students with science fair experience"]]]};
+let L="zh";try{L=localStorage.getItem("pf-lang")||"zh"}catch(e){}
+function draw(){const z=L==="zh";
+document.getElementById("grid").innerHTML=S.map(s=>`<article class="card"><div class="band" style="background:${s.c}"></div><div class="body"><h2>${z?s.zh:s.en}</h2><p class="en">${z?s.en:s.zh}</p><p class="when" style="color:${s.c}">${z?s.wzh:s.wen}</p><p class="d">${z?s.dzh:s.den}</p><ul class="f">${(z?s.fzh:s.fen).map(x=>`<li>${x}</li>`).join("")}</ul><div class="btns"><a class="main" style="background:${s.c}" href="../${s.dir}/">${z?"開啟":"Open"}</a><a class="alt" style="color:${s.c}" href="${s.live}" target="_blank" rel="noopener">${z?"Claude 線上版":"On Claude"}</a></div></div></article>`).join("");
+document.getElementById("steps").innerHTML=STEP.map(x=>`<div><b>${z?x[0]:x[1]}</b>${z?x[2]:x[3]}</div>`).join("");
+const i=z?0:1;
+document.getElementById("cmp").innerHTML=`<thead><tr><th></th>${CMP.head.slice(1).map(h=>`<th>${h[i]}</th>`).join("")}</tr></thead><tbody>${CMP.rows.map(r=>`<tr><th>${r[0][i]}</th>${r.slice(1).map(c=>`<td>${c[i]}</td>`).join("")}</tr>`).join("")}</tbody>`;
+document.querySelectorAll("[data-zh]").forEach(e=>e.textContent=e.dataset[L]);
+document.getElementById("lang").textContent=z?"English":"中文";
+document.documentElement.lang=z?"zh-Hant":"en";}
+document.getElementById("lang").onclick=()=>{L=L==="zh"?"en":"zh";try{localStorage.setItem("pf-lang",L)}catch(e){}draw()};
+draw();
+</script>
+</body>
+</html>

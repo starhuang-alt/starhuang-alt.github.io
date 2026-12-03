@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海外圓夢提案站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday learning tool for high-school students, clear and encouraging
+   IDEA a boarding pass and flight route: six stations from "know the program" to "write the portfolio"
+   PICTURE the route band at top, each station a stamp the student lands on; the active station opens below
+   COLOUR white ground, sky blue #1f5bd6 dominant field, vermilion #e5482d accent for what matters, pale sky tint panels
+   TYPE Noto Sans TC 900 for titles, 400/500 for text
+   LAYOUT laptop: route band full width, content max 1180px with side tools; phone: route scrolls sideways, content one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f141b);--ink:light-dark(#14181f,#e8edf4);--mute:light-dark(#566170,#9aa7b7);--sky:light-dark(#1f5bd6,#3d78f0);--sky2:light-dark(#e9f0fd,#17233a);--line:light-dark(#d6deea,#2a3546);--red:light-dark(#e5482d,#ff6a4f);--ok:light-dark(#0f7b52,#3fcf92);--card:light-dark(#ffffff,#141b25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{background:var(--sky);color:#fff;padding:clamp(22px,3.5vw,40px) max(5vw,16px) 0}
+header.top h1{font-size:clamp(30px,4.6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:900;text-wrap:balance}
+header.top p{margin:0;max-width:62ch;opacity:.92}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px}
+.meta b{font-weight:700}
+.route{margin-top:22px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;padding-bottom:0;position:relative}
+.stn{flex:1 0 150px;scroll-snap-align:start;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:14px 10px 18px;text-align:left;position:relative;min-height:44px;border-radius:14px 14px 0 0}
+.stn::before{content:"";position:absolute;left:10px;right:0;top:30px;border-top:2px dashed rgba(255,255,255,.45)}
+.stn:last-child::before{right:auto;width:0}
+.stamp{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--sky);font-weight:900;font-size:15px;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.stn .t{display:block;margin-top:8px;font-weight:700;font-size:16px}
+.stn .s{display:block;font-size:13px;opacity:.85}
+.stn[aria-current=true]{background:var(--bg);color:var(--ink)}
+.stn[aria-current=true] .stamp{background:var(--red);color:#fff;box-shadow:none}
+.stn[aria-current=true]::before{border-color:var(--line)}
+.stn:focus-visible{outline:3px solid #ffd2c8;outline-offset:-3px}
+section.view{display:none}section.view.on{display:block}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:900;text-wrap:balance}
+h3{font-size:19px;margin:0 0 8px;line-height:1.35}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tint{background:var(--sky2);border-color:transparent}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin:6px 0 24px}
+.fg{border-top:3px solid var(--ink);padding-top:8px}
+.fg b{display:block;font-size:clamp(28px,3.6vw,40px);font-weight:900;line-height:1.1;white-space:nowrap}
+.fg span{font-size:14px;color:var(--mute)}
+.fg.hot{border-color:var(--red)}.fg.hot b{color:var(--red)}
+ul.clean{margin:0;padding-left:1.2em}ul.clean li{margin:4px 0}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--sky2);color:var(--sky);font-weight:500;white-space:nowrap}
+.tag.red{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.bars .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bars .trk{height:22px;background:var(--sky2);border-radius:6px;overflow:hidden}
+.bars .fill{height:100%;background:var(--sky);border-radius:6px}
+.bars .fill.r{background:var(--red)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.tl li b{white-space:nowrap}
+.tl li.now b{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+input,select,textarea{font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:92px;resize:vertical}
+input:focus,select,textarea:focus,button:focus-visible{outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 25%,transparent)}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 230px;width:auto}
+button.b{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--sky);background:var(--sky);color:#fff;cursor:pointer}
+button.b.ghost{background:transparent;color:var(--sky)}
+button.b:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 35%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font:inherit;font-size:14px;min-height:38px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.case{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.case h4{margin:0;font-size:16px;line-height:1.45}
+.case .where{font-size:14px;color:var(--mute)}
+.case .out{font-size:14px;border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+.case .tg{display:flex;flex-wrap:wrap;gap:6px}
+.note{font-size:13px;color:var(--mute)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:4px}
+.field .hint{font-size:13px;color:var(--mute);margin-top:4px}
+.out-box{background:var(--sky2);border-radius:14px;padding:18px;position:sticky;top:12px}
+.out-box .big{font-size:20px;font-weight:900;line-height:1.4;margin:6px 0 12px}
+.warn{color:var(--red);font-size:14px;margin:4px 0}
+.good{color:var(--ok);font-size:14px;margin:4px 0}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.crit{margin-bottom:16px}
+.crit summary{cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:10px;list-style:none;padding:12px 0;border-bottom:2px solid var(--ink)}
+.crit summary::-webkit-details-marker{display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:3px;accent-color:var(--sky)}
+.dial{display:grid;place-items:center;margin:4px 0 10px}
+.dial svg{width:180px;height:180px}
+.cnt{font-size:13px;color:var(--mute);text-align:right}
+.cnt.over{color:var(--red);font-weight:700}
+pre.tpl{white-space:pre-wrap;background:var(--sky2);border-radius:12px;padding:14px;font:14px/1.6 ui-monospace,Menlo,monospace;overflow-x:auto;margin:0 0 10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.pat{counter-reset:p}
+.pat li{margin-bottom:10px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.out-box{position:static}}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}.bars .row{grid-template-columns:7em minmax(0,1fr) 2.6em;font-size:14px}.stn{flex-basis:128px}.tl li{grid-template-columns:6.2em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="series-css">.series{background:#11161c;color:#e8edf3;font:14px/1.4 "Noto Sans TC",system-ui,sans-serif;padding:8px max(5vw,16px);display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}.series b{font-weight:700;margin-right:4px;white-space:nowrap}.series a{color:#e8edf3;text-decoration:none;padding:6px 10px;border-radius:99px;white-space:nowrap;min-height:32px;display:inline-flex;align-items:center}.series a:hover{background:rgba(255,255,255,.12)}.series a[aria-current=page]{background:#fff;color:#11161c;font-weight:700}.series a:focus-visible{outline:2px solid #9cc4ff}</style></head>
+<body>
+<nav class="series" aria-label="獎學金與計畫申請系列"><b>獎學金與計畫申請</b><a href="../dream/" aria-current="page">海外圓夢提案站</a><a href="../volunteer/">青志獎提案站</a><a href="../ysd/">青培計畫提案站</a><a href="../apply/">全部總覽</a></nav>
+<header class="top">
+ <div class="wrap">
+  <h1>青年百億海外圓夢：從看懂到入選</h1>
+  <p>給高中生的提案引導站。依序走完六站：先看懂規則，觀摩學長姐，找出好提案的共同點，再把自己的點子寫成能入選的企劃，最後留下學習歷程。</p>
+  <div class="meta"><span><b>主辦</b> 教育部青年發展署</span><span><b>對象</b> 15–30 歲（高中生可申請）</span><span><b>官網</b> <a style="color:#fff" href="https://twpathfinder.yda.gov.tw/">twpathfinder.yda.gov.tw</a></span></div>
+  <nav class="route" id="route" aria-label="六站路線"></nav>
+ </div>
+</header>
+
+<main>
+<!-- 1 認識計畫 -->
+<section class="view band" id="v-about"><div class="wrap">
+ <h2>兩條路出國，高中生都能走</h2>
+ <p class="lead">這不是留學或遊學補助，而是政府出錢讓你到海外「蹲點、見習、培訓、交流」至少兩週，回來要做出成果。計畫期程 2025–2028 年，總經費 100 億元。</p>
+ <div class="figs">
+  <div class="fg hot"><b>18%</b><span>築夢工場組首梯錄取率（296 件取 54）</span></div>
+  <div class="fg"><b>200 萬</b><span>築夢工場每案獎勵金上限</span></div>
+  <div class="fg"><b>1,600+</b><span>116 年首梯海外翱翔組名額（155 案）</span></div>
+  <div class="fg"><b>3,073</b><span>115 年錄取人數，比 114 年的 1,463 人多一倍</span></div>
+ </div>
+ <div class="grid2">
+  <div class="panel">
+   <h3>築夢工場組：你自己出題</h3>
+   <ul class="clean">
+    <li>個人提案，15 歲到未滿 31 歲，每梯次限 1 案，一生錄取一次</li>
+    <li>海外執行至少 14 天、最多 1 年；要自己找海外合作單位並附同意證明</li>
+    <li>交 15–30 頁企劃書＋3 分鐘以內說明影片，書面審查後面談簡報</li>
+    <li>錄取後有業師孵化輔導，獎勵金分兩階段撥付（90%＋10%）</li>
+    <li>未成年須附法定代理人同意書，並先與學校確認課業安排</li>
+   </ul>
+  </div>
+  <div class="panel tint">
+   <h3>海外翱翔組：機會已經準備好</h3>
+   <ul class="clean">
+    <li>部會與民間單位開好行程，青年挑選報名</li>
+    <li>15–17 歲或高中在學生採「團進團出」，每案至多 20 人</li>
+    <li>常見要求：英文約 CEFR B2、全程參與行前培訓與返國推廣</li>
+    <li>經濟弱勢、偏鄉、原住民學生可走「圓夢助力方案」，有前期培力課程</li>
+    <li>每案補助上限 150 萬元，含機票與生活費</li>
+   </ul>
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel">
+   <h3>116 年時程（以官網公告為準）</h3>
+   <ul class="tl">
+    <li><b>115/10/30–11/30</b><span>第 1 梯次報名（已截止）</span></li>
+    <li class="now"><b>12/10 前</b><span>部分未滿額的高中生翱翔案延長報名，例如 MJS-9-5「解構汽車製程大補帖」</span></li>
+    <li><b>116 年上半年</b><span>預計開放第 2 梯次，7/1 後出發（日期待公告）</span></li>
+    <li><b>116/5/1–12/31</b><span>第 1 梯次築夢工場面談通過者的出發區間</span></li>
+   </ul>
+  </div>
+  <div class="panel">
+   <h3>這些不會補助</h3>
+   <ul class="clean">
+    <li>留學、拿學位或學分、遊學、度假打工、有薪實習</li>
+    <li>體育或藝文競賽、學術研究（已有其他部會的補助）</li>
+    <li>設備、器材、筆電、人事費、觀光行程</li>
+    <li>外交部旅遊警示橙色以上的地區</li>
+   </ul>
+   <p class="note" style="margin-top:10px">疑問可洽專案小組：02-2377-1388，twpathfinders.cs@tgpi.tw（平日 9:00–18:00）</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- 2 學長姐案例 -->
+<section class="view band" id="v-cases"><div class="wrap">
+ <h2>學長姐做了什麼？40 個築夢工場入選案</h2>
+ <p class="lead">資料來自官網 114、115 年成果專區。看每案的三件事：誰去、跟誰合作、回台帶回什麼。築夢類別是本站依官方 15 類代為歸類。</p>
+ <div class="tools"><input id="q" type="search" placeholder="搜尋：舞蹈、荷蘭、無人機、教育…" aria-label="搜尋案例"><select id="yr" aria-label="年度"><option value="">全部年度</option><option>115</option><option>114</option></select></div>
+ <div class="chips" id="catChips"></div>
+ <p class="note" id="caseCount"></p>
+ <div class="cases" id="caseList"></div>
+ <div class="panel tint" style="margin-top:22px">
+  <h3>高中生（15–17 歲）海外翱翔組的行程</h3>
+  <div class="cases" id="soarList" style="margin-top:10px"></div>
+ </div>
+</div></section>
+
+<!-- 新聞報導 -->
+<section class="view band" id="v-news"><div class="wrap">
+ <h2>新聞怎麼說：規模翻倍、高中生出國的路變多，規則也收緊了</h2>
+ <p class="lead">整理 2025–2026 年的新聞報導，挑出對申請有用的部分，每則都附上原始報導連結。</p>
+ <div class="figs">
+  <div class="fg hot"><b>3,073</b><span>115 年錄取人數（報名 12,028 人次）</span></div>
+  <div class="fg"><b>78 國</b><span>115 年圓夢足跡，114 年為 67 國</span></div>
+  <div class="fg"><b>14.5%</b><span>114 年首梯海外翱翔組錄取率</span></div>
+  <div class="fg"><b>61.1%</b><span>返國青年表示這是第一次海外學習</span></div>
+ </div>
+
+ <h3 style="margin-top:8px">高中生的圓夢故事</h3>
+ <div class="cases" id="newsHS" style="margin:10px 0 24px"></div>
+
+ <div class="grid2">
+  <div class="panel">
+   <h3>官員與面試者的提醒</h3>
+   <ul class="clean" id="newsTips"></ul>
+  </div>
+  <div class="panel">
+   <h3>爭議與 116 年新制</h3>
+   <ul class="clean" id="newsRules"></ul>
+  </div>
+ </div>
+
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel tint">
+   <h3>返國青年的影響力調查（114 年圓夢者）</h3>
+   <div class="bars" id="impactBars"></div>
+   <p class="note">青年署 115 年問卷與抽樣訪談結果，2026/10/16 公布。</p>
+  </div>
+  <div class="panel">
+   <h3>給報名海外翱翔組學生的自保清單</h3>
+   <ul class="clean">
+    <li>存下報名時的小簡章與行程表截圖，出發前再核對一次</li>
+    <li>問清楚提案單位、海外接待單位是誰，旅行社只負責行政庶務</li>
+    <li>行程大幅變更時，先要求替代方案；116 年起若沒有可接受的替代方案，原則上補償獎助金額的 10%</li>
+    <li>返國 1 個月內要交成果報告與影片，出發前就規劃好拍攝與記錄</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<!-- 3 可行性分析 -->
+<section class="view band" id="v-analysis"><div class="wrap">
+ <h2>入選案的共同點：一個人的專長，接上一個具名機構，帶回一個具體成品</h2>
+ <p class="lead">把 40 個入選案拆開看，以下圖表依案例資料即時計算。</p>
+ <div class="grid2">
+  <div class="panel"><h3>入選案的領域分布</h3><div class="bars" id="catBars"></div></div>
+  <div class="panel"><h3>入選案具備的條件</h3><div class="bars" id="featBars"></div><p class="note">「回台成品」指手冊、課程、制度、產品、展覽或平台等明確產出。114 年案例官網只列題目，未計入這兩項。</p></div>
+ </div>
+ <div class="grid3" style="margin-top:18px">
+  <div class="panel"><h3><span class="tag ok">較可行</span> 專長延伸型</h3><p>已經在練的技能往國際深化：舞者到荷蘭、德國交流，帆船教練到法國，美術班學生到美國辦畫展。評審看得到「你準備好了」。</p></div>
+  <div class="panel"><h3><span class="tag ok">較可行</span> 台灣痛點＋海外解方</h3><p>先講台灣缺什麼，再說哪個國家、哪個機構做得好：社頭襪廠去淡路島學地方創生，女性衝浪去加州 CTF，共享交通去澳洲。</p></div>
+  <div class="panel"><h3><span class="tag ok">較可行</span> 小眾但具體</h3><p>JUGGER、馬術青年委員會、無花泥花藝：題目小、對象清楚、成果好量化，比「拓展國際視野」好評。</p></div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel"><h3>評分怎麼算</h3><div class="bars" id="wBars"></div></div>
+  <div class="panel"><h3><span class="tag red">容易被刷</span> 常見地雷</h3>
+   <ul class="clean">
+    <li>像旅遊行程：多國走透透、沒有固定蹲點單位</li>
+    <li>海外單位寫「洽談中」，拿不出同意合作證明</li>
+    <li>動機抄維基百科，看不出你對該機構的了解（青年署副署長受訪時直言）</li>
+    <li>只寫「增廣見聞」，沒有量化指標與回台行動</li>
+    <li>實際上是遊學課程、學術研究或比賽</li>
+    <li>經費編設備、筆電，或生活費沒依日支數額表計算</li>
+   </ul>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>給高中生的建議</h3>
+  <p style="margin:0">40 案中標明是高中生的只有 1 案（竹山高中美術班的畫展計畫），可見築夢工場對高中生仍有難度。建議兩條路並行：<b>高一、高二先申請海外翱翔組</b>累積經驗與語言能力；同時用下一站的發想工具醞釀自己的題目，等專長、作品和海外聯絡人都到位，再挑戰築夢工場。新聞中的高中生案例幾乎都走翱翔組團進團出（見「新聞報導」站），而且多數在返國後辦了分享會或做出網站，這正是學習歷程最有力的素材。</p>
+ </div>
+</div></section>
+
+<!-- 4 發想 -->
+<section class="view band" id="v-ideate"><div class="wrap">
+ <h2>把點子組成一句話企劃</h2>
+ <p class="lead">依序填四格，右邊會即時組出企劃摘要與題目，並提醒還缺什麼。內容只存在這台裝置的瀏覽器。</p>
+ <div class="split">
+  <div>
+   <div class="field"><label for="i-me">我是誰：已有的專長、身分或作品</label><input id="i-me" placeholder="例：練街舞五年、校隊隊長、科展做過水質檢測"><div class="hint">參考：舞者、帆船教練、醫學生、美術班學生</div></div>
+   <div class="field"><label for="i-pain">台灣的問題：我看見誰需要什麼</label><textarea id="i-pain" placeholder="例：社區河川垃圾多，居民不知道如何監測水質"></textarea><div class="hint">越具體越好：要有對象、地點、數字</div></div>
+   <div class="field"><label for="i-org">海外的解方：哪個國家、哪個機構做得好</label><input id="i-org" placeholder="例：荷蘭 IVN 自然教育協會的公民科學計畫"><div class="hint">寫出機構名稱，並查好聯絡窗口</div></div>
+   <div class="field"><label for="i-do">我去那裡做什麼（至少 14 天）</label><textarea id="i-do" placeholder="例：跟著志工團隊 3 週，參與採樣、教案設計與社區工作坊"></textarea></div>
+   <div class="field"><label for="i-back">回台帶回什麼成品、影響誰</label><textarea id="i-back" placeholder="例：一套中英雙語水質監測教案，在 3 所國中辦工作坊、培訓 60 名學生"></textarea></div>
+   <div class="grid2">
+    <div class="field"><label for="i-cat">築夢類別</label><select id="i-cat"></select></div>
+    <div class="field"><label for="i-days">海外天數</label><input id="i-days" type="number" min="1" inputmode="numeric" placeholder="21"></div>
+   </div>
+   <button class="b ghost" id="i-reset" type="button">清空重填</button>
+  </div>
+  <aside class="out-box" aria-live="polite">
+   <span class="tag">一句話企劃</span>
+   <div class="big" id="o-line"></div>
+   <span class="tag">題目草稿</span>
+   <div style="font-weight:700;margin:6px 0 12px" id="o-title"></div>
+   <div id="o-check"></div>
+   <button class="b" id="o-copy" type="button" style="margin-top:10px">複製到企劃書</button>
+  </aside>
+ </div>
+</div></section>
+
+<!-- 5 修正檢核 -->
+<section class="view band" id="v-revise"><div class="wrap">
+ <h2>對照評分標準，修到能入選</h2>
+ <p class="lead">勾選企劃已做到的項目，右邊依官方配分（35／30／20／15）估算準備度。這是自我檢核，不代表審查結果。</p>
+ <div class="split">
+  <div id="critList"></div>
+  <aside class="out-box">
+   <div class="dial"><svg viewBox="0 0 180 180" id="dial" role="img" aria-label="準備度"></svg></div>
+   <div id="dialMsg" style="text-align:center;font-weight:700"></div>
+   <div class="bars" id="critBars" style="margin-top:10px"></div>
+  </aside>
+ </div>
+ <div class="grid2" style="margin-top:22px">
+  <div class="panel">
+   <h3>企劃書骨架（依簡章，15–30 頁）</h3>
+   <ul class="clean">
+    <li>申請青年學經歷：寫和題目有關的經歷與作品</li>
+    <li>企劃發想：動機、目的、主題（台灣問題→為何是這國這機構）</li>
+    <li>執行規劃：期間、地點、合作單位（附同意書）、逐日行程、記錄方式、推廣方式、進度表</li>
+    <li>企劃連結資源：國外單位、國內學校／NGO／業師</li>
+    <li>預期效益與可持續性：量化＋質化指標、回台後 6–12 個月的延續</li>
+    <li>經費需求：機票一趟、生活費依日支表、保險、報名與培訓費</li>
+    <li>格式：A4 直式、標楷體 14 號、行高 24 點；另附 3 分鐘內影片</li>
+   </ul>
+  </div>
+  <div class="panel">
+   <h3>寫給海外機構的第一封信</h3>
+   <pre class="tpl" id="mailTpl">Subject: Taiwanese student seeking a 3-week learning placement at [機構名稱]
+
+Dear [聯絡人姓名],
+
+My name is [姓名], a [年級] student at [學校] in Taiwan. For [年數] years I have been [你的專長／經歷]. In my community, [台灣的問題，一句話].
+
+I admire [機構名稱]'s work on [具體計畫名稱], especially [一個細節，證明你讀過]. I am applying for a Taiwan Ministry of Education grant that fully funds my travel and living costs, so there is no cost to you.
+
+Could I join your team for [天數] days around [月份 2027] to observe and help with [具體工作]? After returning, I will [回台成品] and credit your organization.
+
+If you agree, a short letter of support would make my application complete. I would be grateful for a 15-minute online call at your convenience.
+
+Kind regards,
+[姓名]
+[Email]</pre>
+   <button class="b ghost" type="button" data-copy="mailTpl">複製信件範本</button>
+  </div>
+ </div>
+</div></section>
+
+<!-- 6 歷程撰寫 -->
+<section class="view band" id="v-record"><div class="wrap">
+ <h2>把圓夢經驗寫成學習歷程</h2>
+ <p class="lead">不論入選與否，提案過程本身就是很好的多元表現。依下面的欄位填寫，系統會組成一段簡述，並提醒字數（多元表現簡述以 100 字為限）。</p>
+ <div class="split">
+  <div>
+   <div class="field"><label for="r-role">我的角色與時間</label><input id="r-role" placeholder="例：116 年築夢工場組提案人（獨立提案，6 個月）"></div>
+   <div class="field"><label for="r-why">動機：我在意的問題</label><input id="r-why" placeholder="例：社區河川水質無人監測"></div>
+   <div class="field"><label for="r-act">行動：我具體做了什麼</label><textarea id="r-act" placeholder="例：聯繫荷蘭 IVN 並取得合作同意，完成 22 頁企劃與面談簡報"></textarea></div>
+   <div class="field"><label for="r-hard">困難與解法</label><textarea id="r-hard" placeholder="例：寄出 14 封信只有 2 封回覆，改用 LinkedIn 找到計畫負責人"></textarea></div>
+   <div class="field"><label for="r-gain">收穫與影響（盡量有數字）</label><textarea id="r-gain" placeholder="例：辦 3 場工作坊、60 名國中生參與，教案上傳學校網站"></textarea></div>
+   <div class="field"><label for="r-next">和未來科系的連結</label><input id="r-next" placeholder="例：想讀環境工程，研究公民科學監測"></div>
+  </div>
+  <aside class="out-box" aria-live="polite">
+   <span class="tag">多元表現簡述</span>
+   <p id="r-short" style="margin:8px 0 4px"></p>
+   <div class="cnt" id="r-cnt"></div>
+   <span class="tag" style="margin-top:12px">學習歷程反思草稿</span>
+   <p id="r-long" style="margin:8px 0 12px;white-space:pre-wrap"></p>
+   <button class="b" type="button" id="r-copy">複製兩段文字</button>
+  </aside>
+ </div>
+ <div class="grid3" style="margin-top:22px">
+  <div class="panel"><h3>出發前要留的證據</h3><ul class="clean"><li>寄給機構的信與回覆截圖</li><li>企劃書各版本與修正對照表</li><li>面談簡報與委員提問筆記</li><li>行前培訓或語言檢定紀錄</li></ul></div>
+  <div class="panel"><h3>海外期間每天做</h3><ul class="clean"><li>三行日誌：做了什麼、學到什麼、想帶回什麼</li><li>拍照時記下人物與單位名稱</li><li>至少 2 則社群貼文並標註計畫（入選者義務）</li><li>收集合作單位的評語或證明</li></ul></div>
+  <div class="panel"><h3>回台後完成</h3><ul class="clean"><li>成果報告與 2–5 分鐘成果影片（結案必交）</li><li>分享會、工作坊的人數與回饋</li><li>挑一張最能說明影響的照片放進歷程</li><li>寫一段反思：我改變了什麼想法</li></ul></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">資料整理自教育部青年發展署「青年百億海外圓夢基金計畫」官網、簡章，以及自由時報、聯合報、知新聞、三立、馬祖日報、Yahoo 新聞等報導（2026 年 12 月整理）。規定每梯次可能調整，報名前請以 <a href="https://twpathfinder.yda.gov.tw/">官網</a> 最新簡章為準。</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CATS=["1 文化交流與藝術實踐","2 科技創新與數位應用","3 環境永續與氣候行動","4 健康促進與社會照護","5 教育合作與多元學習","6 社會參與及國際鏈結","7 創業育成與產業交流","8 地方創生與觀光發展","9 時尚、設計與美學","10 公共政策與法律","11 運動技藝與交流","12 動物保護與生態關懷","13 餐飲文化與技藝交流","14 影像動畫","15 跨領域研究/實踐"];
+// [年, 題目, 國家, 合作單位, 類別, 回台成品, 高中生]
+const C=[
+[115,"將魔法化為現實：在國際舞台上綻放的台灣魔術師","美國拉斯維加斯","魔術師 Armando Lucero 一對一指導",1,"返台推廣魔術、為偏鄉學童開魔術英語課、辦魔術大會",0],
+[115,"異起飛：朝鳳齊鳴 2026 臺美雙殊藝術國際交流畫展暨巡迴講座","美國鳳凰城","鳳凰城市政府大廳、首都博物館、慈濟青年志工",1,"規劃雙場展覽共 70 幅作品、駐村創作與講座",1],
+[115,"建立台灣馬術青少年委員會之國際行動計畫","荷蘭","皇家馬術協會 KNHS",11,"規劃推動青年馬術交流與培力組織",0],
+[115,"醫學生深入心理健康與物質濫用防制之跨國臨床學習及在地實踐","美國","美國醫院精神科、國外業師",4,"",0],
+[115,"登峰造極：台灣霹靂舞者國際躍升","荷蘭","Straat Museum 塗鴉博物館、在地舞者",1,"",0],
+[115,"山海之間：文化與教育的往返之路","秘魯庫斯科","Kusi Kawsay Association、Sol y Luna Intercultural School",5,"轉化為跨文化教案與教師工作坊",0],
+[115,"以生活文化為核心的插畫創作方法研究：義大利城市實踐與肖像畫交流","義大利","藝文空間與工作室",9,"4 組插畫系列，為 30 位異國對象繪製肖像",0],
+[115,"她們的第一道浪：台灣女性安心衝浪計畫","美國加州","Changing Tides Foundation",11,"《女性友善衝浪教學 SOP 手冊》、種子教練培訓",0],
+[115,"歐洲國際帆船競技教練訓練與經驗轉化計畫","法國 Hyères","French Olympic Week 賽事、國際教練團隊",11,"導入宜蘭帆船學校與青少年選手培育",0],
+[115,"以影像陪伴動物保育現場：納米比亞 Naankuse 國際志工實踐","納米比亞","Harnas 收容所、Naankuse 保護區",12,"",0],
+[115,"翼起守護：臺馬無人機植保技術共學實證計畫","馬來西亞柔佛","菜農果農總會、當地從農青年",2,"完成田間噴灑測試，規劃線上交流平台",0],
+[115,"種下療癒的種子：從山林見習到社區參與的自然療癒實踐","日本","",4,"將旅程化為影音與文字作品",0],
+[115,"2026 德國 Cipher Dojo 舞蹈精進與文化交流計畫","德國法蘭克福","Cipher Dojo、Random Circle、Kutamu e.V.",1,"",0],
+[115,"以社會性農業為基礎的身心障礙者農場參與模式建構","美國賓州","Camphill Village Kimberton Hills 農場",4,"工作互動指南、食農教育活動、四期季刊與講座",0],
+[115,"襪廠再生實驗：淡路島地方創生見學與彰化社頭襪業工廠活化","日本淡路島","淡路島再生小學、聖匯染整廠",8,"推出臺日合作洋蔥染襪、辦理工廠走讀",0],
+[115,"從國際 JUGGER 賽事到臺灣制度構建","德國、西班牙","當地球隊與社群組織者",11,"推動臺灣版規則、裁判與教學制度",0],
+[115,"醫學生瑞典暑期研究交換計畫","瑞典","Karolinska Institutet",4,"",0],
+[115,"聽見冒險的聲音：視障者自立生活","挪威","視障組織、旅居挪威臺灣人",4,"規劃推動視障者自立生活與社會共融",0],
+[115,"難民何處","孟加拉等四國","",6,"累積紀錄片素材，擔任羅興亞難民營志工",0],
+[115,"調度有解：借鏡澳洲，共創永續交通","澳洲","SXSW 雪梨、GoGet 共享汽車、格上租車",7,"格上租車官網推出「順風車專區」",0],
+[115,"60 天歐洲金工走訪計畫","德國等五國","藝術學院、工坊、博物館",9,"建立歐洲金工資料庫並辦展覽分享",0],
+[115,"Most 波橋計畫：台灣×波蘭×烏克蘭女性經濟培力群募","波蘭","在地 NGO",6,"陪伴 15 位媽媽，群募達成率 120%",0],
+[115,"To Vertical and Beyond：捷克航太新創實習與 VTOL 無人機開發","捷克","Zuri（VTOL 新創）",2,"參與飛行器設計、製造、測試三階段",0],
+[115,"PelviLink 線上骨盆健康平台","澳洲","澳洲骨盆健康專業機構",4,"完成衛教內容，規劃認證課程",0],
+[115,"花點心思：英國永續花藝學習計畫","英國","花藝學校、花農場、Flower Friends",9,"規劃台灣社區永續花藝療癒課程",0],
+[114,"IMG 學生運動員見習方案","未標示","IMG",11,null,0],
+[114,"台灣保育，鏈結世界","未標示","",12,null,0],
+[114,"Camino Verde","未標示","",6,null,0],
+[114,"綠色療癒健康生活見習與理念推廣","未標示","",3,null,0],
+[114,"身體對話：跨界探索與文化融合之旅","未標示","",1,null,0],
+[114,"台灣種子教師的馬國生涯探索任務","馬來西亞","",5,null,0],
+[114,"AI 智慧醫學教育平台","未標示","",2,null,0],
+[114,"丹麥家具產業見學","丹麥","",9,null,0],
+[114,"歐洲電子音樂製作技術學習、交流與參訪","歐洲","",1,null,0],
+[114,"SIGHT Space 臺紐探空驗證合作計畫","紐西蘭","",2,null,0],
+[114,"村姑阿庭的歐洲農村永續日記","歐洲","",3,null,0],
+[114,"青年情緒表達與表演共創行動計畫","未標示","",1,null,0],
+[114,"重構身體疆界：跨域適應性運動體驗之旅","未標示","",11,null,0],
+[114,"台灣×歐巡地緣政治教育之旅","歐洲多國","",10,null,0],
+[114,"臺灣感性：從尋根到創生","未標示","",1,null,0]];
+const S=[["116","MJ-2-1 共創未來新視界","美國 UC Berkeley，走訪灣區社會企業與育成組織；20 名，116/7/11–7/27，英文約 B2"],["116","MJS-9-5 解構汽車製程大補帖","未滿額，延長報名至 2026/12/10 中午"],["115","IJS-8-4 島嶼之外的英倫科學院","英國科學博物館等；馬祖高中學生參加"],["114","海外翱翔 15–17 歲首梯","義大利廚藝、瑞典環境永續、美國 MLB、首爾 Jinjo Crew、紐約 Ken Swift 街舞、西班牙朝聖之路、冰島氣候變遷"]];
+const W=[["契合、創新與可行",35],["效益與可持續性",30],["資源連結",20],["經費合理",15]];
+const CRIT=[["契合度、創新與可行性",35,["題目對準三大類別之一，並選好築夢類別","第一段就講清楚台灣的具體問題（對象、地點、數字）","說明為何是這個國家、這個機構，而非別處","海外單位已具名，並取得同意合作證明","有逐日或逐週行程，海外至少 14 天、以單一國家為主","不屬於留學、遊學、學術研究、競賽、度假打工"]],["預期效益與可持續性",30,["有量化指標（場次、人數、件數）","有質化指標（能力、態度、合作關係的改變）","回台後至少 6 個月的延續行動","說明執行期間的記錄方式（日誌、影像）"]],["其他資源運用",20,["國內有指導老師或業師","有國內合作對象（學校、社團、NGO、企業）","有推廣管道（分享會、社群、校刊）","準備好 3 分鐘面談簡報，練過英文問答與企劃書追問"]],["經費編列合理",15,["機票只編一趟經濟艙來回","生活費依日支數額表遞減計算","沒有設備、筆電、人事、觀光費用","保險：旅平險 200 萬＋醫療險 20 萬"]]];
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("dream:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("dream:"+k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1600)};
+const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast("已複製")}catch(e){toast("無法自動複製，請手動選取")}};
+
+// 路線
+const ST=[["about","認識計畫","規則與時程"],["cases","學長姐案例","40 個入選案"],["news","新聞報導","故事、提醒、新制"],["analysis","可行性分析","哪類容易入選"],["ideate","發想專案","一句話企劃"],["revise","修正檢核","對照評分"],["record","歷程撰寫","留下學習歷程"]];
+// 新聞：[標題, 內容, 來源, 網址]
+const NH=[
+["花蓮慈濟附中｜日本地方創生 22 天","高一起參與花蓮環境教育，參加「跨文化地方創生 PBL 教育」走訪熊本黑川、大阪門真、岐阜飛驒，觀察日本如何從小培養孩子的地方情感。","Yahoo 新聞 2026/10","https://tw.news.yahoo.com/%E9%9D%92%E5%B9%B4%E7%99%BE%E5%84%84%E6%B5%B7%E5%A4%96%E5%9C%93%E5%A4%A2%E8%A8%88%E7%95%AB-%E6%94%BF%E5%BA%9C%E6%90%AD%E5%BB%BA%E5%B9%B3%E5%8F%B0%E5%B9%AB%E4%BD%A0%E5%9C%93%E5%A4%A2-031729083.html"],
+["馬祖 23 名國高中生｜倫敦等 8 地","連江縣有 23 位國、高中生獲選，其中 16 人（含金門高中 2 人）一起赴英國倫敦，另有學生錄取首爾、東京、塔斯馬尼亞、蒙古、芬蘭、加拿大、法國等計畫。","馬祖日報 2026/6/2","https://www.matsu-news.gov.tw/news/article/241593"],
+["新北 18 位高中生｜法國博物館 30 天","新北市教育局與青年署合作，送 18 位高中生到法國，深入馬賽地中海博物館保存中心與羅浮宮模製工坊，學習文物保存與策展。","Yahoo 新聞 2026/11","https://tw.news.yahoo.com/%E5%BE%9E%E6%B5%B7%E5%A4%96%E8%A6%8B%E5%AD%B8%E5%88%B0%E5%9C%A8%E5%9C%B0%E8%A1%8C%E5%8B%95-%E6%96%B0%E5%8C%97%E8%BF%9130%E4%BD%8D%E9%9D%92%E5%B9%B4%E8%B5%B4%E7%BE%8E%E6%B3%95%E5%9C%93%E5%A4%A2-022413614.html"],
+["永春高中｜美國人道關懷→YOUTH 211 網站","赴美見學後，參考美國經驗架設串聯社福資源的「YOUTH 211」公益網站，希望融入校內課程延續行動。新北市教育局也啟動 116 年「美國矽谷多元治理行動」徵選。","Yahoo 新聞 2026/11","https://tw.news.yahoo.com/%E5%BE%9E%E6%B5%B7%E5%A4%96%E8%A6%8B%E5%AD%B8%E5%88%B0%E5%9C%A8%E5%9C%B0%E8%A1%8C%E5%8B%95-%E6%96%B0%E5%8C%97%E8%BF%9130%E4%BD%8D%E9%9D%92%E5%B9%B4%E8%B5%B4%E7%BE%8E%E6%B3%95%E5%9C%93%E5%A4%A2-022413614.html"],
+["高中生｜日本南三陸町災後重建","到日本南三陸町了解震災後的重建，返台後在雲林社區舉辦居民分享會。同篇報導也提到高中生赴捷克學無人機技術。","自由時報 2026/10/3","https://news.ltn.com.tw/news/life/breakingnews/5594282"]];
+const NT=[
+["要讓評審覺得你「準備好了」：不一定是語言好或出國多次，而是展現對蹲點機構的了解與過去的作品，不能把維基百科複製貼上。","青年署副署長諶亦聰，知新聞 2025/5","https://www.knews.com.tw/news/6A3153A0B987374B2CC80B68C916EA83"],
+["語言能力不足不必放棄，重點是提出夢想，並說明這段經驗對未來人生與身邊重要的人有什麼幫助。","教育部次長劉國偉，Yahoo 新聞 2026/10","https://tw.news.yahoo.com/%E9%9D%92%E5%B9%B4%E7%99%BE%E5%84%84%E6%B5%B7%E5%A4%96%E5%9C%93%E5%A4%A2%E8%A8%88%E7%95%AB-%E5%8F%AA%E8%A6%81%E9%9D%92%E5%B9%B4%E6%9C%89%E5%A4%A2-%E6%94%BF%E5%BA%9C%E9%A1%98%E6%84%8F%E5%B9%AB%E4%BD%A0-061417072.html"],
+["線上面談約 10 分鐘：先自我介紹與計畫簡報 3 分鐘，再由委員統問統答約 7 分鐘；題目多從企劃書內容追問，還可能有英文題。","築夢工場入選者面試分享，方格子","https://vocus.cc/article/6a4a6326fd897800019b967b"],
+["企劃書要比較見習內容與台灣現況的差異，返國影響力分行前、見習中、返國後三階段寫，並列出預計觸及人數。","築夢工場入選者面試分享，方格子","https://vocus.cc/article/6a4a6326fd897800019b967b"]];
+const NR=[
+["2025 年有網友質疑是「補助出國玩」；青年署回應各案都有專業訓練與返國任務，例如 MLB 案要學球場營運，不只是看球。","知新聞 2025/5","https://www.knews.com.tw/news/6A3153A0B987374B2CC80B68C916EA83"],
+["2026/10 學生團體指出部分翱翔組行程與簡章不符，例如赴英交流變成逛校園、加拿大專案遭合作單位臨時取消。","聯合報 2026/10/16","https://udn.com/news/story/6885/9818676"],
+["116 年起：海外見習單位要先出具合作意向書與接待同意函才能核定；行程重大變更且無替代方案，原則上補償獎助金額 10%；旅行社只能處理行政庶務；評審利益迴避加嚴。","三立新聞 2026/10/16","https://www.mirrormedia.mg/external/setn_1923409"],
+["返國 1 個月內交成果報告的規定被批評太倉促，青年署表示形式已有彈性，但成果報告書與影片仍是基本要求。","知新聞 2026/10/16","https://www.knews.com.tw/news/43C946DBCC4F9273C467A6FE07D83744"]];
+const src=(s,u)=>`<span class="note">（<a href="${esc(u)}">${esc(s)}</a>）</span>`;
+$("#newsHS").innerHTML=NH.map(n=>`<article class="case"><div class="tg"><span class="tag red">高中生</span></div><h4>${esc(n[0])}</h4><div class="where" style="color:var(--ink)">${esc(n[1])}</div><div class="out note"><a href="${esc(n[3])}">${esc(n[2])}</a></div></article>`).join("");
+$("#newsTips").innerHTML=NT.map(n=>`<li>${esc(n[0])}${src(n[1],n[2])}</li>`).join("");
+$("#newsRules").innerHTML=NR.map(n=>`<li>${esc(n[0])}${src(n[1],n[2])}</li>`).join("");
+$("#route").innerHTML=ST.map((s,i)=>`<button class="stn" type="button" data-v="${s[0]}"><span class="stamp">${i+1}</span><span class="t">${s[1]}</span><span class="s">${s[2]}</span></button>`).join("");
+const show=()=>{const h=(location.hash||"#about").slice(1),v=ST.some(s=>s[0]==h)?h:"about";document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id=="v-"+v));document.querySelectorAll(".stn").forEach(b=>{const on=b.dataset.v==v;b.setAttribute("aria-current",on);if(on)b.scrollIntoView({block:"nearest",inline:"nearest"})})};
+$("#route").addEventListener("click",e=>{const b=e.target.closest(".stn");if(!b)return;location.hash=b.dataset.v;window.scrollTo({top:0})});
+$("#route").addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;const i=ST.findIndex(s=>"#"+s[0]==(location.hash||"#about")),n=Math.max(0,Math.min(ST.length-1,i+(e.key=="ArrowRight"?1:-1)));location.hash=ST[n][0];document.querySelectorAll(".stn")[n].focus()});
+window.addEventListener("hashchange",show);show();
+
+// 案例
+let cat=0;
+const used=[...new Set(C.map(c=>c[4]))].sort((a,b)=>a-b);
+$("#catChips").innerHTML=`<button class="chip" data-c="0" aria-pressed="true">全部</button>`+used.map(n=>`<button class="chip" data-c="${n}" aria-pressed="false">${esc(CATS[n-1].replace(/^\d+ /,""))}</button>`).join("");
+const renderCases=()=>{const q=$("#q").value.trim(),y=$("#yr").value;const L=C.filter(c=>(!cat||c[4]==cat)&&(!y||c[0]==y)&&(!q||c.join(" ").includes(q)||CATS[c[4]-1].includes(q)));
+$("#caseCount").textContent=`顯示 ${L.length} 案`;
+$("#caseList").innerHTML=L.length?L.map(c=>`<article class="case"><div class="tg"><span class="tag">${c[0]} 年</span><span class="tag">${esc(CATS[c[4]-1].replace(/^\d+ /,""))}</span>${c[6]?'<span class="tag red">高中生</span>':""}</div><h4>${esc(c[1])}</h4><div class="where">${esc(c[2])}${c[3]?"｜"+esc(c[3]):""}</div>${c[5]===null?'<div class="out note">官網僅列題目</div>':c[5]?`<div class="out"><b>回台成品：</b>${esc(c[5])}</div>`:'<div class="out note">成果尚未公布具體產出</div>'}</article>`).join(""):'<p class="note">沒有符合的案例，換個關鍵字試試。</p>'};
+$("#catChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=+b.dataset.c;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x==b));renderCases()});
+$("#q").addEventListener("input",renderCases);$("#yr").addEventListener("change",renderCases);renderCases();
+$("#soarList").innerHTML=S.map(s=>`<article class="case"><div class="tg"><span class="tag">${s[0]} 年</span></div><h4>${esc(s[1])}</h4><div class="where">${esc(s[2])}</div></article>`).join("");
+
+// 分析
+const bar=(rows,max,red)=>rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><div class="trk"><div class="fill${red&&r[2]?" r":""}" style="width:${(r[1]/max*100).toFixed(1)}%"></div></div><span class="v">${r[1]}${r[3]||""}</span></div>`).join("");
+const cc={};C.forEach(c=>cc[c[4]]=(cc[c[4]]||0)+1);
+const cr=Object.entries(cc).map(([k,v])=>[CATS[k-1].replace(/^\d+ /,"").replace(/與.*$/,"").slice(0,8),v]).sort((a,b)=>b[1]-a[1]);
+cr.forEach((r,i)=>r[2]=i<2);$("#catBars").innerHTML=bar(cr,cr[0][1],1);
+const c115=C.filter(c=>c[0]==115),n=c115.length;
+const f=[["具名海外單位",c115.filter(c=>c[3]).length],["有回台成品",c115.filter(c=>c[5]).length],["個人專長延伸",c115.filter(c=>/舞|魔術|帆船|醫學生|馬術|花藝|金工|插畫|衝浪|畫展|雙殊/.test(c[1]+c[3])).length]].map(r=>[r[0],Math.round(r[1]/n*100),0,"%"]);
+$("#featBars").innerHTML=bar(f,100)+`<p class="note">以 115 年 ${n} 案計算。</p>`;
+$("#impactBars").innerHTML=bar([["國際視野提升",94.7],["與海外夥伴持續聯繫",85],["對專業成長幫助大",70],["第一次海外學習",61.1]].map(r=>[r[0],r[1],0,"%"]),100);
+$("#wBars").innerHTML=bar(W.map((w,i)=>[w[0],w[1],i==0,"%"]),35,1);
+
+// 發想
+$("#i-cat").innerHTML=CATS.map((c,i)=>`<option value="${i+1}">築夢${esc(c)}</option>`).join("");
+const IK=["me","pain","org","do","back","cat","days"];
+const idea=store.get("idea",{me:"科展做過兩年社區水質檢測",pain:"社區河川垃圾多，居民不知道怎麼監測水質",org:"荷蘭 IVN 自然教育協會的公民科學計畫",do:"跟著志工團隊 3 週，參與採樣、教案設計與社區工作坊",back:"一套中英雙語水質監測教案，在 3 所國中辦工作坊、培訓 60 名學生",cat:"3",days:"21"});
+IK.forEach(k=>{const el=$("#i-"+k);el.value=idea[k]||"";el.addEventListener("input",()=>{idea[k]=el.value;store.set("idea",idea);renderIdea()})});
+const renderIdea=()=>{const v=k=>(idea[k]||"").trim();const org=v("org"),place=org.split(/[ 　的]/)[0]||"海外";
+$("#o-line").textContent=`我是${v("me")||"＿＿"}的高中生，看見${v("pain")||"＿＿"}，所以要前往${org||"＿＿"}，${v("do")||"＿＿"}，回台後${v("back")||"＿＿"}。`;
+$("#o-title").textContent=`從${place}到臺灣：${(v("back").match(/[^，,、]+/)||["＿＿"])[0].replace(/^一套/,"")}行動計畫`;
+const w=[],g=[];const d=+v("days");
+if(!org)w.push("還沒寫海外機構：沒有合作證明很難通過");else if(org.length<6)w.push("機構寫得太籠統，請寫出全名");else g.push("已有具名海外機構，記得取得同意合作證明");
+if(d&&d<14)w.push("海外天數少於 14 天，不符資格");else if(d>=14)g.push(`海外 ${d} 天，符合至少 14 天`);
+if(!/\d/.test(v("back")))w.push("回台成果還沒有數字，補上場次或人數");else g.push("成果已有量化指標");
+if(/留學|遊學|學分|比賽|競賽|打工/.test(v("do")+v("org")))w.push("內容像留學、遊學或競賽，不在補助範圍");
+if(v("pain").length<12)w.push("台灣的問題再具體一點：誰、在哪、多嚴重");
+$("#o-check").innerHTML=g.map(x=>`<p class="good">✓ ${esc(x)}</p>`).join("")+w.map(x=>`<p class="warn">！${esc(x)}</p>`).join("")};
+renderIdea();
+$("#i-reset").addEventListener("click",()=>{IK.forEach(k=>{idea[k]=k=="cat"?"1":"";$("#i-"+k).value=idea[k]});store.set("idea",idea);renderIdea()});
+$("#o-copy").addEventListener("click",()=>copy(`題目：${$("#o-title").textContent}\n類別：築夢${CATS[(+idea.cat||1)-1]}\n${$("#o-line").textContent}`));
+
+// 檢核
+const ck=store.get("chk",{});
+$("#critList").innerHTML=CRIT.map((c,i)=>`<details class="crit" open><summary><span>${esc(c[0])}</span><span class="tag">${c[1]}%</span></summary>${c[2].map((t,j)=>`<label class="chk"><input type="checkbox" id="ck-${i}-${j}" ${ck[i+"-"+j]?"checked":""}><span>${esc(t)}</span></label>`).join("")}</details>`).join("");
+const renderDial=()=>{let tot=0;const rows=CRIT.map((c,i)=>{const done=c[2].filter((_,j)=>ck[i+"-"+j]).length,p=done/c[2].length;tot+=p*c[1];return[c[0].slice(0,6),Math.round(p*c[1]),p<.5,"/"+c[1]]});
+const s=Math.round(tot),R=72,L=2*Math.PI*R,col=s>=80?"var(--ok)":s>=60?"var(--sky)":"var(--red)";
+$("#dial").innerHTML=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--line)" stroke-width="16"/><circle cx="90" cy="90" r="${R}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${L*s/100} ${L}" transform="rotate(-90 90 90)" style="transition:stroke-dasharray .4s"/><text x="90" y="98" text-anchor="middle" font-size="40" font-weight="900" fill="var(--ink)">${s}</text><text x="90" y="124" text-anchor="middle" font-size="14" fill="var(--mute)">/ 100</text>`;
+$("#dialMsg").textContent=s>=80?"結構完整，可以找師長模擬面談":s>=60?"有基礎，先補紅色項目":"還在發想階段，先把海外單位與台灣問題寫清楚";
+$("#critBars").innerHTML=bar(rows.map(r=>[r[0],r[1],r[2],r[3]]),35,1)};
+$("#critList").addEventListener("change",e=>{const m=e.target.id.match(/ck-(\d+)-(\d+)/);if(!m)return;ck[m[1]+"-"+m[2]]=e.target.checked;store.set("chk",ck);renderDial()});
+renderDial();
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>copy($("#"+b.dataset.copy).textContent)));
+
+// 歷程
+const RK=["role","why","act","hard","gain","next"];
+const rec=store.get("rec",{role:"116 年築夢工場組提案人（獨立提案）",why:"社區河川水質無人監測",act:"聯繫荷蘭 IVN 取得合作同意，完成 22 頁企劃與面談簡報",hard:"寄出 14 封信只有 2 封回覆，改用 LinkedIn 找到計畫負責人",gain:"辦 3 場工作坊、60 名國中生參與",next:"想讀環境工程，研究公民科學監測"});
+RK.forEach(k=>{const el=$("#r-"+k);el.value=rec[k]||"";el.addEventListener("input",()=>{rec[k]=el.value;store.set("rec",rec);renderRec()})});
+const renderRec=()=>{const v=k=>(rec[k]||"").trim()||"＿＿";
+const sh=`擔任${v("role")}，因關注${v("why")}，${v("act")}。${v("gain")}。`;
+$("#r-short").textContent=sh;const len=[...sh].length;const c=$("#r-cnt");c.textContent=`${len} / 100 字`;c.classList.toggle("over",len>100);
+$("#r-long").textContent=`【動機】我注意到${v("why")}，想知道國外如何面對同樣的問題。\n【行動】${v("act")}。\n【困難與調整】${v("hard")}。這讓我學會主動聯繫陌生人，也學會依回饋修改計畫。\n【成果】${v("gain")}。\n【未來】${v("next")}。這次經驗讓我確認，${v("why")}需要有人把知識帶回社區，而我想繼續做這件事。`};
+renderRec();
+$("#r-copy").addEventListener("click",()=>copy($("#r-short").textContent+"\n\n"+$("#r-long").textContent));
+}
+</script>
+</body>
+</html>
