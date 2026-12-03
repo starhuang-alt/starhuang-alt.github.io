@@ -130,6 +130,10 @@ textarea:focus{outline:3px solid var(--co2);outline-offset:1px}
 .nqa{margin:0 0 4px;color:var(--ok)}
 .nqe{margin:0;color:var(--ink);background:var(--paper);border-radius:8px;padding:8px 10px;font-size:15px}
 @media print{.top,.side,.nav{display:none!important}.grid{display:block}.card{border:0;padding:0}}
+.tw{overflow-x:auto;margin:0 0 12px}.qt{border-collapse:collapse;font-size:14px;min-width:50%}.qt th,.qt td{border:1px solid var(--line,#d6d3cc);padding:5px 9px;text-align:center}.qt th{background:rgba(0,0,0,.04);font-weight:700}.cap{font-size:13px;color:var(--mute);margin:4px 0 10px}
+.qimg{margin:0 0 12px}.qimg img{max-width:100%;height:auto;border:1px solid var(--line,#d6d3cc);border-radius:8px;background:#fff}
+.qit{margin:0 0 12px;padding-left:1.4em;line-height:1.7}.qit.nob{list-style:none;padding-left:.4em}
+div.hint{border-left:3px solid var(--line,#d6d3cc);padding:6px 12px}div.hint>b{display:block;margin-bottom:4px}div.hint .stem{font-size:15px}.hopts{margin:4px 0 0;padding-left:0;list-style:none;font-size:14px}
 </style>
 </head>
 <body>
@@ -384,6 +388,7 @@ textarea:focus{outline:3px solid var(--co2);outline-offset:1px}
 </template>
 
 
+
 <script>
 /* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
 if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
@@ -587,6 +592,22 @@ I18N.add({
 [/^AI 批改建議・建議分數 (.+)$/,"AI feedback · suggested score $1"],
 [/^(\d+)%$/,"$1%"]
 ]);
+I18N.add({
+"TEO 國內初選":"TEO national prelim",
+"TEO 官方答案":"TEO official answer",
+"TEO 官方：本題作廢":"TEO official: question voided",
+"TEO 官方答案（申覆後兩個答案都給分）":"TEO official answer (after appeals, both answers score)",
+"TEO 初選：30 題、90 分鐘；答對 +4、答錯 −1、未答 0。建議自己計時。":"TEO prelim: 30 questions in 90 minutes; correct +4, wrong −1, blank 0. Time yourself.",
+"台灣經濟學奧林匹亞（TEO）2020–2026 國內初選，皆為官方答案；附表格與圖表，申覆後的雙答案與作廢題照官方給分。":"Taiwan Economics Olympiad (TEO) national prelims 2020–2026, all with official answers. Tables and charts included; appealed double answers and voided questions are scored as the organisers ruled.",
+"本題作廢，任何答案都給分":"Question voided: any answer scores",
+"English":"English","中文":"中文"
+},[
+[/^(答對了！|答錯了|未作答)・正確答案 (.+)$/,(m,a,k)=>({"答對了！":"Correct!","答錯了":"Not quite","未作答":"Not answered"}[a])+" · Answer "+k.replace(/ 或 /g," or ")],
+[/^(答對了！|答錯了|未作答)・本題作廢，任何答案都給分$/,(m,a)=>({"答對了！":"Correct!","答錯了":"Not quite","未作答":"Not answered"}[a])+" · Question voided: any answer scores"],
+[/^答 （作廢）$/,"Answer (voided)"],[/^答 ([A-D1-4/]+)$/,"Answer $1"],
+[/^共 (\d+) 題・(經濟學選擇題|金融素養選擇題)（含 TEO (\d+) 題）$/,(m,n,b,t)=>n+" questions · "+(b==="經濟學選擇題"?"Economics MCQs":"Financial literacy MCQs")+" (incl. "+t+" TEO)"],
+[/^TEO 初選：(\d+) 題、90 分鐘，答對 \+4、答錯 −1、不答 0。這裡隨機抽 (\d+) 題照同樣規則計分；選單一年份就是整份考古題。$/,"TEO prelim: $1 questions in 90 minutes, correct +4, wrong −1, blank 0. $2 random questions are scored the same way; pick a single year to sit that whole past paper."]
+]);
 
 </script>
 <script>
@@ -594,6 +615,24 @@ I18N.add({
 const TOPICS={1:"市場與價格",2:"市場結構與賽局",3:"外部性與市場失靈",4:"勞動、誘因與效率",5:"生產可能線與貿易",6:"總體數據",7:"總體政策與國際金融",8:"金融",9:"不平等",10:"實證、行為與時事",11:"個人理財與借貸",12:"投資評估與現值",13:"匯率與國際金融",14:"企業財務與治理",15:"詐騙與數位金融"};
 const BANKS={eco:{name:"經濟學選擇題",topics:[1,2,3,4,5,6,7,8,9,10],years:[2018,2019,2020,2021,2022,2023,2024,2025,2026],mock:20},fl:{name:"金融素養選擇題",topics:[11,12,13,14,15],years:[2024,2025],mock:25}};
 const L="ABCD",KEY="ieo-dojo-v2";
+const TEOB={name:"TEO 國內初選",topics:[1,2,3,4,5,6,7,8,9,10,11,12,13,14],years:[2020,2021,2022,2023,2024,2025,2026],mock:30};
+const lab=(q,k)=>q.lab==="1"?String(k+1):L[k];
+const fmt=s=>esc(s).replace(/&lt;(\/?)(sub|sup|i)&gt;/g,"<$1$2>");
+const plain=s=>String(s).replace(/<[^>]+>/g,"");
+const right=(q,p)=>p!==undefined&&(p===q.a||(q.alt||[]).includes(p)||!!q.void);
+const qtag=q=>`${q.b==="teo"?"TEO ":""}${q.y} ${q.b==="fl"?"FL":"Q"}${q.n}`;
+function tbl(t){return `<div class="tw"><table class="qt">${t.rows.map((r,i)=>`<tr>${r.map((c,j)=>{const h=t.h!==false&&i===0||(j===0&&t.h===false);return h?`<th>${fmt(c)}</th>`:`<td>${fmt(c)}</td>`}).join("")}</tr>`).join("")}</table>${t.cap?`<p class="cap">${fmt(t.cap)}</p>`:""}</div>`}
+function qbody(q,z){
+  if(z===undefined)z=zh();
+  let h=`<p class="stem">${fmt(z?q.sz:q.s)}</p>`;
+  const ex=z?q.exz:q.ex;if(ex)h+=ex.map(tbl).join("");
+  if(q.img)h+=`<figure class="qimg"><img src="${q.img}" alt="${esc(q.alt_t||"")}"></figure>`;
+  const it=z?q.itz:q.it;if(it)h+=`<ul class="qit ${q.bul?"":"nob"}">${it.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>`;
+  const po=z?q.poz:q.po;if(po)h+=`<p class="stem">${fmt(po)}</p>`;
+  if(!z&&q.gl)h+=`<p class="cap">Glossary: ${esc(q.gl)}</p>`;
+  return h;
+}
+const expl=q=>q.b==="teo"&&!zh()?q.ee+(q.note?" Note: "+q.note:""):q.e;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let Q=[],byId={},OQ=[];
 let store={hist:{},wrong:{},star:{},oq:{},lang:"zh"};
@@ -610,7 +649,7 @@ function pool(){const B=BANKS[filt.b];return Q.filter(q=>q.b===filt.b&&(!filt.t.
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function markWrong(id){const w=store.wrong[id];store.wrong[id]={times:(w?w.times:0)+1,fixed:false}}
 function record(q,pick){
-  const ok=pick===q.a,h=store.hist[q.id]||{n:0,c:0};h.n++;if(ok)h.c++;h.last=ok;store.hist[q.id]=h;
+  const ok=right(q,pick),h=store.hist[q.id]||{n:0,c:0};h.n++;if(ok)h.c++;h.last=ok;store.hist[q.id]=h;
   if(!ok)markWrong(q.id);else if(store.wrong[q.id]&&sess&&sess.kind==="redo")store.wrong[q.id].fixed=true;
   save();
 }
@@ -627,32 +666,34 @@ function setupPanel(title,sub,btn,act){
 }
 function qCard(){
   const q=byId[sess.ids[sess.i]],pick=sess.picks[q.id],shown=sess.shown[q.id],mock=sess.kind==="mock"&&!sess.done;
-  const bub=sess.ids.map((id,k)=>{const p=sess.picks[id];let c="";if(p!==undefined)c=mock?"d":(p===byId[id].a?"r":"w");return `<button class="${c} ${k===sess.i?"cur":""}" data-go="${k}" aria-label="第 ${k+1} 題">${k+1}</button>`}).join("");
-  const opts=q.o.map((o,k)=>{let c="";if(shown){if(k===q.a)c="ok";else if(k===pick)c="no"}else if(k===pick)c="pick";return `<li><button class="opt ${c}" data-pick="${k}" ${shown?"disabled":""}><b>${L[k]}</b><span>${esc(opt(q,k))}</span></button></li>`}).join("");
-  const ok=pick===q.a;
-  const exp=shown?`<div class="exp ${ok?"":"bad"}"><strong>${pick===undefined?"未作答":ok?"答對了！":"答錯了"}・正確答案 ${L[q.a]}</strong><p>${esc(q.e)}</p><div class="src">${q.off?"官方答案":"本題庫推導的答案（該年未公布官方答案）"}</div></div>`:"";
+  const bub=sess.ids.map((id,k)=>{const p=sess.picks[id];let c="";if(p!==undefined)c=mock?"d":(right(byId[id],p)?"r":"w");return `<button class="${c} ${k===sess.i?"cur":""}" data-go="${k}" aria-label="第 ${k+1} 題">${k+1}</button>`}).join("");
+  const opts=q.o.map((o,k)=>{let c="";if(shown){if(k===q.a||(q.alt||[]).includes(k)||(q.void&&k===pick))c="ok";else if(k===pick)c="no"}else if(k===pick)c="pick";return `<li><button class="opt ${c}" data-pick="${k}" ${shown?"disabled":""}><b>${lab(q,k)}</b><span>${fmt(opt(q,k))}</span></button></li>`}).join("");
+  const ok=right(q,pick);
+  const ans=q.void?"本題作廢，任何答案都給分":"正確答案 "+[q.a,...(q.alt||[])].map(k=>lab(q,k)).join(" 或 ");
+  const src=q.b==="teo"?(q.void?"TEO 官方：本題作廢":q.alt?"TEO 官方答案（申覆後兩個答案都給分）":"TEO 官方答案"):q.off?"官方答案":"本題庫推導的答案（該年未公布官方答案）";
+  const exp=shown?`<div class="exp ${ok?"":"bad"}"><strong>${pick===undefined?"未作答":ok?"答對了！":"答錯了"}・${ans}</strong><p ${q.b==="teo"&&!zh()?"data-i18n-skip":""}>${fmt(expl(q))}</p><div class="src">${src}</div></div>`:"";
   const last=sess.i===sess.ids.length-1;
   let next;
   if(mock)next=last?`<button class="big" data-act="submit">交卷</button>`:`<button class="big" data-act="next">下一題</button>`;
   else if(!shown)next=`<button class="big" data-act="check" ${pick===undefined?"disabled":""}>確認答案</button>`;
   else next=last?`<button class="big" data-act="finish">看結果</button>`:`<button class="big" data-act="next">下一題</button>`;
   const head={practice:"練習",redo:"錯題訂正",mock:sess.done?"模擬考檢討":"模擬考"}[sess.kind];
-  const other=sess.hint[q.id]?`<p class="hint">${zh()?"English：":"中文："}${esc(zh()?q.s:q.sz)}</p>`:`<p class="hint"><button data-hint>${zh()?"看英文原題":"顯示中文題目"}</button></p>`;
+  const other=sess.hint[q.id]?`<div class="hint" ${zh()?"data-i18n-skip":""}><b>${zh()?"English":"中文"}</b>${qbody(q,!zh())}<ol class="hopts">${q.o.map((o,k)=>`<li>${lab(q,k)}. ${fmt(zh()?q.o[k]:q.oz[k])}</li>`).join("")}</ol></div>`:`<p class="hint"><button data-hint>${zh()?"看英文原題":"顯示中文題目"}</button></p>`;
   return `<section><div class="bubbles">${bub}</div><article class="card">
-  <div class="meta"><span class="tag yr">${q.y} ${q.b==="fl"?"FL":"Q"}${q.n}</span><span class="tag">${TOPICS[q.t]}</span><span>${head}・${sess.i+1} / ${sess.ids.length}</span>
+  <div class="meta"><span class="tag yr">${qtag(q)}</span><span class="tag">${TOPICS[q.t]}</span><span>${head}・${sess.i+1} / ${sess.ids.length}</span>
   <button class="star" data-star aria-pressed="${!!store.star[q.id]}">★ 收藏</button></div>
-  <p class="stem">${esc(stem(q))}</p>${other}
+  <div ${zh()?"":"data-i18n-skip"}>${qbody(q)}</div>${other}
   <ul class="opts">${opts}</ul>${exp}
   <div class="nav"><button class="ghost" data-act="prev" ${sess.i?"":"disabled"}>上一題</button>
   ${mock?`<button class="ghost" data-act="skip">${pick===undefined?"先跳過":"清除作答"}</button>`:""}${next}</div></article>
-  <p class="note">${mock?"模擬考計分：答對 +4、答錯 −1、未答 0；亂猜期望值仍為正，盡量每題作答。":"正式比賽以英文出題；右上角可切換中文／English，熟悉觀念後建議改用英文練習。"}</p></section>`;
+  <p class="note">${mock?(q.b==="teo"?"TEO 初選：30 題、90 分鐘；答對 +4、答錯 −1、未答 0。建議自己計時。":"模擬考計分：答對 +4、答錯 −1、未答 0；亂猜期望值仍為正，盡量每題作答。"):"正式比賽以英文出題；右上角可切換中文／English，熟悉觀念後建議改用英文練習。"}</p></section>`;
 }
 function resultView(){
   const ids=sess.ids;let r=0,w=0,b=0;const per={};
-  ids.forEach(id=>{const q=byId[id],p=sess.picks[id];per[q.t]=per[q.t]||[0,0];per[q.t][1]++;if(p===undefined)b++;else if(p===q.a){r++;per[q.t][0]++}else w++});
+  ids.forEach(id=>{const q=byId[id],p=sess.picks[id];per[q.t]=per[q.t]||[0,0];per[q.t][1]++;if(p===undefined)b++;else if(right(q,p)){r++;per[q.t][0]++}else w++});
   const mock=sess.kind==="mock";
   const bars=Object.keys(per).sort((a,c)=>a-c).map(t=>{const[a,n]=per[t];return `<div class="bar"><span>${TOPICS[t]}</span><i><s style="width:${Math.round(a/n*100)}%"></s></i><em>${a} / ${n}</em></div>`}).join("");
-  const wl=ids.filter(id=>sess.picks[id]!==byId[id].a);
+  const wl=ids.filter(id=>!right(byId[id],sess.picks[id]));
   return `<article class="card"><h2 style="margin:0;font-size:24px">${mock?"模擬考成績":sess.kind==="redo"?"錯題訂正結果":"練習結果"}</h2>
   <div class="score">${mock?`<div><b>${r*4-w}</b><span>原始分（滿分 ${ids.length*4}）</span></div>`:""}<div><b>${r}</b><span>答對</span></div><div><b>${w}</b><span>答錯</span></div>${mock?`<div><b>${b}</b><span>未作答</span></div>`:""}</div>
   <h2 style="font-size:15px">各主題答對題數</h2><div class="bars">${bars}</div>
@@ -663,7 +704,7 @@ function wrongView(){
   const all=Object.entries(store.wrong).filter(([id])=>byId[id]);
   const open=all.filter(([,v])=>!v.fixed).sort((a,b)=>b[1].times-a[1].times),fixed=all.filter(([,v])=>v.fixed);
   const stars=Object.keys(store.star).filter(id=>store.star[id]&&byId[id]);
-  const row=([id,v])=>{const q=byId[id];return `<button class="row" data-open="${id}"><span class="tag yr">${q.y} ${q.b==="fl"?"FL":"Q"}${q.n}</span><span>${esc(q.sz.length>60?q.sz.slice(0,60)+"…":q.sz)}<br><small>${TOPICS[q.t]}</small></span><span class="pill ${v.fixed?"r":"w"}">${v.fixed?"已訂正":"錯 "+v.times+" 次"}</span></button>`};
+  const row=([id,v])=>{const q=byId[id];return `<button class="row" data-open="${id}"><span class="tag yr">${qtag(q)}</span><span>${(t=>esc(t.length>60?t.slice(0,60)+"…":t))(plain(q.sz))}<br><small>${TOPICS[q.t]}</small></span><span class="pill ${v.fixed?"r":"w"}">${v.fixed?"已訂正":"錯 "+v.times+" 次"}</span></button>`};
   return `<div class="grid"><aside class="side panel"><h2>錯題訂正模式</h2><p>把還沒訂正的錯題重做一次；答對就標為「已訂正」，答錯會累計次數。點下方任一題可單獨重做。</p>
   <button class="big" data-act="redoAll" ${open.length?"":"disabled"}>重做全部錯題（${open.length}）</button>
   <p class="count">已訂正 ${fixed.length} 題・收藏 ${stars.length} 題</p>
@@ -755,13 +796,13 @@ let noteT=1;
 function notesView(){
   const groups=[["經濟學選擇題",[1,2,3,4,5,6,7,8,9,10]],["金融素養選擇題",[11,12,13,14,15]]];
   const nav=groups.map(([g,ts])=>`<h2>${g}</h2><div class="chips">${ts.map(t=>chip("data-nt",t,TOPICS[t],t===noteT)).join("")}</div>`).join("");
-  const qs=Q.filter(q=>q.t===noteT).sort((a,b)=>a.y-b.y||a.n-b.n);
-  const rows=qs.map(q=>`<article class="nq"><div class="meta"><span class="tag yr">${q.y} ${q.b==="fl"?"FL":"Q"}${q.n}</span>${q.off?"":`<span class="tag">本題庫推導</span>`}</div>
-   <p class="nqs">${esc(stem(q))}</p>
-   <p class="nqa"><b>答 ${L[q.a]}</b>　${esc(opt(q,q.a))}</p>
-   <p class="nqe">${esc(q.e)}</p></article>`).join("");
+  const qs=Q.filter(q=>q.t===noteT).sort((a,b)=>(a.b==="teo")-(b.b==="teo")||a.y-b.y||a.n-b.n);
+  const rows=qs.map(q=>`<article class="nq"><div class="meta"><span class="tag yr">${qtag(q)}</span>${q.off?"":`<span class="tag">本題庫推導</span>`}</div>
+   <div class="nqs" ${zh()?"":"data-i18n-skip"}>${qbody(q)}</div>
+   <p class="nqa"><b>答 ${q.void?"（作廢）":[q.a,...(q.alt||[])].map(k=>lab(q,k)).join("/")}</b>　${fmt(opt(q,q.a))}</p>
+   <p class="nqe">${fmt(q.e)}</p></article>`).join("");
   return `<div class="grid"><aside class="side panel">${nav}<p class="count">右上角可切換題目語言；解析一律為中文。</p></aside>
-  <section><article class="card"><h2 style="margin:0 0 4px;font-size:24px">${TOPICS[noteT]}</h2><p class="count" style="margin:0 0 12px">共 ${qs.length} 題・${noteT>10?"金融素養選擇題":"經濟學選擇題"}</p>
+  <section><article class="card"><h2 style="margin:0 0 4px;font-size:24px">${TOPICS[noteT]}</h2><p class="count" style="margin:0 0 12px">共 ${qs.length} 題・${noteT>10?"金融素養選擇題":"經濟學選擇題"}${BANKS.teo?`（含 TEO ${qs.filter(q=>q.b==="teo").length} 題）`:""}</p>
   <h3 style="margin:0 0 6px;font-size:16px">核心觀念</h3><ul class="core">${(NOTES[noteT]||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
   <div class="nav" style="margin:10px 0 6px"><span></span><button class="big" data-act="practiceTopic">練習這個主題（${qs.length} 題）</button></div>
   <h3 style="margin:18px 0 6px;font-size:16px">歷屆題目、答案與解析</h3>${rows}</article></section></div>`;
@@ -790,7 +831,7 @@ function statsView(){
 function intro(mock){
   const B=BANKS[filt.b],qs=Q.filter(q=>q.b===filt.b),max=Math.max(...B.topics.map(t=>qs.filter(q=>q.t===t).length));
   const counts=B.topics.map(t=>{const c=qs.filter(q=>q.t===t).length;return `<div class="bar"><span>${TOPICS[t]}</span><i><s style="width:${c/max*100}%"></s></i><em>${c} 題</em></div>`}).join("");
-  return `<div style="text-align:left"><h2 style="margin:0 0 4px;font-size:20px;color:var(--ink)">${B.name}：${qs.length} 題</h2><p style="margin:0 0 14px">${mock?`正式比賽答對 +4、答錯 −1、不答 0。這裡會隨機抽 ${B.mock} 題照同樣規則計分。`:filt.b==="eco"?"2022–2025 為官方答案，其他年份由題庫推導並在解析中註明；需要附圖的題目沒有收錄。":"2024、2025 年金融素養題，皆為官方答案；需要附圖的 1 題沒有收錄。"}</p><div class="bars">${counts}</div></div>`;
+  return `<div style="text-align:left"><h2 style="margin:0 0 4px;font-size:20px;color:var(--ink)">${B.name}：${qs.length} 題</h2><p style="margin:0 0 14px">${mock?(filt.b==="teo"?`TEO 初選：${B.mock} 題、90 分鐘，答對 +4、答錯 −1、不答 0。這裡隨機抽 ${B.mock} 題照同樣規則計分；選單一年份就是整份考古題。`:`正式比賽答對 +4、答錯 −1、不答 0。這裡會隨機抽 ${B.mock} 題照同樣規則計分。`):filt.b==="teo"?"台灣經濟學奧林匹亞（TEO）2020–2026 國內初選，皆為官方答案；附表格與圖表，申覆後的雙答案與作廢題照官方給分。":filt.b==="eco"?"2022–2025 為官方答案，其他年份由題庫推導並在解析中註明；需要附圖的題目沒有收錄。":"2024、2025 年金融素養題，皆為官方答案；需要附圖的 1 題沒有收錄。"}</p><div class="bars">${counts}</div></div>`;
 }
 function render(){
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===view));
@@ -833,7 +874,7 @@ app.addEventListener("click",e=>{
   if(b.hasAttribute("data-star")){store.star[q.id]=!store.star[q.id];save();render();return}
   const a=b.dataset.act;
   if(a==="startPractice"){let ids=pool().map(q=>q.id);if(filt.order==="rnd")ids=shuffle(ids);start("practice",ids)}
-  else if(a==="startMock"){start("mock",shuffle(pool().map(q=>q.id)).slice(0,BANKS[filt.b].mock))}
+  else if(a==="startMock"){const ids=pool().map(q=>q.id);start("mock",filt.b==="teo"&&filt.y.size===1?ids.slice(0,30):shuffle(ids).slice(0,BANKS[filt.b].mock))}
   else if(a==="check"){sess.shown[q.id]=true;record(q,sess.picks[q.id]);render()}
   else if(a==="next"){sess.i++;render();scrollTo(0,0)}
   else if(a==="prev"){sess.i--;render()}
@@ -842,7 +883,7 @@ app.addEventListener("click",e=>{
   else if(a==="finish"){sess.end=true;render();scrollTo(0,0)}
   else if(a==="review"){sess.end=false;sess.i=0;render()}
   else if(a==="home"){sess=null;delete sessions[view];render()}
-  else if(a==="redoThese"){start("redo",sess.ids.filter(id=>sess.picks[id]!==byId[id].a))}
+  else if(a==="redoThese"){start("redo",sess.ids.filter(id=>!right(byId[id],sess.picks[id])))}
   else if(a==="redoAll"){start("redo",Object.entries(store.wrong).filter(([id,v])=>!v.fixed&&byId[id]).sort((x,y)=>y[1].times-x[1].times).map(([id])=>id))}
   else if(a==="redoStar"){start("redo",Object.keys(store.star).filter(id=>store.star[id]&&byId[id]))}
   else if(a==="clearFixed"){Object.keys(store.wrong).forEach(id=>{if(store.wrong[id].fixed)delete store.wrong[id]});save();render()}
@@ -854,7 +895,7 @@ app.addEventListener("click",e=>{
 render();
 if(window.claude&&window.claude.use)window.claude.use("sample").then(x=>{SAMPLE=x;render()}).catch(()=>{});
 I18N.start();I18N.set(store.lang);
-Promise.all([fetch("questions.json").then(r=>r.json()),fetch("open.json").then(r=>r.json())]).then(([d,o])=>{Q=d;Q.forEach(q=>byId[q.id]=q);OQ=o;render()}).catch(()=>{app.innerHTML='<p class="empty">題庫載入失敗，請重新整理頁面。</p>'});
+Promise.all([fetch("questions.json").then(r=>r.json()),fetch("open.json").then(r=>r.json()),fetch("teo.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,o,t])=>{if(t.length){BANKS.teo=TEOB;d=d.concat(t)}Q=d;Q.forEach(q=>byId[q.id]=q);OQ=o;render()}).catch(()=>{app.innerHTML='<p class="empty">題庫載入失敗，請重新整理頁面。</p>'});
 }
 
 </script>
