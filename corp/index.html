@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企業獎學金申請站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday learning tool for junior and senior high volunteers, warm and practical
+   IDEA a volunteer story booklet: each station is a stamped page, from knowing the award to writing the portfolio
+   PICTURE the stamped route band on a volunteer-vest orange field; the active page opens below
+   COLOUR white ground, rose dominant field, deep ink, teal accent for awards and good marks, red for warnings
+   TYPE Noto Sans TC 900 titles, 400/500 text
+   LAYOUT laptop: route band full width then content max 1180px; phone: route scrolls sideways, content one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14110f);--ink:light-dark(#1c1714,#f1ebe6);--mute:light-dark(#62574f,#ad9f94);--main:light-dark(#1f5f99,#6aaee8);--tint:light-dark(#ecf3fa,#142232);--line:light-dark(#d3e2f0,#243a52);--acc:light-dark(#0b7a75,#3cc9c1);--red:light-dark(#c42b2b,#ff6b6b);--card:light-dark(#ffffff,#1b1613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{background:var(--main);color:#fff;padding:clamp(22px,3.5vw,40px) max(5vw,16px) 0}
+header.top h1{font-size:clamp(30px,4.6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:900;text-wrap:balance}
+header.top p{margin:0;max-width:64ch;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;align-items:center}
+.meta b{font-weight:700}
+.count{background:#fff;color:var(--main);border-radius:99px;padding:3px 12px;font-weight:900;white-space:nowrap}
+.route{margin-top:22px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.stn{flex:1 0 140px;scroll-snap-align:start;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:14px 10px 18px;text-align:left;position:relative;border-radius:14px 14px 0 0}
+.stn::before{content:"";position:absolute;left:10px;right:0;top:30px;border-top:2px dashed rgba(255,255,255,.5)}
+.stn:last-child::before{width:0;right:auto}
+.stamp{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--main);font-weight:900;font-size:15px;box-shadow:0 0 0 4px rgba(255,255,255,.28)}
+.stn .t{display:block;margin-top:8px;font-weight:700}
+.stn .s{display:block;font-size:13px;opacity:.88}
+.stn[aria-current=true]{background:var(--bg);color:var(--ink)}
+.stn[aria-current=true] .stamp{background:var(--acc);color:#fff;box-shadow:none}
+.stn[aria-current=true]::before{border-color:var(--line)}
+.stn:focus-visible{outline:3px solid #ffe0c9;outline-offset:-3px}
+section.view{display:none}section.view.on{display:block}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:900;text-wrap:balance}
+h3{font-size:19px;margin:0 0 8px;line-height:1.35}
+.lead{color:var(--mute);max-width:72ch;margin:0 0 22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tint{background:var(--tint);border-color:transparent}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin:6px 0 24px}
+.fg{border-top:3px solid var(--ink);padding-top:8px}
+.fg b{display:block;font-size:clamp(28px,3.6vw,40px);font-weight:900;line-height:1.1;white-space:nowrap}
+.fg span{font-size:14px;color:var(--mute)}
+.fg.hot{border-color:var(--main)}.fg.hot b{color:var(--main)}
+ul.clean{margin:0;padding-left:1.2em}ul.clean li{margin:5px 0}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--tint);color:var(--main);font-weight:500;white-space:nowrap}
+.tag.acc{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.tag.red{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+.tag.ink{background:var(--ink);color:var(--bg)}
+.bars .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bars .trk{height:22px;background:var(--tint);border-radius:6px;overflow:hidden}
+.bars .fill{height:100%;background:var(--main);border-radius:6px}
+.bars .fill.a{background:var(--acc)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:14px;color:var(--mute);font-weight:500}
+.tbl td.n{white-space:nowrap;font-weight:700}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.tl li b{white-space:nowrap}.tl li.now b{color:var(--main)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+input,select,textarea{font-size:16px;line-height:1.5;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 25%,transparent)}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 200px;width:auto}
+button.b{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--main);background:var(--main);color:#fff;cursor:pointer}
+button.b.ghost{background:transparent;color:var(--main)}
+button.b:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 35%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font:inherit;font-size:14px;min-height:38px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.case{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.case h4{margin:0;font-size:16px;line-height:1.45}
+.case .where{font-size:14px;color:var(--mute)}
+.case .out{font-size:14px;border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+.case .tg{display:flex;flex-wrap:wrap;gap:6px}
+.note{font-size:13px;color:var(--mute)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:4px}
+.field .hint{font-size:13px;color:var(--mute);margin-top:4px}
+.out-box{background:var(--tint);border-radius:14px;padding:18px;position:sticky;top:12px}
+.warn{color:var(--red);font-size:14px;margin:4px 0}
+.good{color:var(--acc);font-size:14px;margin:4px 0}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.crit{margin-bottom:14px}
+.crit summary{cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:10px;list-style:none;padding:12px 0;border-bottom:2px solid var(--ink)}
+.crit summary::-webkit-details-marker{display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:3px;accent-color:var(--main)}
+.dial{display:grid;place-items:center;margin:4px 0 10px}.dial svg{width:180px;height:180px}
+.cnt{font-size:13px;color:var(--mute);text-align:right}.cnt.over{color:var(--red);font-weight:700}
+.draft{white-space:pre-wrap;margin:8px 0 12px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.out-box{position:static}}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}.bars .row{grid-template-columns:6.8em minmax(0,1fr) 3em;font-size:14px}.stn{flex-basis:124px}.tl li{grid-template-columns:6.2em minmax(0,1fr)}.tbl{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="series-css">
+.series{background:#11161c;color:#e8edf3;font:14px/1.4 "Noto Sans TC",system-ui,sans-serif;padding:8px max(5vw,16px);display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center}
+.series b{font-weight:700;margin-right:4px;white-space:nowrap}
+.series a{color:#e8edf3;text-decoration:none;padding:6px 10px;border-radius:99px;white-space:nowrap;min-height:32px;display:inline-flex;align-items:center}
+.series a:hover{background:rgba(255,255,255,.12)}
+.series a[aria-current=page]{background:#fff;color:#11161c;font-weight:700}
+.series a:focus-visible,.series button:focus-visible{outline:2px solid #9cc4ff;outline-offset:2px}
+.series .sx-sp{flex:1}
+.series button{font:inherit;font-weight:700;color:#11161c;background:#fff;border:0;border-radius:99px;padding:6px 14px;min-height:34px;cursor:pointer}
+.series button.sx-ghost{background:transparent;color:#e8edf3;border:1px solid rgba(255,255,255,.5)}
+#sx-tour-ov{position:fixed;inset:0;z-index:9999;display:none}
+#sx-tour-ov.on{display:block}
+#sx-tour-ov .sx-hole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,14,20,.62);transition:all .25s ease;pointer-events:none}
+#sx-tour-ov .sx-card{position:fixed;background:#fff;color:#14181f;border-radius:14px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3);font:15px/1.6 "Noto Sans TC",system-ui,sans-serif}
+#sx-tour-ov h3{margin:2px 0 6px;font-size:19px;line-height:1.35}
+#sx-tour-ov p{margin:0 0 14px}
+#sx-tour-ov .sx-step{font-size:13px;color:#5b6472}
+#sx-tour-ov .sx-btns{display:flex;gap:8px;align-items:center}
+#sx-tour-ov .sx-btns span{flex:1}
+#sx-tour-ov button{font:inherit;font-weight:700;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #14181f;background:#fff;color:#14181f;cursor:pointer}
+#sx-tour-ov .sx-next{background:#14181f;color:#fff}
+#sx-tour-ov .sx-skip{border-color:transparent;color:#5b6472;padding-inline:4px}
+#sx-tour-ov button:disabled{opacity:.35;cursor:default}
+@media(max-width:640px){.series{flex-wrap:nowrap;overflow-x:auto;gap:4px}.series b{display:none}.series .sx-sp{flex:0 0 4px}}
+@media(prefers-reduced-motion:reduce){#sx-tour-ov .sx-hole{transition:none}}
+</style></head>
+<body>
+<nav class="series" aria-label="獎學金與計畫申請系列"><b>獎學金與計畫申請</b><a href="../dream/">海外圓夢提案站</a><a href="../volunteer/">青志獎提案站</a><a href="../ysd/">青培計畫提案站</a><a href="../taishin/">台新志工菁英獎提案站</a><a href="../sinyi/">社區一家提案站</a><a href="../chimei/">奇美藝術獎準備站</a><a href="../corp/" aria-current="page">企業獎學金申請站</a><a href="../apply/">全部總覽</a><span class="sx-sp"></span><button type="button" id="sx-tour" class="sx-ghost">導覽</button><button type="button" id="sx-lang">EN</button></nav>
+<header class="top">
+ <div class="wrap">
+  <h1>企業獎學金：成績與自述，換兩萬元與一段學習資源</h1>
+  <p>給高中理工班與資優班學生的申請站，整理兩個由學校推薦的企業獎學金：台積電「STEM 人才培育獎助計畫」與奇鋐 AVC 教育基金會「資優學生獎學金」。這兩個獎不需要提案，看的是成績、資格與自述。走完七站：認識獎學金、看合作學校與名額、讀官方要點、檢查資格、寫自述、備齊文件，最後寫進學習歷程。本站為教學整理，非主辦單位官方網站。</p>
+  <div class="meta"><span class="count" id="countdown">每年 8–10 月申請</span><span><b>台積電</b> 合作高中</span><span><b>奇鋐</b> <a style="color:#fff" href="https://www.avcgroup.org/Scholar">avcgroup.org</a></span></div>
+  <nav class="route" id="route" aria-label="七站路線"></nav>
+ </div>
+</header>
+
+<main>
+<section class="view band" id="v-about"><div class="wrap">
+ <h2>兩個獎學金都是學校推薦，先看自己的學校有沒有、符不符合</h2>
+ <p class="lead">台積電 STEM 只開放給合作高中，名單由學校先審；奇鋐每校每類別推薦一名，由基金會決審。兩者都在開學後不久申請，錯過要等一年。</p>
+ <div class="figs">
+  <div class="fg hot"><b>4 萬</b><span>台積電：每學年 2 萬元，可連續兩學年</span></div>
+  <div class="fg"><b>2 萬</b><span>奇鋐：高中數理類、高中科學班每名</span></div>
+  <div class="fg"><b>15 名</b><span>台積電：每所合作高中上限</span></div>
+  <div class="fg"><b>約 400 名</b><span>奇鋐：全國國小到高中各類合計</span></div>
+ </div>
+ <div class="panel">
+  <h3>兩個獎學金對照</h3>
+  <div style="overflow-x:auto"><table class="tbl"><thead><tr><th></th><th>台積電 STEM 人才培育獎助計畫</th><th>奇鋐 AVC 資優學生獎學金</th></tr></thead><tbody id="cmpRows"></tbody></table></div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel">
+   <h3>時程</h3>
+   <ul class="tl" id="tlRows"></ul>
+  </div>
+  <div class="panel tint">
+   <h3>先問自己三件事</h3>
+   <ul class="clean">
+    <li>我的學校是台積電合作高中嗎？問註冊組或看學校公告</li>
+    <li>我有資優鑑定證明，或就讀科學班嗎？（奇鋐必要條件）</li>
+    <li>高一全學年各科及格、總平均 80 分以上嗎？（台積電必要條件）</li>
+   </ul>
+   <p class="note">兩者並不互斥：資優班的高二學生，可能兩個都能申請。</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-cases"><div class="wrap">
+ <h2>各校怎麼辦：資格相同，名額與申請時間略有不同</h2>
+ <p class="lead">台積電 STEM 由各合作高中自訂實施要點；以下整理公開可查的學校規定。奇鋐依類別推薦，下方另列。</p>
+ <div class="tools"><input id="q" type="search" placeholder="搜尋：資優班、9 月、第二班群…" aria-label="搜尋規定"><select id="aw" aria-label="獎學金"><option value="">全部</option></select></div>
+ <div class="chips" id="typeChips"></div>
+ <p class="note" id="caseCount"></p>
+ <div class="cases" id="caseList"></div>
+</div></section>
+
+<section class="view band" id="v-news"><div class="wrap">
+ <h2>官方要點與公告：申請前一定要看的原始文件</h2>
+ <p class="lead">兩個獎學金都很少有新聞報導，最可靠的是學校公告的實施要點與基金會網站。每則附上原始連結。</p>
+ <div class="cases" id="newsList" style="margin-bottom:22px"></div>
+ <div class="grid2">
+  <div class="panel"><h3>台積電受獎後還要做的事</h3>
+   <ul class="clean">
+    <li>填寫台積電「未來動向調查問卷」</li>
+    <li>第一年受獎就要註冊台積電半導體雲端學院，畢業前取得修課證明</li>
+    <li>參加台積電在校園舉辦的相關活動</li>
+    <li>轉學、休學、轉班群或成績不佳，次學年資格取消</li>
+   </ul>
+  </div>
+  <div class="panel tint"><h3>奇鋐申請的小細節</h3>
+   <ul class="clean">
+    <li>所有文件合併成一個 PDF，檔名「○○學校姓名○○○」</li>
+    <li>個人資料表另存一個 PDF 上傳</li>
+    <li>每校每類別只能推薦一名，校內可能先比序</li>
+    <li>約 11 月中公告，獎學金直接匯入學生帳戶</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-analysis"><div class="wrap">
+ <h2>資格自我檢查：先過門檻，再看比序</h2>
+ <p class="lead">勾選符合的條件，下方即時判斷可以申請哪一個。僅供參考，以學校與基金會公告為準。</p>
+ <div class="grid2">
+  <div class="panel"><h3>我的狀況</h3><div id="eligList"></div></div>
+  <div class="panel tint" aria-live="polite"><h3>判斷結果</h3><div id="eligOut"></div></div>
+ </div>
+ <div class="grid3" style="margin-top:18px">
+  <div class="panel"><h3><span class="tag acc">台積電比序</span> 成績優先</h3><p>校內審查會議依「成績優異、低收入戶、急難救助、身心障礙」優先。成績是主要依據，有經濟需求的同學可附證明。</p></div>
+  <div class="panel"><h3><span class="tag acc">兩者都看</span> 科學活動紀錄</h3><p>科展、競賽、營隊、社團與教育部科學活動都能附上。不是必要文件，但同分時是最好的區分。</p></div>
+  <div class="panel"><h3><span class="tag acc">奇鋐</span> 學業以外的表現</h3><p>除了成績與品行，奇鋐要求學業以外的優異表現。資優班學生的獨立研究、競賽成果要整理成證明。</p></div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3><span class="tag red">常見失誤</span> 這些情況會直接失去資格</h3>
+  <ul class="clean">
+   <li>以為台積電看學期成績，其實看前一「學年」成績，且各科都要及格</li>
+   <li>錯過學校公告：台積電多在暑假到 9 月，奇鋐約 9 月中到 10 月中</li>
+   <li>奇鋐檔案沒合併、檔名格式錯誤，或缺資優證明</li>
+   <li>台積電受獎後轉班群，或沒完成雲端學院課程</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="view band" id="v-ideate"><div class="wrap">
+ <h2>寫一份簡要自述</h2>
+ <p class="lead">兩個獎學金的申請表都需要簡短自述與活動紀錄。依下面欄位填寫，右邊組成 300 字左右的自述並提醒缺口。內容只存在這台裝置的瀏覽器。</p>
+ <div class="split">
+  <div>
+   <div class="field"><label for="i-who">我是誰：班群、成績亮點</label><input id="i-who" placeholder="例：高二理工班群，高一學年平均 88 分，數學與物理全班前三"></div>
+   <div class="field"><label for="i-spark">我對 STEM 的興趣從哪裡開始</label><textarea id="i-spark" placeholder="例：國三科展做太陽能板溫度與效率，第一次自己設計實驗"></textarea></div>
+   <div class="field"><label for="i-act">科學活動與競賽（一行一項，寫年份與成果）</label><textarea id="i-act" rows="5" placeholder="2025 新北市科展 物理科 佳作&#10;2026 台大物理營 學員"></textarea></div>
+   <div class="field"><label for="i-plan">得獎後的學習計畫</label><textarea id="i-plan" placeholder="例：完成半導體雲端學院課程，高三做一個 LED 光電效率的小研究"></textarea></div>
+   <div class="field"><label for="i-goal">未來想讀的科系</label><input id="i-goal" placeholder="例：電機系，想研究功率半導體"></div>
+   <button class="b ghost" type="button" id="i-reset">清空重填</button>
+  </div>
+  <aside class="out-box" aria-live="polite">
+   <span class="tag">自述草稿</span>
+   <p class="draft" id="o-sum"></p>
+   <div class="cnt" id="o-cnt"></div>
+   <div id="o-check"></div>
+   <button class="b" type="button" id="o-copy" style="margin-top:10px">複製自述</button>
+  </aside>
+ </div>
+</div></section>
+
+<section class="view band" id="v-revise"><div class="wrap">
+ <h2>文件備齊了嗎</h2>
+ <p class="lead">勾選已準備好的文件，右邊計算完成度。依各校規定可能略有不同。</p>
+ <div class="split">
+  <div id="critList"></div>
+  <aside class="out-box">
+   <div class="dial"><svg viewBox="0 0 180 180" id="dial" role="img" aria-label="完成度"></svg></div>
+   <div id="dialMsg" style="text-align:center;font-weight:700"></div>
+   <div class="bars" id="critBars" style="margin-top:10px"></div>
+  </aside>
+ </div>
+</div></section>
+
+<section class="view band" id="v-record"><div class="wrap">
+ <h2>把獎學金與後續學習寫進學習歷程</h2>
+ <p class="lead">獎學金本身是一行紀錄，真正有價值的是之後的學習：台積電雲端學院課程、資優專題研究。填完下面欄位，會組出多元表現簡述（100 字以內）和反思草稿。</p>
+ <div class="split">
+  <div>
+   <div class="field"><label for="r-role">獲得的獎學金</label><input id="r-role" placeholder="例：台積電 STEM 人才培育獎學金（2026–2027）"></div>
+   <div class="field"><label for="r-what">之後做了什麼學習</label><input id="r-what" placeholder="例：完成半導體雲端學院 6 門課程，參加台積電校園講座"></div>
+   <div class="field"><label for="r-hard">最難的時刻與我的做法</label><textarea id="r-hard" placeholder="例：線上課程的元件物理聽不懂，我和同學組讀書會，每週輪流講一章"></textarea></div>
+   <div class="field"><label for="r-num">成果</label><input id="r-num" placeholder="例：取得雲端學院修課證明，完成 LED 效率小研究"></div>
+   <div class="field"><label for="r-learn">我學到什麼</label><textarea id="r-learn" placeholder="例：課本的能帶圖，原來就是晶片設計的起點"></textarea></div>
+   <div class="field"><label for="r-next">和未來科系的連結</label><input id="r-next" placeholder="例：想讀電機系，研究功率半導體"></div>
+  </div>
+  <aside class="out-box" aria-live="polite">
+   <span class="tag">多元表現簡述</span>
+   <p class="draft" id="r-short"></p>
+   <div class="cnt" id="r-cnt"></div>
+   <span class="tag" style="margin-top:12px">反思草稿</span>
+   <p class="draft" id="r-long"></p>
+   <button class="b" type="button" id="r-copy">複製兩段文字</button>
+  </aside>
+ </div>
+ <div class="grid3" style="margin-top:22px">
+  <div class="panel"><h3>申請時</h3><ul class="clean"><li>自述與活動紀錄</li><li>成績單與資優證明</li><li>推薦老師的意見</li></ul></div>
+  <div class="panel"><h3>受獎期間</h3><ul class="clean"><li>雲端學院課程證明</li><li>校園活動與講座筆記</li><li>獎學金的使用規劃</li></ul></div>
+  <div class="panel"><h3>連結其他歷程</h3><ul class="clean"><li>把課程內容用在科展或自主學習</li><li>寫一段：我對半導體產業的看法</li><li>放進申請大學的學習歷程</li></ul></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">資料整理自臺南女中、新竹女中、景美女中等校公告的台積電 STEM 人才培育獎學金實施要點，以及奇鋐 AVC 教育基金會獎學金網頁（2026 年 12 月整理）。本站為教學整理，非主辦單位官方網站；請以 <a href="https://www.avcgroup.org/Scholar">奇鋐基金會</a> 與就讀學校註冊組最新公告為準。</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CMP=[["主辦","台積電（台灣積體電路製造）","奇鋐 AVC 教育基金會"],["對象","合作高中的高二學生：理工（生醫）班群或數理資優班","具資優鑑定或就讀科學班的學生（國小到高中）"],["高中類別","—","高中數理類、高中科學班"],["成績門檻","前一學年各科及格，總平均 80 分以上","學業成績與品行優良，且有學業以外的優異表現"],["名額","每校至多 15 名（部分學校資優班至多 3 名）","全國約 400 名，每校每類別推薦 1 名"],["金額","每學年 2 萬元，可連續兩學年","高中 2 萬元（國中 5 千、國小 2 千）"],["審查","學校審查會議 → 台積電審核","學校推薦 → 基金會審查"],["受獎義務","問卷、半導體雲端學院課程、校園活動","—"],["申請","向學校註冊組（暑假到 9 月）","學校推薦後線上申請（約 9/15–10/15）"]];
+const TL=[["7–9 月","台積電：各合作高中公告並收件（各校不同）"],["9/15–10/15","奇鋐：線上申請（115 學年度第一學期）"],["10 月","台積電：學校名單送台積電審核"],["11 月中","奇鋐：公告結果，匯款到學生帳戶"],["受獎第一年","台積電：註冊半導體雲端學院，畢業前取得證明"]];
+const TP={tsmc:"台積電 STEM",avc:"奇鋐資優"};
+// [獎學金, 單位, 標題, 說明]
+const C=[
+["tsmc","國立臺南女中","高二 C 班群或數理資優班，至多 15 名","其中數理資優班至多 3 名；每年暑假申請，依註冊組公告。需申請書與切結書。"],
+["tsmc","國立新竹女中","高二理工生醫學群或數理資優班，至多 15 名","每年 8 月至 9 月中旬申請。「學年各科及格且平均 80 分以上」未達即視為學習狀況不佳。"],
+["tsmc","臺北市立景美女中","高二第二班群，需師長推薦","前一學年平均 80 分以上且各科及格；品行良好、在校無不良紀錄。校內依成績優異等順位評選。"],
+["tsmc","臺北市立復興高中","高二理工班群","9 月底前申請；需申請表、自述、活動紀錄、個資同意書與成績單。"],
+["tsmc","國立嘉義女中","合作高中之一","依學校公告辦理。"],
+["avc","高中數理類","具數理資優鑑定的高中生","每校推薦 1 名，獎學金 2 萬元。"],
+["avc","高中科學班","就讀科學班的高中生","每校推薦 1 名，獎學金 2 萬元。"],
+["avc","國中數理類","具數理資優鑑定的國中生","每校推薦 1 名，獎學金 5 千元。"],
+["avc","國小數理潛能","具數理潛能的國小生","每校推薦 1 名，獎學金 2 千元。"]];
+const NEWS=[
+["臺南女中 STEM 人才培育獎學金實施要點（115 年修訂）","資格、名額、文件、審查順位與受獎義務，最完整的一份。","臺南女中","https://www.tngs.tn.edu.tw/wp-content/uploads/sites/54/2026/07/國立臺南女中「STEM人才培育獎助計畫獎學金」實施要點-1.pdf"],
+["新竹女中 STEM 人才培育獎學金實施要點","明訂「學習狀況不佳」的定義與申請期間。","新竹女中","https://www.hgsh.hc.edu.tw/view-doc/8/台積電STEM人才培育獎學金-實施要點.pdf"],
+["景美女中 114 學年度獎助學金評選辦法","說明校內評選順位與師長推薦。","景美女中","https://www.cmgsh.tp.edu.tw/uploads/1758089398146rUoLslTq.pdf"],
+["台積電半導體雲端學院","受獎者第一年要註冊的線上課程平台。","TSMC","https://www.tsmc-cloud-academy.com"],
+["奇鋐 AVC 教育基金會 資優學生獎學金","申請類別、資格、文件與時程。","奇鋐基金會","https://www.avcgroup.org/Scholar"]];
+const ELG=[["tsmcSchool","我的學校是台積電合作高中"],["g11","我今年是高二"],["stem","我在理工（生醫）班群或數理資優班"],["pass","前一學年各科都及格"],["avg80","前一學年總平均 80 分以上"],["gifted","我有數理資優鑑定，或就讀科學班"],["extra","我有學業以外的優異表現（競賽、研究等）"]];
+const CRIT=[["台積電",50,["學校申請表（含簡要自述）","切結書與個資同意書","前一學年成績單","科學活動與競賽證明（選附）","低收、中低收、身障或急難證明（選附）"]],["奇鋐",50,["學校推薦表（已用印）","申請表","資優鑑定證明或科學班證明","前一學期成績單","其他優異表現證明","合併成一個 PDF 並依格式命名","個人資料表另存 PDF"]]];
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("corp:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("corp:"+k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1600)};
+const copy=async x=>{try{await navigator.clipboard.writeText(x);toast("已複製")}catch(e){toast("無法自動複製，請手動選取")}};
+const bar=(rows,max,acc)=>rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><div class="trk"><div class="fill${acc?" a":""}" style="width:${(r[1]/max*100).toFixed(1)}%"></div></div><span class="v">${esc(r[1])}${esc(r[2]||"")}</span></div>`).join("");
+{const now=new Date(),y=now.getMonth()>=9?now.getFullYear()+1:now.getFullYear(),d=Math.ceil((new Date(y+"-09-15T00:00:00+08:00")-now)/864e5);if(d>0)$("#countdown").textContent=`距 ${y} 年 9/15 奇鋐開放申請約 ${d} 天`;}
+const ST=[["about","認識獎學金","兩者對照"],["cases","各校規定","名額與時間"],["news","官方要點","原始文件"],["analysis","資格檢查","我能申請嗎"],["ideate","寫自述","300 字草稿"],["revise","文件檢核","逐項備齊"],["record","歷程撰寫","留下學習歷程"]];
+$("#route").innerHTML=ST.map((s,i)=>`<button class="stn" type="button" data-v="${s[0]}"><span class="stamp">${i+1}</span><span class="t">${s[1]}</span><span class="s">${s[2]}</span></button>`).join("");
+const show=()=>{const h=(location.hash||"#about").slice(1),v=ST.some(s=>s[0]==h)?h:"about";document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id=="v-"+v));document.querySelectorAll(".stn").forEach(b=>{const on=b.dataset.v==v;b.setAttribute("aria-current",on);if(on)b.scrollIntoView({block:"nearest",inline:"nearest"})})};
+$("#route").addEventListener("click",e=>{const b=e.target.closest(".stn");if(!b)return;location.hash=b.dataset.v;window.scrollTo({top:0})});
+$("#route").addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;const i=Math.max(0,ST.findIndex(s=>"#"+s[0]==(location.hash||"#about"))),n=Math.max(0,Math.min(ST.length-1,i+(e.key=="ArrowRight"?1:-1)));location.hash=ST[n][0];document.querySelectorAll(".stn")[n].focus()});
+window.addEventListener("hashchange",show);show();
+$("#cmpRows").innerHTML=CMP.map(c=>`<tr><td class="n">${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join("");
+$("#tlRows").innerHTML=TL.map((t,i)=>`<li class="${i==1?"now":""}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join("");
+let tp="";
+$("#aw").innerHTML+=Object.entries(TP).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("#typeChips").innerHTML=`<button class="chip" data-a="" aria-pressed="true">全部</button>`+Object.entries(TP).map(([k,v])=>`<button class="chip" data-a="${k}" aria-pressed="false">${v}</button>`).join("");
+const renderCases=()=>{const q=$("#q").value.trim(),w=$("#aw").value||tp;const L=C.filter(c=>(!w||c[0]==w)&&(!q||c.slice(1).join(" ").includes(q)));
+$("#caseCount").textContent=`顯示 ${L.length} 筆`;
+$("#caseList").innerHTML=L.length?L.map(c=>`<article class="case"><div class="tg"><span class="tag ${c[0]=="tsmc"?"acc":""}">${esc(TP[c[0]])}</span></div><h4>${esc(c[1])}</h4><div class="where" style="color:var(--ink)">${esc(c[2])}</div><div class="out">${esc(c[3])}</div></article>`).join(""):'<p class="note">沒有符合的資料，換個條件試試。</p>'};
+$("#typeChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;tp=b.dataset.a;$("#aw").value="";document.querySelectorAll("#typeChips .chip").forEach(x=>x.setAttribute("aria-pressed",x==b));renderCases()});
+$("#q").addEventListener("input",renderCases);$("#aw").addEventListener("change",renderCases);renderCases();
+$("#newsList").innerHTML=NEWS.map(n=>`<article class="case"><h4>${esc(n[0])}</h4><div class="where" style="color:var(--ink)">${esc(n[1])}</div><div class="out note"><a href="${esc(n[3])}">${esc(n[2])}</a></div></article>`).join("");
+const el=store.get("elig",{});
+$("#eligList").innerHTML=ELG.map(e=>`<label class="chk"><input type="checkbox" id="e-${e[0]}" ${el[e[0]]?"checked":""}><span>${esc(e[1])}</span></label>`).join("");
+const renderElig=()=>{const t=ELG.slice(0,5).every(e=>el[e[0]]),a=el.gifted&&el.extra,o=[];
+o.push(t?'<p class="good">✓ 台積電 STEM：符合門檻，留意學校暑假到 9 月的公告</p>':`<p class="warn">！台積電 STEM：還差 ${ELG.slice(0,5).filter(e=>!el[e[0]]).length} 項條件（上方前五項都要符合）</p>`);
+o.push(a?'<p class="good">✓ 奇鋐資優：符合條件，請導師或資優班老師推薦</p>':el.gifted?'<p class="warn">！奇鋐資優：有資優身分，再整理學業以外的優異表現</p>':'<p class="warn">！奇鋐資優：需要資優鑑定或就讀科學班</p>');
+if(!t&&!el.gifted)o.push('<p class="note">兩個都還不符合，可以看看系列裡的提案型計畫：青培、海外圓夢、社區一家。</p>');
+$("#eligOut").innerHTML=o.join("")};
+$("#eligList").addEventListener("change",e=>{const k=e.target.id.slice(2);el[k]=e.target.checked;store.set("elig",el);renderElig()});
+renderElig();
+const IK=["who","spark","act","plan","goal"];
+const idea=store.get("idea",{who:"高二理工班群，高一學年平均 88 分，數學與物理全班前三",spark:"國三科展做太陽能板溫度與效率，第一次自己設計實驗",act:"2025 新北市科展 物理科 佳作\n2026 台大物理營 學員",plan:"完成半導體雲端學院課程，高三做一個 LED 光電效率的小研究",goal:"電機系，想研究功率半導體"});
+IK.forEach(k=>{const e=$("#i-"+k);e.value=idea[k]||"";e.addEventListener("input",()=>{idea[k]=e.value;store.set("idea",idea);renderIdea()})});
+const renderIdea=()=>{const v=k=>(idea[k]||"").trim(),b=k=>v(k)||"＿＿",A=v("act").split("\n").map(s=>s.trim()).filter(Boolean);
+const txt=`我是${b("who")}。我對理工的興趣，來自${b("spark")}。高中以來，我參加了${A.length?A.join("、"):"＿＿"}，這些經驗讓我更確定自己想走的方向。如果獲得獎學金，我計畫${b("plan")}。未來我希望就讀${b("goal")}，把在高中培養的實驗能力用在更深入的研究上。`;
+$("#o-sum").textContent=txt;const n=[...txt].length,c=$("#o-cnt");c.textContent=`${n} 字（建議 250–350 字）`;c.classList.toggle("over",n>350);
+const w=[],g=[];
+if(!/\d/.test(v("who")))w.push("寫出成績數字（平均或排名），審查以成績為主");else g.push("有具體成績");
+if(A.length<2)w.push("活動紀錄至少列兩項，並附證明");else g.push(`列了 ${A.length} 項活動`);
+if(A.some(x=>!/\d{4}/.test(x)))w.push("每項活動寫上年份");
+if(!/(雲端學院|研究|專題|課程)/.test(v("plan")))w.push("學習計畫寫具體：課程、研究或專題");
+if(n<200)w.push("自述偏短，補一個具體的學習經驗");
+$("#o-check").innerHTML=g.map(x=>`<p class="good">✓ ${esc(x)}</p>`).join("")+w.map(x=>`<p class="warn">！${esc(x)}</p>`).join("")};
+renderIdea();
+$("#i-reset").addEventListener("click",()=>{IK.forEach(k=>{idea[k]="";$("#i-"+k).value=""});store.set("idea",idea);renderIdea()});
+$("#o-copy").addEventListener("click",()=>copy($("#o-sum").textContent));
+const ck=store.get("chk",{});
+$("#critList").innerHTML=CRIT.map((c,i)=>`<details class="crit" open><summary><span>${esc(c[0])}</span><span class="tag">${c[2].length} 項</span></summary>${c[2].map((t,j)=>`<label class="chk"><input type="checkbox" id="ck-${i}-${j}" ${ck[i+"-"+j]?"checked":""}><span>${esc(t)}</span></label>`).join("")}</details>`).join("");
+const renderDial=()=>{let tot=0;const rows=CRIT.map((c,i)=>{const k=c[2].filter((_,j)=>ck[i+"-"+j]).length,p=k/c[2].length;tot+=p*c[1];return[c[0],k,"/"+c[2].length]});
+const s=Math.round(tot),R=72,L=2*Math.PI*R,col=s>=80?"var(--acc)":s>=50?"var(--main)":"var(--red)";
+$("#dial").innerHTML=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--line)" stroke-width="16"/><circle cx="90" cy="90" r="${R}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${L*s/100} ${L}" transform="rotate(-90 90 90)" style="transition:stroke-dasharray .4s"/><text x="90" y="98" text-anchor="middle" font-size="40" font-weight="900" fill="var(--ink)">${s}</text><text x="90" y="124" text-anchor="middle" font-size="14" fill="var(--mute)">/ 100</text>`;
+$("#dialMsg").textContent=s>=80?"文件大致齊全，交給註冊組前再核對一次":s>=50?"已完成一半，先補必要文件":"只申請一個也沒關係，勾完那一欄就好";
+$("#critBars").innerHTML=bar(rows,7,1)};
+$("#critList").addEventListener("change",e=>{const m=e.target.id.match(/ck-(\d+)-(\d+)/);if(!m)return;ck[m[1]+"-"+m[2]]=e.target.checked;store.set("chk",ck);renderDial()});
+renderDial();
+const RK=["role","what","hard","num","learn","next"];
+const rec=store.get("rec",{role:"台積電 STEM 人才培育獎學金（2026–2027）",what:"完成半導體雲端學院 6 門課程，參加台積電校園講座",hard:"線上課程的元件物理聽不懂，我和同學組讀書會，每週輪流講一章",num:"取得雲端學院修課證明，完成 LED 效率小研究",learn:"課本的能帶圖，原來就是晶片設計的起點",next:"想讀電機系，研究功率半導體"});
+RK.forEach(k=>{const e=$("#r-"+k);e.value=rec[k]||"";e.addEventListener("input",()=>{rec[k]=e.value;store.set("rec",rec);renderRec()})});
+const renderRec=()=>{const v=k=>(rec[k]||"").trim()||"＿＿";
+const sh=`獲得${v("role")}，${v("what")}。${v("num")}。`;
+$("#r-short").textContent=sh;const n=[...sh].length,c=$("#r-cnt");c.textContent=`${n} / 100 字`;c.classList.toggle("over",n>100);
+$("#r-long").textContent=`【獎學金】${v("role")}。\n【後續學習】${v("what")}。\n【最難的時刻】${v("hard")}。\n【成果】${v("num")}。\n【反思】${v("learn")}。\n【未來】${v("next")}。`};
+renderRec();
+$("#r-copy").addEventListener("click",()=>copy($("#r-short").textContent+"\n\n"+$("#r-long").textContent));
+}
+</script>
+<script>window.__SITE="corp";window.__I18N={"企業獎學金：成績與自述，換兩萬元與一段學習資源": "Company scholarships: grades and a short statement for NT$20,000 and learning resources", "給高中理工班與資優班學生的申請站，整理兩個由學校推薦的企業獎學金：台積電「STEM 人才培育獎助計畫」與奇鋐 AVC 教育基金會「資優學生獎學金」。這兩個獎不需要提案，看的是成績、資格與自述。走完七站：認識獎學金、看合作學校與名額、讀官方要點、檢查資格、寫自述、備齊文件，最後寫進學習歷程。本站為教學整理，非主辦單位官方網站。": "An application guide for high school STEM-track and gifted-class students, covering two school-nominated company scholarships: TSMC's STEM Talent Scholarship and the AVC Education Foundation's Gifted Student Scholarship. Neither needs a project proposal; they look at grades, eligibility and a personal statement. Seven stations: know the scholarships, see partner schools and places, read the official rules, check eligibility, write a statement, gather documents, and write it into your portfolio. This is a teaching guide, not an official site of either organizer.", "距 2027 年 9/15 奇鋐開放申請約 286 天": "About 286 days until AVC opens on 15 Sep 2027", "台積電": "TSMC", "合作高中": "Partner high schools", "奇鋐": "AVC", "認識獎學金": "Know the scholarships", "兩者對照": "Side by side", "各校規定": "School rules", "名額與時間": "Places and dates", "官方要點": "Official rules", "原始文件": "Source documents", "資格檢查": "Eligibility", "我能申請嗎": "Can I apply?", "寫自述": "Write a statement", "300 字草稿": "300-character draft", "文件檢核": "Documents", "逐項備齊": "Gather each item", "歷程撰寫": "Portfolio", "留下學習歷程": "Keep a record", "兩個獎學金都是學校推薦，先看自己的學校有沒有、符不符合": "Both scholarships need a school nomination, so first check whether your school takes part and whether you qualify", "台積電 STEM 只開放給合作高中，名單由學校先審；奇鋐每校每類別推薦一名，由基金會決審。兩者都在開學後不久申請，錯過要等一年。": "TSMC STEM is only for partner high schools, which screen applicants first; AVC takes one nominee per school per category and the foundation decides. Both open soon after the school year starts; miss them and you wait a year.", "4 萬": "NT$40k", "台積電：每學年 2 萬元，可連續兩學年": "TSMC: NT$20k a year for two consecutive years", "2 萬": "NT$20k", "奇鋐：高中數理類、高中科學班每名": "AVC: per senior-high math & science or science-class winner", "15 名": "15", "台積電：每所合作高中上限": "TSMC: maximum per partner school", "約 400 名": "About 400", "奇鋐：全國國小到高中各類合計": "AVC: all categories nationwide, primary to senior high", "兩個獎學金對照": "The two scholarships compared", "台積電 STEM 人才培育獎助計畫": "TSMC STEM Talent Scholarship", "奇鋐 AVC 資優學生獎學金": "AVC Gifted Student Scholarship", "主辦": "Organizer", "台積電（台灣積體電路製造）": "TSMC (Taiwan Semiconductor Manufacturing Company)", "奇鋐 AVC 教育基金會": "AVC Education Foundation", "對象": "Who", "合作高中的高二學生：理工（生醫）班群或數理資優班": "Grade 11 students at partner schools in the science/engineering (or biomedical) track or a math & science gifted class", "具資優鑑定或就讀科學班的學生（國小到高中）": "Students with gifted identification or in a science class (primary to senior high)", "高中類別": "Senior high categories", "高中數理類、高中科學班": "Senior high math & science; senior high science class", "成績門檻": "Grade requirement", "前一學年各科及格，總平均 80 分以上": "Previous school year: every subject passed and an average of 80+", "學業成績與品行優良，且有學業以外的優異表現": "Good grades and conduct, plus outstanding achievement beyond academics", "名額": "Places", "每校至多 15 名（部分學校資優班至多 3 名）": "Up to 15 per school (some schools cap gifted-class students at 3)", "全國約 400 名，每校每類別推薦 1 名": "About 400 nationwide; 1 nominee per school per category", "金額": "Amount", "每學年 2 萬元，可連續兩學年": "NT$20k a year for two consecutive years", "高中 2 萬元（國中 5 千、國小 2 千）": "NT$20k for senior high (NT$5k junior high, NT$2k primary)", "審查": "Review", "學校審查會議 → 台積電審核": "School review committee → TSMC review", "學校推薦 → 基金會審查": "School nomination → foundation review", "受獎義務": "Obligations", "問卷、半導體雲端學院課程、校園活動": "Survey, Semiconductor Cloud Academy courses, campus events", "申請": "How to apply", "向學校註冊組（暑假到 9 月）": "Through the school registry office (summer to September)", "學校推薦後線上申請（約 9/15–10/15）": "Online after school nomination (about 15 Sep–15 Oct)", "時程": "Timeline", "7–9 月": "Jul–Sep", "台積電：各合作高中公告並收件（各校不同）": "TSMC: each partner school announces and collects applications (dates vary)", "奇鋐：線上申請（115 學年度第一學期）": "AVC: online applications (first semester of school year 2026–27)", "10 月": "October", "台積電：學校名單送台積電審核": "TSMC: schools send their lists to TSMC", "11 月中": "Mid-November", "奇鋐：公告結果，匯款到學生帳戶": "AVC: results announced; money paid into the student's account", "受獎第一年": "First year of the award", "台積電：註冊半導體雲端學院，畢業前取得證明": "TSMC: register with the Semiconductor Cloud Academy and earn the certificate before graduating", "先問自己三件事": "Ask yourself three things first", "我的學校是台積電合作高中嗎？問註冊組或看學校公告": "Is my school a TSMC partner? Ask the registry office or check school notices", "我有資優鑑定證明，或就讀科學班嗎？（奇鋐必要條件）": "Do I have gifted identification or attend a science class? (required for AVC)", "高一全學年各科及格、總平均 80 分以上嗎？（台積電必要條件）": "Did I pass every subject in grade 10 with an average of 80+? (required for TSMC)", "兩者並不互斥：資優班的高二學生，可能兩個都能申請。": "They are not exclusive: a grade 11 gifted-class student may be able to apply for both.", "各校怎麼辦：資格相同，名額與申請時間略有不同": "How schools run it: the same requirements, but places and dates differ slightly", "台積電 STEM 由各合作高中自訂實施要點；以下整理公開可查的學校規定。奇鋐依類別推薦，下方另列。": "Each TSMC partner school sets its own rules; below are the ones published online. AVC nominations by category are listed further down.", "全部": "All", "台積電 STEM": "TSMC STEM", "奇鋐資優": "AVC Gifted", "顯示 9 筆": "Showing 9", "國立臺南女中": "National Tainan Girls' Senior High", "高二 C 班群或數理資優班，至多 15 名": "Grade 11 C track or math & science gifted class, up to 15", "其中數理資優班至多 3 名；每年暑假申請，依註冊組公告。需申請書與切結書。": "At most 3 from the gifted class; apply in summer as the registry office announces. Needs an application form and a signed pledge.", "國立新竹女中": "National Hsinchu Girls' Senior High", "高二理工生醫學群或數理資優班，至多 15 名": "Grade 11 science/engineering/biomedical track or gifted class, up to 15", "每年 8 月至 9 月中旬申請。「學年各科及格且平均 80 分以上」未達即視為學習狀況不佳。": "Apply from August to mid-September. Failing \"every subject passed with an average of 80+\" for the year counts as poor performance.", "臺北市立景美女中": "Taipei Municipal Jingmei Girls' Senior High", "高二第二班群，需師長推薦": "Grade 11 second track, teacher recommendation needed", "前一學年平均 80 分以上且各科及格；品行良好、在校無不良紀錄。校內依成績優異等順位評選。": "Previous year average of 80+ with every subject passed; good conduct and no disciplinary record. Ranked within the school by grades and other priorities.", "臺北市立復興高中": "Taipei Municipal Fuxing Senior High", "高二理工班群": "Grade 11 science/engineering track", "9 月底前申請；需申請表、自述、活動紀錄、個資同意書與成績單。": "Apply by end of September; needs the form, a statement, activity list, personal-data consent and transcript.", "國立嘉義女中": "National Chiayi Girls' Senior High", "合作高中之一": "One of the partner schools", "依學校公告辦理。": "Follow the school's announcement.", "高中數理類": "Senior high math & science", "具數理資優鑑定的高中生": "Senior high students with math & science gifted identification", "每校推薦 1 名，獎學金 2 萬元。": "1 nominee per school; NT$20,000.", "高中科學班": "Senior high science class", "就讀科學班的高中生": "Senior high students in a science class", "國中數理類": "Junior high math & science", "具數理資優鑑定的國中生": "Junior high students with math & science gifted identification", "每校推薦 1 名，獎學金 5 千元。": "1 nominee per school; NT$5,000.", "國小數理潛能": "Primary math & science potential", "具數理潛能的國小生": "Primary pupils with math & science potential", "每校推薦 1 名，獎學金 2 千元。": "1 nominee per school; NT$2,000.", "官方要點與公告：申請前一定要看的原始文件": "Official rules and notices: the source documents to read before applying", "兩個獎學金都很少有新聞報導，最可靠的是學校公告的實施要點與基金會網站。每則附上原始連結。": "Neither scholarship gets much news coverage; the most reliable sources are school rules and the foundation's website. Each links to the original.", "臺南女中 STEM 人才培育獎學金實施要點（115 年修訂）": "Tainan Girls' STEM scholarship rules (revised 2026)", "資格、名額、文件、審查順位與受獎義務，最完整的一份。": "Eligibility, places, documents, review priority and obligations; the most complete version.", "臺南女中": "Tainan Girls' Senior High", "新竹女中 STEM 人才培育獎學金實施要點": "Hsinchu Girls' STEM scholarship rules", "明訂「學習狀況不佳」的定義與申請期間。": "Defines \"poor performance\" and the application period.", "新竹女中": "Hsinchu Girls' Senior High", "景美女中 114 學年度獎助學金評選辦法": "Jingmei Girls' selection rules for 2025–26", "說明校內評選順位與師長推薦。": "Explains the school's ranking order and teacher recommendation.", "景美女中": "Jingmei Girls' Senior High", "台積電半導體雲端學院": "TSMC Semiconductor Cloud Academy", "受獎者第一年要註冊的線上課程平台。": "The online course platform winners register with in their first year.", "奇鋐 AVC 教育基金會 資優學生獎學金": "AVC Education Foundation Gifted Student Scholarship", "申請類別、資格、文件與時程。": "Categories, eligibility, documents and timeline.", "奇鋐基金會": "AVC Foundation", "台積電受獎後還要做的事": "What TSMC winners must do afterwards", "填寫台積電「未來動向調查問卷」": "Fill in TSMC's survey on future plans", "第一年受獎就要註冊台積電半導體雲端學院，畢業前取得修課證明": "Register with the Semiconductor Cloud Academy in the first year and earn a course certificate before graduating", "參加台積電在校園舉辦的相關活動": "Join TSMC's related events on campus", "轉學、休學、轉班群或成績不佳，次學年資格取消": "Transferring, taking leave, changing track or poor grades cancel the next year's award", "奇鋐申請的小細節": "Small details of the AVC application", "所有文件合併成一個 PDF，檔名「○○學校姓名○○○」": "Merge all documents into one PDF named \"[school] [name]\"", "個人資料表另存一個 PDF 上傳": "Upload the personal data form as a separate PDF", "每校每類別只能推薦一名，校內可能先比序": "Each school nominates only one per category, so there may be an internal ranking", "約 11 月中公告，獎學金直接匯入學生帳戶": "Results around mid-November; money goes straight to the student's account", "資格自我檢查：先過門檻，再看比序": "Check eligibility: pass the requirements first, then the ranking", "勾選符合的條件，下方即時判斷可以申請哪一個。僅供參考，以學校與基金會公告為準。": "Tick what applies; below shows which you can apply for. For reference only; school and foundation notices decide.", "我的狀況": "My situation", "我的學校是台積電合作高中": "My school is a TSMC partner", "我今年是高二": "I am in grade 11 this year", "我在理工（生醫）班群或數理資優班": "I am in the science/engineering (biomedical) track or a math & science gifted class", "前一學年各科都及格": "I passed every subject last school year", "前一學年總平均 80 分以上": "My average last school year was 80+", "我有數理資優鑑定，或就讀科學班": "I have math & science gifted identification or attend a science class", "我有學業以外的優異表現（競賽、研究等）": "I have outstanding achievements beyond academics (competitions, research)", "判斷結果": "Result", "！台積電 STEM：還差 5 項條件（上方前五項都要符合）": "! TSMC STEM: 5 requirements still missing (all of the first five above are needed)", "！奇鋐資優：需要資優鑑定或就讀科學班": "! AVC Gifted: needs gifted identification or a science class", "兩個都還不符合，可以看看系列裡的提案型計畫：青培、海外圓夢、社區一家。": "Neither fits yet; see the proposal-based programs in this series: the Science Talent Program, Overseas Dream Fund or Family of Communities.", "台積電比序": "TSMC ranking", "成績優先": "Grades first", "校內審查會議依「成績優異、低收入戶、急難救助、身心障礙」優先。成績是主要依據，有經濟需求的同學可附證明。": "The school committee gives priority to top grades, low-income, emergency-hardship and disability. Grades are the main basis; students in financial need may attach proof.", "兩者都看": "Both look at", "科學活動紀錄": "Science activity records", "科展、競賽、營隊、社團與教育部科學活動都能附上。不是必要文件，但同分時是最好的區分。": "Science fairs, competitions, camps, clubs and Ministry of Education science activities can all be attached. Not required, but the best tie-breaker.", "學業以外的表現": "Beyond academics", "除了成績與品行，奇鋐要求學業以外的優異表現。資優班學生的獨立研究、競賽成果要整理成證明。": "Besides grades and conduct, AVC requires outstanding achievement outside schoolwork. Gifted students should turn independent research and competition results into proof.", "常見失誤": "Common mistakes", "這些情況會直接失去資格": "These lose you eligibility outright", "以為台積電看學期成績，其實看前一「學年」成績，且各科都要及格": "Thinking TSMC looks at semester grades; it uses the previous school year, with every subject passed", "錯過學校公告：台積電多在暑假到 9 月，奇鋐約 9 月中到 10 月中": "Missing the school notice: TSMC is usually summer to September, AVC about mid-September to mid-October", "奇鋐檔案沒合併、檔名格式錯誤，或缺資優證明": "AVC files not merged, wrongly named, or missing gifted proof", "台積電受獎後轉班群，或沒完成雲端學院課程": "Changing track after a TSMC award, or not finishing the Cloud Academy courses", "寫一份簡要自述": "Write a short personal statement", "兩個獎學金的申請表都需要簡短自述與活動紀錄。依下面欄位填寫，右邊組成 300 字左右的自述並提醒缺口。內容只存在這台裝置的瀏覽器。": "Both application forms need a short statement and activity list. Fill in the fields; the right builds a statement of about 300 characters and flags gaps. Entries stay in this browser only.", "我是誰：班群、成績亮點": "Who I am: track and grade highlights", "我對 STEM 的興趣從哪裡開始": "Where my interest in STEM began", "科學活動與競賽（一行一項，寫年份與成果）": "Science activities and competitions (one per line, with year and result)", "得獎後的學習計畫": "My learning plan if I win", "未來想讀的科系": "The major I want to study", "清空重填": "Clear and restart", "自述草稿": "Statement draft", "207 字（建議 250–350 字）": "207 characters (aim for 250–350)", "✓ 有具體成績": "✓ Includes specific grades", "✓ 列了 2 項活動": "✓ 2 activities listed", "複製自述": "Copy statement", "文件備齊了嗎": "Are your documents ready?", "勾選已準備好的文件，右邊計算完成度。依各校規定可能略有不同。": "Tick what is ready; the right shows completeness. Schools' rules may differ slightly.", "5 項": "5 items", "學校申請表（含簡要自述）": "School application form (with short statement)", "切結書與個資同意書": "Signed pledge and personal-data consent", "前一學年成績單": "Previous year's transcript", "科學活動與競賽證明（選附）": "Proof of science activities and competitions (optional)", "低收、中低收、身障或急難證明（選附）": "Low-income, near-low-income, disability or hardship proof (optional)", "7 項": "7 items", "學校推薦表（已用印）": "School nomination form (stamped)", "申請表": "Application form", "資優鑑定證明或科學班證明": "Gifted identification or science-class proof", "前一學期成績單": "Previous semester's transcript", "其他優異表現證明": "Proof of other achievements", "合併成一個 PDF 並依格式命名": "Merged into one PDF and named correctly", "個人資料表另存 PDF": "Personal data form as a separate PDF", "只申請一個也沒關係，勾完那一欄就好": "Applying for just one is fine; complete that column", "把獎學金與後續學習寫進學習歷程": "Write the scholarship and what followed into your portfolio", "獎學金本身是一行紀錄，真正有價值的是之後的學習：台積電雲端學院課程、資優專題研究。填完下面欄位，會組出多元表現簡述（100 字以內）和反思草稿。": "The award is one line; what matters is the learning after it: Cloud Academy courses or gifted research. Fill in the fields to build a 100-character summary and a reflection draft.", "獲得的獎學金": "Scholarship received", "之後做了什麼學習": "What I studied afterwards", "最難的時刻與我的做法": "The hardest moment and what I did", "成果": "Results", "我學到什麼": "What I learned", "和未來科系的連結": "Link to my future major", "多元表現簡述": "Portfolio summary", "80 / 100 字": "80 / 100 characters", "反思草稿": "Reflection draft", "複製兩段文字": "Copy both", "申請時": "When applying", "自述與活動紀錄": "Statement and activity list", "成績單與資優證明": "Transcript and gifted proof", "推薦老師的意見": "Recommending teacher's comments", "受獎期間": "During the award", "雲端學院課程證明": "Cloud Academy certificate", "校園活動與講座筆記": "Notes from campus events and talks", "獎學金的使用規劃": "How I plan to use the money", "連結其他歷程": "Link to other records", "把課程內容用在科展或自主學習": "Use the courses in a science fair or self-directed project", "寫一段：我對半導體產業的看法": "Write a paragraph: my view of the semiconductor industry", "放進申請大學的學習歷程": "Include it in my university application portfolio", "資料整理自臺南女中、新竹女中、景美女中等校公告的台積電 STEM 人才培育獎學金實施要點，以及奇鋐 AVC 教育基金會獎學金網頁（2026 年 12 月整理）。本站為教學整理，非主辦單位官方網站；請以": "Compiled from TSMC STEM scholarship rules published by Tainan Girls', Hsinchu Girls', Jingmei Girls' and other schools, and the AVC Education Foundation's scholarship page (December 2026). This is a teaching guide, not an official site of either organizer; follow the latest notices from the", "與就讀學校註冊組最新公告為準。": "and your school's registry office.", "七站路線": "Seven-station route", "搜尋：資優班、9 月、第二班群…": "Search: gifted class, September, second track…", "搜尋規定": "Search rules", "獎學金": "Scholarship", "例：高二理工班群，高一學年平均 88 分，數學與物理全班前三": "e.g. grade 11 STEM track, grade 10 average 88, top three in class for math and physics", "例：國三科展做太陽能板溫度與效率，第一次自己設計實驗": "e.g. my grade 9 science fair on solar panel temperature and efficiency, the first experiment I designed myself", "2025 新北市科展 物理科 佳作\n2026 台大物理營 學員": "2025 New Taipei Science Fair, physics, honorable mention / 2026 NTU Physics Camp participant", "例：完成半導體雲端學院課程，高三做一個 LED 光電效率的小研究": "e.g. finish the Semiconductor Cloud Academy courses and do a small LED efficiency study in grade 12", "例：電機系，想研究功率半導體": "e.g. electrical engineering, to research power semiconductors", "完成度": "Completeness", "例：台積電 STEM 人才培育獎學金（2026–2027）": "e.g. TSMC STEM Talent Scholarship (2026–2027)", "例：完成半導體雲端學院 6 門課程，參加台積電校園講座": "e.g. finished 6 Semiconductor Cloud Academy courses and attended TSMC campus talks", "例：線上課程的元件物理聽不懂，我和同學組讀書會，每週輪流講一章": "e.g. I could not follow device physics online, so classmates and I formed a study group and took turns teaching a chapter each week", "例：取得雲端學院修課證明，完成 LED 效率小研究": "e.g. earned the Cloud Academy certificate and finished a small LED efficiency study", "例：課本的能帶圖，原來就是晶片設計的起點": "e.g. the band diagrams in our textbook turned out to be where chip design begins", "例：想讀電機系，研究功率半導體": "e.g. I want to study electrical engineering and research power semiconductors", "企業獎學金申請站": "Company Scholarships", "獎學金與計畫申請": "Scholarships & programs", "海外圓夢提案站": "Overseas Dream Fund", "青志獎提案站": "Volunteer Award", "青培計畫提案站": "Science Talent Program", "全部總覽": "Overview", "台新志工菁英獎提案站": "Taishin Volunteer Award", "獎學金與計畫申請系列": "Scholarships and programs series", "切換為中文": "Switch to Chinese", "社區一家提案站": "Family of Communities", "奇美藝術獎準備站": "Chi Mei Arts Award", "每年 8–10 月申請": "Applications Aug–Oct each year", "沒有符合的資料，換個條件試試。": "No matching entries. Try other filters.", "✓ 台積電 STEM：符合門檻，留意學校暑假到 9 月的公告": "✓ TSMC STEM: you meet the requirements; watch for your school's notice from summer to September", "✓ 奇鋐資優：符合條件，請導師或資優班老師推薦": "✓ AVC Gifted: you qualify; ask your homeroom or gifted-class teacher to nominate you", "！奇鋐資優：有資優身分，再整理學業以外的優異表現": "! AVC Gifted: you have gifted status; now document achievements beyond academics", "！寫出成績數字（平均或排名），審查以成績為主": "! Give grade numbers (average or rank); review is mainly on grades", "！活動紀錄至少列兩項，並附證明": "! List at least two activities, with proof", "！每項活動寫上年份": "! Add a year to every activity", "！學習計畫寫具體：課程、研究或專題": "! Make the learning plan specific: courses, research or a project", "！自述偏短，補一個具體的學習經驗": "! The statement is short; add one specific learning experience", "文件大致齊全，交給註冊組前再核對一次": "Documents mostly complete; check once more before handing in", "已完成一半，先補必要文件": "Halfway; complete the required documents first"};window.__I18N_RE=[["^距 (\\d+) 年 9/15 奇鋐開放申請約 (\\d+) 天$", "About $2 days until AVC opens on 15 Sep $1"], ["^顯示 (\\d+) 筆$", "Showing $1"], ["^(\\d+) 項$", "$1 items"], ["^！台積電 STEM：還差 (\\d+) 項條件（上方前五項都要符合）$", "! TSMC STEM: $1 requirements still missing (all of the first five above are needed)"], ["^(\\d+) 字（建議 250–350 字）$", "$1 characters (aim for 250–350)"], ["^✓ 列了 (\\d+) 項活動$", "✓ $1 activities listed"], ["^(\\d+) / 100 字$", "$1 / 100 characters"]];window.__TOUR=[["", "", "歡迎來到企業獎學金申請站", "這裡整理台積電 STEM 與奇鋐資優學生兩個學校推薦的獎學金，從資格到自述一步步準備。大約一分鐘看完導覽。", "Welcome to the Company Scholarship guide", "This site covers two school-nominated scholarships, TSMC STEM and AVC Gifted, from eligibility to your statement. About a minute."], ["about", "#route", "七站路線", "每一站是一個步驟，建議從左到右依序走。手機上可以左右滑動。", "Seven stations", "Each station is one step; go left to right. Swipe sideways on a phone."], ["about", "#v-about .panel", "認識獎學金", "兩個獎學金的對象、門檻、金額與義務並排對照。", "Know the scholarships", "Who, requirements, amounts and obligations side by side."], ["cases", "#v-cases .tools", "各校規定", "台積電合作高中各自的名額與申請時間，以及奇鋐的類別。", "School rules", "Places and dates at TSMC partner schools, plus AVC categories."], ["news", "#newsList", "官方要點", "申請前要看的原始文件連結。", "Official rules", "Links to the source documents to read before applying."], ["analysis", "#eligList", "資格檢查", "勾選自己的狀況，右邊判斷可以申請哪一個。", "Eligibility", "Tick your situation; the right shows which you can apply for."], ["ideate", "#v-ideate .out-box", "寫自述", "依欄位組出 300 字左右的自述並提醒缺口。", "Write a statement", "Build a statement of about 300 characters and see what is missing."], ["revise", "#critList", "文件檢核", "兩個獎學金的文件清單，逐項勾選。", "Documents", "Document checklists for both, ticked item by item."], ["record", "#v-record .out-box", "歷程撰寫", "把獎學金與之後的學習寫進學習歷程。", "Portfolio", "Write the scholarship and what you learned after it into your portfolio."], ["", "nav.series", "切換與重看", "從這裡切換到其他提案站、一鍵切換中英文，或隨時重看導覽。", "Switch and replay", "Switch to other guides, toggle Chinese/English, or replay this tour anytime."]];</script>
+<script>{
+const D=window.__I18N||{},RU=(window.__I18N_RE||[]).map(r=>[new RegExp(r[0]),r[1]]),TOUR=window.__TOUR||[],SITE=window.__SITE||"x";
+const SKIP="script,style,textarea,pre,.draft,#o-line,#o-title,#o-sum,#o-sk,#r-short,#r-long,[data-noi18n]";
+const ATTR=["placeholder","aria-label","title"];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let L=store.get("pf-lang")==="en"?"en":"zh";
+const orig=new WeakMap();
+const tr=s=>{const t=s.trim();if(!t)return null;if(Object.prototype.hasOwnProperty.call(D,t))return s.replace(t,D[t]);for(const [re,rep] of RU){if(re.test(t))return s.replace(t,t.replace(re,rep))}return null};
+const doText=n=>{if(!n.parentElement||n.parentElement.closest(SKIP))return;
+  if(!orig.has(n)){if(!/[一-鿿]/.test(n.nodeValue))return;orig.set(n,n.nodeValue)}
+  const zh=orig.get(n);const want=L==="en"?(tr(zh)??zh):zh;
+  if(n.nodeValue!==want)n.nodeValue=want};
+const doEl=el=>{if(el.closest&&el.closest("[data-noi18n]"))return;for(const a of ATTR){if(!el.hasAttribute(a))continue;const k="data-zh-"+a;
+  if(!el.hasAttribute(k)){const v=el.getAttribute(a);if(!/[一-鿿]/.test(v))continue;el.setAttribute(k,v)}
+  const zh=el.getAttribute(k);const want=L==="en"?(tr(zh)??zh):zh;if(el.getAttribute(a)!==want)el.setAttribute(a,want)}};
+const run=root=>{if(root.nodeType===3){doText(root);return}if(root.nodeType!==1)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())doText(n);
+  doEl(root);root.querySelectorAll("[placeholder],[aria-label],[title]").forEach(doEl)};
+let zhTitle=document.title;
+const all=()=>{run(document.body);document.title=L==="en"?(D[zhTitle]||zhTitle):zhTitle;document.documentElement.lang=L==="en"?"en":"zh-Hant";
+  const b=document.getElementById("sx-lang");if(b){b.textContent=L==="en"?"中文":"EN";b.setAttribute("aria-label",L==="en"?"切換為中文":"Switch to English")}
+  const t=document.getElementById("sx-tour");if(t)t.textContent=L==="en"?"Tour":"導覽";};
+new MutationObserver(ms=>{if(L!=="en"){for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===3&&/[一-鿿]/.test(n.nodeValue)&&!orig.has(n))orig.set(n,n.nodeValue)});return}
+  for(const m of ms)m.addedNodes.forEach(run)}).observe(document.body,{childList:true,subtree:true});
+document.getElementById("sx-lang")?.addEventListener("click",()=>{L=L==="en"?"zh":"en";store.set("pf-lang",L);all();if(tourOn)drawStep()});
+all();
+
+// tour
+let tourOn=false,i=0;const ov=document.createElement("div");ov.id="sx-tour-ov";ov.setAttribute("data-noi18n","");
+ov.innerHTML='<div class="sx-hole"></div><div class="sx-card" role="dialog" aria-modal="true" aria-labelledby="sx-t"><div class="sx-step"></div><h3 id="sx-t"></h3><p></p><div class="sx-btns"><button type="button" class="sx-skip"></button><span></span><button type="button" class="sx-prev"></button><button type="button" class="sx-next"></button></div></div>';
+document.body.appendChild(ov);
+const hole=ov.querySelector(".sx-hole"),card=ov.querySelector(".sx-card");
+const place=()=>{const s=TOUR[i];const el=s[1]?document.querySelector(s[1]):null;const vw=innerWidth,vh=innerHeight;
+  if(el){const r=el.getBoundingClientRect();const p=8;hole.style.cssText=`display:block;left:${r.left-p}px;top:${r.top-p}px;width:${r.width+p*2}px;height:${Math.min(r.height+p*2,vh)}px`;
+    const cw=Math.min(380,vw-24);card.style.width=cw+"px";const ch=card.offsetHeight;
+    let top=r.bottom+16;if(top+ch>vh-12)top=r.top-ch-16;if(top<12)top=Math.max(12,vh-ch-12);
+    let left=Math.min(Math.max(12,r.left),vw-cw-12);card.style.left=left+"px";card.style.top=top+"px";}
+  else{hole.style.cssText="display:block;left:50%;top:50%;width:0;height:0";const cw=Math.min(420,vw-24);card.style.width=cw+"px";card.style.left=(vw-cw)/2+"px";card.style.top=Math.max(12,(vh-card.offsetHeight)/2)+"px"}};
+const drawStep=()=>{const s=TOUR[i],en=L==="en";
+  ov.querySelector(".sx-step").textContent=`${i+1} / ${TOUR.length}`;ov.querySelector("h3").textContent=en?s[4]:s[2];ov.querySelector("p").textContent=en?s[5]:s[3];
+  ov.querySelector(".sx-skip").textContent=en?"Skip":"略過";ov.querySelector(".sx-prev").textContent=en?"Back":"上一步";ov.querySelector(".sx-next").textContent=i==TOUR.length-1?(en?"Done":"完成"):(en?"Next":"下一步");
+  ov.querySelector(".sx-prev").disabled=i==0;
+  if(s[0]&&location.hash!=="#"+s[0])location.hash=s[0];
+  setTimeout(()=>{const el=s[1]?document.querySelector(s[1]):null;if(el)el.scrollIntoView({block:"center",behavior:"instant"});setTimeout(place,60)},60)};
+const open=()=>{if(!TOUR.length)return;tourOn=true;i=0;ov.classList.add("on");drawStep();ov.querySelector(".sx-next").focus()};
+const close=()=>{tourOn=false;ov.classList.remove("on");store.set("sx-tour-"+SITE,"1");document.getElementById("sx-tour")?.focus()};
+ov.querySelector(".sx-next").onclick=()=>{if(i<TOUR.length-1){i++;drawStep()}else close()};
+ov.querySelector(".sx-prev").onclick=()=>{if(i>0){i--;drawStep()}};
+ov.querySelector(".sx-skip").onclick=close;
+addEventListener("keydown",e=>{if(!tourOn)return;if(e.key==="Escape")close();if(e.key==="ArrowRight")ov.querySelector(".sx-next").click();if(e.key==="ArrowLeft")ov.querySelector(".sx-prev").click()});
+addEventListener("resize",()=>{if(tourOn)place()});addEventListener("scroll",()=>{if(tourOn)place()},{passive:true});
+document.getElementById("sx-tour")?.addEventListener("click",open);
+if(!store.get("sx-tour-"+SITE))setTimeout(open,700);
+}
+</script>
+</body>
+</html>

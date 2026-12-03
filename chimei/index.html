@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>奇美藝術獎準備站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday learning tool for junior and senior high volunteers, warm and practical
+   IDEA a volunteer story booklet: each station is a stamped page, from knowing the award to writing the portfolio
+   PICTURE the stamped route band on a volunteer-vest orange field; the active page opens below
+   COLOUR white ground, rose dominant field, deep ink, teal accent for awards and good marks, red for warnings
+   TYPE Noto Sans TC 900 titles, 400/500 text
+   LAYOUT laptop: route band full width then content max 1180px; phone: route scrolls sideways, content one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14110f);--ink:light-dark(#1c1714,#f1ebe6);--mute:light-dark(#62574f,#ad9f94);--main:light-dark(#3b4a8c,#8fa0f0);--tint:light-dark(#eef0fa,#181c2e);--line:light-dark(#d9ddf0,#2c3250);--acc:light-dark(#0b7a75,#3cc9c1);--red:light-dark(#c42b2b,#ff6b6b);--card:light-dark(#ffffff,#1b1613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{background:var(--main);color:#fff;padding:clamp(22px,3.5vw,40px) max(5vw,16px) 0}
+header.top h1{font-size:clamp(30px,4.6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:900;text-wrap:balance}
+header.top p{margin:0;max-width:64ch;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;align-items:center}
+.meta b{font-weight:700}
+.count{background:#fff;color:var(--main);border-radius:99px;padding:3px 12px;font-weight:900;white-space:nowrap}
+.route{margin-top:22px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.stn{flex:1 0 140px;scroll-snap-align:start;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:14px 10px 18px;text-align:left;position:relative;border-radius:14px 14px 0 0}
+.stn::before{content:"";position:absolute;left:10px;right:0;top:30px;border-top:2px dashed rgba(255,255,255,.5)}
+.stn:last-child::before{width:0;right:auto}
+.stamp{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--main);font-weight:900;font-size:15px;box-shadow:0 0 0 4px rgba(255,255,255,.28)}
+.stn .t{display:block;margin-top:8px;font-weight:700}
+.stn .s{display:block;font-size:13px;opacity:.88}
+.stn[aria-current=true]{background:var(--bg);color:var(--ink)}
+.stn[aria-current=true] .stamp{background:var(--acc);color:#fff;box-shadow:none}
+.stn[aria-current=true]::before{border-color:var(--line)}
+.stn:focus-visible{outline:3px solid #ffe0c9;outline-offset:-3px}
+section.view{display:none}section.view.on{display:block}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:900;text-wrap:balance}
+h3{font-size:19px;margin:0 0 8px;line-height:1.35}
+.lead{color:var(--mute);max-width:72ch;margin:0 0 22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tint{background:var(--tint);border-color:transparent}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin:6px 0 24px}
+.fg{border-top:3px solid var(--ink);padding-top:8px}
+.fg b{display:block;font-size:clamp(28px,3.6vw,40px);font-weight:900;line-height:1.1;white-space:nowrap}
+.fg span{font-size:14px;color:var(--mute)}
+.fg.hot{border-color:var(--main)}.fg.hot b{color:var(--main)}
+ul.clean{margin:0;padding-left:1.2em}ul.clean li{margin:5px 0}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--tint);color:var(--main);font-weight:500;white-space:nowrap}
+.tag.acc{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.tag.red{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+.tag.ink{background:var(--ink);color:var(--bg)}
+.bars .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bars .trk{height:22px;background:var(--tint);border-radius:6px;overflow:hidden}
+.bars .fill{height:100%;background:var(--main);border-radius:6px}
+.bars .fill.a{background:var(--acc)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:14px;color:var(--mute);font-weight:500}
+.tbl td.n{white-space:nowrap;font-weight:700}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.tl li b{white-space:nowrap}.tl li.now b{color:var(--main)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+input,select,textarea{font-size:16px;line-height:1.5;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 25%,transparent)}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 200px;width:auto}
+button.b{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--main);background:var(--main);color:#fff;cursor:pointer}
+button.b.ghost{background:transparent;color:var(--main)}
+button.b:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 35%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font:inherit;font-size:14px;min-height:38px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.case{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.case h4{margin:0;font-size:16px;line-height:1.45}
+.case .where{font-size:14px;color:var(--mute)}
+.case .out{font-size:14px;border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+.case .tg{display:flex;flex-wrap:wrap;gap:6px}
+.note{font-size:13px;color:var(--mute)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:4px}
+.field .hint{font-size:13px;color:var(--mute);margin-top:4px}
+.out-box{background:var(--tint);border-radius:14px;padding:18px;position:sticky;top:12px}
+.warn{color:var(--red);font-size:14px;margin:4px 0}
+.good{color:var(--acc);font-size:14px;margin:4px 0}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.crit{margin-bottom:14px}
+.crit summary{cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:10px;list-style:none;padding:12px 0;border-bottom:2px solid var(--ink)}
+.crit summary::-webkit-details-marker{display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:3px;accent-color:var(--main)}
+.dial{display:grid;place-items:center;margin:4px 0 10px}.dial svg{width:180px;height:180px}
+.cnt{font-size:13px;color:var(--mute);text-align:right}.cnt.over{color:var(--red);font-weight:700}
+.draft{white-space:pre-wrap;margin:8px 0 12px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.out-box{position:static}}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}.bars .row{grid-template-columns:6.8em minmax(0,1fr) 3em;font-size:14px}.stn{flex-basis:124px}.tl li{grid-template-columns:6.2em minmax(0,1fr)}.tbl{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="series-css">
+.series{background:#11161c;color:#e8edf3;font:14px/1.4 "Noto Sans TC",system-ui,sans-serif;padding:8px max(5vw,16px);display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center}
+.series b{font-weight:700;margin-right:4px;white-space:nowrap}
+.series a{color:#e8edf3;text-decoration:none;padding:6px 10px;border-radius:99px;white-space:nowrap;min-height:32px;display:inline-flex;align-items:center}
+.series a:hover{background:rgba(255,255,255,.12)}
+.series a[aria-current=page]{background:#fff;color:#11161c;font-weight:700}
+.series a:focus-visible,.series button:focus-visible{outline:2px solid #9cc4ff;outline-offset:2px}
+.series .sx-sp{flex:1}
+.series button{font:inherit;font-weight:700;color:#11161c;background:#fff;border:0;border-radius:99px;padding:6px 14px;min-height:34px;cursor:pointer}
+.series button.sx-ghost{background:transparent;color:#e8edf3;border:1px solid rgba(255,255,255,.5)}
+#sx-tour-ov{position:fixed;inset:0;z-index:9999;display:none}
+#sx-tour-ov.on{display:block}
+#sx-tour-ov .sx-hole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,14,20,.62);transition:all .25s ease;pointer-events:none}
+#sx-tour-ov .sx-card{position:fixed;background:#fff;color:#14181f;border-radius:14px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3);font:15px/1.6 "Noto Sans TC",system-ui,sans-serif}
+#sx-tour-ov h3{margin:2px 0 6px;font-size:19px;line-height:1.35}
+#sx-tour-ov p{margin:0 0 14px}
+#sx-tour-ov .sx-step{font-size:13px;color:#5b6472}
+#sx-tour-ov .sx-btns{display:flex;gap:8px;align-items:center}
+#sx-tour-ov .sx-btns span{flex:1}
+#sx-tour-ov button{font:inherit;font-weight:700;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #14181f;background:#fff;color:#14181f;cursor:pointer}
+#sx-tour-ov .sx-next{background:#14181f;color:#fff}
+#sx-tour-ov .sx-skip{border-color:transparent;color:#5b6472;padding-inline:4px}
+#sx-tour-ov button:disabled{opacity:.35;cursor:default}
+@media(max-width:640px){.series{flex-wrap:nowrap;overflow-x:auto;gap:4px}.series b{display:none}.series .sx-sp{flex:0 0 4px}}
+@media(prefers-reduced-motion:reduce){#sx-tour-ov .sx-hole{transition:none}}
+</style></head>
+<body>
+<nav class="series" aria-label="獎學金與計畫申請系列"><b>獎學金與計畫申請</b><a href="../dream/">海外圓夢提案站</a><a href="../volunteer/">青志獎提案站</a><a href="../ysd/">青培計畫提案站</a><a href="../taishin/">台新志工菁英獎提案站</a><a href="../sinyi/">社區一家提案站</a><a href="../chimei/" aria-current="page">奇美藝術獎準備站</a><a href="../corp/">企業獎學金申請站</a><a href="../apply/">全部總覽</a><span class="sx-sp"></span><button type="button" id="sx-tour" class="sx-ghost">導覽</button><button type="button" id="sx-lang">EN</button></nav>
+<header class="top">
+ <div class="wrap">
+  <h1>奇美藝術獎：用一年作品集，換一整年每月 3 萬元</h1>
+  <p>給美術班、音樂班高中生與指導老師的準備站。奇美藝術獎不限學籍，美術最低 16 歲、音樂最低 16 歲（鋼琴、弦樂）或 18 歲（管樂、聲樂），高中生多半是「提早規劃、高三或大學再報名」。走完七站：認識獎項、看歷屆得主、讀新聞、分析評審在意什麼、規劃作品、逐項檢核，最後寫進學習歷程。本站為教學整理，非奇美博物館官方網站。</p>
+  <div class="meta"><span class="count" id="countdown">每年 10 月報名</span><span><b>主辦</b> 奇美文化基金會</span><span><b>官網</b> <a style="color:#fff" href="https://www.chimeimuseum.org/apply/award">chimeimuseum.org</a></span></div>
+  <nav class="route" id="route" aria-label="七站路線"></nav>
+ </div>
+</header>
+
+<main>
+<section class="view band" id="v-about"><div class="wrap">
+ <h2>獎勵有潛力的年輕藝術家：每年 10 名，每月 3 萬元、連續一年</h2>
+ <p class="lead">奇美文化基金會 1989 年設立奇美藝術獎，至第 38 屆共 396 人次獲獎，累計頒發超過 1.4 億元。獎金是「生活與學習補助」，不需要提出計畫，評審只看作品與演奏。</p>
+ <div class="figs">
+  <div class="fg hot"><b>36 萬</b><span>每人一年（每月 3 萬，每兩個月撥一次）</span></div>
+  <div class="fg"><b>10 名</b><span>美術 4 名、音樂 6 名</span></div>
+  <div class="fg"><b>396 人次</b><span>第 1–38 屆累計得主</span></div>
+  <div class="fg"><b>2 階段</b><span>線上初審，複審交原作或現場演奏</span></div>
+ </div>
+ <div class="grid2">
+  <div class="panel">
+   <h3>類別與年齡（以頒獎年度計算）</h3>
+   <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>類別</th><th>組別</th><th>年齡</th><th>名額</th></tr></thead><tbody id="catRows"></tbody></table></div>
+   <p class="note" style="margin-top:8px">組別、名額與年齡以當屆簡章為準。</p>
+  </div>
+  <div class="panel tint">
+   <h3>高中生怎麼用這個獎</h3>
+   <ul class="clean">
+    <li><b>高一、高二</b>：照評審標準建立作品集，或錄下三個時期的曲目</li>
+    <li><b>滿 16 歲</b>：美術、鋼琴、弦樂就能報名，先累積初審經驗</li>
+    <li><b>高三與大學</b>：多數得主是大學生或留學生，可持續報名</li>
+    <li>即使沒得獎，準備過程本身就是很完整的學習歷程</li>
+   </ul>
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel">
+   <h3>全年流程</h3>
+   <ul class="tl" id="tlRows"></ul>
+  </div>
+  <div class="panel">
+   <h3>初審要交什麼</h3>
+   <ul class="clean">
+    <li><b>美術</b>：10 件作品照片（含 3 件素描），jpg 檔每張 2–5MB；雕塑要拍正面、側面、背面</li>
+    <li><b>音樂</b>：一年內錄製的演奏影片，上傳 YouTube，要看得到臉，不可出現個人資訊</li>
+    <li><b>鋼琴、弦樂、管樂</b>：巴洛克、古典、浪漫三個時期各一首，除獨奏曲外需鋼琴伴奏</li>
+    <li><b>聲樂</b>：三首藝術歌曲或歌劇選曲，每首 4 分鐘以上</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-cases"><div class="wrap">
+ <h2>歷屆得主：二度獲獎的人不少，音樂組多在國外深造</h2>
+ <p class="lead">整理第 36 與第 38 屆得主，資料來自基金會公告與新聞報導。「學習階段」標籤由本站依報導判讀。</p>
+ <div class="tools"><input id="q" type="search" placeholder="搜尋：鋼琴、雕塑、二度…" aria-label="搜尋得主"><select id="aw" aria-label="屆別"><option value="">全部屆別</option></select></div>
+ <div class="chips" id="typeChips"></div>
+ <p class="note" id="caseCount"></p>
+ <div class="cases" id="caseList"></div>
+</div></section>
+
+<section class="view band" id="v-news"><div class="wrap">
+ <h2>新聞怎麼說：作品要有自己的語言，演奏要經得起現場檢驗</h2>
+ <p class="lead">整理近年報導，每則附上原始連結。</p>
+ <div class="cases" id="newsList" style="margin-bottom:22px"></div>
+ <div class="grid2">
+  <div class="panel"><h3>從報導看得主共同點</h3>
+   <ul class="clean">
+    <li>二度獲獎很常見（第 32 屆超過半數），持續報名有機會</li>
+    <li>第 38 屆音樂組 6 位都在國外深造，曲目難度與完成度高</li>
+    <li>歷屆得主如嚴俊傑、魏靖儀，後來成為國內外知名演奏家並回任評審</li>
+   </ul>
+  </div>
+  <div class="panel tint"><h3>給高中生的提醒</h3>
+   <ul class="clean">
+    <li>高中階段得獎的機會不高，把它當成兩三年後的目標</li>
+    <li>先參加全國學生美展、全國學生音樂比賽累積經驗</li>
+    <li>每年都可以報名，前一年的初審結果就是最好的回饋</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-analysis"><div class="wrap">
+ <h2>評審看的是「完成度」與「個人風格」，不是年紀</h2>
+ <p class="lead">官方未公布評分比重。以下依簡章要求與得主資料整理，分布圖依本頁收錄名單即時計算。</p>
+ <div class="grid2">
+  <div class="panel"><h3>得主的組別分布</h3><div class="bars" id="wBars"></div><p class="note">第 36、38 屆合計。</p></div>
+  <div class="panel"><h3>得主的學習階段</h3><div class="bars" id="topicBars"></div><p class="note">依報導判讀，未載明者不計。</p></div>
+ </div>
+ <div class="grid3" style="margin-top:18px">
+  <div class="panel"><h3><span class="tag acc">美術</span> 一個主題的系列</h3><p>10 件作品看起來像同一個人的思考，而不是 10 張比賽作品。素描 3 件是基本功的證明，不能省。</p></div>
+  <div class="panel"><h3><span class="tag acc">音樂</span> 三個時期都穩</h3><p>巴洛克、古典、浪漫各一首，評審同時看技巧與風格理解。一首特別好、兩首不穩，很難進複審。</p></div>
+  <div class="panel"><h3><span class="tag acc">兩者</span> 經得起複審</h3><p>美術複審交原作，照片修過頭會被看出來；音樂複審現場演奏，錄影剪接無法掩飾。</p></div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3><span class="tag red">容易落選</span> 常見問題</h3>
+  <ul class="clean">
+   <li>美術作品照片光線不均、有反光或歪斜，看不出原作質感</li>
+   <li>素描未滿 3 件，或作品風格東一件西一件</li>
+   <li>音樂影片超過一年、看不到臉、出現學校名稱或姓名</li>
+   <li>曲目缺少某一時期，或該有伴奏卻獨奏</li>
+   <li>年齡以頒獎年度計算，報名前沒算清楚</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="view band" id="v-ideate"><div class="wrap">
+ <h2>規劃你的報名作品</h2>
+ <p class="lead">選擇類別並填入作品或曲目，右邊即時檢查是否符合初審規定。內容只存在這台裝置的瀏覽器。</p>
+ <div class="split">
+  <div>
+   <div class="grid2">
+    <div class="field"><label for="i-cat">報名組別</label><select id="i-cat"><option value="art">具象美術（西畫、雕塑）</option><option value="inst">鋼琴、弦樂</option><option value="wind">管樂</option><option value="voice">聲樂</option></select></div>
+    <div class="field"><label for="i-birth">出生年（西元）</label><input id="i-birth" type="number" inputmode="numeric" placeholder="2010"></div>
+   </div>
+   <div class="field"><label for="i-year">預計報名的頒獎年度（西元）</label><input id="i-year" type="number" inputmode="numeric" placeholder="2028"><div class="hint">第 39 屆已於 2026 年 10 月收件；下一次預計 2027 年 10 月報名</div></div>
+   <div class="field"><label for="i-theme">創作主題或演奏想呈現的特色</label><input id="i-theme" placeholder="例：用炭筆記錄阿公的工廠，從機具到空間的光影"></div>
+   <div class="field"><label for="i-list">作品或曲目清單（一行一項；素描請寫「素描」，曲目請寫作曲家與時期）</label><textarea id="i-list" rows="9" placeholder="素描：工廠角落&#10;油畫：午後的車床"></textarea><div class="hint">曲目範例：巴洛克 巴哈 第一號組曲；古典 莫札特 奏鳴曲 K.332；浪漫 蕭邦 敘事曲第一號</div></div>
+   <button class="b ghost" type="button" id="i-reset">清空重填</button>
+  </div>
+  <aside class="out-box" aria-live="polite">
+   <span class="tag">報名規劃摘要</span>
+   <p class="draft" id="o-sum"></p>
+   <div id="o-check"></div>
+   <button class="b" type="button" id="o-copy" style="margin-top:10px">複製摘要</button>
+  </aside>
+ </div>
+</div></section>
+
+<section class="view band" id="v-revise"><div class="wrap">
+ <h2>送件前逐項檢核</h2>
+ <p class="lead">勾選已完成的項目，右邊計算準備度。這是自我檢核，不代表評審結果。</p>
+ <div class="split">
+  <div id="critList"></div>
+  <aside class="out-box">
+   <div class="dial"><svg viewBox="0 0 180 180" id="dial" role="img" aria-label="準備度"></svg></div>
+   <div id="dialMsg" style="text-align:center;font-weight:700"></div>
+   <div class="bars" id="critBars" style="margin-top:10px"></div>
+  </aside>
+ </div>
+ <div class="grid2" style="margin-top:22px">
+  <div class="panel">
+   <h3>美術作品拍照</h3>
+   <ul class="clean">
+    <li>自然光或兩盞同色溫燈，45 度角打光避免反光</li>
+    <li>相機與畫面平行，裁掉背景但不要裁到作品</li>
+    <li>雕塑拍正面、側面、背面，背景單色</li>
+    <li>每張存成 2–5MB 的 jpg，檔名寫作品名</li>
+   </ul>
+  </div>
+  <div class="panel tint">
+   <h3>音樂影片錄製</h3>
+   <ul class="clean">
+    <li>固定機位，畫面看得到臉和手</li>
+    <li>每首一鏡到底，不剪接</li>
+    <li>畫面、檔名、說明欄都不出現姓名與學校</li>
+    <li>上傳 YouTube 後記下曲名、長度、錄製時間與地點</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-record"><div class="wrap">
+ <h2>把奇美藝術獎的準備寫進學習歷程</h2>
+ <p class="lead">不管是否得獎，作品集與錄音都是多元表現的好素材。填完下面欄位，會組出多元表現簡述（100 字以內）和反思草稿。</p>
+ <div class="split">
+  <div>
+   <div class="field"><label for="r-role">我做了什麼準備</label><input id="r-role" placeholder="例：以「阿公的工廠」為主題完成 10 件作品，報名奇美藝術獎"></div>
+   <div class="field"><label for="r-what">花了多久、怎麼安排</label><input id="r-what" placeholder="例：高二一整年，每週六到工廠寫生"></div>
+   <div class="field"><label for="r-hard">最難的時刻與我的做法</label><textarea id="r-hard" placeholder="例：素描一直卡在空間感，老師建議我改用炭筆，先畫 30 張速寫"></textarea></div>
+   <div class="field"><label for="r-num">結果</label><input id="r-num" placeholder="例：通過初審，作品入選全國學生美展"></div>
+   <div class="field"><label for="r-learn">我學到什麼</label><textarea id="r-learn" placeholder="例：一系列作品要有共同的問題，不是把最好的十張放在一起"></textarea></div>
+   <div class="field"><label for="r-next">和未來科系的連結</label><input id="r-next" placeholder="例：想讀美術系，繼續發展工業地景的主題"></div>
+  </div>
+  <aside class="out-box" aria-live="polite">
+   <span class="tag">多元表現簡述</span>
+   <p class="draft" id="r-short"></p>
+   <div class="cnt" id="r-cnt"></div>
+   <span class="tag" style="margin-top:12px">反思草稿</span>
+   <p class="draft" id="r-long"></p>
+   <button class="b" type="button" id="r-copy">複製兩段文字</button>
+  </aside>
+ </div>
+ <div class="grid3" style="margin-top:22px">
+  <div class="panel"><h3>準備階段</h3><ul class="clean"><li>草稿、速寫與練習錄音</li><li>老師的修改建議</li><li>曲目或主題的選擇理由</li></ul></div>
+  <div class="panel"><h3>送件</h3><ul class="clean"><li>作品照片與作品說明</li><li>演奏影片連結</li><li>報名確認信</li></ul></div>
+  <div class="panel"><h3>結果之後</h3><ul class="clean"><li>初審、複審結果</li><li>同期其他比賽與展演紀錄</li><li>寫一段：下一次我會怎麼改</li></ul></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">資料整理自奇美博物館奇美藝術獎簡章，以及聯合報、自由時報、民生電子報、大成報等報導（2026 年 12 月整理）。本站為教學整理，非奇美博物館官方網站；請以 <a href="https://www.chimeimuseum.org/apply/award">奇美藝術獎官網</a> 最新簡章為準。</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CATS=[["美術","具象美術創作類：西畫、雕塑","16–30 歲","4 名"],["音樂","鋼琴、弦樂","16–24 歲","6 名（音樂合計）"],["音樂","管樂、聲樂","18–30 歲","（同上）"]];
+const TL=[["10/1–10/31","線上報名，上傳作品照片或演奏影片"],["11–12 月","初審"],["隔年春季","複審：美術交原作，音樂現場演奏"],["隔年春季","以電子郵件與官網公告結果"],["7 月","頒獎典禮，開始每兩個月撥付獎助金"]];
+const LV={abroad:"國外深造",again:"二度獲獎"};
+// [屆, 組別, 姓名, 說明, 標籤]
+const C=[
+[38,"西畫","劉政融","二度獲獎",["again"]],
+[38,"西畫","江書逸","",[]],
+[38,"雕塑","李承翰","二度獲獎（第 36 屆也獲獎）",["again"]],
+[38,"雕塑","何宇森","",[]],
+[38,"鋼琴","吳佳儒","首次獲獎，在國外深造",["abroad"]],
+[38,"鋼琴","林品宏","首次獲獎，在國外深造",["abroad"]],
+[38,"小提琴","艾思錦","首次獲獎，在國外深造",["abroad"]],
+[38,"大提琴","游理安","首次獲獎，在國外深造",["abroad"]],
+[38,"長笛","楊舒羽","首次獲獎，在國外深造",["abroad"]],
+[38,"聲樂","楊鈞淇","首次獲獎，在國外深造",["abroad"]],
+[36,"具象美術","鍾子逸","",[]],
+[36,"具象美術","溫崎君","二度獲獎",["again"]],
+[36,"具象美術","李承翰","首次獲獎，第 38 屆再度獲獎",[]],
+[36,"具象美術","潘煒中","二度獲獎",["again"]],
+[36,"鋼琴","李聿惟","本屆最年輕得主（21 歲），就讀美國音樂院",["abroad"]],
+[36,"音樂","陳為霖","",[]],
+[36,"音樂","魯郁文","",[]],
+[36,"音樂","楊舜名","",[]],
+[36,"長笛","王芙紀","二度獲獎，評審肯定其詮釋對比鮮明、有立體感",["again"]],
+[36,"音樂","陳品宥","",[]]];
+const NEWS=[
+["第 38 屆頒獎：10 人獲獎，2 人二度獲獎","具象美術類劉政融、李承翰二度獲獎；第 39 屆預定 10 月開放報名，美術 4 名、音樂 6 名。","聯合報","https://udn.com/news/story/7326/9646841"],
+["第 36 屆：10 人獲獎，3 人為二次得獎","獎助金早期每月 2 萬元，後來提高為 3 萬元；累計 375 人次獲獎。","自由時報","https://news.ltn.com.tw/news/life/paper/1659665"],
+["「獎助金就當作先借給大家的」","基金會執行長轉述許文龍創辦人的話，期許得主將來回饋社會；最年輕的得主 21 歲。","民生電子報 2024/8","https://n.yam.com/Article/20240801992323"],
+["第 32 屆：逾半數得主是二次獲獎","歷屆得主嚴俊傑擔任評審並在典禮演出，魏靖儀也是歷屆得主。","大成報 2020/7","https://n.yam.com/Article/20200731475444"]];
+const CRIT=[["資格",20,["以頒獎年度確認年齡符合組別","確認當屆有開放我的組別","備妥身分證明文件"]],["作品或曲目",40,["美術：10 件作品含 3 件素描","美術：作品屬同一主題或有清楚脈絡","音樂：三個時期各一首（聲樂三首各 4 分鐘以上）","音樂：需要伴奏的曲目已安排鋼琴伴奏"]],["檔案品質",25,["照片光線均勻、無反光、無歪斜","雕塑已拍正面、側面、背面","影片一年內錄製，看得到臉，不剪接","畫面與說明中沒有姓名或學校"]],["送件",15,["檔案格式與大小符合規定（jpg 2–5MB）","已記下曲名、長度、錄製時間地點","10 月截止前一週完成上傳"]]];
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("cmi:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("cmi:"+k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1600)};
+const copy=async x=>{try{await navigator.clipboard.writeText(x);toast("已複製")}catch(e){toast("無法自動複製，請手動選取")}};
+const bar=(rows,max,acc)=>rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><div class="trk"><div class="fill${acc?" a":""}" style="width:${(r[1]/max*100).toFixed(1)}%"></div></div><span class="v">${esc(r[1])}${esc(r[2]||"")}</span></div>`).join("");
+{const now=new Date(),y=now.getMonth()>=10?now.getFullYear()+1:now.getFullYear(),d=Math.ceil((new Date(y+"-10-01T00:00:00+08:00")-now)/864e5);if(d>0)$("#countdown").textContent=`距 ${y} 年 10 月報名約 ${d} 天`;}
+const ST=[["about","認識獎項","資格與流程"],["cases","歷屆得主","第 36、38 屆"],["news","新聞報導","得主故事"],["analysis","評審重點","看什麼"],["ideate","規劃作品","作品與曲目"],["revise","送件檢核","逐項確認"],["record","歷程撰寫","留下學習歷程"]];
+$("#route").innerHTML=ST.map((s,i)=>`<button class="stn" type="button" data-v="${s[0]}"><span class="stamp">${i+1}</span><span class="t">${s[1]}</span><span class="s">${s[2]}</span></button>`).join("");
+const show=()=>{const h=(location.hash||"#about").slice(1),v=ST.some(s=>s[0]==h)?h:"about";document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id=="v-"+v));document.querySelectorAll(".stn").forEach(b=>{const on=b.dataset.v==v;b.setAttribute("aria-current",on);if(on)b.scrollIntoView({block:"nearest",inline:"nearest"})})};
+$("#route").addEventListener("click",e=>{const b=e.target.closest(".stn");if(!b)return;location.hash=b.dataset.v;window.scrollTo({top:0})});
+$("#route").addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;const i=Math.max(0,ST.findIndex(s=>"#"+s[0]==(location.hash||"#about"))),n=Math.max(0,Math.min(ST.length-1,i+(e.key=="ArrowRight"?1:-1)));location.hash=ST[n][0];document.querySelectorAll(".stn")[n].focus()});
+window.addEventListener("hashchange",show);show();
+$("#catRows").innerHTML=CATS.map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td style="white-space:nowrap">${esc(c[2])}</td><td style="white-space:nowrap">${esc(c[3])}</td></tr>`).join("");
+$("#tlRows").innerHTML=TL.map((t,i)=>`<li class="${i==0?"now":""}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join("");
+let tp="";
+$("#aw").innerHTML+=[38,36].map(g=>`<option value="${g}">第 ${g} 屆</option>`).join("");
+$("#typeChips").innerHTML=`<button class="chip" data-a="" aria-pressed="true">全部</button>`+Object.entries(LV).map(([k,v])=>`<button class="chip" data-a="${k}" aria-pressed="false">${v}</button>`).join("");
+const renderCases=()=>{const q=$("#q").value.trim(),w=$("#aw").value;const L=C.filter(c=>(!tp||c[4].includes(tp))&&(!w||c[0]==w)&&(!q||c.slice(1,4).join(" ").includes(q)));
+$("#caseCount").textContent=`顯示 ${L.length} 位`;
+$("#caseList").innerHTML=L.length?L.map(c=>`<article class="case"><div class="tg"><span class="tag">第 ${c[0]} 屆</span><span class="tag acc">${esc(c[1])}</span>${c[4].map(a=>`<span class="tag ink">${esc(LV[a])}</span>`).join("")}</div><h4 data-noi18n>${esc(c[2])}</h4>${c[3]?`<div class="out">${esc(c[3])}</div>`:""}</article>`).join(""):'<p class="note">沒有符合的得主，換個條件試試。</p>'};
+$("#typeChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;tp=b.dataset.a;document.querySelectorAll("#typeChips .chip").forEach(x=>x.setAttribute("aria-pressed",x==b));renderCases()});
+$("#q").addEventListener("input",renderCases);$("#aw").addEventListener("change",renderCases);renderCases();
+$("#newsList").innerHTML=NEWS.map(n=>`<article class="case"><h4>${esc(n[0])}</h4><div class="where" style="color:var(--ink)">${esc(n[1])}</div><div class="out note"><a href="${esc(n[3])}">${esc(n[2])}</a></div></article>`).join("");
+const grp=c=>/西畫|雕塑|美術/.test(c[1])?"美術":"音樂";const gc={};C.forEach(c=>gc[grp(c)]=(gc[grp(c)]||0)+1);
+$("#wBars").innerHTML=bar(Object.entries(gc).map(r=>[r[0],r[1]," 人"]),Math.max(...Object.values(gc)));
+const lc={abroad:0,again:0};C.forEach(c=>c[4].forEach(t=>lc[t]=(lc[t]||0)+1));
+$("#topicBars").innerHTML=bar(Object.entries(lc).filter(r=>r[1]).map(r=>[LV[r[0]],r[1]," 人"]),Math.max(1,...Object.values(lc)),1);
+const IK=["cat","birth","year","theme","list"];
+const idea=store.get("idea",{cat:"art",birth:"2010",year:"2028",theme:"用炭筆記錄阿公的工廠，從機具到空間的光影",list:"素描：工廠角落\n素描：阿公的手\n油畫：午後的車床\n油畫：鐵捲門\n水彩：零件盒"});
+IK.forEach(k=>{const el=$("#i-"+k);el.value=idea[k]||"";el.addEventListener(el.tagName=="SELECT"?"change":"input",()=>{idea[k]=el.value;store.set("idea",idea);renderIdea()})});
+const AGE={art:[16,30],inst:[16,24],wind:[18,30],voice:[18,30]},CN={art:"美術",inst:"鋼琴、弦樂",wind:"管樂",voice:"聲樂"};
+const renderIdea=()=>{const v=k=>(idea[k]||"").trim(),L=v("list").split("\n").map(s=>s.trim()).filter(Boolean),cat=idea.cat||"art",age=+v("year")-+v("birth"),[lo,hi]=AGE[cat];
+$("#o-sum").textContent=`【組別】${CN[cat]}\n【頒獎年度】${v("year")||"＿＿"}（當年 ${v("birth")&&v("year")?age:"＿"} 歲）\n【主題】${v("theme")||"＿＿"}\n【清單】\n${L.map((x,i)=>`${i+1}. ${x}`).join("\n")||"＿＿"}`;
+const w=[],g=[];
+if(v("birth")&&v("year")){if(age<lo||age>hi)w.push(`年齡 ${age} 歲不在 ${CN[cat]} 的 ${lo}–${hi} 歲範圍內`);else g.push(`年齡 ${age} 歲符合 ${lo}–${hi} 歲`)}else w.push("填入出生年與頒獎年度，檢查年齡");
+if(cat=="art"){const sk=L.filter(x=>x.includes("素描")).length;
+ if(L.length<10)w.push(`作品 ${L.length} 件，還差 ${10-L.length} 件（需 10 件）`);else if(L.length>10)w.push(`作品 ${L.length} 件，超過 10 件，請挑選`);else g.push("作品剛好 10 件");
+ if(sk<3)w.push(`素描 ${sk} 件，至少需要 3 件`);else g.push(`素描 ${sk} 件`);}
+else{if(L.length!=3)w.push(`曲目 ${L.length} 首，需要 3 首`);else g.push("曲目 3 首");
+ if(cat!="voice"){const ps=["巴洛克","古典","浪漫"],miss=ps.filter(p=>!L.some(x=>x.includes(p)));if(miss.length)w.push(`缺少時期：${miss.join("、")}`);else g.push("巴洛克、古典、浪漫三個時期都有")}
+ else w.push("聲樂：確認每首 4 分鐘以上，為藝術歌曲或歌劇選曲");}
+if(!v("theme"))w.push("寫一句主題或特色，幫自己檢查作品是否一致");
+$("#o-check").innerHTML=g.map(x=>`<p class="good">✓ ${esc(x)}</p>`).join("")+w.map(x=>`<p class="warn">！${esc(x)}</p>`).join("")};
+renderIdea();
+$("#i-reset").addEventListener("click",()=>{IK.forEach(k=>{idea[k]=k=="cat"?"art":"";$("#i-"+k).value=idea[k]});store.set("idea",idea);renderIdea()});
+$("#o-copy").addEventListener("click",()=>copy($("#o-sum").textContent));
+const ck=store.get("chk",{});
+$("#critList").innerHTML=CRIT.map((c,i)=>`<details class="crit" open><summary><span>${esc(c[0])}</span><span class="tag">${c[1]}%</span></summary>${c[2].map((t,j)=>`<label class="chk"><input type="checkbox" id="ck-${i}-${j}" ${ck[i+"-"+j]?"checked":""}><span>${esc(t)}</span></label>`).join("")}</details>`).join("");
+const renderDial=()=>{let tot=0;const rows=CRIT.map((c,i)=>{const p=c[2].filter((_,j)=>ck[i+"-"+j]).length/c[2].length;tot+=p*c[1];return[c[0],Math.round(p*c[1]),"/"+c[1]]});
+const s=Math.round(tot),R=72,L=2*Math.PI*R,col=s>=80?"var(--acc)":s>=60?"var(--main)":"var(--red)";
+$("#dial").innerHTML=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--line)" stroke-width="16"/><circle cx="90" cy="90" r="${R}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${L*s/100} ${L}" transform="rotate(-90 90 90)" style="transition:stroke-dasharray .4s"/><text x="90" y="98" text-anchor="middle" font-size="40" font-weight="900" fill="var(--ink)">${s}</text><text x="90" y="124" text-anchor="middle" font-size="14" fill="var(--mute)">/ 100</text>`;
+$("#dialMsg").textContent=s>=80?"準備就緒，提早一週送件":s>=60?"大致完成，再檢查檔案品質":"先確認資格與作品數量";
+$("#critBars").innerHTML=bar(rows,40,1)};
+$("#critList").addEventListener("change",e=>{const m=e.target.id.match(/ck-(\d+)-(\d+)/);if(!m)return;ck[m[1]+"-"+m[2]]=e.target.checked;store.set("chk",ck);renderDial()});
+renderDial();
+const RK=["role","what","hard","num","learn","next"];
+const rec=store.get("rec",{role:"以「阿公的工廠」為主題完成 10 件作品，報名奇美藝術獎",what:"高二一整年，每週六到工廠寫生",hard:"素描一直卡在空間感，老師建議我改用炭筆，先畫 30 張速寫",num:"通過初審，作品入選全國學生美展",learn:"一系列作品要有共同的問題，不是把最好的十張放在一起",next:"想讀美術系，繼續發展工業地景的主題"});
+RK.forEach(k=>{const el=$("#r-"+k);el.value=rec[k]||"";el.addEventListener("input",()=>{rec[k]=el.value;store.set("rec",rec);renderRec()})});
+const renderRec=()=>{const v=k=>(rec[k]||"").trim()||"＿＿";
+const sh=`${v("role")}，${v("what")}。${v("num")}。`;
+$("#r-short").textContent=sh;const n=[...sh].length,c=$("#r-cnt");c.textContent=`${n} / 100 字`;c.classList.toggle("over",n>100);
+$("#r-long").textContent=`【準備內容】${v("role")}。\n【時間安排】${v("what")}。\n【最難的時刻】${v("hard")}。\n【結果】${v("num")}。\n【反思】${v("learn")}。\n【未來】${v("next")}。`};
+renderRec();
+$("#r-copy").addEventListener("click",()=>copy($("#r-short").textContent+"\n\n"+$("#r-long").textContent));
+}
+</script>
+<script>window.__SITE="chimei";window.__I18N={"奇美藝術獎：用一年作品集，換一整年每月 3 萬元": "Chi Mei Arts Award: one year of portfolio work for NT$30,000 a month for a year", "給美術班、音樂班高中生與指導老師的準備站。奇美藝術獎不限學籍，美術最低 16 歲、音樂最低 16 歲（鋼琴、弦樂）或 18 歲（管樂、聲樂），高中生多半是「提早規劃、高三或大學再報名」。走完七站：認識獎項、看歷屆得主、讀新聞、分析評審在意什麼、規劃作品、逐項檢核，最後寫進學習歷程。本站為教學整理，非奇美博物館官方網站。": "A preparation guide for high school art and music students and their teachers. The award has no school-status requirement: art from age 16, music from 16 (piano, strings) or 18 (winds, voice), so most high schoolers plan early and apply in senior year or at university. Seven stations: know the award, study past winners, read the news, see what judges look for, plan your works, check every item, and write it into your portfolio. This is a teaching guide, not the Chi Mei Museum's official site.", "距 2027 年 10 月報名約 302 天": "About 302 days until applications open in October 2027", "主辦": "Organizer", "奇美文化基金會": "Chi Mei Culture Foundation", "官網": "Official site", "認識獎項": "Know the award", "資格與流程": "Eligibility and timeline", "歷屆得主": "Past winners", "第 36、38 屆": "Rounds 36 and 38", "新聞報導": "News", "得主故事": "Winners' stories", "評審重點": "What judges value", "看什麼": "What they look at", "規劃作品": "Plan your works", "作品與曲目": "Works and repertoire", "送件檢核": "Pre-submission check", "逐項確認": "Item by item", "歷程撰寫": "Portfolio", "留下學習歷程": "Keep a record", "獎勵有潛力的年輕藝術家：每年 10 名，每月 3 萬元、連續一年": "Backing promising young artists: 10 a year, NT$30,000 a month for a full year", "奇美文化基金會 1989 年設立奇美藝術獎，至第 38 屆共 396 人次獲獎，累計頒發超過 1.4 億元。獎金是「生活與學習補助」，不需要提出計畫，評審只看作品與演奏。": "The Chi Mei Culture Foundation set up the award in 1989; by round 38 it had 396 awards and more than NT$140 million granted. The money supports living and study; no project plan is needed, and judges look only at the works and performances.", "36 萬": "NT$360k", "每人一年（每月 3 萬，每兩個月撥一次）": "Per person per year (NT$30k a month, paid every two months)", "10 名": "10", "美術 4 名、音樂 6 名": "4 in art, 6 in music", "396 人次": "396", "第 1–38 屆累計得主": "Awards across rounds 1–38", "2 階段": "2 rounds", "線上初審，複審交原作或現場演奏": "Online first round; originals or live performance in the second", "類別與年齡（以頒獎年度計算）": "Categories and ages (counted by award year)", "類別": "Category", "組別": "Section", "年齡": "Age", "名額": "Places", "美術": "Art", "具象美術創作類：西畫、雕塑": "Figurative art: Western painting, sculpture", "16–30 歲": "16–30", "4 名": "4", "音樂": "Music", "鋼琴、弦樂": "Piano, strings", "16–24 歲": "16–24", "6 名（音樂合計）": "6 (music total)", "管樂、聲樂": "Winds, voice", "18–30 歲": "18–30", "（同上）": "(as above)", "組別、名額與年齡以當屆簡章為準。": "Sections, places and ages follow each year's rules.", "高中生怎麼用這個獎": "How high schoolers can use this award", "高一、高二": "Grades 10–11", "：照評審標準建立作品集，或錄下三個時期的曲目": ": build a portfolio to the judges' standard, or record pieces from three periods", "滿 16 歲": "At 16", "：美術、鋼琴、弦樂就能報名，先累積初審經驗": ": art, piano and strings can already apply, so gain first-round experience", "高三與大學": "Senior year and university", "：多數得主是大學生或留學生，可持續報名": ": most winners are university students or studying abroad, and you can keep applying", "即使沒得獎，準備過程本身就是很完整的學習歷程": "Even without winning, the preparation itself is a complete learning record", "全年流程": "Yearly timeline", "線上報名，上傳作品照片或演奏影片": "Apply online and upload photos of works or performance videos", "11–12 月": "Nov–Dec", "初審": "First round", "隔年春季": "Following spring", "複審：美術交原作，音樂現場演奏": "Second round: originals for art, live performance for music", "以電子郵件與官網公告結果": "Results by email and on the official site", "7 月": "July", "頒獎典禮，開始每兩個月撥付獎助金": "Award ceremony; grants paid every two months", "初審要交什麼": "What the first round needs", "：10 件作品照片（含 3 件素描），jpg 檔每張 2–5MB；雕塑要拍正面、側面、背面": ": photos of 10 works (including 3 drawings), jpg 2–5MB each; sculptures shot from the front, side and back", "：一年內錄製的演奏影片，上傳 YouTube，要看得到臉，不可出現個人資訊": ": a performance video recorded within the past year, on YouTube, face visible, no personal information", "鋼琴、弦樂、管樂": "Piano, strings, winds", "：巴洛克、古典、浪漫三個時期各一首，除獨奏曲外需鋼琴伴奏": ": one piece each from the Baroque, Classical and Romantic periods, with piano accompaniment unless written as solo", "聲樂": "Voice", "：三首藝術歌曲或歌劇選曲，每首 4 分鐘以上": ": three art songs or opera excerpts, each at least 4 minutes", "歷屆得主：二度獲獎的人不少，音樂組多在國外深造": "Past winners: many win twice, and most musicians study abroad", "整理第 36 與第 38 屆得主，資料來自基金會公告與新聞報導。「學習階段」標籤由本站依報導判讀。": "Winners of rounds 36 and 38, from foundation announcements and news reports. Stage tags are this site's reading of the reports.", "全部屆別": "All rounds", "第 38 屆": "Round 38", "第 36 屆": "Round 36", "全部": "All", "國外深造": "Studying abroad", "二度獲獎": "Second-time winner", "顯示 20 位": "Showing 20", "西畫": "Western painting", "劉政融": "劉政融", "江書逸": "江書逸", "雕塑": "Sculpture", "李承翰": "李承翰", "二度獲獎（第 36 屆也獲獎）": "Second-time winner (also won in round 36)", "何宇森": "何宇森", "鋼琴": "Piano", "吳佳儒": "吳佳儒", "首次獲獎，在國外深造": "First win; studying abroad", "林品宏": "林品宏", "小提琴": "Violin", "艾思錦": "艾思錦", "大提琴": "Cello", "游理安": "游理安", "長笛": "Flute", "楊舒羽": "楊舒羽", "楊鈞淇": "楊鈞淇", "具象美術": "Figurative art", "鍾子逸": "鍾子逸", "溫崎君": "溫崎君", "首次獲獎，第 38 屆再度獲獎": "First win; won again in round 38", "潘煒中": "潘煒中", "李聿惟": "李聿惟", "本屆最年輕得主（21 歲），就讀美國音樂院": "Youngest winner of the round (21), studying at a US conservatory", "陳為霖": "陳為霖", "魯郁文": "魯郁文", "楊舜名": "楊舜名", "王芙紀": "王芙紀", "二度獲獎，評審肯定其詮釋對比鮮明、有立體感": "Second-time winner; judges praised her vivid contrasts and three-dimensional interpretation", "陳品宥": "陳品宥", "新聞怎麼說：作品要有自己的語言，演奏要經得起現場檢驗": "News: works need their own voice, and playing must hold up live", "整理近年報導，每則附上原始連結。": "Recent reports, each with a link to the source.", "第 38 屆頒獎：10 人獲獎，2 人二度獲獎": "Round 38: 10 winners, 2 winning a second time", "具象美術類劉政融、李承翰二度獲獎；第 39 屆預定 10 月開放報名，美術 4 名、音樂 6 名。": "Figurative artists 劉政融 and 李承翰 won again; round 39 was to open in October with 4 art and 6 music places.", "聯合報": "United Daily News", "第 36 屆：10 人獲獎，3 人為二次得獎": "Round 36: 10 winners, 3 for the second time", "獎助金早期每月 2 萬元，後來提高為 3 萬元；累計 375 人次獲獎。": "The grant was once NT$20k a month and later rose to NT$30k; 375 awards in total by then.", "自由時報": "Liberty Times", "「獎助金就當作先借給大家的」": "\"Think of the grant as a loan we never ask back\"", "基金會執行長轉述許文龍創辦人的話，期許得主將來回饋社會；最年輕的得主 21 歲。": "The foundation's CEO quoted founder 許文龍, hoping winners will give back one day; the youngest winner was 21.", "民生電子報 2024/8": "Minsheng News Aug 2024", "第 32 屆：逾半數得主是二次獲獎": "Round 32: over half the winners were second-time winners", "歷屆得主嚴俊傑擔任評審並在典禮演出，魏靖儀也是歷屆得主。": "Former winner 嚴俊傑 judged and performed at the ceremony; 魏靖儀 is also a former winner.", "大成報 2020/7": "Dacheng News Jul 2020", "從報導看得主共同點": "What winners have in common", "二度獲獎很常見（第 32 屆超過半數），持續報名有機會": "Winning twice is common (over half in round 32), so keep applying", "第 38 屆音樂組 6 位都在國外深造，曲目難度與完成度高": "All 6 music winners in round 38 study abroad, with demanding, polished repertoire", "歷屆得主如嚴俊傑、魏靖儀，後來成為國內外知名演奏家並回任評審": "Former winners such as 嚴俊傑 and 魏靖儀 became well-known performers and came back as judges", "給高中生的提醒": "Tips for high schoolers", "高中階段得獎的機會不高，把它當成兩三年後的目標": "Winning in high school is unlikely; treat it as a goal two or three years ahead", "先參加全國學生美展、全國學生音樂比賽累積經驗": "Build experience first in the National Student Art Exhibition and National Student Music Competition", "每年都可以報名，前一年的初審結果就是最好的回饋": "You can apply every year, and last year's first-round result is the best feedback", "評審看的是「完成度」與「個人風格」，不是年紀": "Judges look at polish and personal style, not age", "官方未公布評分比重。以下依簡章要求與得主資料整理，分布圖依本頁收錄名單即時計算。": "No official weights are published. Based on the rules and winners; charts update live from the list on this page.", "得主的組別分布": "Winners by category", "8 人": "8", "12 人": "12", "第 36、38 屆合計。": "Rounds 36 and 38 combined.", "得主的學習階段": "Winners' study stage", "7 人": "7", "5 人": "5", "依報導判讀，未載明者不計。": "Read from the reports; unstated cases are not counted.", "一個主題的系列": "A series on one theme", "10 件作品看起來像同一個人的思考，而不是 10 張比賽作品。素描 3 件是基本功的證明，不能省。": "Ten works should read as one person's thinking, not ten competition pieces. Three drawings prove your foundations; do not skip them.", "三個時期都穩": "Steady across three periods", "巴洛克、古典、浪漫各一首，評審同時看技巧與風格理解。一首特別好、兩首不穩，很難進複審。": "One piece each from the Baroque, Classical and Romantic periods; judges check technique and stylistic understanding. One great piece and two shaky ones rarely reach the second round.", "兩者": "Both", "經得起複審": "Ready for round two", "美術複審交原作，照片修過頭會被看出來；音樂複審現場演奏，錄影剪接無法掩飾。": "Art submits originals in round two, so over-edited photos show; music is played live, so editing cannot hide anything.", "容易落選": "Likely to miss", "常見問題": "Common problems", "美術作品照片光線不均、有反光或歪斜，看不出原作質感": "Photos with uneven light, glare or tilt that hide the original's texture", "素描未滿 3 件，或作品風格東一件西一件": "Fewer than 3 drawings, or works with no common thread", "音樂影片超過一年、看不到臉、出現學校名稱或姓名": "Music videos older than a year, face not visible, or showing school or name", "曲目缺少某一時期，或該有伴奏卻獨奏": "A period missing from the repertoire, or solo where accompaniment is needed", "年齡以頒獎年度計算，報名前沒算清楚": "Age is counted by award year and was not checked before applying", "規劃你的報名作品": "Plan your entry", "選擇類別並填入作品或曲目，右邊即時檢查是否符合初審規定。內容只存在這台裝置的瀏覽器。": "Choose a section and list your works or pieces; the right checks them against first-round rules. Entries stay in this browser only.", "報名組別": "Section", "具象美術（西畫、雕塑）": "Figurative art (painting, sculpture)", "管樂": "Winds", "出生年（西元）": "Birth year", "預計報名的頒獎年度（西元）": "Award year you plan to enter", "第 39 屆已於 2026 年 10 月收件；下一次預計 2027 年 10 月報名": "Round 39 closed in October 2026; the next is expected in October 2027", "創作主題或演奏想呈現的特色": "Theme or what your playing should show", "作品或曲目清單（一行一項；素描請寫「素描」，曲目請寫作曲家與時期）": "Works or repertoire (one per line; write \"素描\" for drawings, and composer and period for pieces)", "曲目範例：巴洛克 巴哈 第一號組曲；古典 莫札特 奏鳴曲 K.332；浪漫 蕭邦 敘事曲第一號": "Repertoire example: Baroque Bach Suite No. 1; Classical Mozart Sonata K.332; Romantic Chopin Ballade No. 1", "清空重填": "Clear and restart", "報名規劃摘要": "Entry plan summary", "✓ 年齡 18 歲符合 16–30 歲": "✓ Age 18 fits 16–30", "！作品 5 件，還差 5 件（需 10 件）": "! 5 works; 5 more needed (10 required)", "！素描 2 件，至少需要 3 件": "! 2 drawings; at least 3 needed", "複製摘要": "Copy summary", "送件前逐項檢核": "Check every item before submitting", "勾選已完成的項目，右邊計算準備度。這是自我檢核，不代表評審結果。": "Tick what is done; the right calculates readiness. This is a self-check, not a judges' result.", "資格": "Eligibility", "以頒獎年度確認年齡符合組別": "Age fits the section, counted by award year", "確認當屆有開放我的組別": "This year's call includes my section", "備妥身分證明文件": "ID documents ready", "作品或曲目": "Works or repertoire", "美術：10 件作品含 3 件素描": "Art: 10 works including 3 drawings", "美術：作品屬同一主題或有清楚脈絡": "Art: works share a theme or a clear thread", "音樂：三個時期各一首（聲樂三首各 4 分鐘以上）": "Music: one piece per period (voice: three pieces, each 4+ minutes)", "音樂：需要伴奏的曲目已安排鋼琴伴奏": "Music: accompaniment arranged where needed", "檔案品質": "File quality", "照片光線均勻、無反光、無歪斜": "Photos evenly lit, no glare, not tilted", "雕塑已拍正面、側面、背面": "Sculptures shot from the front, side and back", "影片一年內錄製，看得到臉，不剪接": "Video recorded within a year, face visible, no editing", "畫面與說明中沒有姓名或學校": "No name or school in the video or descriptions", "送件": "Submission", "檔案格式與大小符合規定（jpg 2–5MB）": "File format and size meet the rules (jpg 2–5MB)", "已記下曲名、長度、錄製時間地點": "Title, length, recording time and place noted", "10 月截止前一週完成上傳": "Uploaded a week before the October deadline", "先確認資格與作品數量": "First check eligibility and the number of works", "美術作品拍照": "Photographing artwork", "自然光或兩盞同色溫燈，45 度角打光避免反光": "Daylight or two lamps of the same colour temperature at 45° to avoid glare", "相機與畫面平行，裁掉背景但不要裁到作品": "Keep the camera parallel to the work; crop the background, not the work", "雕塑拍正面、側面、背面，背景單色": "Sculptures from the front, side and back on a plain background", "每張存成 2–5MB 的 jpg，檔名寫作品名": "Save each as a 2–5MB jpg named after the work", "音樂影片錄製": "Recording music videos", "固定機位，畫面看得到臉和手": "Fixed camera; face and hands visible", "每首一鏡到底，不剪接": "One unbroken take per piece, no editing", "畫面、檔名、說明欄都不出現姓名與學校": "No name or school in the picture, file name or description", "上傳 YouTube 後記下曲名、長度、錄製時間與地點": "After uploading to YouTube, note title, length, recording time and place", "把奇美藝術獎的準備寫進學習歷程": "Write your Chi Mei Arts Award preparation into your portfolio", "不管是否得獎，作品集與錄音都是多元表現的好素材。填完下面欄位，會組出多元表現簡述（100 字以內）和反思草稿。": "Win or not, your portfolio and recordings are strong material. Fill in the fields to build a 100-character summary and a reflection draft.", "我做了什麼準備": "What I prepared", "花了多久、怎麼安排": "How long it took and how I planned it", "最難的時刻與我的做法": "The hardest moment and what I did", "結果": "Result", "我學到什麼": "What I learned", "和未來科系的連結": "Link to my future major", "多元表現簡述": "Portfolio summary", "60 / 100 字": "60 / 100 characters", "反思草稿": "Reflection draft", "複製兩段文字": "Copy both", "準備階段": "Preparation", "草稿、速寫與練習錄音": "Drafts, sketches and practice recordings", "老師的修改建議": "Teachers' feedback", "曲目或主題的選擇理由": "Why I chose the pieces or theme", "作品照片與作品說明": "Photos of works and descriptions", "演奏影片連結": "Performance video links", "報名確認信": "Application confirmation email", "結果之後": "After the results", "初審、複審結果": "First- and second-round results", "同期其他比賽與展演紀錄": "Other competitions and exhibitions at the same time", "寫一段：下一次我會怎麼改": "Write a paragraph: what I will change next time", "資料整理自奇美博物館奇美藝術獎簡章，以及聯合報、自由時報、民生電子報、大成報等報導（2026 年 12 月整理）。本站為教學整理，非奇美博物館官方網站；請以": "Compiled from the Chi Mei Arts Award rules and reports by United Daily News, Liberty Times, Minsheng News and Dacheng News (December 2026). This is a teaching guide, not the Chi Mei Museum's official site; follow the latest rules on the", "奇美藝術獎官網": "Chi Mei Arts Award website", "最新簡章為準。": ".", "七站路線": "Seven-station route", "搜尋：鋼琴、雕塑、二度…": "Search: piano, sculpture, second-time…", "搜尋得主": "Search winners", "屆別": "Round", "例：用炭筆記錄阿公的工廠，從機具到空間的光影": "e.g. charcoal studies of grandpa's factory, from machines to light in the space", "素描：工廠角落\n油畫：午後的車床": "Drawing: factory corner / Oil: lathe in the afternoon", "準備度": "Readiness", "例：以「阿公的工廠」為主題完成 10 件作品，報名奇美藝術獎": "e.g. finished 10 works on \"Grandpa's factory\" and applied for the Chi Mei Arts Award", "例：高二一整年，每週六到工廠寫生": "e.g. all of grade 11, sketching at the factory every Saturday", "例：素描一直卡在空間感，老師建議我改用炭筆，先畫 30 張速寫": "e.g. my drawings lacked depth; my teacher suggested charcoal and 30 quick sketches first", "例：通過初審，作品入選全國學生美展": "e.g. passed the first round; a work was selected for the National Student Art Exhibition", "例：一系列作品要有共同的問題，不是把最好的十張放在一起": "e.g. a series needs a shared question, not just my ten best pieces", "例：想讀美術系，繼續發展工業地景的主題": "e.g. I want to study fine arts and keep developing industrial landscapes", "奇美藝術獎準備站": "Chi Mei Arts Award", "獎學金與計畫申請": "Scholarships & programs", "海外圓夢提案站": "Overseas Dream Fund", "青志獎提案站": "Volunteer Award", "青培計畫提案站": "Science Talent Program", "全部總覽": "Overview", "台新志工菁英獎提案站": "Taishin Volunteer Award", "獎學金與計畫申請系列": "Scholarships and programs series", "切換為中文": "Switch to Chinese", "社區一家提案站": "Family of Communities", "企業獎學金申請站": "Company Scholarships", "每年 10 月報名": "Applications every October", "沒有符合的得主，換個條件試試。": "No matching winners. Try other filters.", "！填入出生年與頒獎年度，檢查年齡": "! Enter birth year and award year to check age", "✓ 作品剛好 10 件": "✓ Exactly 10 works", "✓ 曲目 3 首": "✓ 3 pieces", "✓ 巴洛克、古典、浪漫三個時期都有": "✓ Baroque, Classical and Romantic all covered", "！聲樂：確認每首 4 分鐘以上，為藝術歌曲或歌劇選曲": "! Voice: check each piece is 4+ minutes and an art song or opera excerpt", "！寫一句主題或特色，幫自己檢查作品是否一致": "! Write one line on your theme to check the works fit together", "準備就緒，提早一週送件": "Ready; submit a week early", "大致完成，再檢查檔案品質": "Mostly done; check file quality again", "！缺少時期：巴洛克": "! Missing period: Baroque", "！缺少時期：古典": "! Missing period: Classical", "！缺少時期：浪漫": "! Missing period: Romantic", "！缺少時期：巴洛克、古典": "! Missing period: Baroque, Classical", "！缺少時期：巴洛克、浪漫": "! Missing period: Baroque, Romantic", "！缺少時期：古典、浪漫": "! Missing period: Classical, Romantic", "！缺少時期：巴洛克、古典、浪漫": "! Missing period: Baroque, Classical, Romantic"};window.__I18N_RE=[["^距 (\\d+) 年 10 月報名約 (\\d+) 天$", "About $2 days until applications open in October $1"], ["^顯示 (\\d+) 位$", "Showing $1"], ["^(\\d+) 人$", "$1"], ["^第 (\\d+) 屆$", "Round $1"], ["^✓ 年齡 (\\d+) 歲符合 (\\d+)–(\\d+) 歲$", "✓ Age $1 fits $2–$3"], ["^！年齡 (-?\\d+) 歲不在 .+ 的 (\\d+)–(\\d+) 歲範圍內$", "! Age $1 is outside $2–$3 for this section"], ["^！作品 (\\d+) 件，還差 (\\d+) 件（需 10 件）$", "! $1 works; $2 more needed (10 required)"], ["^！作品 (\\d+) 件，超過 10 件，請挑選$", "! $1 works; more than 10, so choose"], ["^！素描 (\\d+) 件，至少需要 3 件$", "! $1 drawings; at least 3 needed"], ["^✓ 素描 (\\d+) 件$", "✓ $1 drawings"], ["^！曲目 (\\d+) 首，需要 3 首$", "! $1 pieces; 3 needed"], ["^(\\d+) / 100 字$", "$1 / 100 characters"]];window.__TOUR=[["", "", "歡迎來到奇美藝術獎準備站", "這裡帶美術與音樂的學生，依初審規定規劃作品或曲目，並提早幾年開始準備。大約一分鐘看完導覽。", "Welcome to the Chi Mei Arts Award guide", "This site helps art and music students plan works or repertoire to the first-round rules and start preparing years ahead. About a minute."], ["about", "#route", "七站路線", "每一站是一個步驟，建議從左到右依序走。手機上可以左右滑動。", "Seven stations", "Each station is one step; go left to right. Swipe sideways on a phone."], ["about", "#v-about .figs", "認識獎項", "獎助金額、名額、年齡限制與初審要交的東西。", "Know the award", "Grant amount, places, age limits and what the first round needs."], ["cases", "#v-cases .tools", "歷屆得主", "第 36、38 屆得主，可依屆別與學習階段篩選。", "Past winners", "Winners of rounds 36 and 38, filterable by round and stage."], ["news", "#newsList", "新聞報導", "頒獎報導與得主故事。", "News", "Ceremony reports and winners' stories."], ["analysis", "#v-analysis .grid3", "評審重點", "美術看系列、音樂看三個時期，複審都要經得起原作與現場檢驗。", "What judges value", "A series for art, three periods for music, and both must hold up in round two."], ["ideate", "#v-ideate .out-box", "規劃作品", "輸入出生年與作品清單，右邊即時檢查年齡、件數、素描與時期。", "Plan your works", "Enter your birth year and list; the right checks age, number of works, drawings and periods."], ["revise", "#critList", "送件檢核", "逐項勾選，下方有拍照與錄影的建議。", "Pre-submission check", "Tick each item; photo and video tips are below."], ["record", "#v-record .out-box", "歷程撰寫", "不管是否得獎，都能組出簡述與反思草稿。", "Portfolio", "Win or not, build a summary and reflection draft."], ["", "nav.series", "切換與重看", "從這裡切換到其他提案站、一鍵切換中英文，或隨時重看導覽。", "Switch and replay", "Switch to other guides, toggle Chinese/English, or replay this tour anytime."]];</script>
+<script>{
+const D=window.__I18N||{},RU=(window.__I18N_RE||[]).map(r=>[new RegExp(r[0]),r[1]]),TOUR=window.__TOUR||[],SITE=window.__SITE||"x";
+const SKIP="script,style,textarea,pre,.draft,#o-line,#o-title,#o-sum,#o-sk,#r-short,#r-long,[data-noi18n]";
+const ATTR=["placeholder","aria-label","title"];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let L=store.get("pf-lang")==="en"?"en":"zh";
+const orig=new WeakMap();
+const tr=s=>{const t=s.trim();if(!t)return null;if(Object.prototype.hasOwnProperty.call(D,t))return s.replace(t,D[t]);for(const [re,rep] of RU){if(re.test(t))return s.replace(t,t.replace(re,rep))}return null};
+const doText=n=>{if(!n.parentElement||n.parentElement.closest(SKIP))return;
+  if(!orig.has(n)){if(!/[一-鿿]/.test(n.nodeValue))return;orig.set(n,n.nodeValue)}
+  const zh=orig.get(n);const want=L==="en"?(tr(zh)??zh):zh;
+  if(n.nodeValue!==want)n.nodeValue=want};
+const doEl=el=>{if(el.closest&&el.closest("[data-noi18n]"))return;for(const a of ATTR){if(!el.hasAttribute(a))continue;const k="data-zh-"+a;
+  if(!el.hasAttribute(k)){const v=el.getAttribute(a);if(!/[一-鿿]/.test(v))continue;el.setAttribute(k,v)}
+  const zh=el.getAttribute(k);const want=L==="en"?(tr(zh)??zh):zh;if(el.getAttribute(a)!==want)el.setAttribute(a,want)}};
+const run=root=>{if(root.nodeType===3){doText(root);return}if(root.nodeType!==1)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())doText(n);
+  doEl(root);root.querySelectorAll("[placeholder],[aria-label],[title]").forEach(doEl)};
+let zhTitle=document.title;
+const all=()=>{run(document.body);document.title=L==="en"?(D[zhTitle]||zhTitle):zhTitle;document.documentElement.lang=L==="en"?"en":"zh-Hant";
+  const b=document.getElementById("sx-lang");if(b){b.textContent=L==="en"?"中文":"EN";b.setAttribute("aria-label",L==="en"?"切換為中文":"Switch to English")}
+  const t=document.getElementById("sx-tour");if(t)t.textContent=L==="en"?"Tour":"導覽";};
+new MutationObserver(ms=>{if(L!=="en"){for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===3&&/[一-鿿]/.test(n.nodeValue)&&!orig.has(n))orig.set(n,n.nodeValue)});return}
+  for(const m of ms)m.addedNodes.forEach(run)}).observe(document.body,{childList:true,subtree:true});
+document.getElementById("sx-lang")?.addEventListener("click",()=>{L=L==="en"?"zh":"en";store.set("pf-lang",L);all();if(tourOn)drawStep()});
+all();
+
+// tour
+let tourOn=false,i=0;const ov=document.createElement("div");ov.id="sx-tour-ov";ov.setAttribute("data-noi18n","");
+ov.innerHTML='<div class="sx-hole"></div><div class="sx-card" role="dialog" aria-modal="true" aria-labelledby="sx-t"><div class="sx-step"></div><h3 id="sx-t"></h3><p></p><div class="sx-btns"><button type="button" class="sx-skip"></button><span></span><button type="button" class="sx-prev"></button><button type="button" class="sx-next"></button></div></div>';
+document.body.appendChild(ov);
+const hole=ov.querySelector(".sx-hole"),card=ov.querySelector(".sx-card");
+const place=()=>{const s=TOUR[i];const el=s[1]?document.querySelector(s[1]):null;const vw=innerWidth,vh=innerHeight;
+  if(el){const r=el.getBoundingClientRect();const p=8;hole.style.cssText=`display:block;left:${r.left-p}px;top:${r.top-p}px;width:${r.width+p*2}px;height:${Math.min(r.height+p*2,vh)}px`;
+    const cw=Math.min(380,vw-24);card.style.width=cw+"px";const ch=card.offsetHeight;
+    let top=r.bottom+16;if(top+ch>vh-12)top=r.top-ch-16;if(top<12)top=Math.max(12,vh-ch-12);
+    let left=Math.min(Math.max(12,r.left),vw-cw-12);card.style.left=left+"px";card.style.top=top+"px";}
+  else{hole.style.cssText="display:block;left:50%;top:50%;width:0;height:0";const cw=Math.min(420,vw-24);card.style.width=cw+"px";card.style.left=(vw-cw)/2+"px";card.style.top=Math.max(12,(vh-card.offsetHeight)/2)+"px"}};
+const drawStep=()=>{const s=TOUR[i],en=L==="en";
+  ov.querySelector(".sx-step").textContent=`${i+1} / ${TOUR.length}`;ov.querySelector("h3").textContent=en?s[4]:s[2];ov.querySelector("p").textContent=en?s[5]:s[3];
+  ov.querySelector(".sx-skip").textContent=en?"Skip":"略過";ov.querySelector(".sx-prev").textContent=en?"Back":"上一步";ov.querySelector(".sx-next").textContent=i==TOUR.length-1?(en?"Done":"完成"):(en?"Next":"下一步");
+  ov.querySelector(".sx-prev").disabled=i==0;
+  if(s[0]&&location.hash!=="#"+s[0])location.hash=s[0];
+  setTimeout(()=>{const el=s[1]?document.querySelector(s[1]):null;if(el)el.scrollIntoView({block:"center",behavior:"instant"});setTimeout(place,60)},60)};
+const open=()=>{if(!TOUR.length)return;tourOn=true;i=0;ov.classList.add("on");drawStep();ov.querySelector(".sx-next").focus()};
+const close=()=>{tourOn=false;ov.classList.remove("on");store.set("sx-tour-"+SITE,"1");document.getElementById("sx-tour")?.focus()};
+ov.querySelector(".sx-next").onclick=()=>{if(i<TOUR.length-1){i++;drawStep()}else close()};
+ov.querySelector(".sx-prev").onclick=()=>{if(i>0){i--;drawStep()}};
+ov.querySelector(".sx-skip").onclick=close;
+addEventListener("keydown",e=>{if(!tourOn)return;if(e.key==="Escape")close();if(e.key==="ArrowRight")ov.querySelector(".sx-next").click();if(e.key==="ArrowLeft")ov.querySelector(".sx-prev").click()});
+addEventListener("resize",()=>{if(tourOn)place()});addEventListener("scroll",()=>{if(tourOn)place()},{passive:true});
+document.getElementById("sx-tour")?.addEventListener("click",open);
+if(!store.get("sx-tour-"+SITE))setTimeout(open,700);
+}
+</script>
+</body>
+</html>

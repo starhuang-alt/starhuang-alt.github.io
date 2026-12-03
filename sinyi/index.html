@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社區一家提案站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday learning tool for junior and senior high volunteers, warm and practical
+   IDEA a volunteer story booklet: each station is a stamped page, from knowing the award to writing the portfolio
+   PICTURE the stamped route band on a volunteer-vest orange field; the active page opens below
+   COLOUR white ground, rose dominant field, deep ink, teal accent for awards and good marks, red for warnings
+   TYPE Noto Sans TC 900 titles, 400/500 text
+   LAYOUT laptop: route band full width then content max 1180px; phone: route scrolls sideways, content one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14110f);--ink:light-dark(#1c1714,#f1ebe6);--mute:light-dark(#62574f,#ad9f94);--main:light-dark(#2f7d3b,#5cc46b);--tint:light-dark(#eef7ef,#16241a);--line:light-dark(#d3e8d6,#27402c);--acc:light-dark(#0b7a75,#3cc9c1);--red:light-dark(#c42b2b,#ff6b6b);--card:light-dark(#ffffff,#1b1613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{background:var(--main);color:#fff;padding:clamp(22px,3.5vw,40px) max(5vw,16px) 0}
+header.top h1{font-size:clamp(30px,4.6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:900;text-wrap:balance}
+header.top p{margin:0;max-width:64ch;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;align-items:center}
+.meta b{font-weight:700}
+.count{background:#fff;color:var(--main);border-radius:99px;padding:3px 12px;font-weight:900;white-space:nowrap}
+.route{margin-top:22px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.stn{flex:1 0 140px;scroll-snap-align:start;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:14px 10px 18px;text-align:left;position:relative;border-radius:14px 14px 0 0}
+.stn::before{content:"";position:absolute;left:10px;right:0;top:30px;border-top:2px dashed rgba(255,255,255,.5)}
+.stn:last-child::before{width:0;right:auto}
+.stamp{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--main);font-weight:900;font-size:15px;box-shadow:0 0 0 4px rgba(255,255,255,.28)}
+.stn .t{display:block;margin-top:8px;font-weight:700}
+.stn .s{display:block;font-size:13px;opacity:.88}
+.stn[aria-current=true]{background:var(--bg);color:var(--ink)}
+.stn[aria-current=true] .stamp{background:var(--acc);color:#fff;box-shadow:none}
+.stn[aria-current=true]::before{border-color:var(--line)}
+.stn:focus-visible{outline:3px solid #ffe0c9;outline-offset:-3px}
+section.view{display:none}section.view.on{display:block}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:900;text-wrap:balance}
+h3{font-size:19px;margin:0 0 8px;line-height:1.35}
+.lead{color:var(--mute);max-width:72ch;margin:0 0 22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tint{background:var(--tint);border-color:transparent}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin:6px 0 24px}
+.fg{border-top:3px solid var(--ink);padding-top:8px}
+.fg b{display:block;font-size:clamp(28px,3.6vw,40px);font-weight:900;line-height:1.1;white-space:nowrap}
+.fg span{font-size:14px;color:var(--mute)}
+.fg.hot{border-color:var(--main)}.fg.hot b{color:var(--main)}
+ul.clean{margin:0;padding-left:1.2em}ul.clean li{margin:5px 0}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--tint);color:var(--main);font-weight:500;white-space:nowrap}
+.tag.acc{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.tag.red{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+.tag.ink{background:var(--ink);color:var(--bg)}
+.bars .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bars .trk{height:22px;background:var(--tint);border-radius:6px;overflow:hidden}
+.bars .fill{height:100%;background:var(--main);border-radius:6px}
+.bars .fill.a{background:var(--acc)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:14px;color:var(--mute);font-weight:500}
+.tbl td.n{white-space:nowrap;font-weight:700}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.tl li b{white-space:nowrap}.tl li.now b{color:var(--main)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+input,select,textarea{font-size:16px;line-height:1.5;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 25%,transparent)}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 200px;width:auto}
+button.b{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--main);background:var(--main);color:#fff;cursor:pointer}
+button.b.ghost{background:transparent;color:var(--main)}
+button.b:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 35%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font:inherit;font-size:14px;min-height:38px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.case{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.case h4{margin:0;font-size:16px;line-height:1.45}
+.case .where{font-size:14px;color:var(--mute)}
+.case .out{font-size:14px;border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+.case .tg{display:flex;flex-wrap:wrap;gap:6px}
+.note{font-size:13px;color:var(--mute)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:4px}
+.field .hint{font-size:13px;color:var(--mute);margin-top:4px}
+.out-box{background:var(--tint);border-radius:14px;padding:18px;position:sticky;top:12px}
+.warn{color:var(--red);font-size:14px;margin:4px 0}
+.good{color:var(--acc);font-size:14px;margin:4px 0}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.crit{margin-bottom:14px}
+.crit summary{cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:10px;list-style:none;padding:12px 0;border-bottom:2px solid var(--ink)}
+.crit summary::-webkit-details-marker{display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:3px;accent-color:var(--main)}
+.dial{display:grid;place-items:center;margin:4px 0 10px}.dial svg{width:180px;height:180px}
+.cnt{font-size:13px;color:var(--mute);text-align:right}.cnt.over{color:var(--red);font-weight:700}
+.draft{white-space:pre-wrap;margin:8px 0 12px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.out-box{position:static}}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}.bars .row{grid-template-columns:6.8em minmax(0,1fr) 3em;font-size:14px}.stn{flex-basis:124px}.tl li{grid-template-columns:6.2em minmax(0,1fr)}.tbl{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="series-css">
+.series{background:#11161c;color:#e8edf3;font:14px/1.4 "Noto Sans TC",system-ui,sans-serif;padding:8px max(5vw,16px);display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center}
+.series b{font-weight:700;margin-right:4px;white-space:nowrap}
+.series a{color:#e8edf3;text-decoration:none;padding:6px 10px;border-radius:99px;white-space:nowrap;min-height:32px;display:inline-flex;align-items:center}
+.series a:hover{background:rgba(255,255,255,.12)}
+.series a[aria-current=page]{background:#fff;color:#11161c;font-weight:700}
+.series a:focus-visible,.series button:focus-visible{outline:2px solid #9cc4ff;outline-offset:2px}
+.series .sx-sp{flex:1}
+.series button{font:inherit;font-weight:700;color:#11161c;background:#fff;border:0;border-radius:99px;padding:6px 14px;min-height:34px;cursor:pointer}
+.series button.sx-ghost{background:transparent;color:#e8edf3;border:1px solid rgba(255,255,255,.5)}
+#sx-tour-ov{position:fixed;inset:0;z-index:9999;display:none}
+#sx-tour-ov.on{display:block}
+#sx-tour-ov .sx-hole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,14,20,.62);transition:all .25s ease;pointer-events:none}
+#sx-tour-ov .sx-card{position:fixed;background:#fff;color:#14181f;border-radius:14px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3);font:15px/1.6 "Noto Sans TC",system-ui,sans-serif}
+#sx-tour-ov h3{margin:2px 0 6px;font-size:19px;line-height:1.35}
+#sx-tour-ov p{margin:0 0 14px}
+#sx-tour-ov .sx-step{font-size:13px;color:#5b6472}
+#sx-tour-ov .sx-btns{display:flex;gap:8px;align-items:center}
+#sx-tour-ov .sx-btns span{flex:1}
+#sx-tour-ov button{font:inherit;font-weight:700;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #14181f;background:#fff;color:#14181f;cursor:pointer}
+#sx-tour-ov .sx-next{background:#14181f;color:#fff}
+#sx-tour-ov .sx-skip{border-color:transparent;color:#5b6472;padding-inline:4px}
+#sx-tour-ov button:disabled{opacity:.35;cursor:default}
+@media(max-width:640px){.series{flex-wrap:nowrap;overflow-x:auto;gap:4px}.series b{display:none}.series .sx-sp{flex:0 0 4px}}
+@media(prefers-reduced-motion:reduce){#sx-tour-ov .sx-hole{transition:none}}
+</style></head>
+<body>
+<nav class="series" aria-label="獎學金與計畫申請系列"><b>獎學金與計畫申請</b><a href="../dream/">海外圓夢提案站</a><a href="../volunteer/">青志獎提案站</a><a href="../ysd/">青培計畫提案站</a><a href="../taishin/">台新志工菁英獎提案站</a><a href="../sinyi/" aria-current="page">社區一家提案站</a><a href="../chimei/">奇美藝術獎準備站</a><a href="../corp/">企業獎學金申請站</a><a href="../apply/">全部總覽</a><span class="sx-sp"></span><button type="button" id="sx-tour" class="sx-ghost">導覽</button><button type="button" id="sx-lang">EN</button></nav>
+<header class="top">
+ <div class="wrap">
+  <h1>社區一家：帶著一個社區議題，拿到最高 20 萬圓夢金</h1>
+  <p>給高中生與帶隊老師的提案引導站。信義房屋「社區一家」全民社造行動計畫不限年齡與主題，高中生可以跟老師以「中學師生組」提案，也能用「築夢個人類」自己提案。走完七站：認識計畫、看歷屆得獎提案、讀新聞、分析評審在意什麼、發想提案、對照評分修改，最後寫進學習歷程。本站為教學整理，非主辦單位官方網站。</p>
+  <div class="meta"><span class="count" id="countdown">2027 年預計 3/1 開放報名</span><span><b>主辦</b> 信義房屋</span><span><b>官網</b> <a style="color:#fff" href="https://www.taiwan4718.tw/landingpage/">taiwan4718.tw</a></span></div>
+  <nav class="route" id="route" aria-label="七站路線"></nav>
+ </div>
+</header>
+
+<main>
+<section class="view band" id="v-about"><div class="wrap">
+ <h2>先提案、後圓夢：3–4 月報名，9 月底公告，獎助金拿來執行計畫</h2>
+ <p class="lead">社區一家從 2004 年開辦，至今投入超過 5.4 億元。和前面幾個獎不同，這裡獎勵的是「還沒做完的社區行動計畫」，獲獎後拿圓夢金去執行。個人、學生社團、學校都能提案，未立案的團隊得獎後可以委託代領。</p>
+ <div class="figs">
+  <div class="fg hot"><b>1,279 件</b><span>2026 年提案數（2025 年創新高 1,422 件）</span></div>
+  <div class="fg"><b>245 件</b><span>2025 年獲獎（首獎 5、楷模 96、種子 144）</span></div>
+  <div class="fg"><b>約 17%</b><span>2025 年獲獎比例</span></div>
+  <div class="fg"><b>20 萬</b><span>築夢個人類首獎上限；中學師生組首獎最高 15 萬</span></div>
+ </div>
+ <div class="grid2">
+  <div class="panel">
+   <h3>四個類別與獎助金</h3>
+   <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>類別</th><th>首獎（1 名）</th><th>楷模獎（若干）</th></tr></thead><tbody id="catRows"></tbody></table></div>
+   <p class="note" style="margin-top:8px">種子獎：過去未獲社區一家獎項的提案，給 1 萬元圓夢啟動金，名額由評審決定。</p>
+  </div>
+  <div class="panel tint">
+   <h3>高中生走哪一類</h3>
+   <ul class="clean">
+    <li><b>深耕校園類・中學師生組</b>：老師帶學生，針對學校周邊社區議題提案，國中、高中都可以</li>
+    <li><b>築夢個人類</b>：不限年齡，高中生可以用個人名義提案</li>
+    <li><b>種子獎</b>：第一次提案的團隊有機會先拿 1 萬元啟動金</li>
+    <li>同一提案若也投其他競賽，可在計畫書中說明</li>
+   </ul>
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel">
+   <h3>全年流程（每年相同）</h3>
+   <ul class="tl" id="tlRows"></ul>
+  </div>
+  <div class="panel">
+   <h3>要交什麼</h3>
+   <ul class="clean">
+    <li>線上填「計畫執行摘要表」，並勾選對應的 SDGs</li>
+    <li>計畫書沒有固定格式，建議附計畫執行預算表</li>
+    <li>決選要交 PPTX 簡報；計畫書與簡報合計 30MB 內</li>
+    <li>決選工作坊每隊 15 分鐘：簡報 8 分鐘、評審提問 7 分鐘，最多 2 人出席</li>
+   </ul>
+   <p class="note" style="margin-top:8px">工作小組：0800-88-4718（週一至五 9:00–17:00），taiwan4718@gmail.com</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-cases"><div class="wrap">
+ <h2>歷屆得獎提案：中學師生組首獎多半經營了好幾年</h2>
+ <p class="lead">整理自主辦單位公告與新聞報導，以中學師生組與築夢個人類為主，另附其他類別首獎作參考。「議題」標籤由本站判讀。</p>
+ <div class="tools"><input id="q" type="search" placeholder="搜尋：食農、眷村、長輩、海洋…" aria-label="搜尋提案"><select id="aw" aria-label="類別"><option value="">全部類別</option></select></div>
+ <div class="chips" id="typeChips"></div>
+ <p class="note" id="caseCount"></p>
+ <div class="cases" id="caseList"></div>
+</div></section>
+
+<section class="view band" id="v-news"><div class="wrap">
+ <h2>新聞怎麼說：青年提案越來越多，評審看重長期深耕與跨世代</h2>
+ <p class="lead">整理 2025–2026 年的報導，每則附上原始連結。</p>
+ <div class="cases" id="newsList" style="margin-bottom:22px"></div>
+ <div class="grid2">
+  <div class="panel"><h3>評審團觀察到的趨勢</h3>
+   <ul class="clean">
+    <li>2025：社會關懷、多元教育、人文藝術仍是主流，地方產業與銀髮關懷提案明顯增加</li>
+    <li>2025：築夢個人類提案成長 43%，大專青年組翻倍</li>
+    <li>2026：「守護海洋」與「公民意識」成為校園與社區共同關注的焦點</li>
+    <li>新住民與第二代投入，社區行動逐步走向文化共生</li>
+   </ul>
+  </div>
+  <div class="panel tint"><h3>得主說的難處</h3>
+   <ul class="clean">
+    <li>審核要過三道關卡，過程嚴謹，有得主曾想過放棄</li>
+    <li>中學師生組首獎多是連續多年提案，從服務學習逐步深化成計畫</li>
+    <li>得獎後還要執行並交出成果，經費要專款專用</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-analysis"><div class="wrap">
+ <h2>決選看民眾參與和創意，各占 30%：社區居民要一起動起來</h2>
+ <p class="lead">初選占總成績 20%，決選占 80%。以下依官方比重與案例資料即時計算。</p>
+ <div class="grid2">
+  <div class="panel"><h3>決選評分比重（占總成績 80%）</h3><div class="bars" id="wBars"></div><p class="note">初選（20%）看五項：提案動機與背景、民眾參與度、創意度、影響力、永續性，未公布各項比重。</p></div>
+  <div class="panel"><h3>案例的議題分布</h3><div class="bars" id="topicBars"></div><p class="note">依本頁收錄的案例計算，一案可有多個議題。</p></div>
+ </div>
+ <div class="grid3" style="margin-top:18px">
+  <div class="panel"><h3><span class="tag acc">較易得獎</span> 長期深耕</h3><p>暨大附中走進社區七年、萬芳高中連續三年首獎、義竹國中從服務學習一路做到首獎。第一年可以先拿種子獎，逐年把計畫做大。</p></div>
+  <div class="panel"><h3><span class="tag acc">較易得獎</span> 跨世代共學</h3><p>學生和長輩一起種田、訪談工藝師、記錄家族記憶。評審最看重的「民眾參與」，就是讓社區的人不只是觀眾，而是一起做的人。</p></div>
+  <div class="panel"><h3><span class="tag acc">較易得獎</span> 用專長帶進社區</h3><p>把阿卡貝拉帶回部落傳承族語、把月世界變成裝置藝術場域、用遊戲設計課連結家鄉。專長讓提案有創意，也讓社區願意參與。</p></div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3><span class="tag red">容易落選</span> 常見問題</h3>
+  <ul class="clean">
+   <li>只是學生去社區「辦一場活動」，居民沒有參與規劃或執行</li>
+   <li>議題太大（「關懷高齡化」），看不出是哪個社區、哪些人</li>
+   <li>沒有預算表，或經費大多花在器材與餐費</li>
+   <li>計畫結束就停，沒寫明年誰接手、經費從哪來</li>
+   <li>決選簡報超過 8 分鐘，或只念投影片、答不出評審問題</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="view band" id="v-ideate"><div class="wrap">
+ <h2>把一個社區議題寫成提案</h2>
+ <p class="lead">依決選四個評分項目填寫，右邊即時組出提案摘要並提醒缺口。內容只存在這台裝置的瀏覽器。</p>
+ <div class="split">
+  <div>
+   <div class="field"><label for="i-place">社區與議題：在哪裡、發生什麼事</label><textarea id="i-place" placeholder="例：學校旁的老市場攤商平均 70 歲，年輕人不再來，攤位一年少了 8 攤"></textarea><div class="hint">寫出地名、對象和數字，越具體越好</div></div>
+   <div class="field"><label for="i-why">提案動機：我們為什麼在意</label><input id="i-why" placeholder="例：同學的阿嬤在市場賣菜 40 年，攤位可能明年收掉"></div>
+   <div class="field"><label for="i-people">民眾參與（30%）：社區裡誰會一起做</label><textarea id="i-people" placeholder="例：12 位攤商阿姨口述市場故事；里長協助借場地；國小學童參加市場尋寶"></textarea></div>
+   <div class="field"><label for="i-idea">創意（30%）：我們的做法有什麼不同</label><textarea id="i-idea" placeholder="例：學生和攤商合作設計「市場食譜卡」，掃 QR code 聽阿姨講料理故事"></textarea></div>
+   <div class="field"><label for="i-impact">影響力（20%）：做完後社區會有什麼改變</label><textarea id="i-impact" placeholder="例：印製 500 份食譜卡、辦 4 場市場導覽，預計帶進 300 位新客人"></textarea></div>
+   <div class="field"><label for="i-keep">永續性（20%）：明年怎麼繼續</label><textarea id="i-keep" placeholder="例：導覽納入學校社團課程，由學弟妹接手；攤商自治會負責更新食譜卡"></textarea></div>
+   <div class="grid2">
+    <div class="field"><label for="i-cat">提案類別</label><select id="i-cat"><option value="school">深耕校園類・中學師生組</option><option value="person">築夢個人類</option></select></div>
+    <div class="field"><label for="i-budget">預估預算（萬元）</label><input id="i-budget" type="number" min="0" step="0.5" inputmode="decimal" placeholder="8"></div>
+   </div>
+   <button class="b ghost" type="button" id="i-reset">清空重填</button>
+  </div>
+  <aside class="out-box" aria-live="polite">
+   <span class="tag">提案摘要</span>
+   <p class="draft" id="o-sum"></p>
+   <div id="o-check"></div>
+   <button class="b" type="button" id="o-copy" style="margin-top:10px">複製到摘要表</button>
+  </aside>
+ </div>
+</div></section>
+
+<section class="view band" id="v-revise"><div class="wrap">
+ <h2>對照決選四項評分，修到能進工作坊</h2>
+ <p class="lead">勾選提案已寫到的項目，右邊依決選比重（30／30／20／20）估算完整度。這是自我檢核，不代表評審結果。</p>
+ <div class="split">
+  <div id="critList"></div>
+  <aside class="out-box">
+   <div class="dial"><svg viewBox="0 0 180 180" id="dial" role="img" aria-label="完整度"></svg></div>
+   <div id="dialMsg" style="text-align:center;font-weight:700"></div>
+   <div class="bars" id="critBars" style="margin-top:10px"></div>
+  </aside>
+ </div>
+ <div class="grid2" style="margin-top:22px">
+  <div class="panel">
+   <h3>決選工作坊 8 分鐘簡報</h3>
+   <ul class="clean">
+    <li>第 1 分鐘：用一張照片說出社區的問題</li>
+    <li>第 2–3 分鐘：誰一起做、怎麼分工（民眾參與）</li>
+    <li>第 4–5 分鐘：做法的創意與已經試做的成果</li>
+    <li>第 6–7 分鐘：預期影響與數字、預算怎麼用</li>
+    <li>第 8 分鐘：明年誰接手、經費從哪來</li>
+    <li>問答 7 分鐘：最多 2 人出席，事先分好誰回答哪類問題</li>
+   </ul>
+  </div>
+  <div class="panel tint">
+   <h3>預算怎麼編</h3>
+   <ul class="clean">
+    <li>依活動列項：材料、印刷、講師、場地、保險、交通</li>
+    <li>每項寫數量 × 單價，合計對得上申請金額</li>
+    <li>寫出其他經費來源（學校、里辦公室、社區捐助）</li>
+    <li>未立案團隊得獎需填專款專用授權書，指定代領單位</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-record"><div class="wrap">
+ <h2>把社區一家寫進學習歷程</h2>
+ <p class="lead">提案、執行、成果發表，都是很好的多元表現與自主學習素材。填完下面欄位，會組出多元表現簡述（100 字以內）和反思草稿。</p>
+ <div class="split">
+  <div>
+   <div class="field"><label for="r-role">我的角色</label><input id="r-role" placeholder="例：社區一家中學師生組提案小組組長，負責訪談與簡報"></div>
+   <div class="field"><label for="r-what">我們做了什麼</label><input id="r-what" placeholder="例：和 12 位攤商合作製作市場食譜卡，辦 4 場導覽"></div>
+   <div class="field"><label for="r-hard">最難的時刻與我的做法</label><textarea id="r-hard" placeholder="例：攤商一開始不想受訪，我們先幫忙收攤三週，才慢慢聽到故事"></textarea></div>
+   <div class="field"><label for="r-num">成果數字與獎項</label><input id="r-num" placeholder="例：吸引 300 位新客人，獲 2027 社區一家楷模獎"></div>
+   <div class="field"><label for="r-learn">我學到什麼</label><textarea id="r-learn" placeholder="例：社區營造不是替別人做事，而是和別人一起做事"></textarea></div>
+   <div class="field"><label for="r-next">和未來科系的連結</label><input id="r-next" placeholder="例：想讀城鄉規劃，研究傳統市場的轉型"></div>
+  </div>
+  <aside class="out-box" aria-live="polite">
+   <span class="tag">多元表現簡述</span>
+   <p class="draft" id="r-short"></p>
+   <div class="cnt" id="r-cnt"></div>
+   <span class="tag" style="margin-top:12px">反思草稿</span>
+   <p class="draft" id="r-long"></p>
+   <button class="b" type="button" id="r-copy">複製兩段文字</button>
+  </aside>
+ </div>
+ <div class="grid3" style="margin-top:22px">
+  <div class="panel"><h3>提案階段</h3><ul class="clean"><li>社區踏查照片與訪談紀錄</li><li>計畫書與預算表各版本</li><li>決選簡報與評審提問</li></ul></div>
+  <div class="panel"><h3>執行期間</h3><ul class="clean"><li>每場活動的參與人數與居民回饋</li><li>經費支出明細</li><li>社區夥伴的分工與會議紀錄</li></ul></div>
+  <div class="panel"><h3>結束後</h3><ul class="clean"><li>成果報告與影片</li><li>得獎證明與新聞報導</li><li>寫一段：我對這個社區的看法有什麼改變</li></ul></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">資料整理自信義房屋社區一家官網（活動辦法、獲獎名單），以及中央社、聯合報、經濟日報、天下 CSR、風傳媒等報導（2026 年 12 月整理）。本站為教學整理，非主辦單位官方網站；請以 <a href="https://www.taiwan4718.tw/landingpage/">社區一家官網</a> 最新公告為準。</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CATS=[["幸福社區類","最高 50 萬","20–40 萬"],["築夢個人類","最高 20 萬","5–15 萬"],["深耕校園類（大專青年組／中學師生組／國小師生組）","每組最高 15 萬","5–10 萬"]];
+const TL=[["3/1–4/30","線上報名"],["5/1–5/30","初選審查（占 20%）"],["5/31","初選公告"],["5/31–6/中","上傳決選計畫書與簡報"],["7/1–8/31","決選工作坊：簡報 8 分鐘＋問答 7 分鐘"],["9/1–9/29","評審決選會議（不需出席）"],["9/30","公告獲獎名單"],["10–11 月","頒獎典禮，之後執行計畫"]];
+const TOP={edu:"教育共學",culture:"文化記憶",food:"食農與產業",elder:"跨世代與長輩",env:"環境與海洋",care:"社會關懷"};
+// [年, 類別, 獎項, 提案單位, 計畫名稱, 摘要, 議題]
+const C=[
+[2026,"中學師生組","首獎","國立暨大附中 愛蘭的種子團隊","鐵山頭上的溯源與跨域創造","連續七年走進社區，蒐集家族記憶、走訪傳統市場、訪談在地工藝師，把地方故事轉成學習素材，建立可複製的青銀共創模式。",["culture","elder","edu"]],
+[2025,"中學師生組","首獎","嘉義縣立義竹國中","義起耕讀．農村新視界","從服務學習出發，逐步深化成結合食農教育與文化傳承的計畫，學生和長輩共學，體會地方文化。",["food","elder","culture"]],
+[2025,"中學師生組","楷模獎","新北市立新店高中","愛花草：都會生活與生物多樣性共好","",["env"]],
+[2025,"中學師生組","楷模獎","華僑高中根與芽志願服務社團","愛的三重奏＊我們一起 GO","",["care"]],
+[2025,"中學師生組","楷模獎","雲林縣福智高中","師生攜手前行：放伴","",["care","edu"]],
+[2024,"中學師生組","首獎","高雄市立高雄特殊教育學校","社區共融的母雞好朋友","以生命教育為起點，帶學生養雞、做食農教育，和社區共融。",["food","care","edu"]],
+[2024,"中學師生組","楷模獎","嘉義縣立義竹國中","掃地掃地掃出好心地","延續前一年基礎，推動社區環境保護與教育，對應 SDG 4 與 SDG 11；隔年拿下首獎。",["env","edu"]],
+[2021,"中學師生組","首獎","桃園市壽山高中","追翼．翔啟 Dream.Shine","長期推廣眷村文化，向下到小學協作分享，向上與鄰近大學建立課程合作。",["culture","edu"]],
+[2025,"築夢個人類","首獎","林信成","月球一家：月在地月國際的藝術＋行動","第一次提案就得首獎。把高雄田寮月世界的地景變成創作場域，和居民與學校共建裝置藝術。",["culture"]],
+[2025,"築夢個人類","楷模獎","山夢嫻","生活動議 Podcast：社區動物教育行動","",["edu","env"]],
+[2025,"築夢個人類","楷模獎","烏茂．耿恩吉","以餐為橋，以心連心","",["food","care"]],
+[2025,"築夢個人類","楷模獎","徐美慧","和長輩做盆友","",["elder"]],
+[2025,"築夢個人類","楷模獎","謝宜伶","孩子的遊戲設計課：創造解謎體驗，連結家鄉","",["edu","culture"]],
+[2026,"幸福社區類","首獎","請問芳名人聲樂團","族語不無聊：阿卡貝拉翻轉部落歌謠計畫","把音樂專長帶回部落，記錄長輩的生活歌謠改編成阿卡貝拉，透過校園傳承族語與文化。",["culture","elder"]],
+[2025,"幸福社區類","首獎","台灣展臂閱讀協會","閱讀處方箋守護孩童健康發展","醫師在偏鄉診間發現孩子刺激不足、發展遲緩，在診所、圖書館與學校打造共讀角落。",["care","edu"]],
+[2025,"大專青年組","首獎","輔仁大學文善志工隊","文善．愛在瑞芳","七度獲社區一家肯定的長期團隊。",["care","edu"]],
+[2025,"國小師生組","首獎","彰化縣南郭國小資優班","作伙踅菜市仔 2.0","",["culture","food"]]];
+const NEWS=[
+["2026：1,279 件提案，暨大附中拿下中學師生組首獎","評審指出守護海洋與公民意識成為校園與社區共同關注的焦點；最大獎由部落阿卡貝拉計畫獲得。","中央社 2026/11","https://www.cna.com.tw/business/chinese/449334"],
+["2025：1,422 件創新高，245 個單位得獎","5 個首獎、96 個楷模獎、144 個種子獎；個人類提案成長 43%，大專青年組翻倍。","信義房屋社區一家","https://www.taiwan4718.tw/news_detail.php?info_id=2212"],
+["義竹國中：從掃地到首獎","2024 以「掃地掃地掃出好心地」獲楷模獎，2025 以食農與文化傳承計畫拿下中學師生組首獎。","天下 CSR 2025/1","https://csr.cw.com.tw/article/43984"],
+["萬芳高中黃小萍老師：帶學生連續三年首獎","後來受邀擔任信義房屋在地關懷獎評審，指導高中校刊用文字看見家鄉。","中時新聞網 2025/7","https://www.chinatimes.com/realtimenews/20250728003015-260405"],
+["首獎得主：審核三道關卡，曾想放棄","受訪得主說過程相當嚴謹，堅持到底才拿下首獎；社區規劃師也分享用嘻哈連結世代。","聯合報 2025","https://udn.com/news/story/7241/8614986"]];
+const W=[["民眾參與度",30],["提案創意度",30],["實施影響力",20],["執行永續性",20]];
+const CRIT=[["民眾參與度",30,["寫出社區裡哪些人一起參與（人數、身分）","居民參與規劃或執行，不只是來參加活動","有社區組織、里辦公室或店家合作"]],["提案創意度",30,["說明做法和一般社區活動有什麼不同","結合團隊專長或在地特色","已經試做過一次並附照片"]],["實施影響力",20,["寫出預期改變與數字（人次、場次、產出）","說明受益的是哪些人"]],["執行永續性",20,["寫出明年誰接手、怎麼延續","列出預算表與其他經費來源","計畫結束後留下可持續使用的成果"]]];
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("sny:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("sny:"+k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1600)};
+const copy=async x=>{try{await navigator.clipboard.writeText(x);toast("已複製")}catch(e){toast("無法自動複製，請手動選取")}};
+const bar=(rows,max,acc)=>rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><div class="trk"><div class="fill${acc?" a":""}" style="width:${(r[1]/max*100).toFixed(1)}%"></div></div><span class="v">${esc(r[1])}${esc(r[2]||"")}</span></div>`).join("");
+{const d=Math.ceil((new Date("2027-03-01T00:00:00+08:00")-new Date())/864e5);if(d>0)$("#countdown").textContent=`距 2027 年開放報名約 ${d} 天`;}
+const ST=[["about","認識計畫","類別與流程"],["cases","歷屆得獎","中學與個人提案"],["news","新聞報導","趨勢與故事"],["analysis","可行性分析","評審看什麼"],["ideate","發想提案","提案摘要"],["revise","修正檢核","對照決選評分"],["record","歷程撰寫","留下學習歷程"]];
+$("#route").innerHTML=ST.map((s,i)=>`<button class="stn" type="button" data-v="${s[0]}"><span class="stamp">${i+1}</span><span class="t">${s[1]}</span><span class="s">${s[2]}</span></button>`).join("");
+const show=()=>{const h=(location.hash||"#about").slice(1),v=ST.some(s=>s[0]==h)?h:"about";document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id=="v-"+v));document.querySelectorAll(".stn").forEach(b=>{const on=b.dataset.v==v;b.setAttribute("aria-current",on);if(on)b.scrollIntoView({block:"nearest",inline:"nearest"})})};
+$("#route").addEventListener("click",e=>{const b=e.target.closest(".stn");if(!b)return;location.hash=b.dataset.v;window.scrollTo({top:0})});
+$("#route").addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;const i=Math.max(0,ST.findIndex(s=>"#"+s[0]==(location.hash||"#about"))),n=Math.max(0,Math.min(ST.length-1,i+(e.key=="ArrowRight"?1:-1)));location.hash=ST[n][0];document.querySelectorAll(".stn")[n].focus()});
+window.addEventListener("hashchange",show);show();
+$("#catRows").innerHTML=CATS.map(c=>`<tr><td>${esc(c[0])}</td><td style="white-space:nowrap">${esc(c[1])}</td><td style="white-space:nowrap">${esc(c[2])}</td></tr>`).join("");
+$("#tlRows").innerHTML=TL.map((t,i)=>`<li class="${i==0||i==4?"now":""}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join("");
+let tp="";const GR=["中學師生組","築夢個人類","國小師生組","大專青年組","幸福社區類"];
+$("#aw").innerHTML+=GR.map(g=>`<option>${g}</option>`).join("");
+$("#typeChips").innerHTML=`<button class="chip" data-a="" aria-pressed="true">全部議題</button>`+Object.entries(TOP).map(([k,v])=>`<button class="chip" data-a="${k}" aria-pressed="false">${v}</button>`).join("");
+const renderCases=()=>{const q=$("#q").value.trim(),w=$("#aw").value;const L=C.filter(c=>(!tp||c[6].includes(tp))&&(!w||c[1]==w)&&(!q||c.slice(0,6).join(" ").includes(q)));
+$("#caseCount").textContent=`顯示 ${L.length} 件`;
+$("#caseList").innerHTML=L.length?L.map(c=>`<article class="case"><div class="tg"><span class="tag ${c[2]=="首獎"?"acc":""}">${c[0]}・${esc(c[2])}</span><span class="tag">${esc(c[1])}</span>${c[6].map(a=>`<span class="tag ink">${esc(TOP[a])}</span>`).join("")}</div><h4>${esc(c[4])}</h4><div class="where">${esc(c[3])}</div>${c[5]?`<div class="out">${esc(c[5])}</div>`:'<div class="out note">名單僅列計畫名稱</div>'}</article>`).join(""):'<p class="note">沒有符合的提案，換個條件試試。</p>'};
+$("#typeChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;tp=b.dataset.a;document.querySelectorAll("#typeChips .chip").forEach(x=>x.setAttribute("aria-pressed",x==b));renderCases()});
+$("#q").addEventListener("input",renderCases);$("#aw").addEventListener("change",renderCases);renderCases();
+$("#newsList").innerHTML=NEWS.map(n=>`<article class="case"><h4>${esc(n[0])}</h4><div class="where" style="color:var(--ink)">${esc(n[1])}</div><div class="out note"><a href="${esc(n[3])}">${esc(n[2])}</a></div></article>`).join("");
+$("#wBars").innerHTML=bar(W.map(w=>[w[0],w[1],"%"]),30);
+const tc={};C.forEach(c=>c[6].forEach(t=>tc[t]=(tc[t]||0)+1));
+$("#topicBars").innerHTML=bar(Object.entries(tc).sort((a,b)=>b[1]-a[1]).map(r=>[TOP[r[0]],r[1]," 件"]),Math.max(...Object.values(tc)),1);
+const IK=["place","why","people","idea","impact","keep","cat","budget"];
+const idea=store.get("idea",{place:"學校旁的老市場攤商平均 70 歲，年輕人不再來，攤位一年少了 8 攤",why:"同學的阿嬤在市場賣菜 40 年，攤位可能明年收掉",people:"12 位攤商阿姨口述市場故事；里長協助借場地；國小學童參加市場尋寶",idea:"學生和攤商合作設計「市場食譜卡」，掃 QR code 聽阿姨講料理故事",impact:"印製 500 份食譜卡、辦 4 場市場導覽，預計帶進 300 位新客人",keep:"導覽納入學校社團課程，由學弟妹接手；攤商自治會負責更新食譜卡",cat:"school",budget:"8"});
+IK.forEach(k=>{const el=$("#i-"+k);el.value=idea[k]||"";el.addEventListener(el.tagName=="SELECT"?"change":"input",()=>{idea[k]=el.value;store.set("idea",idea);renderIdea()})});
+const renderIdea=()=>{const v=k=>(idea[k]||"").trim(),b=k=>v(k)||"＿＿";
+$("#o-sum").textContent=`【社區議題】${b("place")}。\n【提案動機】${b("why")}。\n【民眾參與】${b("people")}。\n【創意做法】${b("idea")}。\n【預期影響】${b("impact")}。\n【永續經營】${b("keep")}。\n【預算】${b("budget")} 萬元`;
+const w=[],g=[],bd=+v("budget"),cap=idea.cat=="person"?20:15;
+if(!/\d/.test(v("place")))w.push("社區議題沒有數字，寫出人數、年齡或變化");else g.push("社區議題有具體數字");
+if(!/\d/.test(v("people")))w.push("民眾參與要寫出社區裡多少人、哪些身分一起做");else g.push("民眾參與有人數與身分");
+if(!/(里|社區|協會|店家|攤商|居民|長輩|自治會)/.test(v("people")))w.push("找社區組織或居民一起參與，不只是學生自己做");
+if(!/\d/.test(v("impact")))w.push("影響力沒有數字：補上場次、人次或產出");
+if(!/(接手|延續|明年|課程|持續|自治)/.test(v("keep")))w.push("永續性要寫出明年誰接手、怎麼延續");
+const yuan=n=>(n*1e4).toLocaleString("en-US");if(bd>cap)w.push(`預算 ${yuan(bd)} 元，超過首獎上限 ${yuan(cap)} 元，請縮小規模或找其他經費`);else if(bd>0)g.push(`預算 ${yuan(bd)} 元，在首獎上限 ${yuan(cap)} 元內`);
+$("#o-check").innerHTML=g.map(x=>`<p class="good">✓ ${esc(x)}</p>`).join("")+w.map(x=>`<p class="warn">！${esc(x)}</p>`).join("")};
+renderIdea();
+$("#i-reset").addEventListener("click",()=>{IK.forEach(k=>{idea[k]=k=="cat"?"school":"";$("#i-"+k).value=idea[k]});store.set("idea",idea);renderIdea()});
+$("#o-copy").addEventListener("click",()=>copy($("#o-sum").textContent));
+const ck=store.get("chk",{});
+$("#critList").innerHTML=CRIT.map((c,i)=>`<details class="crit" open><summary><span>${esc(c[0])}</span><span class="tag">${c[1]}%</span></summary>${c[2].map((t,j)=>`<label class="chk"><input type="checkbox" id="ck-${i}-${j}" ${ck[i+"-"+j]?"checked":""}><span>${esc(t)}</span></label>`).join("")}</details>`).join("");
+const renderDial=()=>{let tot=0;const rows=CRIT.map((c,i)=>{const p=c[2].filter((_,j)=>ck[i+"-"+j]).length/c[2].length;tot+=p*c[1];return[c[0],Math.round(p*c[1]),"/"+c[1]]});
+const s=Math.round(tot),R=72,L=2*Math.PI*R,col=s>=80?"var(--acc)":s>=60?"var(--main)":"var(--red)";
+$("#dial").innerHTML=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--line)" stroke-width="16"/><circle cx="90" cy="90" r="${R}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${L*s/100} ${L}" transform="rotate(-90 90 90)" style="transition:stroke-dasharray .4s"/><text x="90" y="98" text-anchor="middle" font-size="40" font-weight="900" fill="var(--ink)">${s}</text><text x="90" y="124" text-anchor="middle" font-size="14" fill="var(--mute)">/ 100</text>`;
+$("#dialMsg").textContent=s>=80?"提案完整，開始練 8 分鐘簡報":s>=60?"有基礎，先補民眾參與與永續":"先把社區議題與參與的人寫具體";
+$("#critBars").innerHTML=bar(rows,30,1)};
+$("#critList").addEventListener("change",e=>{const m=e.target.id.match(/ck-(\d+)-(\d+)/);if(!m)return;ck[m[1]+"-"+m[2]]=e.target.checked;store.set("chk",ck);renderDial()});
+renderDial();
+const RK=["role","what","hard","num","learn","next"];
+const rec=store.get("rec",{role:"社區一家中學師生組提案小組組長，負責訪談與簡報",what:"和 12 位攤商合作製作市場食譜卡，辦 4 場導覽",hard:"攤商一開始不想受訪，我們先幫忙收攤三週，才慢慢聽到故事",num:"吸引 300 位新客人，獲社區一家種子獎",learn:"社區營造不是替別人做事，而是和別人一起做事",next:"想讀城鄉規劃，研究傳統市場的轉型"});
+RK.forEach(k=>{const el=$("#r-"+k);el.value=rec[k]||"";el.addEventListener("input",()=>{rec[k]=el.value;store.set("rec",rec);renderRec()})});
+const renderRec=()=>{const v=k=>(rec[k]||"").trim()||"＿＿";
+const sh=`擔任${v("role")}，${v("what")}。${v("num")}。`;
+$("#r-short").textContent=sh;const n=[...sh].length,c=$("#r-cnt");c.textContent=`${n} / 100 字`;c.classList.toggle("over",n>100);
+$("#r-long").textContent=`【我的角色】${v("role")}。\n【做了什麼】${v("what")}。\n【最難的時刻】${v("hard")}。\n【成果】${v("num")}。\n【反思】${v("learn")}。\n【未來】${v("next")}。`};
+renderRec();
+$("#r-copy").addEventListener("click",()=>copy($("#r-short").textContent+"\n\n"+$("#r-long").textContent));
+}
+</script>
+<script>window.__SITE="sinyi";window.__I18N={"社區一家：帶著一個社區議題，拿到最高 20 萬圓夢金": "Family of Communities: bring one local issue, win up to NT$200,000", "給高中生與帶隊老師的提案引導站。信義房屋「社區一家」全民社造行動計畫不限年齡與主題，高中生可以跟老師以「中學師生組」提案，也能用「築夢個人類」自己提案。走完七站：認識計畫、看歷屆得獎提案、讀新聞、分析評審在意什麼、發想提案、對照評分修改，最後寫進學習歷程。本站為教學整理，非主辦單位官方網站。": "A proposal guide for high school students and teachers. Sinyi Realty's \"Family of Communities\" community-building program has no age or topic limits: students can apply with a teacher in the secondary-school teacher–student group, or on their own in the individual dream track. Seven stations: know the program, study past winners, read the news, see what reviewers value, draft a proposal, revise against the scoring, and write it into your portfolio. This is a teaching guide, not the organizer's official site.", "距 2027 年開放報名約 88 天": "About 88 days until 2027 registration opens", "主辦": "Organizer", "信義房屋": "Sinyi Realty", "官網": "Official site", "認識計畫": "Know the program", "類別與流程": "Tracks and timeline", "歷屆得獎": "Past winners", "中學與個人提案": "School and individual", "新聞報導": "News", "趨勢與故事": "Trends and stories", "可行性分析": "Feasibility", "評審看什麼": "What reviewers value", "發想提案": "Draft a proposal", "提案摘要": "Proposal summary", "修正檢核": "Revise", "對照決選評分": "Against final scoring", "歷程撰寫": "Portfolio", "留下學習歷程": "Keep a record", "先提案、後圓夢：3–4 月報名，9 月底公告，獎助金拿來執行計畫": "Propose first, then build: register Mar–Apr, results end of Sep, then use the grant to carry out the plan", "社區一家從 2004 年開辦，至今投入超過 5.4 億元。和前面幾個獎不同，這裡獎勵的是「還沒做完的社區行動計畫」，獲獎後拿圓夢金去執行。個人、學生社團、學校都能提案，未立案的團隊得獎後可以委託代領。": "Running since 2004, the program has invested over NT$540 million. Unlike the other awards, it funds community action plans that have not been carried out yet; winners use the grant to do the work. Individuals, student clubs and schools can all apply, and unregistered teams can name an organization to receive the money.", "1,279 件": "1,279", "2026 年提案數（2025 年創新高 1,422 件）": "Proposals in 2026 (a record 1,422 in 2025)", "245 件": "245", "2025 年獲獎（首獎 5、楷模 96、種子 144）": "Winners in 2025 (5 first prizes, 96 model, 144 seed)", "約 17%": "About 17%", "2025 年獲獎比例": "Share of 2025 proposals that won", "20 萬": "NT$200k", "築夢個人類首獎上限；中學師生組首獎最高 15 萬": "Cap for the individual first prize; up to NT$150k for the secondary-school first prize", "四個類別與獎助金": "Tracks and grants", "類別": "Track", "首獎（1 名）": "First prize (1)", "楷模獎（若干）": "Model award (several)", "幸福社區類": "Happy Community track", "最高 50 萬": "Up to NT$500k", "20–40 萬": "NT$200–400k", "築夢個人類": "Individual Dream track", "最高 20 萬": "Up to NT$200k", "5–15 萬": "NT$50–150k", "深耕校園類（大專青年組／中學師生組／國小師生組）": "Campus track (university youth / secondary school / primary school)", "每組最高 15 萬": "Up to NT$150k per group", "5–10 萬": "NT$50–100k", "種子獎：過去未獲社區一家獎項的提案，給 1 萬元圓夢啟動金，名額由評審決定。": "Seed award: proposals that have never won before can get NT$10,000 to get started; the number is set by the judges.", "高中生走哪一類": "Which track for high schoolers", "深耕校園類・中學師生組": "Campus track, secondary-school teacher–student group", "：老師帶學生，針對學校周邊社區議題提案，國中、高中都可以": ": a teacher leads students on an issue in the school's neighbourhood; junior and senior high both qualify", "：不限年齡，高中生可以用個人名義提案": ": no age limit, so a high schooler can apply alone", "種子獎": "Seed award", "：第一次提案的團隊有機會先拿 1 萬元啟動金": ": a first-time team may get NT$10,000 to start", "同一提案若也投其他競賽，可在計畫書中說明": "If the same proposal is entered elsewhere, say so in the plan", "全年流程（每年相同）": "Yearly timeline (same each year)", "線上報名": "Online registration", "初選審查（占 20%）": "First round review (20%)", "初選公告": "First round results", "5/31–6/中": "31 May–mid Jun", "上傳決選計畫書與簡報": "Upload final plan and slides", "決選工作坊：簡報 8 分鐘＋問答 7 分鐘": "Final workshop: 8-minute talk + 7-minute Q&A", "評審決選會議（不需出席）": "Judges' final meeting (no attendance)", "公告獲獎名單": "Winners announced", "10–11 月": "Oct–Nov", "頒獎典禮，之後執行計畫": "Award ceremony, then carry out the plan", "要交什麼": "What to submit", "線上填「計畫執行摘要表」，並勾選對應的 SDGs": "Fill in the online plan summary form and tick the related SDGs", "計畫書沒有固定格式，建議附計畫執行預算表": "The plan has no fixed format; a budget table is recommended", "決選要交 PPTX 簡報；計畫書與簡報合計 30MB 內": "For the final, submit PPTX slides; plan and slides total under 30MB", "決選工作坊每隊 15 分鐘：簡報 8 分鐘、評審提問 7 分鐘，最多 2 人出席": "Final workshop: 15 minutes per team, an 8-minute talk and 7 minutes of questions, at most 2 people", "工作小組：0800-88-4718（週一至五 9:00–17:00），taiwan4718@gmail.com": "Program office: 0800-88-4718 (Mon–Fri 9:00–17:00), taiwan4718@gmail.com", "歷屆得獎提案：中學師生組首獎多半經營了好幾年": "Past winners: most secondary-school first prizes came after several years of work", "整理自主辦單位公告與新聞報導，以中學師生組與築夢個人類為主，另附其他類別首獎作參考。「議題」標籤由本站判讀。": "From the organizer's announcements and news reports, mainly the secondary-school group and individual track, plus first prizes in other tracks for reference. Topic tags are this site's reading.", "全部類別": "All tracks", "中學師生組": "Secondary school group", "國小師生組": "Primary school group", "大專青年組": "University youth group", "全部議題": "All topics", "教育共學": "Learning together", "文化記憶": "Cultural memory", "食農與產業": "Food, farming and local industry", "跨世代與長輩": "Intergenerational and elders", "環境與海洋": "Environment and ocean", "社會關懷": "Social care", "顯示 17 件": "Showing 17", "2026・首獎": "2026 · First prize", "鐵山頭上的溯源與跨域創造": "Tracing roots and creating across fields on Tieshantou", "國立暨大附中 愛蘭的種子團隊": "NCNU Affiliated Senior High, Ailan Seeds team", "連續七年走進社區，蒐集家族記憶、走訪傳統市場、訪談在地工藝師，把地方故事轉成學習素材，建立可複製的青銀共創模式。": "Seven years in the community: collecting family memories, visiting the traditional market and interviewing local craftspeople, turning local stories into learning material and building a youth–elder co-creation model others can copy.", "2025・首獎": "2025 · First prize", "義起耕讀．農村新視界": "Farming and reading in Yizhu: a new view of the village", "嘉義縣立義竹國中": "Chiayi County Yizhu Junior High", "從服務學習出發，逐步深化成結合食農教育與文化傳承的計畫，學生和長輩共學，體會地方文化。": "Grew from service learning into a plan combining food education and cultural heritage, with students learning alongside elders.", "2025・楷模獎": "2025 · Model award", "愛花草：都會生活與生物多樣性共好": "Loving plants: urban life and biodiversity", "新北市立新店高中": "New Taipei Xindian Senior High", "名單僅列計畫名稱": "Only the plan title was listed", "愛的三重奏＊我們一起 GO": "A trio of love: let's go together", "華僑高中根與芽志願服務社團": "Overseas Chinese High, Roots & Shoots service club", "師生攜手前行：放伴": "Teachers and students moving forward together: sharing labour", "雲林縣福智高中": "Yunlin Fuzhi Senior High", "2024・首獎": "2024 · First prize", "社區共融的母雞好朋友": "Hen friends for an inclusive community", "高雄市立高雄特殊教育學校": "Kaohsiung Special Education School", "以生命教育為起點，帶學生養雞、做食農教育，和社區共融。": "Starting from life education, students raise hens, learn about food and connect with the neighbourhood.", "2024・楷模獎": "2024 · Model award", "掃地掃地掃出好心地": "Sweeping for a kinder heart", "延續前一年基礎，推動社區環境保護與教育，對應 SDG 4 與 SDG 11；隔年拿下首獎。": "Building on the year before, promoted local environmental care and education, linked to SDG 4 and SDG 11; won the first prize the next year.", "2021・首獎": "2021 · First prize", "追翼．翔啟 Dream.Shine": "Chasing wings: Dream.Shine", "桃園市壽山高中": "Taoyuan Shoushan Senior High", "長期推廣眷村文化，向下到小學協作分享，向上與鄰近大學建立課程合作。": "Long-term work on military-village culture, sharing down to primary schools and building courses with a nearby university.", "月球一家：月在地月國際的藝術＋行動": "A family on the moon: art and action from local to global", "林信成": "林信成", "第一次提案就得首獎。把高雄田寮月世界的地景變成創作場域，和居民與學校共建裝置藝術。": "First prize on a first try. Turned the Moon World badlands of Tianliao, Kaohsiung into a creative site, building installations with residents and schools.", "生活動議 Podcast：社區動物教育行動": "Podcast for everyday action: community animal education", "山夢嫻": "山夢嫻", "以餐為橋，以心連心": "Meals as bridges, hearts connected", "烏茂．耿恩吉": "烏茂．耿恩吉", "和長輩做盆友": "Potted-plant friends with elders", "徐美慧": "徐美慧", "孩子的遊戲設計課：創造解謎體驗，連結家鄉": "Game design for kids: puzzle experiences that connect to home", "謝宜伶": "謝宜伶", "族語不無聊：阿卡貝拉翻轉部落歌謠計畫": "Indigenous language is fun: a cappella reinvents tribal songs", "請問芳名人聲樂團": "請問芳名 a cappella group", "把音樂專長帶回部落，記錄長輩的生活歌謠改編成阿卡貝拉，透過校園傳承族語與文化。": "Brought music skills back to the tribe, arranging elders' everyday songs for a cappella and passing on the language through schools.", "閱讀處方箋守護孩童健康發展": "Reading prescriptions for children's healthy development", "台灣展臂閱讀協會": "Taiwan Reach Out and Read Association", "醫師在偏鄉診間發現孩子刺激不足、發展遲緩，在診所、圖書館與學校打造共讀角落。": "A doctor in a rural clinic saw children with too little stimulation and delayed development, and set up shared-reading corners in clinics, libraries and schools.", "文善．愛在瑞芳": "Wenshan: love in Ruifang", "輔仁大學文善志工隊": "Fu Jen Catholic University Wenshan volunteers", "七度獲社區一家肯定的長期團隊。": "A long-running team recognized by the program seven times.", "作伙踅菜市仔 2.0": "Walking the market together 2.0", "彰化縣南郭國小資優班": "Changhua Nanguo Elementary gifted class", "新聞怎麼說：青年提案越來越多，評審看重長期深耕與跨世代": "News: more youth proposals, and judges value long-term roots and bridging generations", "整理 2025–2026 年的報導，每則附上原始連結。": "Reports from 2025–2026, each with a link to the source.", "2026：1,279 件提案，暨大附中拿下中學師生組首獎": "2026: 1,279 proposals; NCNU Affiliated Senior High wins the secondary-school first prize", "評審指出守護海洋與公民意識成為校園與社區共同關注的焦點；最大獎由部落阿卡貝拉計畫獲得。": "Judges said protecting the ocean and civic awareness became shared concerns of schools and communities; the top prize went to a tribal a cappella plan.", "中央社 2026/11": "CNA Nov 2026", "2025：1,422 件創新高，245 個單位得獎": "2025: a record 1,422 proposals, 245 winners", "5 個首獎、96 個楷模獎、144 個種子獎；個人類提案成長 43%，大專青年組翻倍。": "5 first prizes, 96 model awards and 144 seed awards; individual proposals grew 43% and the university group doubled.", "信義房屋社區一家": "Sinyi Family of Communities", "義竹國中：從掃地到首獎": "Yizhu Junior High: from sweeping to first prize", "2024 以「掃地掃地掃出好心地」獲楷模獎，2025 以食農與文化傳承計畫拿下中學師生組首獎。": "A model award in 2024 for \"Sweeping for a kinder heart\", then the secondary-school first prize in 2025 for a food and heritage plan.", "天下 CSR 2025/1": "CommonWealth CSR Jan 2025", "萬芳高中黃小萍老師：帶學生連續三年首獎": "Wanfang Senior High teacher: first prize three years running", "後來受邀擔任信義房屋在地關懷獎評審，指導高中校刊用文字看見家鄉。": "She later became a judge for Sinyi's local care award and guides students to write about their hometown.", "中時新聞網 2025/7": "China Times Jul 2025", "首獎得主：審核三道關卡，曾想放棄": "A first-prize winner: three rounds of review, and nearly giving up", "受訪得主說過程相當嚴謹，堅持到底才拿下首獎；社區規劃師也分享用嘻哈連結世代。": "The winner described a rigorous process and only won by persisting; a community planner shared how hip-hop connects generations.", "聯合報 2025": "United Daily News 2025", "評審團觀察到的趨勢": "Trends judges noted", "2025：社會關懷、多元教育、人文藝術仍是主流，地方產業與銀髮關懷提案明顯增加": "2025: social care, education and arts still lead; local industry and elder care proposals rose clearly", "2025：築夢個人類提案成長 43%，大專青年組翻倍": "2025: individual proposals up 43%, university group doubled", "2026：「守護海洋」與「公民意識」成為校園與社區共同關注的焦點": "2026: protecting the ocean and civic awareness became shared concerns of schools and communities", "新住民與第二代投入，社區行動逐步走向文化共生": "New immigrants and their children are joining, moving community action toward cultural coexistence", "得主說的難處": "What winners found hard", "審核要過三道關卡，過程嚴謹，有得主曾想過放棄": "Three rounds of strict review; some winners thought about quitting", "中學師生組首獎多是連續多年提案，從服務學習逐步深化成計畫": "Secondary-school first prizes usually came after several years of proposals, growing from service learning into a plan", "得獎後還要執行並交出成果，經費要專款專用": "After winning you must carry it out and report results, and the money must be used as planned", "決選看民眾參與和創意，各占 30%：社區居民要一起動起來": "The final weighs participation and creativity at 30% each: residents must take part", "初選占總成績 20%，決選占 80%。以下依官方比重與案例資料即時計算。": "The first round is 20% of the total and the final 80%. Calculated live from official weights and the cases here.", "決選評分比重（占總成績 80%）": "Final scoring weights (80% of total)", "民眾參與度": "Public participation", "提案創意度": "Creativity", "實施影響力": "Impact", "執行永續性": "Sustainability", "初選（20%）看五項：提案動機與背景、民眾參與度、創意度、影響力、永續性，未公布各項比重。": "The first round (20%) looks at five items: motivation and background, participation, creativity, impact and sustainability; weights are not published.", "案例的議題分布": "Topics in the cases", "9 件": "9", "7 件": "7", "6 件": "6", "4 件": "4", "3 件": "3", "依本頁收錄的案例計算，一案可有多個議題。": "Counted from the cases on this page; a case may have several topics.", "較易得獎": "More likely to win", "長期深耕": "Long-term roots", "暨大附中走進社區七年、萬芳高中連續三年首獎、義竹國中從服務學習一路做到首獎。第一年可以先拿種子獎，逐年把計畫做大。": "NCNU Affiliated spent seven years in the community, Wanfang won three years running, and Yizhu grew from service learning to first prize. Start with a seed award and grow the plan each year.", "跨世代共學": "Learning across generations", "學生和長輩一起種田、訪談工藝師、記錄家族記憶。評審最看重的「民眾參與」，就是讓社區的人不只是觀眾，而是一起做的人。": "Students farm, interview craftspeople and record family memories with elders. Participation, which judges value most, means local people do the work with you rather than watch.", "用專長帶進社區": "Bring your skills to the community", "把阿卡貝拉帶回部落傳承族語、把月世界變成裝置藝術場域、用遊戲設計課連結家鄉。專長讓提案有創意，也讓社區願意參與。": "A cappella to pass on a tribal language, Moon World as an art site, game design to connect with home. Skills make a proposal creative and make the community want to join.", "容易落選": "Likely to miss", "常見問題": "Common problems", "只是學生去社區「辦一場活動」，居民沒有參與規劃或執行": "Students just \"hold an event\" in the community; residents do not help plan or run it", "議題太大（「關懷高齡化」），看不出是哪個社區、哪些人": "The issue is too broad (\"caring for an ageing society\") with no clear place or people", "沒有預算表，或經費大多花在器材與餐費": "No budget table, or most money goes to equipment and meals", "計畫結束就停，沒寫明年誰接手、經費從哪來": "The plan stops when it ends, with no one named to continue and no funding", "決選簡報超過 8 分鐘，或只念投影片、答不出評審問題": "The final talk runs over 8 minutes, reads the slides, or cannot answer the judges", "把一個社區議題寫成提案": "Turn a community issue into a proposal", "依決選四個評分項目填寫，右邊即時組出提案摘要並提醒缺口。內容只存在這台裝置的瀏覽器。": "Fill in the four final scoring items; the right side builds a summary and flags gaps. Entries stay in this browser only.", "社區與議題：在哪裡、發生什麼事": "Community and issue: where, and what is happening", "寫出地名、對象和數字，越具體越好": "Give the place, the people and numbers; the more specific the better", "提案動機：我們為什麼在意": "Motivation: why we care", "民眾參與（30%）：社區裡誰會一起做": "Participation (30%): who in the community will work with us", "創意（30%）：我們的做法有什麼不同": "Creativity (30%): what makes our approach different", "影響力（20%）：做完後社區會有什麼改變": "Impact (20%): what will change afterwards", "永續性（20%）：明年怎麼繼續": "Sustainability (20%): how it continues next year", "提案類別": "Track", "預估預算（萬元）": "Estimated budget (NT$10k)", "清空重填": "Clear and restart", "✓ 社區議題有具體數字": "✓ The issue has specific numbers", "✓ 民眾參與有人數與身分": "✓ Participation has numbers and roles", "✓ 預算 80,000 元，在首獎上限 150,000 元內": "✓ Budget NT$80,000, within the NT$150,000 first-prize cap", "複製到摘要表": "Copy to summary form", "對照決選四項評分，修到能進工作坊": "Revise against the four final criteria until you reach the workshop", "勾選提案已寫到的項目，右邊依決選比重（30／30／20／20）估算完整度。這是自我檢核，不代表評審結果。": "Tick what your proposal already covers; the right estimates completeness using the final weights (30/30/20/20). This is a self-check, not a judges' result.", "寫出社區裡哪些人一起參與（人數、身分）": "Say who in the community takes part (numbers, roles)", "居民參與規劃或執行，不只是來參加活動": "Residents help plan or run it, not just attend", "有社區組織、里辦公室或店家合作": "A community group, village office or local shop is a partner", "說明做法和一般社區活動有什麼不同": "Explain how the approach differs from typical community events", "結合團隊專長或在地特色": "Draws on the team's skills or local character", "已經試做過一次並附照片": "Already tried once, with photos", "寫出預期改變與數字（人次、場次、產出）": "State expected changes with numbers (attendance, sessions, outputs)", "說明受益的是哪些人": "Say who benefits", "寫出明年誰接手、怎麼延續": "Say who takes over next year and how it continues", "列出預算表與其他經費來源": "Include a budget table and other funding sources", "計畫結束後留下可持續使用的成果": "Leaves something that keeps being used after the plan ends", "先把社區議題與參與的人寫具體": "First make the issue and the people involved specific", "決選工作坊 8 分鐘簡報": "The 8-minute final talk", "第 1 分鐘：用一張照片說出社區的問題": "Minute 1: show the community's problem with one photo", "第 2–3 分鐘：誰一起做、怎麼分工（民眾參與）": "Minutes 2–3: who works with you and how tasks are shared (participation)", "第 4–5 分鐘：做法的創意與已經試做的成果": "Minutes 4–5: the creative idea and what you have already tried", "第 6–7 分鐘：預期影響與數字、預算怎麼用": "Minutes 6–7: expected impact with numbers, and how the budget is used", "第 8 分鐘：明年誰接手、經費從哪來": "Minute 8: who takes over next year and where the money comes from", "問答 7 分鐘：最多 2 人出席，事先分好誰回答哪類問題": "7-minute Q&A: at most 2 people; decide in advance who answers which questions", "預算怎麼編": "Building the budget", "依活動列項：材料、印刷、講師、場地、保險、交通": "List by activity: materials, printing, speakers, venue, insurance, transport", "每項寫數量 × 單價，合計對得上申請金額": "Write quantity × unit price for each; the total must match the amount requested", "寫出其他經費來源（學校、里辦公室、社區捐助）": "Name other funding sources (school, village office, local donations)", "未立案團隊得獎需填專款專用授權書，指定代領單位": "Unregistered winning teams sign an earmarked-funds authorization naming who receives the money", "把社區一家寫進學習歷程": "Write Family of Communities into your portfolio", "提案、執行、成果發表，都是很好的多元表現與自主學習素材。填完下面欄位，會組出多元表現簡述（100 字以內）和反思草稿。": "Proposing, carrying out and presenting results all make strong portfolio and self-directed learning material. Fill in the fields to build a 100-character summary and a reflection draft.", "我的角色": "My role", "我們做了什麼": "What we did", "最難的時刻與我的做法": "The hardest moment and what I did", "成果數字與獎項": "Results and awards", "我學到什麼": "What I learned", "和未來科系的連結": "Link to my future major", "多元表現簡述": "Portfolio summary", "73 / 100 字": "73 / 100 characters", "反思草稿": "Reflection draft", "複製兩段文字": "Copy both", "提案階段": "Proposal stage", "社區踏查照片與訪談紀錄": "Field-visit photos and interview notes", "計畫書與預算表各版本": "Each version of the plan and budget", "決選簡報與評審提問": "Final slides and the judges' questions", "執行期間": "While carrying it out", "每場活動的參與人數與居民回饋": "Attendance and residents' feedback at each event", "經費支出明細": "Spending records", "社區夥伴的分工與會議紀錄": "Partners' roles and meeting notes", "結束後": "Afterwards", "成果報告與影片": "Results report and video", "得獎證明與新聞報導": "Award certificate and news coverage", "寫一段：我對這個社區的看法有什麼改變": "Write a paragraph: how my view of this community changed", "資料整理自信義房屋社區一家官網（活動辦法、獲獎名單），以及中央社、聯合報、經濟日報、天下 CSR、風傳媒等報導（2026 年 12 月整理）。本站為教學整理，非主辦單位官方網站；請以": "Compiled from the Family of Communities website (rules and winner lists) and reports by CNA, United Daily News, Economic Daily News, CommonWealth CSR and Storm Media (December 2026). This is a teaching guide, not the organizer's official site; follow the latest announcements on the", "社區一家官網": "Family of Communities website", "最新公告為準。": ".", "七站路線": "Seven-station route", "搜尋：食農、眷村、長輩、海洋…": "Search: farming, military village, elders, ocean…", "搜尋提案": "Search proposals", "例：學校旁的老市場攤商平均 70 歲，年輕人不再來，攤位一年少了 8 攤": "e.g. stall owners at the old market by the school average 70; young people stopped coming and 8 stalls closed in a year", "例：同學的阿嬤在市場賣菜 40 年，攤位可能明年收掉": "e.g. a classmate's grandmother has sold vegetables there for 40 years and may close next year", "例：12 位攤商阿姨口述市場故事；里長協助借場地；國小學童參加市場尋寶": "e.g. 12 stall owners tell market stories; the village chief lends a venue; primary pupils join a market treasure hunt", "例：學生和攤商合作設計「市場食譜卡」，掃 QR code 聽阿姨講料理故事": "e.g. students and stall owners design \"market recipe cards\" with QR codes to hear the cooks' stories", "例：印製 500 份食譜卡、辦 4 場市場導覽，預計帶進 300 位新客人": "e.g. print 500 recipe cards and run 4 market tours, bringing about 300 new customers", "例：導覽納入學校社團課程，由學弟妹接手；攤商自治會負責更新食譜卡": "e.g. tours become part of a school club, taken over by younger students; the stall association updates the cards", "完整度": "Completeness", "例：社區一家中學師生組提案小組組長，負責訪談與簡報": "e.g. leader of a secondary-school proposal team, in charge of interviews and the presentation", "例：和 12 位攤商合作製作市場食譜卡，辦 4 場導覽": "e.g. made market recipe cards with 12 stall owners and ran 4 tours", "例：攤商一開始不想受訪，我們先幫忙收攤三週，才慢慢聽到故事": "e.g. stall owners refused interviews at first, so we helped them pack up for three weeks before hearing their stories", "例：吸引 300 位新客人，獲 2027 社區一家楷模獎": "e.g. drew 300 new customers and won a 2027 model award", "例：社區營造不是替別人做事，而是和別人一起做事": "e.g. community building is not doing things for people but doing them with people", "例：想讀城鄉規劃，研究傳統市場的轉型": "e.g. I want to study urban and rural planning and research how traditional markets change", "社區一家提案站": "Family of Communities", "獎學金與計畫申請": "Scholarships & programs", "海外圓夢提案站": "Overseas Dream Fund", "青志獎提案站": "Volunteer Award", "青培計畫提案站": "Science Talent Program", "全部總覽": "Overview", "台新志工菁英獎提案站": "Taishin Volunteer Award", "獎學金與計畫申請系列": "Scholarships and programs series", "切換為中文": "Switch to Chinese", "奇美藝術獎準備站": "Chi Mei Arts Award", "企業獎學金申請站": "Company Scholarships", "2027 年預計 3/1 開放報名": "Registration expected to open 1 Mar 2027", "沒有符合的提案，換個條件試試。": "No matching proposals. Try other filters.", "！社區議題沒有數字，寫出人數、年齡或變化": "! The issue has no numbers; add how many people, ages or changes", "！民眾參與要寫出社區裡多少人、哪些身分一起做": "! Participation should say how many local people take part and in what roles", "！找社區組織或居民一起參與，不只是學生自己做": "! Bring in community groups or residents, not just students", "！影響力沒有數字：補上場次、人次或產出": "! Impact has no numbers: add sessions, attendance or outputs", "！永續性要寫出明年誰接手、怎麼延續": "! Sustainability should say who takes over next year and how it continues", "提案完整，開始練 8 分鐘簡報": "Proposal complete; start practising the 8-minute talk", "有基礎，先補民眾參與與永續": "A good start; strengthen participation and sustainability first"};window.__I18N_RE=[["^距 (\\d+) 年開放報名約 (\\d+) 天$", "About $2 days until $1 registration opens"], ["^顯示 (\\d+) 件$", "Showing $1"], ["^(\\d+) 件$", "$1"], ["^(\\d+)・首獎$", "$1 · First prize"], ["^(\\d+)・楷模獎$", "$1 · Model award"], ["^✓ 預算 ([\\d,.]+) 元，在首獎上限 ([\\d,]+) 元內$", "✓ Budget NT$$$1, within the NT$$$2 first-prize cap"], ["^！預算 ([\\d,.]+) 元，超過首獎上限 ([\\d,]+) 元，請縮小規模或找其他經費$", "! Budget NT$$$1 exceeds the NT$$$2 first-prize cap; scale down or find other funding"], ["^(\\d+) / 100 字$", "$1 / 100 characters"]];window.__TOUR=[["", "", "歡迎來到社區一家提案站", "這裡帶高中生和老師，把一個社區議題寫成能進決選的提案，再寫進學習歷程。大約一分鐘看完導覽。", "Welcome to the Family of Communities guide", "This site helps students and teachers turn a community issue into a proposal that reaches the final, then into a portfolio entry. About a minute."], ["about", "#route", "七站路線", "每一站是一個步驟，建議從左到右依序走。手機上可以左右滑動。", "Seven stations", "Each station is one step; go left to right. Swipe sideways on a phone."], ["about", "#v-about .figs", "認識計畫", "四個類別、獎助金額、全年流程，以及高中生適合哪一類。", "Know the program", "Tracks, grant amounts, the yearly timeline and which track suits high schoolers."], ["cases", "#v-cases .tools", "歷屆得獎", "中學師生組與築夢個人類的得獎提案，可依類別與議題篩選。", "Past winners", "Winning proposals in the secondary-school and individual tracks, filterable by track and topic."], ["news", "#newsList", "新聞報導", "近兩年的提案趨勢與得主故事。", "News", "Proposal trends and winners' stories from the past two years."], ["analysis", "#v-analysis .grid2", "可行性分析", "決選四項比重，以及得獎案例的議題分布。", "Feasibility", "The four final-round weights and the topics of winning cases."], ["ideate", "#v-ideate .out-box", "發想提案", "依評分項目填寫，右邊即時組出提案摘要並檢查預算。內容只存在你的瀏覽器。", "Draft a proposal", "Fill in the scoring items; the right builds a summary and checks the budget. Entries stay in your browser."], ["revise", "#critList", "修正檢核", "勾選檢核項目算出完整度；下方有 8 分鐘簡報與預算編列建議。", "Revise", "Tick the checklist to see completeness; tips for the 8-minute talk and budget are below."], ["record", "#v-record .out-box", "歷程撰寫", "組出 100 字簡述與反思草稿，一鍵複製。", "Portfolio", "Build a 100-character summary and reflection, copied in one click."], ["", "nav.series", "切換與重看", "從這裡切換到其他提案站、一鍵切換中英文，或隨時重看導覽。", "Switch and replay", "Switch to other guides, toggle Chinese/English, or replay this tour anytime."]];</script>
+<script>{
+const D=window.__I18N||{},RU=(window.__I18N_RE||[]).map(r=>[new RegExp(r[0]),r[1]]),TOUR=window.__TOUR||[],SITE=window.__SITE||"x";
+const SKIP="script,style,textarea,pre,.draft,#o-line,#o-title,#o-sum,#o-sk,#r-short,#r-long,[data-noi18n]";
+const ATTR=["placeholder","aria-label","title"];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let L=store.get("pf-lang")==="en"?"en":"zh";
+const orig=new WeakMap();
+const tr=s=>{const t=s.trim();if(!t)return null;if(Object.prototype.hasOwnProperty.call(D,t))return s.replace(t,D[t]);for(const [re,rep] of RU){if(re.test(t))return s.replace(t,t.replace(re,rep))}return null};
+const doText=n=>{if(!n.parentElement||n.parentElement.closest(SKIP))return;
+  if(!orig.has(n)){if(!/[一-鿿]/.test(n.nodeValue))return;orig.set(n,n.nodeValue)}
+  const zh=orig.get(n);const want=L==="en"?(tr(zh)??zh):zh;
+  if(n.nodeValue!==want)n.nodeValue=want};
+const doEl=el=>{if(el.closest&&el.closest("[data-noi18n]"))return;for(const a of ATTR){if(!el.hasAttribute(a))continue;const k="data-zh-"+a;
+  if(!el.hasAttribute(k)){const v=el.getAttribute(a);if(!/[一-鿿]/.test(v))continue;el.setAttribute(k,v)}
+  const zh=el.getAttribute(k);const want=L==="en"?(tr(zh)??zh):zh;if(el.getAttribute(a)!==want)el.setAttribute(a,want)}};
+const run=root=>{if(root.nodeType===3){doText(root);return}if(root.nodeType!==1)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())doText(n);
+  doEl(root);root.querySelectorAll("[placeholder],[aria-label],[title]").forEach(doEl)};
+let zhTitle=document.title;
+const all=()=>{run(document.body);document.title=L==="en"?(D[zhTitle]||zhTitle):zhTitle;document.documentElement.lang=L==="en"?"en":"zh-Hant";
+  const b=document.getElementById("sx-lang");if(b){b.textContent=L==="en"?"中文":"EN";b.setAttribute("aria-label",L==="en"?"切換為中文":"Switch to English")}
+  const t=document.getElementById("sx-tour");if(t)t.textContent=L==="en"?"Tour":"導覽";};
+new MutationObserver(ms=>{if(L!=="en"){for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===3&&/[一-鿿]/.test(n.nodeValue)&&!orig.has(n))orig.set(n,n.nodeValue)});return}
+  for(const m of ms)m.addedNodes.forEach(run)}).observe(document.body,{childList:true,subtree:true});
+document.getElementById("sx-lang")?.addEventListener("click",()=>{L=L==="en"?"zh":"en";store.set("pf-lang",L);all();if(tourOn)drawStep()});
+all();
+
+// tour
+let tourOn=false,i=0;const ov=document.createElement("div");ov.id="sx-tour-ov";ov.setAttribute("data-noi18n","");
+ov.innerHTML='<div class="sx-hole"></div><div class="sx-card" role="dialog" aria-modal="true" aria-labelledby="sx-t"><div class="sx-step"></div><h3 id="sx-t"></h3><p></p><div class="sx-btns"><button type="button" class="sx-skip"></button><span></span><button type="button" class="sx-prev"></button><button type="button" class="sx-next"></button></div></div>';
+document.body.appendChild(ov);
+const hole=ov.querySelector(".sx-hole"),card=ov.querySelector(".sx-card");
+const place=()=>{const s=TOUR[i];const el=s[1]?document.querySelector(s[1]):null;const vw=innerWidth,vh=innerHeight;
+  if(el){const r=el.getBoundingClientRect();const p=8;hole.style.cssText=`display:block;left:${r.left-p}px;top:${r.top-p}px;width:${r.width+p*2}px;height:${Math.min(r.height+p*2,vh)}px`;
+    const cw=Math.min(380,vw-24);card.style.width=cw+"px";const ch=card.offsetHeight;
+    let top=r.bottom+16;if(top+ch>vh-12)top=r.top-ch-16;if(top<12)top=Math.max(12,vh-ch-12);
+    let left=Math.min(Math.max(12,r.left),vw-cw-12);card.style.left=left+"px";card.style.top=top+"px";}
+  else{hole.style.cssText="display:block;left:50%;top:50%;width:0;height:0";const cw=Math.min(420,vw-24);card.style.width=cw+"px";card.style.left=(vw-cw)/2+"px";card.style.top=Math.max(12,(vh-card.offsetHeight)/2)+"px"}};
+const drawStep=()=>{const s=TOUR[i],en=L==="en";
+  ov.querySelector(".sx-step").textContent=`${i+1} / ${TOUR.length}`;ov.querySelector("h3").textContent=en?s[4]:s[2];ov.querySelector("p").textContent=en?s[5]:s[3];
+  ov.querySelector(".sx-skip").textContent=en?"Skip":"略過";ov.querySelector(".sx-prev").textContent=en?"Back":"上一步";ov.querySelector(".sx-next").textContent=i==TOUR.length-1?(en?"Done":"完成"):(en?"Next":"下一步");
+  ov.querySelector(".sx-prev").disabled=i==0;
+  if(s[0]&&location.hash!=="#"+s[0])location.hash=s[0];
+  setTimeout(()=>{const el=s[1]?document.querySelector(s[1]):null;if(el)el.scrollIntoView({block:"center",behavior:"instant"});setTimeout(place,60)},60)};
+const open=()=>{if(!TOUR.length)return;tourOn=true;i=0;ov.classList.add("on");drawStep();ov.querySelector(".sx-next").focus()};
+const close=()=>{tourOn=false;ov.classList.remove("on");store.set("sx-tour-"+SITE,"1");document.getElementById("sx-tour")?.focus()};
+ov.querySelector(".sx-next").onclick=()=>{if(i<TOUR.length-1){i++;drawStep()}else close()};
+ov.querySelector(".sx-prev").onclick=()=>{if(i>0){i--;drawStep()}};
+ov.querySelector(".sx-skip").onclick=close;
+addEventListener("keydown",e=>{if(!tourOn)return;if(e.key==="Escape")close();if(e.key==="ArrowRight")ov.querySelector(".sx-next").click();if(e.key==="ArrowLeft")ov.querySelector(".sx-prev").click()});
+addEventListener("resize",()=>{if(tourOn)place()});addEventListener("scroll",()=>{if(tourOn)place()},{passive:true});
+document.getElementById("sx-tour")?.addEventListener("click",open);
+if(!store.get("sx-tour-"+SITE))setTimeout(open,700);
+}
+</script>
+</body>
+</html>
