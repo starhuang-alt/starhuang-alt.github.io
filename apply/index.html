@@ -14,6 +14,19 @@ h1{margin:0 0 8px;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:.02em}
 header p{margin:0;color:#cbd5e1;max-width:720px}
 header a.back{color:#cbd5e1;font-size:.9rem;text-decoration:none;display:inline-block;margin-bottom:14px}
 .lang{float:right;border:1px solid #64748b;border-radius:999px;background:none;color:#fff;padding:6px 14px;font:inherit;cursor:pointer}
+.tourbtn{float:right;margin-right:8px;border:0;border-radius:999px;background:#fff;color:#1f2937;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+#tov{position:fixed;inset:0;z-index:50;display:none}#tov.on{display:block}
+#tov .hole{position:absolute;border-radius:18px;box-shadow:0 0 0 9999px rgba(15,23,42,.62);transition:all .25s ease;pointer-events:none}
+#tov .tc{position:absolute;background:#fff;color:#1f2937;border-radius:16px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3);width:min(380px,calc(100vw - 24px))}
+#tov .tc h3{margin:2px 0 6px;font-size:1.15rem;line-height:1.4}
+#tov .tc .st{font-size:.8rem;color:#5b6472;margin:0}
+#tov .tc dl{margin:0 0 12px;font-size:.92rem}#tov .tc dt{font-weight:700;margin-top:6px}#tov .tc dd{margin:0;color:#374151}
+#tov .tc p.t{margin:0 0 12px;font-size:.95rem}
+#tov .tb{display:flex;gap:8px;align-items:center}#tov .tb span{flex:1}
+#tov button{font:inherit;font-weight:700;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #1f2937;background:#fff;color:#1f2937;cursor:pointer}
+#tov .nx{background:#1f2937;color:#fff}#tov .sk{border-color:transparent;color:#5b6472;padding-inline:4px}#tov button:disabled{opacity:.35;cursor:default}
+#tov a.go{display:inline-block;margin:0 0 10px;font-weight:700;font-size:.92rem}
+@media(prefers-reduced-motion:reduce){#tov .hole{transition:none}}
 main{padding:40px 24px 64px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
@@ -43,6 +56,7 @@ footer{color:var(--mute);font-size:.85rem;text-align:center;padding:0 24px 40px}
 <body>
 <header><div class="wrap">
 <button class="lang" id="lang">English</button>
+<button class="tourbtn" id="tourbtn" data-zh="逐站導覽" data-en="Guided tour">逐站導覽</button>
 <a class="back" href="../" data-zh="← 教學作品集" data-en="← Teaching portfolio">← 教學作品集</a>
 <h1 data-zh="獎學金與計畫申請" data-en="Scholarships and Programs">獎學金與計畫申請</h1>
 <p data-zh="帶學生從認識計畫、觀摩學長姐、發想題目，一路修到能入選，最後寫成學習歷程。每個提案站都整理了官方規則、歷屆入選名單、新聞報導與可行性分析。" data-en="Guides that take students from understanding a program and studying past winners, through ideation and revision, to a portfolio entry. Each site gathers the official rules, past selections, news coverage and a feasibility analysis.">帶學生從認識計畫、觀摩學長姐、發想題目，一路修到能入選，最後寫成學習歷程。每個提案站都整理了官方規則、歷屆入選名單、新聞報導與可行性分析。</p>
@@ -59,6 +73,7 @@ footer{color:var(--mute);font-size:.85rem;text-align:center;padding:0 24px 40px}
 </section>
 </div></main>
 <footer data-zh="設計：黃子欣老師（新北市康橋高級中學）・資料整理自各計畫官網、簡章、入選名單與新聞報導，日期以官方最新公告為準" data-en="Designed by 黃子欣 (Kang Chiao International School, New Taipei) · Compiled from official sites, guidelines, selection lists and news; check the latest official notices for dates">設計：黃子欣老師（新北市康橋高級中學）・資料整理自各計畫官網、簡章、入選名單與新聞報導，日期以官方最新公告為準</footer>
+<div id="tov" role="dialog" aria-modal="true" aria-labelledby="tt"><div class="hole"></div><div class="tc"><p class="st" id="tst"></p><h3 id="tt"></h3><div id="tbody"></div><div class="tb"><button class="sk" id="tsk"></button><span></span><button id="tpv"></button><button class="nx" id="tnx"></button></div></div></div>
 <script>
 const S=[
 {dir:"dream",c:"#1f5bd6",zh:"海外圓夢提案站",en:"Overseas dream fund guide",live:"https://claude.ai/artifact/76cZfnetGkmtooLY8esvR1",wzh:"第 2 梯次預計 116 年上半年開放",wen:"Round 2 expected in the first half of 2027",dzh:"教育部青年署「青年百億海外圓夢基金計畫」：築夢工場組自主提案出國蹲點，海外翱翔組參加開好的行程。",den:"The Ministry of Education's NT$10 billion overseas dream fund: self-proposed overseas placements or ready-made group programs.",fzh:["40 個築夢工場入選案","新聞報導、官員提醒與 116 年新制","一句話企劃、評分檢核、寫給海外機構的信"],fen:["40 selected self-proposed projects","News, officials' tips and 2027 rule changes","One-line pitch, scoring checklist, outreach email"]},
@@ -85,6 +100,44 @@ document.getElementById("lang").textContent=z?"English":"中文";
 document.documentElement.lang=z?"zh-Hant":"en";}
 document.getElementById("lang").onclick=()=>{L=L==="zh"?"en":"zh";try{localStorage.setItem("pf-lang",L)}catch(e){}draw()};
 draw();
+
+// 逐站導覽：[dir 或選擇器, 中標題, 中內容{是什麼,適合誰,時程,網站怎麼用}, 英標題, 英內容]
+const TG=[
+["", "七個計畫，一次看懂", {t:"這裡收了七個高中生可以申請的計畫與獎學金。導覽會一張卡片一張卡片介紹：它是什麼、適合誰、什麼時候申請、網站怎麼用。約兩分鐘。"},"Seven programs at a glance",{t:"Seven programs and scholarships high schoolers can apply for. The tour introduces each card: what it is, who it suits, when to apply and how to use its site. About two minutes."}],
+["dream","海外圓夢提案站",{a:"教育部青年署出經費，讓 15–30 歲青年自己提案出國蹲點，或參加開好的海外行程。",b:"有一項專長、想把海外經驗帶回台灣解決問題的學生。",c:"第 2 梯次預計 116 年上半年開放。",d:"先看 40 個入選案，再用「一句話企劃」寫出誰去、跟誰合作、帶回什麼；修正站可寫給海外機構的信。"},"Overseas Dream Fund",{a:"Government funding for ages 15–30 to propose an overseas placement or join a ready-made program.",b:"Students with a skill who want to bring overseas experience back to Taiwan.",c:"Round 2 expected in the first half of 2027.",d:"Study 40 selected projects, then write a one-line pitch: who goes, with whom, and what comes back. The revise station drafts an email to the host."}],
+["volunteer","青志獎提案站",{a:"青年署的志工團隊競賽，以當年度已完成的服務成果參賽，最高獎金 10 萬元。",b:"6 人以上、長期經營服務的社團或團隊。",c:"第 4 屆收件到 115/12/21 中午。",d:"看第 3 屆高中職組 24 支決選隊，用服務方案摘要整理成果，倒數清單確認截止前要交的東西。"},"Youth Volunteer Award",{a:"A national volunteer-team competition based on service already completed this year, with prizes up to NT$100,000.",b:"Teams of six or more with ongoing service.",c:"Round 4 closes at noon, 21 Dec 2026.",d:"See 24 senior-high finalists, build a service summary and use the countdown checklist before the deadline."}],
+["taishin","台新志工菁英獎提案站",{a:"台新青少年基金會的志工獎，個人或服務性社團以服務事蹟參選，獎金以得主名義捐給公益團體。",b:"一個人也長期服務的國高中生，或服務性社團。",c:"第 28 屆預計 116/9/1–10/31 報名。",d:"看 30 位得主的切入點，切換個人組／社團組評分比重，依五個面向寫服務事蹟並準備面談。"},"Taishin Volunteer Award",{a:"A foundation award for individuals or service clubs; prize money is donated to a charity in the winner's name.",b:"Students who volunteer long-term on their own, or service clubs.",c:"Round 28 expected 1 Sep–31 Oct 2027.",d:"See how 30 winners framed their service, switch weights for individuals and clubs, write a five-part record and prepare for the interview."}],
+["ysd","青培計畫提案站",{a:"科教館的青少年科學人才培育計畫：提出研究計畫，通過後配對大學教授，一路做到臺灣國際科展。",b:"國二到高二、有科展基礎、想做深入研究的學生（每件至多 3 人）。",c:"116 年預計 2 月底到 3 月底申請。",d:"搜尋 181 個通過題目找方向，用研究計畫骨架寫計畫，再練複審簡報、寫信給教授。"},"Science Talent Program",{a:"NTSEC's program: propose research, get a university mentor and aim for the Taiwan International Science Fair.",b:"Grades 8–11 with science fair experience (up to 3 per project).",c:"2027 applications expected late Feb to late Mar.",d:"Search 181 accepted topics, draft with the proposal skeleton, then practise the interview and write to a professor."}],
+["sinyi","信義房屋社區一家",{a:"信義房屋的全民社造行動計畫：提出社區行動計畫，得獎後拿圓夢金去執行，中學師生組首獎最高 15 萬、個人類 20 萬。",b:"想和社區居民一起解決在地問題的師生或個人。",c:"116 年預計 3/1–4/30 報名，9/30 公告。",d:"看中學師生組得獎提案，依決選四項比重寫提案摘要並檢查預算，最後練 8 分鐘決選簡報。"},"Sinyi Family of Communities",{a:"A community-building program: propose a local action plan and carry it out with the grant; up to NT$150k for school teams and NT$200k for individuals.",b:"Teachers, students or individuals who want to tackle a local issue with residents.",c:"2027 registration expected 1 Mar–30 Apr; results 30 Sep.",d:"Study winning school proposals, draft a summary against the four final criteria with a budget check, then practise the 8-minute talk."}],
+["chimei","奇美藝術獎準備站",{a:"奇美文化基金會的藝術獎，每年 10 名具象美術與音樂人才，每月 3 萬元、為期一年。",b:"美術班、音樂班學生；滿 16 歲可報名，多數得主是大學生，適合提早規劃。",c:"每年 10 月報名，下次是 116 年 10 月。",d:"看第 36、38 屆得主，輸入作品或曲目清單，網站自動檢查年齡、件數、素描與三個時期，再對照拍照錄影規定。"},"Chi Mei Arts Award",{a:"The Chi Mei Culture Foundation's award: 10 figurative artists and musicians a year receive NT$30k a month for a year.",b:"Art and music students; you can apply from 16, but most winners are at university, so plan early.",c:"Every October; next in October 2027.",d:"See round 36 and 38 winners, list your works or pieces for automatic checks on age, count, drawings and periods, then follow the photo and video rules."}],
+["corp","奇鋐獎學金",{a:"奇鋐 AVC 教育基金會的資優學生獎學金（高中 2 萬元），網站同時整理台積電 STEM 人才培育獎學金。都由學校推薦，不用提案。",b:"有資優鑑定或讀科學班的學生；台積電則限合作高中的高二理工班。",c:"奇鋐 9/15–10/15；台積電依各校，多在暑假到 9 月。",d:"先用資格檢查看能申請哪一個，再寫 300 字自述，逐項備齊文件。"},"AVC Scholarship",{a:"The AVC Education Foundation's gifted-student scholarship (NT$20k for senior high); the site also covers TSMC's STEM scholarship. Both are school-nominated, no proposal.",b:"Students with gifted identification or in a science class; TSMC is for grade 11 STEM students at partner schools.",c:"AVC 15 Sep–15 Oct; TSMC varies by school, usually summer to September.",d:"Use the eligibility check, write a 300-character statement and gather each document."}],
+[".common", "每個網站都一樣好上手",{t:"七個網站都走同樣的七站：認識計畫 → 觀摩學長姐 → 新聞 → 可行性分析 → 發想 → 修正檢核 → 歷程撰寫。每站右上角都有「導覽」和中英切換。"},"Every site works the same way",{t:"All seven sites follow the same stations: know the program, past winners, news, feasibility, ideate, revise, portfolio. Each has its own tour and a language switch."}],
+["#cmp", "不知道選哪個？看這張表",{t:"比較七個計畫的對象、要交什麼、得到什麼、適合誰。先找「適合誰」那一列最像自己的，再點進那個網站。"},"Not sure which? Use this table",{t:"Compare who each program is for, what you submit, what you get and who it suits. Find the column that sounds most like you, then open that site."}]];
+const LB={zh:{a:"是什麼",b:"適合誰",c:"什麼時候",d:"網站怎麼用",go:"開啟這個網站 →",nx:"下一步",pv:"上一步",dn:"完成",sk:"略過"},en:{a:"What it is",b:"Who it suits",c:"When",d:"How to use the site",go:"Open this site →",nx:"Next",pv:"Back",dn:"Done",sk:"Skip"}};
+let ti=0;const tov=document.getElementById("tov");
+function tEl(k){if(!k)return null;if(/^[.#]/.test(k))return document.querySelector(k)?.closest(".common")||document.querySelector(k);const i=S.findIndex(s=>s.dir===k);return document.querySelectorAll("#grid .card")[i]}
+function tShow(){const z=L==="zh",st=TG[ti],c=z?st[2]:st[4],lb=LB[z?"zh":"en"],el=tEl(st[0]),card=tov.querySelector(".tc"),hole=tov.querySelector(".hole");
+document.getElementById("tst").textContent=`${ti+1} / ${TG.length}`;document.getElementById("tt").textContent=z?st[1]:st[3];
+const sd=S.find(s=>s.dir===st[0]);
+document.getElementById("tbody").innerHTML=c.t?`<p class="t">${c.t}</p>`:`<dl>${["a","b","c","d"].map(k=>`<dt>${lb[k]}</dt><dd>${c[k]}</dd>`).join("")}</dl>`+(sd?`<a class="go" style="color:${sd.c}" href="../${sd.dir}/">${lb.go}</a>`:"");
+document.getElementById("tpv").textContent=lb.pv;document.getElementById("tpv").disabled=ti===0;document.getElementById("tnx").textContent=ti===TG.length-1?lb.dn:lb.nx;document.getElementById("tsk").textContent=lb.sk;
+const place=()=>{const vw=innerWidth,vh=innerHeight,cw=card.offsetWidth,ch=card.offsetHeight;
+if(!el){hole.style.cssText="left:50%;top:50%;width:0;height:0";card.style.left=(vw-cw)/2+"px";card.style.top=Math.max(12,(vh-ch)/2)+"px";return}
+const r=el.getBoundingClientRect(),p=8;hole.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px`;
+let x,y;if(vw>=760&&r.right+16+cw<vw){x=r.right+16;y=Math.min(Math.max(12,r.top),vh-ch-12)}else if(vw>=760&&r.left-16-cw>0){x=r.left-16-cw;y=Math.min(Math.max(12,r.top),vh-ch-12)}else{x=(vw-cw)/2;y=r.bottom+16+ch<vh?r.bottom+16:Math.max(12,vh-ch-12)}
+card.style.left=x+"px";card.style.top=y+"px"};
+tov.style.position="fixed";hole.style.position="fixed";card.style.position="fixed";
+if(el){const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-20)el.scrollIntoView({block:innerWidth<760?"start":"center"})}place();document.getElementById("tnx").focus()}
+function tOpen(){ti=0;tov.classList.add("on");tShow()}
+function tClose(){tov.classList.remove("on");try{localStorage.setItem("apply-tour","1")}catch(e){}document.getElementById("tourbtn").focus()}
+document.getElementById("tourbtn").onclick=tOpen;
+document.getElementById("tnx").onclick=()=>{if(ti<TG.length-1){ti++;tShow()}else tClose()};
+document.getElementById("tpv").onclick=()=>{if(ti>0){ti--;tShow()}};
+document.getElementById("tsk").onclick=tClose;
+document.addEventListener("keydown",e=>{if(!tov.classList.contains("on"))return;if(e.key==="Escape")tClose();if(e.key==="ArrowRight")document.getElementById("tnx").click();if(e.key==="ArrowLeft")document.getElementById("tpv").click()});
+addEventListener("resize",()=>{if(tov.classList.contains("on"))tShow()});
+document.getElementById("lang").addEventListener("click",()=>{if(tov.classList.contains("on"))tShow()});
+try{if(!localStorage.getItem("apply-tour"))setTimeout(tOpen,500)}catch(e){}
 </script>
 </body>
 </html>
