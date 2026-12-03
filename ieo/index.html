@@ -134,6 +134,7 @@ textarea:focus{outline:3px solid var(--co2);outline-offset:1px}
 .qimg{margin:0 0 12px}.qimg img{max-width:100%;height:auto;border:1px solid var(--line,#d6d3cc);border-radius:8px;background:#fff}
 .qit{margin:0 0 12px;padding-left:1.4em;line-height:1.7}.qit.nob{list-style:none;padding-left:.4em}
 div.hint{border-left:3px solid var(--line,#d6d3cc);padding:6px 12px}div.hint>b{display:block;margin-bottom:4px}div.hint .stem{font-size:15px}.hopts{margin:4px 0 0;padding-left:0;list-style:none;font-size:14px}
+.cls td:first-child,.cls th:first-child{text-align:left}.cls tr.me td{background:rgba(29,78,216,.06)}
 </style>
 </head>
 <body>
@@ -389,6 +390,7 @@ div.hint{border-left:3px solid var(--line,#d6d3cc);padding:6px 12px}div.hint>b{d
 
 
 
+
 <script>
 /* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
 if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
@@ -608,6 +610,19 @@ I18N.add({
 [/^共 (\d+) 題・(經濟學選擇題|金融素養選擇題)（含 TEO (\d+) 題）$/,(m,n,b,t)=>n+" questions · "+(b==="經濟學選擇題"?"Economics MCQs":"Financial literacy MCQs")+" (incl. "+t+" TEO)"],
 [/^TEO 初選：(\d+) 題、90 分鐘，答對 \+4、答錯 −1、不答 0。這裡隨機抽 (\d+) 題照同樣規則計分；選單一年份就是整份考古題。$/,"TEO prelim: $1 questions in 90 minutes, correct +4, wrong −1, blank 0. $2 random questions are scored the same way; pick a single year to sit that whole past paper."]
 ]);
+I18N.add({
+"全班進度":"Class progress",
+"正在連線到雲端進度…":"Connecting to cloud progress…",
+"雲端進度暫時連不上，先存在這台裝置，連上後會自動合併。":"Cloud progress can't be reached yet; saving on this device and merging once connected.",
+"已同步到你的 Claude 帳號：換電腦或手機登入同一個帳號，進度會跟著走。":"Synced to your Claude account: sign in with the same account on another computer or phone and your progress follows you.",
+"這個帳號沒有寫入權限，進度只存在這台裝置；請老師把你加為「參與者」（Contributor）。":"This account can't save to the cloud, so progress stays on this device. Ask your teacher to add you as a Contributor.",
+"雲端空間已滿，進度先存在這台裝置。":"Cloud storage is full; progress is saved on this device for now.",
+"只有老師可以看全班進度。":"Only the teacher can see class progress.",
+"正在讀取全班進度…":"Loading class progress…",
+"學生":"Student","做過題數":"Attempted","經濟":"Econ","金融":"Finance","TEO":"TEO","累計答對率":"Accuracy","待訂正":"To correct","開放題":"Open questions","最近練習":"Last practice","（我）":"(me)",
+"還沒有學生的雲端紀錄。學生用自己的 Claude 帳號登入並做題後，就會出現在這裡。":"No student records yet. Students appear here after they sign in with their own Claude account and practise.",
+"只有用 Claude 帳號登入、而且有寫入權限（貴校組織成員，或被加為「參與者」）的學生才會同步；其他人的進度只存在自己的瀏覽器。":"Only students signed in to Claude with write access (members of your school's organization, or added as Contributors) are synced; everyone else's progress stays in their own browser."
+},[[/^共 (\d+) 位學生有雲端紀錄・依最近練習排序$/,"$1 students with cloud records · most recent first"],[/^學生 (.+)$/,"Student $1"]]);
 
 </script>
 <script>
@@ -637,7 +652,65 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 let Q=[],byId={},OQ=[];
 let store={hist:{},wrong:{},star:{},oq:{},lang:"zh"};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.hist)store=Object.assign(store,s)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const save=()=>{store.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}queuePush()};
+/* ---- 雲端同步：progress/<使用者 id>，老師（擁有者）可讀全班 ---- */
+let DB=null,USER=null,UID=null,sync="off",pushT=null,pushing=false,pushAgain=false,lastRemote="",CLASS=null,isT=false;
+const syncBody=()=>({hist:store.hist,wrong:store.wrong,star:store.star,oq:store.oq,ts:store.ts||0});
+function mergeIn(r){
+  const L0=store,newer=(r.ts||0)>(L0.ts||0);
+  const hist=Object.assign({},r.hist||{});for(const[k,v]of Object.entries(L0.hist)){const o=hist[k];if(!o||v.n>o.n||(v.n===o.n&&!newer))hist[k]=v}
+  const wrong=Object.assign({},r.wrong||{});for(const[k,v]of Object.entries(L0.wrong)){const o=wrong[k];if(!o)wrong[k]=v;else wrong[k]={times:Math.max(o.times,v.times),fixed:newer?o.fixed:v.fixed}}
+  const star=newer?Object.assign({},r.star||{}):Object.assign({},L0.star);
+  const oq=Object.assign({},newer?L0.oq:r.oq||{},newer?r.oq||{}:L0.oq);
+  store=Object.assign(store,{hist,wrong,star,oq,ts:Math.max(L0.ts||0,r.ts||0)});
+  try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}
+}
+function queuePush(){if(sync!=="on")return;clearTimeout(pushT);pushT=setTimeout(push,1500)}
+async function push(){
+  if(sync!=="on")return;if(pushing){pushAgain=true;return}
+  const body=syncBody(),j=JSON.stringify(body);if(j===lastRemote)return;
+  pushing=true;
+  try{await DB.doc("progress/"+UID).set(body);lastRemote=j}
+  catch(e){if(e&&(e.code==="invalid_argument"||e.code==="revoked"||e.code==="not_granted"))sync="ro";else if(e&&e.code==="quota_exceeded")sync="full";render()}
+  pushing=false;if(pushAgain){pushAgain=false;queuePush()}
+}
+async function startSync(){
+  if(!(window.claude&&window.claude.use))return;
+  try{[DB,USER]=await Promise.all([window.claude.use("db"),window.claude.use("user")])}catch(e){return}
+  if(!DB||!USER)return;
+  UID=await USER.id();if(!UID)return;
+  isT=!!(await USER.isOwner());
+  if(isT&&!document.querySelector('.tabs [data-v="class"]'))document.querySelector(".tabs").insertAdjacentHTML("beforeend",'<button role="tab" data-v="class" aria-selected="false">全班進度</button>');
+  sync="wait";render();
+  const tm=setTimeout(()=>{if(sync==="wait"){sync="slow";render()}},10000);
+  DB.doc("progress/"+UID).onSnapshot(d=>{
+    if(d.metadata.hasPendingWrites)return;
+    if(!d.metadata.fromCache)clearTimeout(tm);
+    const r=d.exists?d.data():null;
+    if(r){lastRemote=JSON.stringify({hist:r.hist||{},wrong:r.wrong||{},star:r.star||{},oq:r.oq||{},ts:r.ts||0});mergeIn(r)}
+    if(sync==="wait"||sync==="slow")sync="on";
+    if(sync==="on")queuePush();
+    render();
+  },e=>{clearTimeout(tm);sync="ro";render()});
+  if(isT)DB.collection("progress").onSnapshot(q=>{CLASS=q.docs.filter(d=>d.exists).map(d=>({id:d.id,v:d.data()}));if(view==="class")render()},()=>{CLASS=CLASS||[]});
+}
+const SYNCMSG={off:"進度只存在這台裝置的瀏覽器裡；換裝置或清除瀏覽資料後會重新開始。",wait:"正在連線到雲端進度…",slow:"雲端進度暫時連不上，先存在這台裝置，連上後會自動合併。",on:"已同步到你的 Claude 帳號：換電腦或手機登入同一個帳號，進度會跟著走。",ro:"這個帳號沒有寫入權限，進度只存在這台裝置；請老師把你加為「參與者」（Contributor）。",full:"雲端空間已滿，進度先存在這台裝置。"};
+const syncNote=()=>`<p class="note">${SYNCMSG[sync]}</p>`;
+let classT=null,NAMES={};
+function classView(){
+  if(!isT)return `<div class="panel empty">只有老師可以看全班進度。</div>`;
+  if(!CLASS)return `<div class="panel empty">正在讀取全班進度…</div>`;
+  const ids=CLASS.map(c=>c.id).filter(id=>!(id in NAMES));
+  if(ids.length&&USER&&USER.profiles)USER.profiles(ids).then(ps=>{ids.forEach(id=>NAMES[id]=(ps[id]&&ps[id].name)||"");if(view==="class")render()}).catch(()=>{ids.forEach(id=>NAMES[id]="")});
+  const rows=CLASS.map(({id,v})=>{const h=v.hist||{};let n=0,c=0,d={eco:0,fl:0,teo:0};Object.entries(h).forEach(([k,x])=>{n+=x.n||0;c+=x.c||0;const q=byId[k];if(q)d[q.b]=(d[q.b]||0)+1});
+    const w=Object.entries(v.wrong||{}).filter(([k,x])=>!x.fixed&&byId[k]).length,oq=Object.keys(v.oq||{}).length;
+    return {id,name:NAMES[id]||"",done:d.eco+d.fl+d.teo,d,acc:n?Math.round(c/n*100):0,w,oq,ts:v.ts||0}}).sort((a,b)=>b.ts-a.ts);
+  const day=t=>t?new Date(t).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
+  return `<article class="card"><h2 style="margin:0;font-size:24px">全班進度</h2><p class="count">共 ${rows.length} 位學生有雲端紀錄・依最近練習排序</p>
+  ${rows.length?`<div class="tw"><table class="qt cls"><tr><th>學生</th><th>做過題數</th><th>經濟</th><th>金融</th><th>TEO</th><th>累計答對率</th><th>待訂正</th><th>開放題</th><th>最近練習</th></tr>
+  ${rows.map(r=>`<tr${r.id===UID?' class="me"':""}><td>${esc(r.name||(r.id===UID?"（我）":"學生 "+r.id.slice(-4)))}</td><td>${r.done}</td><td>${r.d.eco}</td><td>${r.d.fl}</td><td>${r.d.teo}</td><td>${r.acc}%</td><td>${r.w}</td><td>${r.oq}</td><td>${day(r.ts)}</td></tr>`).join("")}</table></div>`:`<div class="empty">還沒有學生的雲端紀錄。學生用自己的 Claude 帳號登入並做題後，就會出現在這裡。</div>`}
+  <p class="note">只有用 Claude 帳號登入、而且有寫入權限（貴校組織成員，或被加為「參與者」）的學生才會同步；其他人的進度只存在自己的瀏覽器。</p></article>`;
+}
 let view="practice",openId=null;
 let filt={b:"eco",t:new Set(),y:new Set(),order:"seq",fresh:false};
 let sess=null;const sessions={};let SAMPLE=null,aiOff=false;const busy={};
@@ -825,7 +898,7 @@ function statsView(){
   return `<article class="card"><h2 style="margin:0;font-size:24px">我的進度</h2>
   <div class="score"><div><b>${tot}</b><span>做過的選擇題（共 ${Q.length}）</span></div><div><b>${n?Math.round(c/n*100):0}%</b><span>累計答對率</span></div><div><b>${Object.values(store.wrong).filter(v=>!v.fixed).length}</b><span>待訂正錯題</span></div><div><b>${OQ.filter(o=>oqScore(o).done).length}</b><span>寫過的開放題（共 ${OQ.length}）</span></div></div>
   <h2 style="font-size:15px">各主題：最近一次答對 / 做過</h2><div class="bars">${bars}</div>
-  <p class="note">進度只存在這台裝置的瀏覽器裡；換裝置或清除瀏覽資料後會重新開始。</p>
+  ${syncNote()}
   <div class="nav"><span></span><button class="ghost" data-act="reset">清除全部進度</button></div></article>`;
 }
 function intro(mock){
@@ -838,6 +911,7 @@ function render(){
   document.querySelectorAll("#lang span").forEach(s=>s.classList.toggle("on",s.dataset.l===store.lang));
   if(!Q.length)return;
   if(view==="notes"){app.innerHTML=notesView();return}
+  if(view==="class"){app.innerHTML=classView();return}
   if(view==="keys"){app.innerHTML=document.getElementById(zh()?"keys":"keys-en").innerHTML;return}
   if(view==="open"){app.innerHTML=openId?openView():openList();return}
   if(sess&&!sess.end){const m=sess.kind==="mock"&&!sess.done;app.innerHTML=`<div class="grid"><div class="side panel"><h2>${{practice:"選擇題練習",redo:"錯題訂正",mock:"模擬考"}[sess.kind]}</h2><p>點上方圓圈可跳題。綠色答對、紅色答錯${m?"、藍色已作答":""}。</p><button class="ghost" style="width:100%" data-act="${m?"submit":"finish"}">${m?"提前交卷":"結束並看結果"}</button><p class="count">已作答 ${Object.keys(sess.picks).length} / ${sess.ids.length}</p></div>${qCard()}</div>`;return}
@@ -849,7 +923,7 @@ function render(){
 }
 function start(kind,ids){sess={kind,ids,i:0,picks:{},shown:{},hint:{},done:false,end:false,home:view};sessions[view]=sess;render();scrollTo(0,0)}
 document.getElementById("lang").addEventListener("click",()=>{store.lang=zh()?"en":"zh";save();render();I18N.set(store.lang)});
-document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.v===view&&sess&&sess.end){sess=null;delete sessions[view]}else{view=b.dataset.v;sess=sessions[view]||null}openId=null;render()});
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.v===view&&sess&&sess.end){sess=null;delete sessions[view]}else{view=b.dataset.v;sess=view==="class"?null:sessions[view]||null}openId=null;render()});
 app.addEventListener("input",e=>{const t=e.target;if(!openId)return;const s=store.oq[openId]=store.oq[openId]||{};
   if(t.dataset.ans!==undefined){const k=t.dataset.ans;s[k]=s[k]||{};s[k].txt=t.value;save();const ab=app.querySelector(`[data-ai="${k}"]`);if(ab&&!busy[openId+"/"+k])ab.disabled=t.value.trim().length<15}
   if(t.dataset.sc!==undefined){const k=t.dataset.sc,max=+t.max;let v=t.value===""?"":Math.max(0,Math.min(max,Math.round(+t.value)));s[k]=s[k]||{};s[k].sc=v;save()}});
@@ -893,6 +967,7 @@ app.addEventListener("click",e=>{
   else if(a==="reset"){if(b.dataset.sure){store={hist:{},wrong:{},star:{},oq:{},lang:store.lang};save();render()}else{b.dataset.sure="1";b.textContent="再按一次確認清除"}}
 });
 render();
+startSync();
 if(window.claude&&window.claude.use)window.claude.use("sample").then(x=>{SAMPLE=x;render()}).catch(()=>{});
 I18N.start();I18N.set(store.lang);
 Promise.all([fetch("questions.json").then(r=>r.json()),fetch("open.json").then(r=>r.json()),fetch("teo.json").then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([d,o,t])=>{if(t.length){BANKS.teo=TEOB;d=d.concat(t)}Q=d;Q.forEach(q=>byId[q.id]=q);OQ=o;render()}).catch(()=>{app.innerHTML='<p class="empty">題庫載入失敗，請重新整理頁面。</p>'});
