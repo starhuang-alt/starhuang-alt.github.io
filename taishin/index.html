@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台新志工菁英獎提案站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday learning tool for junior and senior high volunteers, warm and practical
+   IDEA a volunteer story booklet: each station is a stamped page, from knowing the award to writing the portfolio
+   PICTURE the stamped route band on a volunteer-vest orange field; the active page opens below
+   COLOUR white ground, rose dominant field, deep ink, teal accent for awards and good marks, red for warnings
+   TYPE Noto Sans TC 900 titles, 400/500 text
+   LAYOUT laptop: route band full width then content max 1180px; phone: route scrolls sideways, content one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14110f);--ink:light-dark(#1c1714,#f1ebe6);--mute:light-dark(#62574f,#ad9f94);--main:light-dark(#a8326a,#e0609a);--tint:light-dark(#fbeef4,#2a1620);--line:light-dark(#ecd7e1,#3d2632);--acc:light-dark(#0b7a75,#3cc9c1);--red:light-dark(#c42b2b,#ff6b6b);--card:light-dark(#ffffff,#1b1613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{background:var(--main);color:#fff;padding:clamp(22px,3.5vw,40px) max(5vw,16px) 0}
+header.top h1{font-size:clamp(30px,4.6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:900;text-wrap:balance}
+header.top p{margin:0;max-width:64ch;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;align-items:center}
+.meta b{font-weight:700}
+.count{background:#fff;color:var(--main);border-radius:99px;padding:3px 12px;font-weight:900;white-space:nowrap}
+.route{margin-top:22px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.stn{flex:1 0 140px;scroll-snap-align:start;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:14px 10px 18px;text-align:left;position:relative;border-radius:14px 14px 0 0}
+.stn::before{content:"";position:absolute;left:10px;right:0;top:30px;border-top:2px dashed rgba(255,255,255,.5)}
+.stn:last-child::before{width:0;right:auto}
+.stamp{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--main);font-weight:900;font-size:15px;box-shadow:0 0 0 4px rgba(255,255,255,.28)}
+.stn .t{display:block;margin-top:8px;font-weight:700}
+.stn .s{display:block;font-size:13px;opacity:.88}
+.stn[aria-current=true]{background:var(--bg);color:var(--ink)}
+.stn[aria-current=true] .stamp{background:var(--acc);color:#fff;box-shadow:none}
+.stn[aria-current=true]::before{border-color:var(--line)}
+.stn:focus-visible{outline:3px solid #ffe0c9;outline-offset:-3px}
+section.view{display:none}section.view.on{display:block}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:900;text-wrap:balance}
+h3{font-size:19px;margin:0 0 8px;line-height:1.35}
+.lead{color:var(--mute);max-width:72ch;margin:0 0 22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tint{background:var(--tint);border-color:transparent}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin:6px 0 24px}
+.fg{border-top:3px solid var(--ink);padding-top:8px}
+.fg b{display:block;font-size:clamp(28px,3.6vw,40px);font-weight:900;line-height:1.1;white-space:nowrap}
+.fg span{font-size:14px;color:var(--mute)}
+.fg.hot{border-color:var(--main)}.fg.hot b{color:var(--main)}
+ul.clean{margin:0;padding-left:1.2em}ul.clean li{margin:5px 0}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--tint);color:var(--main);font-weight:500;white-space:nowrap}
+.tag.acc{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.tag.red{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+.tag.ink{background:var(--ink);color:var(--bg)}
+.bars .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bars .trk{height:22px;background:var(--tint);border-radius:6px;overflow:hidden}
+.bars .fill{height:100%;background:var(--main);border-radius:6px}
+.bars .fill.a{background:var(--acc)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:14px;color:var(--mute);font-weight:500}
+.tbl td.n{white-space:nowrap;font-weight:700}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.tl li b{white-space:nowrap}.tl li.now b{color:var(--main)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+input,select,textarea{font-size:16px;line-height:1.5;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 25%,transparent)}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 200px;width:auto}
+button.b{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--main);background:var(--main);color:#fff;cursor:pointer}
+button.b.ghost{background:transparent;color:var(--main)}
+button.b:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 35%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font:inherit;font-size:14px;min-height:38px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.case{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.case h4{margin:0;font-size:16px;line-height:1.45}
+.case .where{font-size:14px;color:var(--mute)}
+.case .out{font-size:14px;border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+.case .tg{display:flex;flex-wrap:wrap;gap:6px}
+.note{font-size:13px;color:var(--mute)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:4px}
+.field .hint{font-size:13px;color:var(--mute);margin-top:4px}
+.out-box{background:var(--tint);border-radius:14px;padding:18px;position:sticky;top:12px}
+.warn{color:var(--red);font-size:14px;margin:4px 0}
+.good{color:var(--acc);font-size:14px;margin:4px 0}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.crit{margin-bottom:14px}
+.crit summary{cursor:pointer;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:10px;list-style:none;padding:12px 0;border-bottom:2px solid var(--ink)}
+.crit summary::-webkit-details-marker{display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:3px;accent-color:var(--main)}
+.dial{display:grid;place-items:center;margin:4px 0 10px}.dial svg{width:180px;height:180px}
+.cnt{font-size:13px;color:var(--mute);text-align:right}.cnt.over{color:var(--red);font-weight:700}
+.draft{white-space:pre-wrap;margin:8px 0 12px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.out-box{position:static}}
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}.bars .row{grid-template-columns:6.8em minmax(0,1fr) 3em;font-size:14px}.stn{flex-basis:124px}.tl li{grid-template-columns:6.2em minmax(0,1fr)}.tbl{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="series-css">
+.series{background:#11161c;color:#e8edf3;font:14px/1.4 "Noto Sans TC",system-ui,sans-serif;padding:8px max(5vw,16px);display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center}
+.series b{font-weight:700;margin-right:4px;white-space:nowrap}
+.series a{color:#e8edf3;text-decoration:none;padding:6px 10px;border-radius:99px;white-space:nowrap;min-height:32px;display:inline-flex;align-items:center}
+.series a:hover{background:rgba(255,255,255,.12)}
+.series a[aria-current=page]{background:#fff;color:#11161c;font-weight:700}
+.series a:focus-visible,.series button:focus-visible{outline:2px solid #9cc4ff;outline-offset:2px}
+.series .sx-sp{flex:1}
+.series button{font:inherit;font-weight:700;color:#11161c;background:#fff;border:0;border-radius:99px;padding:6px 14px;min-height:34px;cursor:pointer}
+.series button.sx-ghost{background:transparent;color:#e8edf3;border:1px solid rgba(255,255,255,.5)}
+#sx-tour-ov{position:fixed;inset:0;z-index:9999;display:none}
+#sx-tour-ov.on{display:block}
+#sx-tour-ov .sx-hole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,14,20,.62);transition:all .25s ease;pointer-events:none}
+#sx-tour-ov .sx-card{position:fixed;background:#fff;color:#14181f;border-radius:14px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3);font:15px/1.6 "Noto Sans TC",system-ui,sans-serif}
+#sx-tour-ov h3{margin:2px 0 6px;font-size:19px;line-height:1.35}
+#sx-tour-ov p{margin:0 0 14px}
+#sx-tour-ov .sx-step{font-size:13px;color:#5b6472}
+#sx-tour-ov .sx-btns{display:flex;gap:8px;align-items:center}
+#sx-tour-ov .sx-btns span{flex:1}
+#sx-tour-ov button{font:inherit;font-weight:700;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #14181f;background:#fff;color:#14181f;cursor:pointer}
+#sx-tour-ov .sx-next{background:#14181f;color:#fff}
+#sx-tour-ov .sx-skip{border-color:transparent;color:#5b6472;padding-inline:4px}
+#sx-tour-ov button:disabled{opacity:.35;cursor:default}
+@media(max-width:640px){.series{flex-wrap:nowrap;overflow-x:auto;gap:4px}.series b{display:none}.series .sx-sp{flex:0 0 4px}}
+@media(prefers-reduced-motion:reduce){#sx-tour-ov .sx-hole{transition:none}}
+</style></head>
+<body>
+<nav class="series" aria-label="獎學金與計畫申請系列"><b>獎學金與計畫申請</b><a href="../dream/">海外圓夢提案站</a><a href="../volunteer/">青志獎提案站</a><a href="../ysd/">青培計畫提案站</a><a href="../taishin/" aria-current="page">台新志工菁英獎提案站</a><a href="../apply/">全部總覽</a><span class="sx-sp"></span><button type="button" id="sx-tour" class="sx-ghost">導覽</button><button type="button" id="sx-lang">EN</button></nav>
+<header class="top">
+ <div class="wrap">
+  <h1>台新青少年志工菁英獎：把服務故事說到評審心裡</h1>
+  <p>給國中、高中職個人志工與服務性社團的提案引導站。走完七站：看懂八種獎項、觀摩第 26 屆得主、看新聞裡的故事、找出評審重視的服務、把你的服務事蹟整理成五段、對照評分修改，最後寫進學習歷程。本站為教學整理，非主辦單位官方網站。</p>
+  <div class="meta"><span class="count" id="countdown">第 28 屆預計 116/9/1 開放報名</span><span><b>主辦</b> 台新青少年基金會</span><span><b>官網</b> <a style="color:#fff" href="https://www.taishinyouth.org.tw">taishinyouth.org.tw</a></span></div>
+  <nav class="route" id="route" aria-label="七站路線"></nav>
+ </div>
+</header>
+
+<main>
+<section class="view band" id="v-about"><div class="wrap">
+ <h2>表揚已經做過的服務：個人或社團，每年 9–10 月線上報名</h2>
+ <p class="lead">台新青少年志工菁英獎是專門給國、高中生的志工獎項，已舉辦 26 屆，累計鼓勵超過 8 萬名青少年志工。和青志獎不同，這個獎可以「個人」報名，也可以由服務性社團報名；個人獎金不是發給學生，而是以得主名義捐給得主指定的公益團體。</p>
+ <div class="figs">
+  <div class="fg hot"><b>1,830 件</b><span>第 26 屆報名的服務事蹟</span></div>
+  <div class="fg"><b>150 位</b><span>個人得獎（奉獻獎 120＋入圍 30），約 8%</span></div>
+  <div class="fg"><b>30 位</b><span>傑出志工以上，約 1.6%</span></div>
+  <div class="fg"><b>5 年</b><span>康橋連續獲頒「服務教育楷模獎」</span></div>
+ </div>
+ <div class="grid2">
+  <div class="panel">
+   <h3>誰可以報名</h3>
+   <ul class="clean">
+    <li><b>個人</b>：住在臺灣、就讀國中、高中職、五專（1–3 年級）或同階段實驗教育的在學生</li>
+    <li><b>社團</b>：上述學校的學生社團，成員為 1–3 年級在學生，由 1 名代表報名；成員仍可另外以個人報名</li>
+    <li>曾得獎者不能用同一份事蹟再報，有不同的傑出事蹟則可以</li>
+    <li>全程線上報名，免寄紙本</li>
+   </ul>
+  </div>
+  <div class="panel">
+   <h3>八種獎項</h3>
+   <div class="scroll"><table class="tbl"><thead><tr><th>獎項</th><th>名額</th><th>獎勵</th></tr></thead><tbody id="awardRows"></tbody></table></div>
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel">
+   <h3>評審流程與時程</h3>
+   <ul class="tl">
+    <li><b>9/1–10/31</b><span>線上報名（第 27 屆已於 115/10/31 截止）</span></li>
+    <li><b>初審</b><span>書面審核：文件不全或資格不符不受理</span></li>
+    <li><b>複審</b><span>區域評審＋線上視訊面談，選出奉獻獎 120 位與入圍 30 位</span></li>
+    <li><b>全國評審</b><span>產官學評審團選出傑出志工、全國菁英、親善大使</span></li>
+    <li class="now"><b>次年 1 月底</b><span>公告結果（第 27 屆前 150 名預計 116 年 1 月底公告）</span></li>
+    <li><b>次年 3 月</b><span>臺北全國表揚典禮，各縣市另有表揚；傑出志工參加三天兩夜交流培力</span></li>
+   </ul>
+  </div>
+  <div class="panel tint">
+   <h3>和青志獎怎麼選</h3>
+   <ul class="clean">
+    <li><b>一個人也能報</b>：台新獎有個人組；青志獎要 6 人以上團隊</li>
+    <li><b>國中生可以報</b>：台新獎從國一就能報；青志獎成員要滿 15 歲</li>
+    <li><b>獎金去向不同</b>：台新個人獎金捐給公益團體；青志獎獎金給團隊所屬學校或組織</li>
+    <li><b>時間錯開</b>：台新 9–10 月、青志獎 11–12 月，同一年的服務可以先後報名兩個獎</li>
+   </ul>
+   <p class="note" style="margin-top:8px">聯絡：台新青少年基金會彭小姐 02-7755-6231，service@mail.taishinyouth.org.tw</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-cases"><div class="wrap">
+ <h2>第 26 屆得主：30 位個人與 4 個社團</h2>
+ <p class="lead">名單來自主辦單位網站與新聞報導。有新聞描述的得主附上服務摘要；「切入點」標籤由本站依服務內容判讀。</p>
+ <div class="tools"><input id="q" type="search" placeholder="搜尋：自閉症、偏鄉、技職、國中…" aria-label="搜尋得主"><select id="aw" aria-label="獎項"><option value="">全部獎項</option></select></div>
+ <div class="chips" id="typeChips"></div>
+ <p class="note" id="caseCount"></p>
+ <div class="cases" id="caseList"></div>
+</div></section>
+
+<section class="view band" id="v-news"><div class="wrap">
+ <h2>新聞裡的得主：從自己的經驗出發，用專長解決一個具體問題</h2>
+ <p class="lead">整理 2025–2026 年的報導與主辦單位公告，每則附上原始連結。</p>
+ <div class="cases" id="newsList" style="margin-bottom:22px"></div>
+ <div class="grid2">
+  <div class="panel"><h3>主辦單位說的趨勢</h3>
+   <ul class="clean">
+    <li>青少年志工不再只做傳統的服務學習，而是進一步改變社會</li>
+    <li>許多得主從受助者轉變成主動付出的領導者</li>
+    <li>評審看重主動辨識需求、發起改變的行動力</li>
+    <li>鼓勵把志願服務接軌聯合國永續發展目標（SDGs）</li>
+   </ul>
+  </div>
+  <div class="panel tint"><h3>得獎之後</h3>
+   <ul class="clean">
+    <li>傑出志工以上參加三天兩夜交流培力與參訪，並由副總統接見代表</li>
+    <li>基金會與 Impact Hub Taipei 合辦半年的「未來影響力實驗室」，邀第 13–26 屆得主重聚</li>
+    <li>基金會另設獎助學金，提供家境清寒、品學兼優的得主申請</li>
+    <li>與公共電視合拍紀錄片《Be the Light 青春作夥行》，到校園巡迴放映</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-analysis"><div class="wrap">
+ <h2>影響性與投注心力占六成：評審要看到改變，也要看到你撐過的困難</h2>
+ <p class="lead">以下依第 26 屆得主資料即時計算。學校類型由本站依校名歸類；切入點只統計有服務摘要的 12 位個人。</p>
+ <div class="grid2">
+  <div class="panel"><h3>評分比重</h3>
+   <div class="chips" id="wToggle"><button class="chip" data-g="p" aria-pressed="true">個人組</button><button class="chip" data-g="c" aria-pressed="false">社團組</button></div>
+   <div class="bars" id="wBars"></div>
+  </div>
+  <div class="panel"><h3>30 位得主的學校類型</h3><div class="bars" id="schoolBars"></div><p class="note">技職生、國中生與自學生都在名單中，不是只有明星高中。</p></div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="panel"><h3>得主服務的切入點</h3><div class="bars" id="angleBars"></div><p class="note">一位得主可以有多個切入點。</p></div>
+  <div class="panel"><h3>五個評分項目各看什麼</h3><div class="scroll"><table class="tbl" id="critTbl"></table></div></div>
+ </div>
+ <div class="grid3" style="margin-top:18px">
+  <div class="panel"><h3><span class="tag acc">較易得獎</span> 從自己的故事出發</h3><p>弟弟在美國受惠於聽力篩檢，回台推動制度；新住民二代推動多元文化教育；偏鄉長大的學生回到部落服務。動機真實，占 5% 的「啟發性」與整體說服力都會提高。</p></div>
+  <div class="panel"><h3><span class="tag acc">較易得獎</span> 專長＋特定對象</h3><p>西洋棋陪自閉症孩童、籃球結合英語陪伴弱勢兒童、木工修繕偏鄉校園、音樂與語言關懷弱勢。對象越具體，影響性越容易寫出來。</p></div>
+  <div class="panel"><h3><span class="tag acc">較易得獎</span> 從服務走到倡議</h3><p>向公部門遊說立法、募資百萬推偏鄉藝術、把服務延伸到印度與迦納。影響性看的是「有哪些人因此改變」，以及有沒有號召更多人加入。</p></div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3><span class="tag red">容易落選</span> 常見問題</h3>
+  <ul class="clean">
+   <li>只列時數和活動名稱，沒有寫出受服務者發生了什麼改變</li>
+   <li>只寫順利的部分，看不出遇到什麼困難、怎麼克服（投注心力占 30%）</li>
+   <li>做法和別人一模一樣，沒有自己的創意（創意性占 15%）</li>
+   <li>結尾只寫「我學到很多」，沒有具體的知識技能或價值觀改變（成長性占 20%）</li>
+   <li>社團只寫今年的活動，沒有多年經營、結盟合作與傳承</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="view band" id="v-ideate"><div class="wrap">
+ <h2>把你的服務事蹟整理成五段</h2>
+ <p class="lead">依評選原則的五個項目填寫，右邊即時組出服務事蹟草稿並提醒缺口。內容只存在這台裝置的瀏覽器。</p>
+ <div class="split">
+  <div>
+   <div class="field"><label for="i-why">啟發性：我為什麼開始</label><textarea id="i-why" placeholder="例：國一時看到外婆因聽不懂家鄉話以外的語言而不敢就醫"></textarea><div class="hint">寫一個具體的人或事件，不要只寫「我想幫助別人」</div></div>
+   <div class="field"><label for="i-who">服務對象與我做了什麼</label><textarea id="i-who" placeholder="例：每週兩次到社區關懷據點，替 30 位長輩翻譯藥袋並陪同看診"></textarea></div>
+   <div class="field"><label for="i-imp">影響性：誰因此改變（盡量有數字）</label><textarea id="i-imp" placeholder="例：兩年服務 600 人次；據點因此設立固定的翻譯時段，並招募 12 位同學加入"></textarea></div>
+   <div class="field"><label for="i-hard">投注心力：持續多久、遇到的困難與克服方式</label><textarea id="i-hard" placeholder="例：長輩一開始不信任學生，我先學會台語和客語問候，三個月後才被邀請陪診"></textarea></div>
+   <div class="field"><label for="i-new">創意性：我的做法有什麼不同</label><input id="i-new" placeholder="例：自製圖卡版用藥提醒，用顏色區分早中晚"></div>
+   <div class="field"><label for="i-grow">成長性：我學到的知識技能與想法改變</label><textarea id="i-grow" placeholder="例：學會醫病溝通的基本原則，也決定未來想讀醫學系"></textarea></div>
+   <div class="grid2">
+    <div class="field"><label for="i-group">報名類別</label><select id="i-group"><option value="p">個人</option><option value="c">社團</option></select></div>
+    <div class="field"><label for="i-years">已持續服務（年）</label><input id="i-years" type="number" min="0" step="0.5" inputmode="decimal" placeholder="2"></div>
+   </div>
+   <button class="b ghost" type="button" id="i-reset">清空重填</button>
+  </div>
+  <aside class="out-box" aria-live="polite">
+   <span class="tag">服務事蹟草稿</span>
+   <p class="draft" id="o-sum"></p>
+   <div id="o-check"></div>
+   <button class="b" type="button" id="o-copy" style="margin-top:10px">複製到報名表</button>
+  </aside>
+ </div>
+</div></section>
+
+<section class="view band" id="v-revise"><div class="wrap">
+ <h2>對照評選原則，修到進得了面談</h2>
+ <p class="lead">勾選事蹟已經寫到的項目，右邊依官方比重估算完整度，可切換個人組（5／30／30／15／20）與社團組（5／40／30／15／10）。這是自我檢核，不代表評審結果。</p>
+ <div class="chips" id="gToggle"><button class="chip" data-g="p" aria-pressed="true">個人組</button><button class="chip" data-g="c" aria-pressed="false">社團組</button></div>
+ <div class="split">
+  <div id="critList"></div>
+  <aside class="out-box">
+   <div class="dial"><svg viewBox="0 0 180 180" id="dial" role="img" aria-label="完整度"></svg></div>
+   <div id="dialMsg" style="text-align:center;font-weight:700"></div>
+   <div class="bars" id="critBars" style="margin-top:10px"></div>
+  </aside>
+ </div>
+ <div class="grid2" style="margin-top:22px">
+  <div class="panel">
+   <h3>線上視訊面談怎麼準備</h3>
+   <ul class="clean">
+    <li>複審包含線上視訊面談，評審會從你的事蹟追問</li>
+    <li>準備 1 分鐘自我介紹：我是誰、服務誰、改變了什麼</li>
+    <li>準備一個最難的時刻：當時怎麼想、怎麼做、結果如何</li>
+    <li>把數字背熟：服務多久、多少人次、帶動多少人加入</li>
+    <li>說出下一步：服務怎麼延續、想怎麼擴大</li>
+    <li>環境安靜、鏡頭穩定，事先測試網路與麥克風</li>
+   </ul>
+  </div>
+  <div class="panel tint">
+   <h3>全年準備時間表</h3>
+   <ul class="tl" id="todo"></ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-record"><div class="wrap">
+ <h2>把志工菁英獎寫進學習歷程</h2>
+ <p class="lead">不論入選與否，整理服務事蹟本身就是很好的多元表現。填完下面欄位，會組出多元表現簡述（100 字以內）和反思草稿。</p>
+ <div class="split">
+  <div>
+   <div class="field"><label for="r-role">我的角色與服務期間</label><input id="r-role" placeholder="例：社區長輩陪診翻譯志工，國一到國三"></div>
+   <div class="field"><label for="r-what">我做了什麼</label><input id="r-what" placeholder="例：替長輩翻譯藥袋、陪同看診，並設計圖卡版用藥提醒"></div>
+   <div class="field"><label for="r-hard">最難的時刻與我的做法</label><textarea id="r-hard" placeholder="例：長輩不信任學生，我先學台語與客語問候，三個月後才被邀請陪診"></textarea></div>
+   <div class="field"><label for="r-num">成果數字與獎項</label><input id="r-num" placeholder="例：服務 600 人次，獲第 28 屆台新青少年志工菁英獎奉獻獎"></div>
+   <div class="field"><label for="r-learn">我學到什麼</label><textarea id="r-learn" placeholder="例：溝通不只是語言，更是讓對方感到被尊重"></textarea></div>
+   <div class="field"><label for="r-next">和未來科系的連結</label><input id="r-next" placeholder="例：想讀醫學系，關注高齡與多語族群的就醫權益"></div>
+  </div>
+  <aside class="out-box" aria-live="polite">
+   <span class="tag">多元表現簡述</span>
+   <p class="draft" id="r-short"></p>
+   <div class="cnt" id="r-cnt"></div>
+   <span class="tag" style="margin-top:12px">反思草稿</span>
+   <p class="draft" id="r-long"></p>
+   <button class="b" type="button" id="r-copy">複製兩段文字</button>
+  </aside>
+ </div>
+ <div class="grid3" style="margin-top:22px">
+  <div class="panel"><h3>平時就要留</h3><ul class="clean"><li>每次服務的日期、時數、人次</li><li>受服務者或合作單位的一句回饋</li><li>能看出改變的前後照片或數據</li></ul></div>
+  <div class="panel"><h3>報名與面談</h3><ul class="clean"><li>服務事蹟各版本與修改理由</li><li>面談準備稿與評審提問</li><li>指導老師或合作單位的推薦</li></ul></div>
+  <div class="panel"><h3>得獎之後</h3><ul class="clean"><li>證書、獎章與新聞報導存成 PDF</li><li>交流培力營的學習心得</li><li>寫一段：這段服務如何改變我選擇的方向</li></ul></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">資料整理自台新青少年基金會官網（獎項介紹、報名辦法、評選原則、評審流程、歷屆獲獎者），以及中央社、聯合報、自由時報、經濟日報、工商時報、Yahoo 新聞等報導（2026 年 12 月整理）。本站為教學整理，非主辦單位官方網站；請以 <a href="https://www.taishinyouth.org.tw">台新青少年基金會官網</a> 最新公告為準。</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const AW=[["親善大使獎","1–2 名","以得主名義捐 5 萬元給指定公益團體；證書、獎章"],["全國菁英獎","8–9 名","捐 2 萬元給指定公益團體；證書、獎章"],["傑出志工獎","20 名","捐 1 萬元給指定公益團體；證書、獎章；參加隔年交流活動"],["奉獻獎","120 名","證書、獎章"],["服務獎","不限","審核通過即頒證書（個人或社團）"],["社團影響力獎","3 隊（第 26 屆增為 4 隊）","捐 2 萬元給社團所屬學校作公益活動；獎座"],["宏揚公益獎","主辦遴選","頒給指導教師，不開放報名"],["服務教育楷模獎","主辦遴選","頒給學校，不開放報名"]];
+const ANG={own:"從自身經驗出發",skill:"專長結合服務",policy:"倡議與擴大影響",intl:"走向國際"};
+// [獎項, 姓名, 學校, 學校類型, 摘要, 切入點]
+const W=[
+["親善大使獎","黃寶慧","復興實驗高中","高中","弟弟在美國透過早期聽力篩檢重拾溝通能力，她發現台灣青少年聽力篩檢的制度缺口，創立「青少年聽力保護促進行動」，並向公部門遊說立法。",["own","policy"]],
+["親善大使獎","黃新雅","高中自學生","自學","長期照護 0–2 歲具藥毒癮或愛滋的嬰幼兒，研讀發展心理學並應用在服務中，製作天然副食品、編織毛衣，成為孩子的情感依附。",["skill"]],
+["全國菁英獎","楊可煌","復興實驗高中","高中","創立「台灣青年展團隊」，募資百萬元推動偏鄉藝術共創。",["policy"]],
+["全國菁英獎","李翊甄","曙光女中","高中","遠赴迦納陪伴失學女童學習。",["intl"]],
+["全國菁英獎","陳湘涵","羅東高商 餐飲管理科","技職","從新住民二代的經驗出發，推動多元文化教育。",["own"]],
+["全國菁英獎","周澤恩","慈濟大學附中","高中","把在偏鄉成長的經驗投入部落關懷與人道服務。",["own"]],
+["全國菁英獎","趙子淇","復興實驗高中","高中","以西洋棋陪伴自閉症孩童，建立社交的橋梁。",["skill"]],
+["全國菁英獎","何品潔","華美國際美國學校","國際學校","將藝術結合公益，陪伴自閉症孩童策劃展覽。",["skill"]],
+["全國菁英獎","魏廷宇","義大國際高中","高中","以籃球結合英語學習陪伴弱勢兒童，並把服務延伸到印度。",["skill","intl"]],
+["全國菁英獎","許惟淳","臺南女中","高中","長期投入國內外志工服務，以音樂與語言專長關懷弱勢。",["skill","intl"]],
+["傑出志工獎","劉芸妘","明道高中","高中","",[]],["傑出志工獎","陳彥文","常春藤高中","高中","",[]],["傑出志工獎","黃筱淇","高中自學生","自學","",[]],["傑出志工獎","周渝澄","福營國中","國中","",[]],["傑出志工獎","吳昊翰","國華國中","國中","",[]],["傑出志工獎","劉宇軒","康橋高中","高中","",[]],["傑出志工獎","林靖雯","彰化高商","技職","",[]],["傑出志工獎","黃曉柔","師大附中","高中","",[]],["傑出志工獎","賴芊榕","明道高中","高中","",[]],["傑出志工獎","朱奕安","達德商工 多媒體技術科","技職","",[]],["傑出志工獎","林羿汝","蘭陽女中","高中","",[]],["傑出志工獎","大沼夏希","華美國際美國學校","國際學校","",[]],["傑出志工獎","曾允勛","高中自學生","自學","入鏡公視紀錄片《Be the Light 青春作夥行》，分享做志工要有不放棄的精神。",[]],["傑出志工獎","張家福","臺中高工 電腦機械製圖科","技職","",[]],["傑出志工獎","賈綵婕","文藻外語大學 五專西班牙語文科","技職","",[]],["傑出志工獎","解長融","臺中高工 電子科","技職","",[]],["傑出志工獎","陳嬿竹","南科國際實驗高中","高中","",[]],["傑出志工獎","黃家琪","家齊高中","高中","",[]],["傑出志工獎","賴家弘","高雄美國學校","國際學校","",[]],["傑出志工獎","何英綺","中道高中","高中","",[]],
+["奉獻獎","黃銘暄","臺東女中","高中","投入偏鄉英語教學，並透過說故事、影音創作與社群平台分享客語文化與國際交流經驗。",["own","skill"]],
+["奉獻獎","楊鍾曜","公東高工","技職","結合木工專長參與校園修繕、公益義築與技藝推廣，也投入災後環境整理與物資協助。",["skill"]],
+["社團影響力獎","不落蒂聯盟","三重高中國中部","國中","每月在三重快閃撿菸蒂、設置水溝攔截網，累計攔截逾萬根；製作撿菸拐杖、推動行動劇，並成立加拿大分隊。",["policy","intl"]],
+["社團影響力獎","後山好靚青年志工隊","慈濟大學附中","高中","推動二手物資循環送往偏鄉、宣導台灣狐蝠保育，光復水災後協助安置中心關懷與清潔。",["policy"]],
+["社團影響力獎","誠摯複式童軍團","高雄成功特教學校","特教學校","結合童軍教育與適應體育，辦理親職教育與融合童軍活動，22 場、近 2,000 人次參與。",["skill"]],
+["社團影響力獎","野一片夢之海","高雄中學","高中","2015 年起服務偏鄉學校，以科學、程式、性別教育與情緒支持陪伴學童，設計 60 多套教案、近 30 場營隊。",["skill"]]];
+const NEWS=[
+["第 26 屆頒獎：1,830 件報名、副總統接見","主辦單位指出，許多得主從受助者轉變成主動付出的領導者；本屆 15 所學校獲服務教育楷模獎，臺中北新國中、雲林麥寮高中首次獲獎。","中央社 2026/3/23","https://cna.com.tw/business/chinese/428781"],
+["親善大使獎兩位得主","自學生黃新雅照護藥毒癮與愛滋嬰幼兒；復興實驗高中黃寶慧從弟弟的經驗發現聽力篩檢制度缺口，向公部門遊說立法。","聯合報 2026/3","https://udn.com/news/story/7239/9396193"],
+["臺東 2 位高中生獲奉獻獎","臺東女中黃銘暄推廣客語文化與偏鄉英語，公東高工楊鍾曜以木工專長參與義築與災後整理。縣長表示，青年志工的價值不只在時數，更在主動看見需求。","自由時報 2026/6/10","https://news.ltn.com.tw/news/life/breakingnews/5466840"],
+["康橋連續五年獲服務教育楷模獎","主辦單位介紹：康橋近九成學生長期投入服務，服務性社團包括家族學生會、康橋服務社、扶輪少年服務團、數位志工社、動物關懷社與 SDGs 俱樂部。","台新青少年基金會","https://www.taishinyouth.org.tw/main.php"],
+["第 27 屆主題「認真就不一樣」","基金會首度把歷年得主故事剪成約 15 分鐘紀錄片帶進校園，強調只要懷抱熱忱、持續實踐，每個人都有機會影響他人。","工商時報 2026/10/21","https://www.chinatimes.com/newspapers/20261021000446-260208"],
+["未來影響力實驗室","基金會攜手 Impact Hub Taipei 推出半年青年培力計畫，把社會企業、社會創新與永續思維帶進志工培力，邀第 13–26 屆得主重聚。","經濟日報 2026","https://money.udn.com/money/story/5613/9744950"]];
+const WT={p:[["啟發性",5],["影響性",30],["投注心力",30],["創意性",15],["成長性",20]],c:[["啟發性",5],["影響性",40],["投注心力",30],["創意性",15],["成長性",10]]};
+const CRIT={p:[["啟發性",5,["寫出開始服務的具體人、事或契機","說明為什麼願意持續投入"]],["影響性",30,["寫出受服務者的具體改變","有數字：服務多久、多少人次、影響多少人","說明有沒有號召、組織其他人一起參與"]],["投注心力",30,["寫出持續的時間與頻率","描述最難的一個困難","說明怎麼克服，以及之後怎麼調整"]],["創意性",15,["說明做法和一般服務有什麼不同","創意如何提升成效或凝聚團隊"]],["成長性",20,["寫出學到的具體知識或技能","寫出想法或價值觀的改變，以及未來方向"]]],
+c:[["啟發性",5,["說明社團成立的緣起與目標","附上組織架構與分工"]],["影響性",40,["寫出多年推動的成果與受助者滿意度","有服務場次、人次與受益人數","說明如何帶動校內同學與社區參與"]],["投注心力",30,["列出成員參與人次","與學校或社區其他團體結盟合作","用媒體或社群宣導理念、募集資源"]],["創意性",15,["依受助對象需求設計服務策略","用創意解決服務遇到的困境"]],["成長性",10,["逐年檢討並規劃未來","安排省思分享或服務學習課程"]]]};
+const CT=[["啟發性","動機與緣起：如何開始、是否受特定人事物啟發、有沒有持續投入的動機"],["影響性","對受服務者的影響、有哪些人因此改變、成果深度與廣度、是否號召他人參與"],["投注心力","持續的時間與心力、服務的困難度、遇到的難題與克服方式"],["創意性","是否跳脫既有框架，用自發的創意模式提升成效、凝聚團隊"],["成長性","心靈成長與具體知識技能，是否體會服務與回饋社會的重要"]];
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("tsy:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("tsy:"+k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1600)};
+const copy=async x=>{try{await navigator.clipboard.writeText(x);toast("已複製")}catch(e){toast("無法自動複製，請手動選取")}};
+const bar=(rows,max,acc)=>rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><div class="trk"><div class="fill${acc?" a":""}" style="width:${(r[1]/max*100).toFixed(1)}%"></div></div><span class="v">${esc(r[1])}${esc(r[2]||"")}</span></div>`).join("");
+
+{const d=Math.ceil((new Date("2027-09-01T00:00:00+08:00")-new Date())/864e5);if(d>0)$("#countdown").textContent=`距第 28 屆開放報名約 ${d} 天`;}
+
+const ST=[["about","認識獎項","資格與八種獎項"],["cases","歷屆得主","第 26 屆名單"],["news","新聞報導","得主故事"],["analysis","可行性分析","評審看什麼"],["ideate","整理事蹟","五段服務事蹟"],["revise","修正檢核","對照評選原則"],["record","歷程撰寫","留下學習歷程"]];
+$("#route").innerHTML=ST.map((s,i)=>`<button class="stn" type="button" data-v="${s[0]}"><span class="stamp">${i+1}</span><span class="t">${s[1]}</span><span class="s">${s[2]}</span></button>`).join("");
+const show=()=>{const h=(location.hash||"#about").slice(1),v=ST.some(s=>s[0]==h)?h:"about";document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id=="v-"+v));document.querySelectorAll(".stn").forEach(b=>{const on=b.dataset.v==v;b.setAttribute("aria-current",on);if(on)b.scrollIntoView({block:"nearest",inline:"nearest"})})};
+$("#route").addEventListener("click",e=>{const b=e.target.closest(".stn");if(!b)return;location.hash=b.dataset.v;window.scrollTo({top:0})});
+$("#route").addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;const i=Math.max(0,ST.findIndex(s=>"#"+s[0]==(location.hash||"#about"))),n=Math.max(0,Math.min(ST.length-1,i+(e.key=="ArrowRight"?1:-1)));location.hash=ST[n][0];document.querySelectorAll(".stn")[n].focus()});
+window.addEventListener("hashchange",show);show();
+$("#awardRows").innerHTML=AW.map(a=>`<tr><td style="white-space:nowrap">${esc(a[0])}</td><td>${esc(a[1])}</td><td>${esc(a[2])}</td></tr>`).join("");
+
+// 得主
+let ang="";const RK=["親善大使獎","全國菁英獎","傑出志工獎","奉獻獎","社團影響力獎"];
+$("#aw").innerHTML+=RK.map(r=>`<option>${r}</option>`).join("");
+$("#typeChips").innerHTML=`<button class="chip" data-a="" aria-pressed="true">全部切入點</button>`+Object.entries(ANG).map(([k,v])=>`<button class="chip" data-a="${k}" aria-pressed="false">${v}</button>`).join("");
+const renderCases=()=>{const q=$("#q").value.trim(),w=$("#aw").value;const L=W.filter(x=>(!ang||x[5].includes(ang))&&(!w||x[0]==w)&&(!q||x.slice(0,5).join(" ").includes(q)));
+$("#caseCount").textContent=`顯示 ${L.length} 位`;
+$("#caseList").innerHTML=L.length?L.map(x=>`<article class="case"><div class="tg"><span class="tag ${RK.indexOf(x[0])<2?"acc":""}">${esc(x[0])}</span><span class="tag">${esc(x[3])}</span>${x[5].map(a=>`<span class="tag ink">${esc(ANG[a])}</span>`).join("")}</div><h4>${esc(x[1])}</h4><div class="where">${esc(x[2])}</div>${x[4]?`<div class="out">${esc(x[4])}</div>`:'<div class="out note">官網僅列姓名與學校</div>'}</article>`).join(""):'<p class="note">沒有符合的得主，換個條件試試。</p>'};
+$("#typeChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ang=b.dataset.a;document.querySelectorAll("#typeChips .chip").forEach(x=>x.setAttribute("aria-pressed",x==b));renderCases()});
+$("#q").addEventListener("input",renderCases);$("#aw").addEventListener("change",renderCases);renderCases();
+
+$("#newsList").innerHTML=NEWS.map(n=>`<article class="case"><h4>${esc(n[0])}</h4><div class="where" style="color:var(--ink)">${esc(n[1])}</div><div class="out note"><a href="${esc(n[3])}">${esc(n[2])}</a></div></article>`).join("");
+
+// 分析
+const drawW=g=>{$("#wBars").innerHTML=bar(WT[g].map(r=>[r[0],r[1],"%"]),40)};drawW("p");
+$("#wToggle").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;document.querySelectorAll("#wToggle .chip").forEach(x=>x.setAttribute("aria-pressed",x==b));drawW(b.dataset.g)});
+const ind=W.filter(x=>x[0]!="社團影響力獎"&&x[0]!="奉獻獎");const sc={};ind.forEach(x=>sc[x[3]]=(sc[x[3]]||0)+1);
+$("#schoolBars").innerHTML=bar(Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(r=>[r[0],r[1]," 位"]),Math.max(...Object.values(sc)));
+const withS=W.filter(x=>x[0]!="社團影響力獎"&&x[5].length);const ac={};withS.forEach(x=>x[5].forEach(a=>ac[a]=(ac[a]||0)+1));
+$("#angleBars").innerHTML=bar(Object.entries(ac).sort((a,b)=>b[1]-a[1]).map(r=>[ANG[r[0]],r[1]," 位"]),withS.length,1)+`<p class="note">共 ${withS.length} 位有服務摘要的個人得主。</p>`;
+$("#critTbl").innerHTML=`<thead><tr><th>項目</th><th>看什麼</th></tr></thead><tbody>`+CT.map(c=>`<tr><td style="white-space:nowrap">${esc(c[0])}</td><td>${esc(c[1])}</td></tr>`).join("")+`</tbody>`;
+
+// 整理事蹟
+const IK=["why","who","imp","hard","new","grow","group","years"];
+const idea=store.get("idea",{why:"國一時看到外婆因語言隔閡而不敢就醫",who:"每週兩次到社區關懷據點，替 30 位長輩翻譯藥袋並陪同看診",imp:"兩年服務 600 人次；據點因此設立固定翻譯時段，並招募 12 位同學加入",hard:"長輩一開始不信任學生，我先學會台語和客語問候，三個月後才被邀請陪診",new:"自製圖卡版用藥提醒，用顏色區分早中晚",grow:"學會醫病溝通的基本原則，也決定未來想讀醫學系",group:"p",years:"2"});
+IK.forEach(k=>{const el=$("#i-"+k);el.value=idea[k]||"";el.addEventListener(el.tagName=="SELECT"?"change":"input",()=>{idea[k]=el.value;store.set("idea",idea);renderIdea()})});
+const renderIdea=()=>{const v=k=>(idea[k]||"").trim(),b=k=>v(k)||"＿＿";
+$("#o-sum").textContent=`【啟發性】${b("why")}。\n【服務內容】${b("who")}。\n【影響性】${b("imp")}。\n【投注心力】${b("hard")}。\n【創意性】${b("new")}。\n【成長性】${b("grow")}。`;
+const w=[],g=[],y=+v("years");
+if(v("why").length<10)w.push("啟發性太短：寫出一個具體的人或事件");else g.push("啟發性有具體契機");
+if(!/\d/.test(v("imp")))w.push("影響性沒有數字：補上人次、受益人數或帶動多少人加入");else g.push("影響性有數字");
+if(!/(招募|號召|帶動|加入|組織|成立)/.test(v("imp")+v("who")))w.push("寫出你如何號召或組織他人參與，這是影響性的評選重點");
+if(!/(困難|不信任|失敗|挫折|問題|卻|但)/.test(v("hard")))w.push("投注心力要寫出一個具體困難和克服方式");
+if(!v("new"))w.push("補上創意性：你的做法和一般服務有什麼不同");
+if(!v("grow"))w.push("補上成長性：學到的知識技能與想法改變");
+if(y&&y<1)w.push("服務未滿一年，評審較難看出持續投入，可以先累積再報名");else if(y>=1)g.push(`已持續 ${y} 年`);
+if(idea.group=="c")g.push("社團組影響性占 40%：多寫多年成果與帶動校內參與");
+$("#o-check").innerHTML=g.map(x=>`<p class="good">✓ ${esc(x)}</p>`).join("")+w.map(x=>`<p class="warn">！${esc(x)}</p>`).join("")};
+renderIdea();
+$("#i-reset").addEventListener("click",()=>{IK.forEach(k=>{idea[k]=k=="group"?"p":"";$("#i-"+k).value=idea[k]});store.set("idea",idea);renderIdea()});
+$("#o-copy").addEventListener("click",()=>copy($("#o-sum").textContent));
+
+// 檢核
+let grp="p";const ck=store.get("chk",{});
+const renderCrit=()=>{$("#critList").innerHTML=CRIT[grp].map((c,i)=>`<details class="crit" open><summary><span>${esc(c[0])}</span><span class="tag">${c[1]}%</span></summary>${c[2].map((t,j)=>`<label class="chk"><input type="checkbox" id="ck-${grp}-${i}-${j}" ${ck[grp+"-"+i+"-"+j]?"checked":""}><span>${esc(t)}</span></label>`).join("")}</details>`).join("");renderDial()};
+const renderDial=()=>{let tot=0;const rows=CRIT[grp].map((c,i)=>{const p=c[2].filter((_,j)=>ck[grp+"-"+i+"-"+j]).length/c[2].length;tot+=p*c[1];return[c[0],Math.round(p*c[1]),"/"+c[1]]});
+const s=Math.round(tot),R=72,L=2*Math.PI*R,col=s>=80?"var(--acc)":s>=60?"var(--main)":"var(--red)";
+$("#dial").innerHTML=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--line)" stroke-width="16"/><circle cx="90" cy="90" r="${R}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${L*s/100} ${L}" transform="rotate(-90 90 90)" style="transition:stroke-dasharray .4s"/><text x="90" y="98" text-anchor="middle" font-size="40" font-weight="900" fill="var(--ink)">${s}</text><text x="90" y="124" text-anchor="middle" font-size="14" fill="var(--mute)">/ 100</text>`;
+$("#dialMsg").textContent=s>=80?"事蹟完整，開始練面談":s>=60?"有基礎，先補影響性與困難":"先把服務對象的改變與困難寫具體";
+$("#critBars").innerHTML=bar(rows,grp=="c"?40:30,1)};
+$("#critList").addEventListener("change",e=>{const m=e.target.id.match(/ck-(\w)-(\d+)-(\d+)/);if(!m)return;ck[m[1]+"-"+m[2]+"-"+m[3]]=e.target.checked;store.set("chk",ck);renderDial()});
+$("#gToggle").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;grp=b.dataset.g;document.querySelectorAll("#gToggle .chip").forEach(x=>x.setAttribute("aria-pressed",x==b));renderCrit()});
+renderCrit();
+$("#todo").innerHTML=[["1–6 月","每次服務都記錄日期、時數、人次與一句回饋"],["7–8 月","用「整理事蹟」寫出五段初稿，請老師看"],["9/1","開放報名，先註冊帳號"],["9 月","補數字、選照片，請合作單位寫推薦"],["10 月中","完成報名，別拖到 10/31"],["11–12 月","練習線上面談：自介、最難時刻、數字、下一步"],["隔年 1 月底","公告結果；3 月全國表揚"]].map((t,i)=>`<li class="${i==4?"now":""}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join("");
+
+// 歷程
+const RKk=["role","what","hard","num","learn","next"];
+const rec=store.get("rec",{role:"社區長輩陪診翻譯志工，國一到國三",what:"替長輩翻譯藥袋、陪同看診，並設計圖卡版用藥提醒",hard:"長輩不信任學生，我先學台語與客語問候，三個月後才被邀請陪診",num:"服務 600 人次，帶動 12 位同學加入",learn:"溝通不只是語言，更是讓對方感到被尊重",next:"想讀醫學系，關注高齡與多語族群的就醫權益"});
+RKk.forEach(k=>{const el=$("#r-"+k);el.value=rec[k]||"";el.addEventListener("input",()=>{rec[k]=el.value;store.set("rec",rec);renderRec()})});
+const renderRec=()=>{const v=k=>(rec[k]||"").trim()||"＿＿";
+const sh=`擔任${v("role")}，${v("what")}。${v("num")}。`;
+$("#r-short").textContent=sh;const n=[...sh].length,c=$("#r-cnt");c.textContent=`${n} / 100 字`;c.classList.toggle("over",n>100);
+$("#r-long").textContent=`【我的角色】${v("role")}。\n【做了什麼】${v("what")}。\n【最難的時刻】${v("hard")}。\n【成果】${v("num")}。\n【反思】${v("learn")}。\n【未來】${v("next")}。`};
+renderRec();
+$("#r-copy").addEventListener("click",()=>copy($("#r-short").textContent+"\n\n"+$("#r-long").textContent));
+}
+</script>
+<script>window.__SITE="taishin";window.__I18N={"台新青少年志工菁英獎：把服務故事說到評審心裡": "Taishin Youth Volunteer Award: tell your service story so reviewers remember it", "給國中、高中職個人志工與服務性社團的提案引導站。走完七站：看懂八種獎項、觀摩第 26 屆得主、看新聞裡的故事、找出評審重視的服務、把你的服務事蹟整理成五段、對照評分修改，最後寫進學習歷程。本站為教學整理，非主辦單位官方網站。": "A guide for individual volunteers and service clubs in junior and senior high. Seven stations: learn the eight awards, study round 26 winners, read their stories in the news, see what reviewers value, write your service record in five parts, revise against the criteria, and record it in your portfolio. This is a teaching guide, not the organizer's official site.", "距第 28 屆開放報名約 272 天": "About 272 days until round 28 opens", "主辦": "Organizer", "台新青少年基金會": "Taishin Youth Foundation", "官網": "Website", "認識獎項": "Know the award", "資格與八種獎項": "Eligibility and 8 awards", "歷屆得主": "Past winners", "第 26 屆名單": "Round 26 list", "新聞報導": "News", "得主故事": "Winners' stories", "可行性分析": "Feasibility", "評審看什麼": "What reviewers value", "整理事蹟": "Write it up", "五段服務事蹟": "Five-part record", "修正檢核": "Revise", "對照評選原則": "Against the criteria", "歷程撰寫": "Portfolio", "留下學習歷程": "Record your learning", "表揚已經做過的服務：個人或社團，每年 9–10 月線上報名": "It honors service already done: individuals or clubs apply online each September–October", "台新青少年志工菁英獎是專門給國、高中生的志工獎項，已舉辦 26 屆，累計鼓勵超過 8 萬名青少年志工。和青志獎不同，這個獎可以「個人」報名，也可以由服務性社團報名；個人獎金不是發給學生，而是以得主名義捐給得主指定的公益團體。": "The Taishin Youth Volunteer Award is a volunteer award just for junior and senior high students. It has run for 26 rounds and recognized more than 80,000 young volunteers. Unlike the Youth Volunteer Award, you can apply as an individual or as a service club, and individual prize money goes to a charity the winner chooses, not to the student.", "1,830 件": "1,830 entries", "第 26 屆報名的服務事蹟": "Service records submitted in round 26", "150 位": "150 students", "個人得獎（奉獻獎 120＋入圍 30），約 8%": "Individual winners (120 Dedication + 30 finalists), about 8%", "30 位": "30 students", "傑出志工以上，約 1.6%": "Outstanding Volunteer or higher, about 1.6%", "5 年": "5 years", "康橋連續獲頒「服務教育楷模獎」": "Kang Chiao's consecutive Service Education Model awards", "誰可以報名": "Who can apply", "個人": "Individuals", "：住在臺灣、就讀國中、高中職、五專（1–3 年級）或同階段實驗教育的在學生": ": students living in Taiwan in grades 1–3 of junior high, senior high or vocational school, five-year college, or an equivalent experimental school", "社團": "Clubs", "：上述學校的學生社團，成員為 1–3 年級在學生，由 1 名代表報名；成員仍可另外以個人報名": ": student clubs at those schools with members in grades 1–3, applying through one representative; members can still apply individually", "曾得獎者不能用同一份事蹟再報，有不同的傑出事蹟則可以": "Past winners cannot reuse the same record, but may apply with different achievements", "全程線上報名，免寄紙本": "Online only, no paper forms", "八種獎項": "Eight awards", "獎項": "Award", "名額": "Places", "獎勵": "Reward", "親善大使獎": "Goodwill Ambassador Award", "1–2 名": "1–2", "以得主名義捐 5 萬元給指定公益團體；證書、獎章": "NT$50k donated in the winner's name to a chosen charity; certificate and medal", "全國菁英獎": "National Elite Award", "8–9 名": "8–9", "捐 2 萬元給指定公益團體；證書、獎章": "NT$20k donated to a chosen charity; certificate and medal", "傑出志工獎": "Outstanding Volunteer Award", "20 名": "20", "捐 1 萬元給指定公益團體；證書、獎章；參加隔年交流活動": "NT$10k donated to a chosen charity; certificate and medal; joins next year's exchange", "奉獻獎": "Dedication Award", "120 名": "120", "證書、獎章": "Certificate and medal", "服務獎": "Service Award", "不限": "Unlimited", "審核通過即頒證書（個人或社團）": "Certificate for all approved applicants (individuals or clubs)", "社團影響力獎": "Club Impact Award", "3 隊（第 26 屆增為 4 隊）": "3 teams (4 in round 26)", "捐 2 萬元給社團所屬學校作公益活動；獎座": "NT$20k to the club's school for future service; trophy", "宏揚公益獎": "Public Welfare Award", "主辦遴選": "Chosen by organizer", "頒給指導教師，不開放報名": "For advising teachers; no applications", "服務教育楷模獎": "Service Education Model Award", "頒給學校，不開放報名": "For schools; no applications", "評審流程與時程": "Review process and timeline", "線上報名（第 27 屆已於 115/10/31 截止）": "Online applications (round 27 closed on 31 Oct 2026)", "初審": "First review", "書面審核：文件不全或資格不符不受理": "Paper check: incomplete or ineligible entries are not accepted", "複審": "Second review", "區域評審＋線上視訊面談，選出奉獻獎 120 位與入圍 30 位": "Regional review + online video interview, selecting 120 Dedication winners and 30 finalists", "全國評審": "National review", "產官學評審團選出傑出志工、全國菁英、親善大使": "A panel from industry, government and academia selects Outstanding, National Elite and Goodwill Ambassador winners", "次年 1 月底": "End of January", "公告結果（第 27 屆前 150 名預計 116 年 1 月底公告）": "Results announced (round 27's top 150 expected end of January 2027)", "次年 3 月": "March", "臺北全國表揚典禮，各縣市另有表揚；傑出志工參加三天兩夜交流培力": "National ceremony in Taipei plus county ceremonies; Outstanding Volunteers join a three-day exchange and training", "和青志獎怎麼選": "Choosing between this and the Youth Volunteer Award", "一個人也能報": "You can apply alone", "：台新獎有個人組；青志獎要 6 人以上團隊": ": Taishin has an individual category; the Youth Volunteer Award needs a team of 6+", "國中生可以報": "Junior high students can apply", "：台新獎從國一就能報；青志獎成員要滿 15 歲": ": Taishin is open from grade 7; Youth Volunteer Award members must be 15+", "獎金去向不同": "Prize money goes elsewhere", "：台新個人獎金捐給公益團體；青志獎獎金給團隊所屬學校或組織": ": Taishin individual prizes go to charities; the Youth Volunteer Award pays the team's school or organization", "時間錯開": "Different seasons", "：台新 9–10 月、青志獎 11–12 月，同一年的服務可以先後報名兩個獎": ": Taishin in Sep–Oct, the Youth Volunteer Award in Nov–Dec, so the same year's service can enter both", "聯絡：台新青少年基金會彭小姐 02-7755-6231，service@mail.taishinyouth.org.tw": "Contact: Ms. Peng, Taishin Youth Foundation, 02-7755-6231, service@mail.taishinyouth.org.tw", "第 26 屆得主：30 位個人與 4 個社團": "Round 26 winners: 30 individuals and 4 clubs", "名單來自主辦單位網站與新聞報導。有新聞描述的得主附上服務摘要；「切入點」標籤由本站依服務內容判讀。": "From the organizer's site and news coverage. Winners described in the news include a service summary; \"approach\" tags were assigned by this site from the service content.", "全部獎項": "All awards", "全部切入點": "All approaches", "從自身經驗出發": "Personal experience", "專長結合服務": "Skill + service", "倡議與擴大影響": "Advocacy and scale", "走向國際": "Going global", "顯示 36 位": "Showing 36 winners", "高中": "High school", "黃寶慧": "黃寶慧", "復興實驗高中": "Taipei Fuhsing Private School", "弟弟在美國透過早期聽力篩檢重拾溝通能力，她發現台灣青少年聽力篩檢的制度缺口，創立「青少年聽力保護促進行動」，並向公部門遊說立法。": "After her brother regained communication through early hearing screening in the US, she found a gap in Taiwan's teen hearing screening, founded a youth hearing protection initiative and lobbied the government for legislation.", "自學": "Homeschooled", "黃新雅": "黃新雅", "高中自學生": "Homeschooled high school student", "長期照護 0–2 歲具藥毒癮或愛滋的嬰幼兒，研讀發展心理學並應用在服務中，製作天然副食品、編織毛衣，成為孩子的情感依附。": "Cares for infants aged 0–2 affected by drug addiction or HIV, applying developmental psychology, making natural baby food and knitting sweaters to become a trusted attachment figure.", "楊可煌": "楊可煌", "創立「台灣青年展團隊」，募資百萬元推動偏鄉藝術共創。": "Founded the Taiwan Youth Exhibition team and raised NT$1 million for rural art co-creation.", "李翊甄": "李翊甄", "曙光女中": "Shu Guang Girls' High School", "遠赴迦納陪伴失學女童學習。": "Went to Ghana to support out-of-school girls' learning.", "技職": "Vocational", "陳湘涵": "陳湘涵", "羅東高商 餐飲管理科": "Luodong Commercial High, Culinary Management", "從新住民二代的經驗出發，推動多元文化教育。": "Draws on her experience as a child of immigrants to promote multicultural education.", "周澤恩": "周澤恩", "慈濟大學附中": "Tzu Chi Senior High School", "把在偏鄉成長的經驗投入部落關懷與人道服務。": "Brings his rural upbringing to Indigenous community care and humanitarian service.", "趙子淇": "趙子淇", "以西洋棋陪伴自閉症孩童，建立社交的橋梁。": "Uses chess to build social bridges with autistic children.", "國際學校": "International school", "何品潔": "何品潔", "華美國際美國學校": "Huamei International American School", "將藝術結合公益，陪伴自閉症孩童策劃展覽。": "Combines art and charity, helping autistic children curate exhibitions.", "魏廷宇": "魏廷宇", "義大國際高中": "I-Shou International School", "以籃球結合英語學習陪伴弱勢兒童，並把服務延伸到印度。": "Uses basketball and English learning to support disadvantaged children, and extended the service to India.", "許惟淳": "許惟淳", "臺南女中": "Tainan Girls' Senior High School", "長期投入國內外志工服務，以音樂與語言專長關懷弱勢。": "Long-term volunteering in Taiwan and abroad, using music and language skills to support vulnerable groups.", "劉芸妘": "劉芸妘", "明道高中": "Mingdao High School", "官網僅列姓名與學校": "The official site lists name and school only", "陳彥文": "陳彥文", "常春藤高中": "Chang Chun Teng High School", "黃筱淇": "黃筱淇", "國中": "Junior high", "周渝澄": "周渝澄", "福營國中": "Fuying Junior High School", "吳昊翰": "吳昊翰", "國華國中": "Guohua Junior High School", "劉宇軒": "劉宇軒", "康橋高中": "Kang Chiao International School", "林靖雯": "林靖雯", "彰化高商": "Changhua Commercial High School", "黃曉柔": "黃曉柔", "師大附中": "HSNU Affiliated Senior High School", "賴芊榕": "賴芊榕", "朱奕安": "朱奕安", "達德商工 多媒體技術科": "Dade Commercial and Industrial Vocational School, Multimedia", "林羿汝": "林羿汝", "蘭陽女中": "Lanyang Girls' Senior High School", "大沼夏希": "大沼夏希", "曾允勛": "曾允勛", "入鏡公視紀錄片《Be the Light 青春作夥行》，分享做志工要有不放棄的精神。": "Featured in the PTS documentary \"Be the Light\", sharing that volunteers need a never-give-up spirit.", "張家福": "張家福", "臺中高工 電腦機械製圖科": "Taichung Industrial High, Computer Mechanical Drafting", "賈綵婕": "賈綵婕", "文藻外語大學 五專西班牙語文科": "Wenzao Ursuline University of Languages, five-year Spanish program", "解長融": "解長融", "臺中高工 電子科": "Taichung Industrial High, Electronics", "陳嬿竹": "陳嬿竹", "南科國際實驗高中": "National Nanke International Experimental High School", "黃家琪": "黃家琪", "家齊高中": "Jiaqi High School", "賴家弘": "賴家弘", "高雄美國學校": "Kaohsiung American School", "何英綺": "何英綺", "中道高中": "Jhongdao High School", "黃銘暄": "黃銘暄", "臺東女中": "Taitung Girls' Senior High School", "投入偏鄉英語教學，並透過說故事、影音創作與社群平台分享客語文化與國際交流經驗。": "Teaches English in rural areas and shares Hakka culture and international exchange experiences through storytelling, video and social media.", "楊鍾曜": "楊鍾曜", "公東高工": "Kung Tung Technical High School", "結合木工專長參與校園修繕、公益義築與技藝推廣，也投入災後環境整理與物資協助。": "Uses woodworking skills for school repairs, charity building and craft outreach, and helped with post-disaster cleanup and supplies.", "不落蒂聯盟": "No Butts Alliance", "三重高中國中部": "Sanchong High School, junior high section", "每月在三重快閃撿菸蒂、設置水溝攔截網，累計攔截逾萬根；製作撿菸拐杖、推動行動劇，並成立加拿大分隊。": "Monthly flash cigarette-butt cleanups in Sanchong, drain nets that caught over 10,000 butts, butt-picking canes, street theater and a branch in Canada.", "後山好靚青年志工隊": "Houshan Youth Volunteers", "推動二手物資循環送往偏鄉、宣導台灣狐蝠保育，光復水災後協助安置中心關懷與清潔。": "Recycles second-hand goods for rural areas, promotes Formosan flying fox conservation, and helped at shelters after the Guangfu flood.", "特教學校": "Special education school", "誠摯複式童軍團": "Chengzhi Composite Scout Troop", "高雄成功特教學校": "Kaohsiung Chenggong Special Education School", "結合童軍教育與適應體育，辦理親職教育與融合童軍活動，22 場、近 2,000 人次參與。": "Combines scouting and adapted physical education, with parenting and inclusive scout activities: 22 events and nearly 2,000 attendances.", "野一片夢之海": "A Sea of Dreams", "高雄中學": "Kaohsiung Senior High School", "2015 年起服務偏鄉學校，以科學、程式、性別教育與情緒支持陪伴學童，設計 60 多套教案、近 30 場營隊。": "Has served rural schools since 2015 with science, coding, gender education and emotional support: 60+ lesson plans and nearly 30 camps.", "新聞裡的得主：從自己的經驗出發，用專長解決一個具體問題": "Winners in the news: start from your own experience and use your skills on a specific problem", "整理 2025–2026 年的報導與主辦單位公告，每則附上原始連結。": "News and organizer notices from 2025–2026, each linked to the source.", "第 26 屆頒獎：1,830 件報名、副總統接見": "Round 26 ceremony: 1,830 entries, received by the Vice President", "主辦單位指出，許多得主從受助者轉變成主動付出的領導者；本屆 15 所學校獲服務教育楷模獎，臺中北新國中、雲林麥寮高中首次獲獎。": "The organizer noted many winners went from receiving help to leading service; 15 schools received the Service Education Model Award, with Beixin Junior High (Taichung) and Mailiao High (Yunlin) winning for the first time.", "中央社 2026/3/23": "CNA, 23 Mar 2026", "親善大使獎兩位得主": "The two Goodwill Ambassadors", "自學生黃新雅照護藥毒癮與愛滋嬰幼兒；復興實驗高中黃寶慧從弟弟的經驗發現聽力篩檢制度缺口，向公部門遊說立法。": "Homeschooler 黃新雅 cares for infants affected by drugs or HIV; 黃寶慧 of Fuhsing found a gap in hearing screening through her brother's experience and lobbied for legislation.", "聯合報 2026/3": "United Daily News, Mar 2026", "臺東 2 位高中生獲奉獻獎": "Two Taitung students win Dedication Awards", "臺東女中黃銘暄推廣客語文化與偏鄉英語，公東高工楊鍾曜以木工專長參與義築與災後整理。縣長表示，青年志工的價值不只在時數，更在主動看見需求。": "黃銘暄 (Taitung Girls') promotes Hakka culture and rural English; 楊鍾曜 (Kung Tung) uses woodworking for charity building and disaster cleanup. The county magistrate said volunteering is valued not by hours but by seeing needs on your own.", "自由時報 2026/6/10": "Liberty Times, 10 Jun 2026", "康橋連續五年獲服務教育楷模獎": "Kang Chiao: five straight Service Education Model awards", "主辦單位介紹：康橋近九成學生長期投入服務，服務性社團包括家族學生會、康橋服務社、扶輪少年服務團、數位志工社、動物關懷社與 SDGs 俱樂部。": "From the organizer: nearly 90% of Kang Chiao students serve long-term, through clubs such as the family student council, KC Service Club, Interact, Digital Volunteers, Animal Care and an SDGs club.", "第 27 屆主題「認真就不一樣」": "Round 27 theme: \"Seriousness makes the difference\"", "基金會首度把歷年得主故事剪成約 15 分鐘紀錄片帶進校園，強調只要懷抱熱忱、持續實踐，每個人都有機會影響他人。": "The foundation cut past winners' stories into a 15-minute documentary for school screenings, stressing that anyone with passion and persistence can change others' lives.", "工商時報 2026/10/21": "Commercial Times, 21 Oct 2026", "未來影響力實驗室": "Future Impact Lab", "基金會攜手 Impact Hub Taipei 推出半年青年培力計畫，把社會企業、社會創新與永續思維帶進志工培力，邀第 13–26 屆得主重聚。": "With Impact Hub Taipei, the foundation launched a six-month youth program bringing social enterprise, innovation and sustainability into volunteer training, reuniting winners from rounds 13–26.", "經濟日報 2026": "Economic Daily News, 2026", "主辦單位說的趨勢": "Trends the organizer describes", "青少年志工不再只做傳統的服務學習，而是進一步改變社會": "Young volunteers go beyond traditional service learning to change society", "許多得主從受助者轉變成主動付出的領導者": "Many winners went from receiving help to leading service", "評審看重主動辨識需求、發起改變的行動力": "Reviewers value spotting needs and starting change yourself", "鼓勵把志願服務接軌聯合國永續發展目標（SDGs）": "Linking volunteer service to the UN Sustainable Development Goals (SDGs) is encouraged", "得獎之後": "After winning", "傑出志工以上參加三天兩夜交流培力與參訪，並由副總統接見代表": "Outstanding Volunteers and above join a three-day exchange and visits, and representatives meet the Vice President", "基金會與 Impact Hub Taipei 合辦半年的「未來影響力實驗室」，邀第 13–26 屆得主重聚": "The foundation and Impact Hub Taipei run the six-month Future Impact Lab, reuniting winners from rounds 13–26", "基金會另設獎助學金，提供家境清寒、品學兼優的得主申請": "The foundation also offers scholarships for winners with financial need and good grades", "與公共電視合拍紀錄片《Be the Light 青春作夥行》，到校園巡迴放映": "A PTS documentary, \"Be the Light\", tours schools", "影響性與投注心力占六成：評審要看到改變，也要看到你撐過的困難": "Impact and effort make up 60%: reviewers want to see change and the difficulties you got through", "以下依第 26 屆得主資料即時計算。學校類型由本站依校名歸類；切入點只統計有服務摘要的 12 位個人。": "Computed live from round 26 data. School types were assigned by this site from school names; approaches count only the 12 individuals with service summaries.", "評分比重": "Scoring weights", "個人組": "Individual", "社團組": "Club", "啟發性": "Inspiration", "影響性": "Impact", "投注心力": "Effort", "創意性": "Creativity", "成長性": "Growth", "30 位得主的學校類型": "School types of the 30 top winners", "16 位": "16", "6 位": "6", "3 位": "3", "2 位": "2", "技職生、國中生與自學生都在名單中，不是只有明星高中。": "Vocational students, junior high students and homeschoolers are all on the list, not just elite high schools.", "得主服務的切入點": "Approaches in winners' service", "7 位": "7", "4 位": "4", "共 12 位有服務摘要的個人得主。": "12 individual winners with service summaries in total.", "一位得主可以有多個切入點。": "A winner can have more than one approach.", "五個評分項目各看什麼": "What each criterion looks for", "項目": "Criterion", "看什麼": "What it looks for", "動機與緣起：如何開始、是否受特定人事物啟發、有沒有持續投入的動機": "Motivation and origin: how it started, whether a person or event inspired you, and why you keep going", "對受服務者的影響、有哪些人因此改變、成果深度與廣度、是否號召他人參與": "Effect on those served, who changed, depth and breadth of results, and whether you rallied others", "持續的時間與心力、服務的困難度、遇到的難題與克服方式": "Time and energy sustained, difficulty of the service, and problems faced and overcome", "是否跳脫既有框架，用自發的創意模式提升成效、凝聚團隊": "Breaking from existing models with your own creative approach to improve results and unite the team", "心靈成長與具體知識技能，是否體會服務與回饋社會的重要": "Personal growth and concrete skills, and understanding why serving others matters", "較易得獎": "More likely to win", "從自己的故事出發": "Start from your own story", "弟弟在美國受惠於聽力篩檢，回台推動制度；新住民二代推動多元文化教育；偏鄉長大的學生回到部落服務。動機真實，占 5% 的「啟發性」與整體說服力都會提高。": "A brother helped by hearing screening abroad led to a push for policy; a child of immigrants promotes multicultural education; a student from a rural area returns to serve Indigenous communities. Genuine motivation lifts the 5% inspiration score and the whole application.", "專長＋特定對象": "Skill + a specific group", "西洋棋陪自閉症孩童、籃球結合英語陪伴弱勢兒童、木工修繕偏鄉校園、音樂與語言關懷弱勢。對象越具體，影響性越容易寫出來。": "Chess with autistic children, basketball and English for disadvantaged kids, woodworking for rural schools, music and language for vulnerable groups. The more specific the group, the easier it is to show impact.", "從服務走到倡議": "From service to advocacy", "向公部門遊說立法、募資百萬推偏鄉藝術、把服務延伸到印度與迦納。影響性看的是「有哪些人因此改變」，以及有沒有號召更多人加入。": "Lobbying for legislation, raising NT$1 million for rural art, extending service to India and Ghana. Impact is about who changed and whether you brought more people in.", "容易落選": "Often rejected", "常見問題": "Common problems", "只列時數和活動名稱，沒有寫出受服務者發生了什麼改變": "Only hours and activity names, with no change described for those served", "只寫順利的部分，看不出遇到什麼困難、怎麼克服（投注心力占 30%）": "Only the smooth parts, with no difficulty or how you overcame it (effort is 30%)", "做法和別人一模一樣，沒有自己的創意（創意性占 15%）": "The same approach as everyone else, with no creativity of your own (creativity is 15%)", "結尾只寫「我學到很多」，沒有具體的知識技能或價值觀改變（成長性占 20%）": "Ending with \"I learned a lot\" without concrete skills or changed values (growth is 20%)", "社團只寫今年的活動，沒有多年經營、結盟合作與傳承": "Clubs listing only this year's activities, with no multi-year work, partnerships or succession", "把你的服務事蹟整理成五段": "Write your service record in five parts", "依評選原則的五個項目填寫，右邊即時組出服務事蹟草稿並提醒缺口。內容只存在這台裝置的瀏覽器。": "Fill in the five criteria. The right side builds a draft record and flags gaps as you type. Your entries stay in this browser only.", "啟發性：我為什麼開始": "Inspiration: why I started", "寫一個具體的人或事件，不要只寫「我想幫助別人」": "Name a specific person or event, not just \"I want to help people\"", "服務對象與我做了什麼": "Who I serve and what I did", "影響性：誰因此改變（盡量有數字）": "Impact: who changed (with numbers if possible)", "投注心力：持續多久、遇到的困難與克服方式": "Effort: how long, the difficulties and how I overcame them", "創意性：我的做法有什麼不同": "Creativity: what is different about my approach", "成長性：我學到的知識技能與想法改變": "Growth: skills I gained and how my thinking changed", "報名類別": "Category", "已持續服務（年）": "Years of service so far", "清空重填": "Clear and restart", "服務事蹟草稿": "Draft service record", "✓ 啟發性有具體契機": "✓ Inspiration has a concrete trigger", "✓ 影響性有數字": "✓ Impact includes numbers", "✓ 已持續 2 年": "✓ 2 years of service", "複製到報名表": "Copy into application", "對照評選原則，修到進得了面談": "Revise against the criteria until you reach the interview", "勾選事蹟已經寫到的項目，右邊依官方比重估算完整度，可切換個人組（5／30／30／15／20）與社團組（5／40／30／15／10）。這是自我檢核，不代表評審結果。": "Tick what your record already covers. The right side estimates completeness using the official weights for individuals (5/30/30/15/20) or clubs (5/40/30/15/10). This is a self-check, not a review result.", "寫出開始服務的具體人、事或契機": "State the specific person, event or moment that got you started", "說明為什麼願意持續投入": "Explain why you keep going", "寫出受服務者的具體改變": "Describe concrete changes for those you serve", "有數字：服務多久、多少人次、影響多少人": "Numbers: how long, how many attendances, how many people affected", "說明有沒有號召、組織其他人一起參與": "Say whether you rallied or organized others to join", "寫出持續的時間與頻率": "State how long and how often", "描述最難的一個困難": "Describe your single hardest difficulty", "說明怎麼克服，以及之後怎麼調整": "Explain how you overcame it and what you changed afterwards", "說明做法和一般服務有什麼不同": "Explain how your approach differs from typical service", "創意如何提升成效或凝聚團隊": "Show how creativity improved results or united the team", "寫出學到的具體知識或技能": "State specific knowledge or skills you gained", "寫出想法或價值觀的改變，以及未來方向": "Describe changes in your thinking or values, and your future direction", "先把服務對象的改變與困難寫具體": "First make the change in those you serve and your difficulties specific", "線上視訊面談怎麼準備": "Preparing for the online video interview", "複審包含線上視訊面談，評審會從你的事蹟追問": "The second review includes an online video interview where reviewers follow up on your record", "準備 1 分鐘自我介紹：我是誰、服務誰、改變了什麼": "Prepare a 1-minute introduction: who you are, who you serve, what changed", "準備一個最難的時刻：當時怎麼想、怎麼做、結果如何": "Prepare your hardest moment: what you thought, did and achieved", "把數字背熟：服務多久、多少人次、帶動多少人加入": "Know your numbers: how long, how many attendances, how many people joined", "說出下一步：服務怎麼延續、想怎麼擴大": "Say what's next: how the service will continue and grow", "環境安靜、鏡頭穩定，事先測試網路與麥克風": "Quiet room, steady camera; test your internet and microphone beforehand", "全年準備時間表": "Year-round preparation", "1–6 月": "Jan–Jun", "每次服務都記錄日期、時數、人次與一句回饋": "Record the date, hours, attendances and one line of feedback for every session", "7–8 月": "Jul–Aug", "用「整理事蹟」寫出五段初稿，請老師看": "Draft the five parts with the Write it up station and ask a teacher to review", "開放報名，先註冊帳號": "Applications open; register an account first", "9 月": "September", "補數字、選照片，請合作單位寫推薦": "Add numbers, choose photos, ask partners for recommendations", "10 月中": "Mid-October", "完成報名，別拖到 10/31": "Submit; don't wait until 31 Oct", "11–12 月": "Nov–Dec", "練習線上面談：自介、最難時刻、數字、下一步": "Practise the online interview: intro, hardest moment, numbers, next steps", "隔年 1 月底": "End of January", "公告結果；3 月全國表揚": "Results announced; national ceremony in March", "把志工菁英獎寫進學習歷程": "Put the award in your learning portfolio", "不論入選與否，整理服務事蹟本身就是很好的多元表現。填完下面欄位，會組出多元表現簡述（100 字以內）和反思草稿。": "Selected or not, organizing your service record is strong evidence of learning. Fill in the fields to build a short summary (100 characters or fewer) and a reflection draft.", "我的角色與服務期間": "My role and service period", "我做了什麼": "What I did", "最難的時刻與我的做法": "My hardest moment and what I did", "成果數字與獎項": "Results and awards", "我學到什麼": "What I learned", "和未來科系的連結": "Link to my future major", "多元表現簡述": "Learning summary", "65 / 100 字": "65 / 100 characters", "反思草稿": "Reflection draft", "複製兩段文字": "Copy both", "平時就要留": "Keep along the way", "每次服務的日期、時數、人次": "Date, hours and attendances of every session", "受服務者或合作單位的一句回饋": "One line of feedback from those served or partners", "能看出改變的前後照片或數據": "Before-and-after photos or data that show change", "報名與面談": "Applying and the interview", "服務事蹟各版本與修改理由": "Each version of your record and why you changed it", "面談準備稿與評審提問": "Interview notes and reviewers' questions", "指導老師或合作單位的推薦": "Recommendations from teachers or partners", "證書、獎章與新聞報導存成 PDF": "Save certificates, medals and news coverage as PDFs", "交流培力營的學習心得": "Notes from the exchange and training camp", "寫一段：這段服務如何改變我選擇的方向": "Write a paragraph: how this service changed the direction I chose", "資料整理自台新青少年基金會官網（獎項介紹、報名辦法、評選原則、評審流程、歷屆獲獎者），以及中央社、聯合報、自由時報、經濟日報、工商時報、Yahoo 新聞等報導（2026 年 12 月整理）。本站為教學整理，非主辦單位官方網站；請以": "Compiled from the Taishin Youth Foundation website (awards, rules, criteria, review process, past winners) and reporting by CNA, United Daily News, Liberty Times, Economic Daily News, Commercial Times and Yahoo News (December 2026). This is a teaching guide, not the organizer's official site; check the", "台新青少年基金會官網": "Taishin Youth Foundation website", "最新公告為準。": "for the latest notices.", "七站路線": "Seven-station route", "搜尋：自閉症、偏鄉、技職、國中…": "Search: autism, rural, vocational, junior high…", "搜尋得主": "Search winners", "例：國一時看到外婆因聽不懂家鄉話以外的語言而不敢就醫": "e.g. in grade 7 I saw my grandmother avoid the doctor because of a language barrier", "例：每週兩次到社區關懷據點，替 30 位長輩翻譯藥袋並陪同看診": "e.g. twice a week at a community care center, translating prescriptions and accompanying 30 elders to appointments", "例：兩年服務 600 人次；據點因此設立固定的翻譯時段，並招募 12 位同學加入": "e.g. 600 attendances over two years; the center set up regular translation hours and 12 classmates joined", "例：長輩一開始不信任學生，我先學會台語和客語問候，三個月後才被邀請陪診": "e.g. elders didn't trust students at first; I learned Taiwanese and Hakka greetings and was invited to accompany them after three months", "例：自製圖卡版用藥提醒，用顏色區分早中晚": "e.g. homemade picture cards for medicine reminders, color-coded for morning, noon and night", "例：學會醫病溝通的基本原則，也決定未來想讀醫學系": "e.g. learned basic patient communication and decided to study medicine", "完整度": "Completeness", "例：社區長輩陪診翻譯志工，國一到國三": "e.g. volunteer translator accompanying elders to medical visits, grades 7–9", "例：替長輩翻譯藥袋、陪同看診，並設計圖卡版用藥提醒": "e.g. translated prescriptions, accompanied visits and designed picture-card medicine reminders", "例：長輩不信任學生，我先學台語與客語問候，三個月後才被邀請陪診": "e.g. elders didn't trust students; I learned Taiwanese and Hakka greetings, and after three months was invited to accompany them", "例：服務 600 人次，獲第 28 屆台新青少年志工菁英獎奉獻獎": "e.g. 600 attendances; won the Dedication Award in round 28", "例：溝通不只是語言，更是讓對方感到被尊重": "e.g. communication is not just language; it is making people feel respected", "例：想讀醫學系，關注高齡與多語族群的就醫權益": "e.g. want to study medicine, focusing on healthcare access for elderly and multilingual groups", "台新志工菁英獎提案站": "Taishin Volunteer Award", "獎學金與計畫申請": "Scholarships & programs", "海外圓夢提案站": "Overseas Dream Fund", "青志獎提案站": "Volunteer Award", "青培計畫提案站": "Science Talent Program", "全部總覽": "Overview", "獎學金與計畫申請系列": "Scholarships and programs series", "切換為中文": "Switch to Chinese", "第 28 屆預計 116/9/1 開放報名": "Round 28 expected to open on 1 Sep 2027", "沒有符合的得主，換個條件試試。": "No matching winners. Try other filters.", "！啟發性太短：寫出一個具體的人或事件": "! Inspiration is too short: name a specific person or event", "！影響性沒有數字：補上人次、受益人數或帶動多少人加入": "! Impact has no numbers: add attendances, beneficiaries or how many people joined", "！寫出你如何號召或組織他人參與，這是影響性的評選重點": "! Describe how you rallied or organized others; reviewers look for this under impact", "！投注心力要寫出一個具體困難和克服方式": "! Effort needs one specific difficulty and how you overcame it", "！補上創意性：你的做法和一般服務有什麼不同": "! Add creativity: how your approach differs from typical service", "！補上成長性：學到的知識技能與想法改變": "! Add growth: skills you gained and how your thinking changed", "！服務未滿一年，評審較難看出持續投入，可以先累積再報名": "! Under a year of service makes sustained effort hard to show; consider building more first", "✓ 社團組影響性占 40%：多寫多年成果與帶動校內參與": "✓ For clubs, impact is 40%: stress multi-year results and drawing in other students", "事蹟完整，開始練面談": "Complete; start practising the interview", "有基礎，先補影響性與困難": "A good start; add impact and difficulties first"};window.__I18N_RE=[["^距第 28 屆開放報名約 (\\d+) 天$", "About $1 days until round 28 opens"], ["^顯示 (\\d+) 位$", "Showing $1 winners"], ["^(\\d+) 位$", "$1"], ["^共 (\\d+) 位有服務摘要的個人得主。$", "$1 individual winners with service summaries in total."], ["^✓ 已持續 ([\\d.]+) 年$", "✓ $1 years of service"], ["^(\\d+) / 100 字$", "$1 / 100 characters"]];window.__TOUR=[["", "", "歡迎來到台新志工菁英獎提案站", "這裡帶個人志工與服務性社團，把服務經驗整理成能打動評審的事蹟，再寫進學習歷程。大約一分鐘看完導覽。", "Welcome to the Taishin Volunteer Award guide", "This site helps individual volunteers and service clubs turn their service into a record that convinces reviewers, then into a portfolio entry. About a minute."], ["about", "#route", "七站路線", "每一站是一個步驟，建議從左到右依序走。手機上可以左右滑動。", "Seven stations", "Each station is one step; go left to right. Swipe sideways on a phone."], ["about", "#v-about .figs", "認識獎項", "八種獎項、報名資格、評審流程，以及和青志獎怎麼搭配。", "Know the award", "Eight awards, eligibility, the review process and how it pairs with the Youth Volunteer Award."], ["cases", "#v-cases .tools", "歷屆得主", "第 26 屆 30 位個人與 4 個社團，可依獎項與切入點篩選。", "Past winners", "30 individuals and 4 clubs from round 26, filterable by award and approach."], ["news", "#newsList", "新聞報導", "得主的故事，包括康橋連續五年獲服務教育楷模獎。", "News", "Winners' stories, including Kang Chiao's five straight Service Education Model awards."], ["analysis", "#v-analysis .grid2", "可行性分析", "評分比重可切換個人組與社團組，並看得主的學校類型與切入點。", "Feasibility", "Switch scoring weights between individuals and clubs, and see winners' school types and approaches."], ["ideate", "#v-ideate .out-box", "整理事蹟", "依五個評選項目填寫，右邊即時組出服務事蹟草稿。內容只存在你的瀏覽器。", "Write it up", "Fill in the five criteria; the right builds a draft record. Entries stay in your browser."], ["revise", "#gToggle", "修正檢核", "先選個人組或社團組，再勾選檢核項目；下方有面談準備與全年時間表。", "Revise", "Choose individual or club, then tick the checklist; interview prep and a yearly plan are below."], ["record", "#v-record .out-box", "歷程撰寫", "組出 100 字簡述與反思草稿，一鍵複製。", "Portfolio", "Build a 100-character summary and reflection, copied in one click."], ["", "nav.series", "切換與重看", "從這裡切換到其他提案站、一鍵切換中英文，或隨時重看導覽。", "Switch and replay", "Switch to other guides, toggle Chinese/English, or replay this tour anytime."]];</script>
+<script>{
+const D=window.__I18N||{},RU=(window.__I18N_RE||[]).map(r=>[new RegExp(r[0]),r[1]]),TOUR=window.__TOUR||[],SITE=window.__SITE||"x";
+const SKIP="script,style,textarea,pre,.draft,#o-line,#o-title,#o-sum,#o-sk,#r-short,#r-long,[data-noi18n]";
+const ATTR=["placeholder","aria-label","title"];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let L=store.get("pf-lang")==="en"?"en":"zh";
+const orig=new WeakMap();
+const tr=s=>{const t=s.trim();if(!t)return null;if(Object.prototype.hasOwnProperty.call(D,t))return s.replace(t,D[t]);for(const [re,rep] of RU){if(re.test(t))return s.replace(t,t.replace(re,rep))}return null};
+const doText=n=>{if(!n.parentElement||n.parentElement.closest(SKIP))return;
+  if(!orig.has(n)){if(!/[一-鿿]/.test(n.nodeValue))return;orig.set(n,n.nodeValue)}
+  const zh=orig.get(n);const want=L==="en"?(tr(zh)??zh):zh;
+  if(n.nodeValue!==want)n.nodeValue=want};
+const doEl=el=>{if(el.closest&&el.closest("[data-noi18n]"))return;for(const a of ATTR){if(!el.hasAttribute(a))continue;const k="data-zh-"+a;
+  if(!el.hasAttribute(k)){const v=el.getAttribute(a);if(!/[一-鿿]/.test(v))continue;el.setAttribute(k,v)}
+  const zh=el.getAttribute(k);const want=L==="en"?(tr(zh)??zh):zh;if(el.getAttribute(a)!==want)el.setAttribute(a,want)}};
+const run=root=>{if(root.nodeType===3){doText(root);return}if(root.nodeType!==1)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())doText(n);
+  doEl(root);root.querySelectorAll("[placeholder],[aria-label],[title]").forEach(doEl)};
+let zhTitle=document.title;
+const all=()=>{run(document.body);document.title=L==="en"?(D[zhTitle]||zhTitle):zhTitle;document.documentElement.lang=L==="en"?"en":"zh-Hant";
+  const b=document.getElementById("sx-lang");if(b){b.textContent=L==="en"?"中文":"EN";b.setAttribute("aria-label",L==="en"?"切換為中文":"Switch to English")}
+  const t=document.getElementById("sx-tour");if(t)t.textContent=L==="en"?"Tour":"導覽";};
+new MutationObserver(ms=>{if(L!=="en"){for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===3&&/[一-鿿]/.test(n.nodeValue)&&!orig.has(n))orig.set(n,n.nodeValue)});return}
+  for(const m of ms)m.addedNodes.forEach(run)}).observe(document.body,{childList:true,subtree:true});
+document.getElementById("sx-lang")?.addEventListener("click",()=>{L=L==="en"?"zh":"en";store.set("pf-lang",L);all();if(tourOn)drawStep()});
+all();
+
+// tour
+let tourOn=false,i=0;const ov=document.createElement("div");ov.id="sx-tour-ov";ov.setAttribute("data-noi18n","");
+ov.innerHTML='<div class="sx-hole"></div><div class="sx-card" role="dialog" aria-modal="true" aria-labelledby="sx-t"><div class="sx-step"></div><h3 id="sx-t"></h3><p></p><div class="sx-btns"><button type="button" class="sx-skip"></button><span></span><button type="button" class="sx-prev"></button><button type="button" class="sx-next"></button></div></div>';
+document.body.appendChild(ov);
+const hole=ov.querySelector(".sx-hole"),card=ov.querySelector(".sx-card");
+const place=()=>{const s=TOUR[i];const el=s[1]?document.querySelector(s[1]):null;const vw=innerWidth,vh=innerHeight;
+  if(el){const r=el.getBoundingClientRect();const p=8;hole.style.cssText=`display:block;left:${r.left-p}px;top:${r.top-p}px;width:${r.width+p*2}px;height:${Math.min(r.height+p*2,vh)}px`;
+    const cw=Math.min(380,vw-24);card.style.width=cw+"px";const ch=card.offsetHeight;
+    let top=r.bottom+16;if(top+ch>vh-12)top=r.top-ch-16;if(top<12)top=Math.max(12,vh-ch-12);
+    let left=Math.min(Math.max(12,r.left),vw-cw-12);card.style.left=left+"px";card.style.top=top+"px";}
+  else{hole.style.cssText="display:block;left:50%;top:50%;width:0;height:0";const cw=Math.min(420,vw-24);card.style.width=cw+"px";card.style.left=(vw-cw)/2+"px";card.style.top=Math.max(12,(vh-card.offsetHeight)/2)+"px"}};
+const drawStep=()=>{const s=TOUR[i],en=L==="en";
+  ov.querySelector(".sx-step").textContent=`${i+1} / ${TOUR.length}`;ov.querySelector("h3").textContent=en?s[4]:s[2];ov.querySelector("p").textContent=en?s[5]:s[3];
+  ov.querySelector(".sx-skip").textContent=en?"Skip":"略過";ov.querySelector(".sx-prev").textContent=en?"Back":"上一步";ov.querySelector(".sx-next").textContent=i==TOUR.length-1?(en?"Done":"完成"):(en?"Next":"下一步");
+  ov.querySelector(".sx-prev").disabled=i==0;
+  if(s[0]&&location.hash!=="#"+s[0])location.hash=s[0];
+  setTimeout(()=>{const el=s[1]?document.querySelector(s[1]):null;if(el)el.scrollIntoView({block:"center",behavior:"instant"});setTimeout(place,60)},60)};
+const open=()=>{if(!TOUR.length)return;tourOn=true;i=0;ov.classList.add("on");drawStep();ov.querySelector(".sx-next").focus()};
+const close=()=>{tourOn=false;ov.classList.remove("on");store.set("sx-tour-"+SITE,"1");document.getElementById("sx-tour")?.focus()};
+ov.querySelector(".sx-next").onclick=()=>{if(i<TOUR.length-1){i++;drawStep()}else close()};
+ov.querySelector(".sx-prev").onclick=()=>{if(i>0){i--;drawStep()}};
+ov.querySelector(".sx-skip").onclick=close;
+addEventListener("keydown",e=>{if(!tourOn)return;if(e.key==="Escape")close();if(e.key==="ArrowRight")ov.querySelector(".sx-next").click();if(e.key==="ArrowLeft")ov.querySelector(".sx-prev").click()});
+addEventListener("resize",()=>{if(tourOn)place()});addEventListener("scroll",()=>{if(tourOn)place()},{passive:true});
+document.getElementById("sx-tour")?.addEventListener("click",open);
+if(!store.get("sx-tour-"+SITE))setTimeout(open,700);
+}
+</script>
+</body>
+</html>
