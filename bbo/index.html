@@ -404,6 +404,8 @@ table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
 </template>
 
 
+
+
 <script>
 /* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
 if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
@@ -485,7 +487,7 @@ I18N.add({
 "再讀一次情境，找出和這一小題有關的數據。":"Read the scenario again and find the data that matters for this question.","暫時無法取得提示，請再試一次。":"Could not get a hint right now. Please try again.","使用次數暫時太多，請過幾分鐘再試。":"Too many requests right now. Please try again in a few minutes.",
 "考古題怎麼用":"How to use past papers","點連結開啟官方 PDF。":"Open the official PDF from the link.","照建議時間計時，寫在紙上。":"Time yourself to the suggested length and write on paper.",
 "BBO／iBO 官方不公布答案：寫完後查課本、和同學討論，把結論寫進筆記。":"BBO and iBO don't publish answers: afterwards, check textbooks, discuss with classmates and write your conclusions in your notes.",
-"想對答案，請做有附答案的美國、澳洲題庫。":"To check answers, use the US and Australian papers, which come with answers.",
+"想對答案，可以做附官方解答的國內初賽試題，或美國、澳洲題庫。":"To check answers, use the Taiwan preliminary papers (official answer keys) or the US and Australian papers.",
 "試卷版權屬原主辦單位，本站只提供連結與練習紀錄。":"Papers belong to their organisers; this site only links to them and keeps your practice records.",
 "比賽官方資訊":"Official competition information","BBO 考古題（高中）":"BBO past papers (senior high)","iBO 考古題（高一程度，國中可挑戰）":"iBO past papers (grade 10 level; a stretch for junior high)","國內資源・中文":"Resources in Taiwan · Chinese","有答案的他國題庫":"Other countries' papers with answers","國際賽 IBO":"International Biology Olympiad (IBO)","準備方法與書單":"How to prepare and reading lists",
 "已完成":"Done","已讀過":"Read","未完成":"Not done","自評分數":"Self-score","花了":"Time","分鐘":"min",
@@ -531,6 +533,25 @@ I18N.add({
 [/^(已完成|未完成)(.*)$/,(m,a,b)=>(a==="已完成"?"Done":"Not done")+b.replace(/・自評 (\S+) \/ 100/,"・self-score $1 / 100").replace(/・花了 (\S+) 分鐘/,"・took $1 min")],
 [/^待訂正・錯 (\d+) 次$/,"To correct · wrong $1×"],
 [/^(.+) 第 (\d+) 小題：(.*)$/s,(m,a,n,r)=>" "+a.trim()+" · Q"+n+": "+r],[/^正確答案：(.*)$/s,"Answer: $1"]
+]);
+I18N.add({
+"國手選拔初賽的正式試卷，繁體中文（專有名詞附英文），附官方解答，可以直接對答案。近年格式（2026）：60 題多重選擇題、5 個選項、至少一個正確，每題 2 分，錯一個選項得 1.2 分、錯兩個得 0.4 分，120 分鐘。高中程度，國中生挑熟悉的單元做即可。":"Official preliminary-round paper for Taiwan's national team selection, in Traditional Chinese (technical terms in English), with the official answer key so you can mark it yourself. Recent format (2026): 60 multiple-response questions, 5 options with at least one correct, 2 points each; one wrong option earns 1.2, two wrong earn 0.4; 120 minutes. Senior-high level: junior-high students can pick familiar topics.",
+"較早年份的初賽試題與解答，題型和配分可能和現在不同，適合依單元挑題練習。":"Earlier preliminary papers and answers. The format and scoring may differ from today's; good for topic-by-topic practice.",
+"較早年份的初賽試題與解答，題型和配分可能和現在不同，適合依單元挑題練習。2001 年官網的試題連結指向 2000 年 B 卷，所以這裡只放 2001 年解答。":"Earlier preliminary papers and answers. The format and scoring may differ from today's; good for topic-by-topic practice. The official 2001 paper link points to the 2000 B paper, so only the 2001 answer key is listed.",
+"初賽歷屆試題官方頁面":"Official page of past preliminary papers",
+"官方歷屆試題頁":"Official past-paper page",
+"1999–2026 年的初賽試題與解答都放在這一頁，新的一年公布後會先出現在這裡。":"Preliminary papers and answers from 1999 to 2026 are all on this page; each new year appears here first.",
+"中華民國生物奧林匹亞競賽":"Taiwan Biology Olympiad",
+"BBO 歷年真題預覽（簡體中文網站）":"BBO past paper previews (Simplified Chinese site)",
+"bbobiology.org.cn（中國補習機構）":"bbobiology.org.cn (a Chinese tutoring company)",
+"歷年真題總表":"Past paper index",
+"官方沒有放上網的 2025、2026、2018 以前試題，可以在這裡看到部分頁面和部分參考答案（圖片）。這是補習機構的網站，完整版要掃 QR code 並留下年級等資料；不需要留資料，看頁面上公開的部分就好。網站說 2026 年全卷 296 小題、316 分、90 分鐘，以圖表與實驗數據分析為主。":"For years the organisers haven't posted (2025, 2026 and before 2019), this site shows some pages and partial reference answers as images. It is a tutoring company's site: the full version requires scanning a QR code and giving personal details. You don't need to; just read what's public. The site says the 2026 paper had 296 items, 316 marks and 90 minutes, mostly chart and experimental data analysis.",
+"報名、日期、資格以官網為準；只能由學校報名、在校內監考。BBO 2027 線上比賽日期為 2027 年 1 月 15–25 日（2026/10/1 開放報名）。Biology Challenge 沒有公開考古題，本站入門題組就是為它設計的。":"Check the official site for registration, dates and eligibility; entry is through schools only, with the exam supervised at school. BBO 2027 runs online from 15 to 25 January 2027 (registration opened 1 October 2026). Biology Challenge has no public past papers; this site's starter sets are designed for it.",
+"試題":"Paper","解答":"Answers"
+},[
+[/^生物奧林匹亞國手選拔 (\d{4}) 初賽試題$/,"Taiwan Biology Olympiad $1 preliminary paper"],
+[/^生物奧林匹亞國手選拔 (\d{4}–\d{4}) 初賽試題$/,"Taiwan Biology Olympiad $1 preliminary papers"],
+[/^(\d{4}) 試題([AB]?)$/,"$1 paper $2"],[/^(\d{4}) 解答([AB]?)$/,"$1 answers $2"]
 ]);
 
 </script>
@@ -712,7 +733,7 @@ function archiveView(){
    <label for="mn-${a.id}">花了</label><input id="mn-${a.id}" class="num" type="number" min="0" max="600" data-mn="${a.id}" value="${esc(r.mn??"")}"><span class="count">分鐘</span></div>
    <textarea data-nt="${a.id}" placeholder="筆記：哪幾題不確定、查到的答案與理由">${esc(r.nt||"")}</textarea>`:""}</article>`};
   const SEC=[["info","比賽官方資訊"],["bbo","BBO 考古題（高中）"],["ibo","iBO 考古題（高一程度，國中可挑戰）"],["tw","國內資源・中文"],["ext","有答案的他國題庫"],["intl","國際賽 IBO"],["learn","準備方法與書單"]];
-  return `${header()}<div class="grid"><aside class="side panel"><h2>考古題怎麼用</h2><ol class="tight"><li>點連結開啟官方 PDF。</li><li>照建議時間計時，寫在紙上。</li><li>BBO／iBO 官方不公布答案：寫完後查課本、和同學討論，把結論寫進筆記。</li><li>想對答案，請做有附答案的美國、澳洲題庫。</li></ol><p class="count">試卷版權屬原主辦單位，本站只提供連結與練習紀錄。</p>${exportBox()}</aside>
+  return `${header()}<div class="grid"><aside class="side panel"><h2>考古題怎麼用</h2><ol class="tight"><li>點連結開啟官方 PDF。</li><li>照建議時間計時，寫在紙上。</li><li>BBO／iBO 官方不公布答案：寫完後查課本、和同學討論，把結論寫進筆記。</li><li>想對答案，可以做附官方解答的國內初賽試題，或美國、澳洲題庫。</li></ol><p class="count">試卷版權屬原主辦單位，本站只提供連結與練習紀錄。</p>${exportBox()}</aside>
   <section>${SEC.map(([k,h])=>{const g=list.filter(a=>a.sec===k);return g.length?`<h2 class="sh">${h}</h2>${g.map(row).join("")}`:""}).join("")}</section></div>`;
 }
 function wrongView(){
