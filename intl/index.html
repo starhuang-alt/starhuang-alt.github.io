@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英美學科競賽練功房</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE focused practice for the International Junior Science Olympiad, calm and exact
+   IDEA a science answer sheet: lettered bubbles A–D, a ticking clock, a score out of 30
+   PICTURE the question in large type with four option bubbles beneath
+   COLOUR white paper, deep magenta #3b3a8f cover, green for right, coral for wrong */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f1f);--paper:light-dark(#f1f4fb,#0f1730);--ink:light-dark(#10131f,#eef1ff);--mute:light-dark(#4b5368,#b4c0dc);--line:light-dark(#d3dcf1,#2b3a63);--co:#3b3a8f;--co2:light-dark(#3b3a8f,#7dd3fc);--ok:light-dark(#0f8a6a,#3fd2a5);--okbg:light-dark(#e3f6ef,#0f2f28);--no:light-dark(#d4321c,#ff7a66);--nobg:light-dark(#fde9e5,#3a1712)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.top{background:var(--co);color:#fff;padding:14px max(4vw,16px) 0}
+.top h1{margin:0;font:700 clamp(24px,3.4vw,34px)/1.1 "Inter Tight","Noto Sans TC",sans-serif;letter-spacing:-.02em}
+.top p{margin:4px 0 12px;opacity:.85;font-size:14px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;color:#fff;padding:10px 16px;min-height:44px;border-radius:10px 10px 0 0;opacity:.8;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 8px;font-size:15px}
+.panel h2+p{margin:-4px 0 10px;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.big{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--co);color:#fff;font-weight:700;font-size:16px}
+.ghost{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 16px;font-weight:500}
+.count{font:600 13px "Inter Tight",sans-serif;color:var(--mute);margin:8px 0 0}
+.bubbles{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
+.bubbles button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font:600 11px "Inter Tight",sans-serif;padding:0}
+.bubbles .cur{border-color:var(--co2);box-shadow:0 0 0 2px var(--co2)}
+.bubbles .r{background:var(--ok);border-color:var(--ok);color:#fff}
+.bubbles .w{background:var(--no);border-color:var(--no);color:#fff}
+.bubbles .d{background:var(--co);border-color:var(--co);color:#fff}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:12px}
+.tag{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.tag.yr{background:var(--co);color:#fff;border-color:var(--co);font:600 13px "Inter Tight",sans-serif}
+.star{margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px}
+.star[aria-pressed=true]{background:#ffd84d;color:#10131f;border-color:#e0b800}
+.stem{font:500 clamp(18px,2.1vw,21px)/1.5 "Inter Tight",sans-serif;margin:0 0 10px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 14px}
+.hint button{border:0;background:none;color:var(--co2);font-weight:700;padding:4px 0;min-height:32px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:52px;font:16px/1.45 "Inter Tight","Noto Sans TC",sans-serif}
+.opt b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--co2)}
+.opt.pick b{background:var(--co);border-color:var(--co);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.no b{background:var(--no);border-color:var(--no);color:#fff}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--paper);border-left:5px solid var(--ok)}
+.exp.bad{border-left-color:var(--no)}
+.exp strong{display:block;margin-bottom:4px}
+.exp p{margin:0}
+.src{font-size:12px;color:var(--mute);margin-top:6px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.nav .big{width:auto;padding:0 24px}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:12px 0 18px}
+.score div{background:var(--paper);border-radius:12px;padding:12px 14px}
+.score b{display:block;font:700 clamp(26px,4vw,40px)/1.1 "Inter Tight",sans-serif}
+.score span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar i s{display:block;height:100%;background:var(--co2);text-decoration:none}
+.bar em{font:600 13px "Inter Tight",sans-serif;font-style:normal;text-align:right;white-space:nowrap}
+.list{display:grid;gap:8px;margin:12px 0}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);text-align:left;width:100%}
+.row small{color:var(--mute)}
+.pill{font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.w{background:var(--nobg);color:var(--no)}
+.pill.r{background:var(--okbg);color:var(--ok)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.hide{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+@media(max-width:600px){.tabs button{padding:8px 10px;font-size:14px}.bar{grid-template-columns:7em minmax(0,1fr) 4em}.nav .big,.nav .ghost{flex:1}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lang{border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;min-height:40px;padding:0 6px;display:flex;align-items:center;gap:2px;font-weight:700}
+.lang span{padding:4px 12px;border-radius:999px}
+.lang span.on{background:#fff;color:var(--co)}
+.seg{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.oqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.oqcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:120px;display:grid;gap:6px;align-content:start}
+.oqcard b{font-size:17px}
+.oqcard small{color:var(--mute)}
+.scen{background:var(--paper);border-radius:12px;padding:14px 16px;margin:0 0 16px;font:16px/1.6 "Inter Tight","Noto Sans TC",sans-serif}
+.part{border-top:1px solid var(--line);padding:16px 0}
+.part h3{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:baseline}
+.part h3 span{font:600 13px "Inter Tight",sans-serif;color:var(--co2);white-space:nowrap}
+.part p.q{margin:0 0 10px;font:16px/1.55 "Inter Tight","Noto Sans TC",sans-serif}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:16px/1.5 "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--co2);outline-offset:1px}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.prow label{font-size:14px;color:var(--mute)}
+.prow input{width:5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.kp section{background:var(--paper);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.kp h3{margin:0 0 8px;font-size:17px}
+.kp ul{margin:0;padding-left:1.2em}
+.kp li{margin:4px 0}
+.kp code{font:600 14px "Inter Tight",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px;white-space:nowrap}
+.fmt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 18px}
+.fmt th,.fmt td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.fmt th{font-weight:700}
+
+.lvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.lvbar>span{font-weight:700;margin-right:4px}
+.sh{font-size:17px;margin:4px 0 10px}
+.h2{margin:0 0 8px;font-size:24px}
+.lead{color:var(--mute);margin:0 0 14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:18px}
+.pcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.pcard b{font-size:17px}
+.pcard small{color:var(--mute)}
+.pl{justify-self:start;font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:2px 9px;color:#fff;background:var(--co)}
+.pl.basic{background:#0f8a6a}.pl.challenge{background:#3b2a6b}
+.meter{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--co2)}
+em.bad{color:var(--no);font-style:normal;font-weight:700}
+table.data{border-collapse:collapse;min-width:60%;margin:10px 0;font:16px/1.4 "Inter Tight","Noto Sans TC",sans-serif}
+table.data th{background:var(--paper);text-align:left;padding:8px 12px;border-bottom:2px solid var(--line)}
+table.data td{padding:7px 12px;border-bottom:1px solid var(--line)}
+table.data.bigtxt td:first-child,.opt.bigtxt span{font-size:30px;line-height:1.2}
+.qrow{border-top:1px solid var(--line);padding:14px 0}
+.qhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.qhead .pill{margin-left:auto}
+input.ans{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:18px "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
+input.ans:focus{outline:3px solid var(--co2);outline-offset:1px}
+input.ans.okb{border-color:var(--ok);background:var(--okbg)}
+input.ans.nob{border-color:var(--no);background:var(--nobg)}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.big.sm,.ghost.sm{min-height:40px;padding:0 16px;width:auto;font-size:15px}
+.timer{display:flex;align-items:baseline;gap:10px;margin:6px 0 8px}
+.timer b{font:700 34px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.timer span{color:var(--mute);font-size:14px}
+@media(min-width:861px){.sticky{position:sticky;top:12px}}
+.arc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--bg)}
+.arc.done{background:var(--paper)}
+.arch{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.arch b{display:block;font-size:16px}
+.arch small{color:var(--mute)}
+.chk{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:14px}
+.chk input{width:20px;height:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);color:var(--co2);font-weight:600;text-decoration:none;background:var(--bg)}
+.links a:hover{border-color:var(--co2)}
+.num{width:5.5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.arc textarea{min-height:64px;margin-top:8px}
+ol.tight{margin:0;padding-left:1.2em;font-size:14px;line-height:1.7}
+.kp ol{margin:0;padding-left:1.2em}.kp ol li{margin:4px 0}
+.brl{display:inline-block;width:.9em;height:1.35em;vertical-align:middle;margin-right:.18em}
+.brl .on{fill:currentColor}.brl .off{fill:var(--line)}
+table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
+
+.exportbox{margin-top:14px;background:var(--bg)}
+.exportbox input.ans{max-width:100%;margin-top:4px}
+.rphost{position:fixed;left:-10000px;top:0}
+.rp{width:760px;background:#fff;color:#111;padding:8px 4px;font:15px/1.6 "Noto Sans TC","Inter Tight",sans-serif}
+.rp h1{font-size:24px;margin:0 0 4px;color:#3b3a8f}
+.rp h2{font-size:18px;margin:18px 0 6px;border-bottom:2px solid #3b3a8f;padding-bottom:4px}
+.rp h3{font-size:16px;margin:0 0 2px}
+.rp .rph p{margin:0;color:#444}
+.rps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.rps div{background:#f1f4fb;border-radius:8px;padding:8px 10px}
+.rps b{display:block;font-size:22px}.rps span{font-size:12px;color:#555}
+.rpa{border-bottom:1px solid #d3dcf1;padding:8px 0}
+.rpm{color:#555;font-size:13px;margin:0}
+.rpn{white-space:pre-wrap;margin:4px 0 0;background:#faf7f8;border-radius:6px;padding:6px 8px}
+.rp table{width:100%;border-collapse:collapse;font-size:13px}
+.rp th,.rp td{border-bottom:1px solid #d3dcf1;padding:5px 6px;text-align:left}
+.rpw{border-bottom:1px solid #d3dcf1;padding:6px 0;font-size:13px}
+.rp .brl .off{fill:#e5d5db}
+
+.pl.bbo{background:#9a3412}.pl.bc{background:#1e3a8a}
+.langsw{display:inline-flex;gap:6px;margin-left:auto}
+.kind{font:600 12px "Inter Tight",sans-serif;font-style:normal;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:8px;color:var(--mute)}
+.opt.sq b{border-radius:7px}
+.tfs{display:grid;gap:8px}
+.tfr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.tfr.ok{border-color:var(--ok);background:var(--okbg)}.tfr.no{border-color:var(--no);background:var(--nobg)}
+.tfn{font:700 14px "Inter Tight",sans-serif;color:var(--mute)}
+.tfb{display:flex;gap:6px}
+.tfbtn{min-width:52px;min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700}
+.tfbtn.on{background:var(--co);border-color:var(--co);color:#fff}
+.tfbtn.key:not(.on){border-color:var(--ok);color:var(--ok)}
+.numrow{display:flex;align-items:center;gap:10px}.numrow .ans{max-width:220px}
+.unit{font-weight:700;color:var(--mute)}
+.count.bad{color:var(--no)}
+@media (max-width:560px){.tfr{grid-template-columns:22px minmax(0,1fr)}.tfb{grid-column:2}.langsw{margin-left:0}}
+
+.stem{font-size:20px;line-height:1.6;margin:10px 0 16px}
+.opts.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font:600 13px "Inter Tight",sans-serif;color:var(--mute);padding:0}
+.dot.cur{border-color:var(--co);color:var(--co);box-shadow:0 0 0 2px var(--co) inset}
+.dot.ans{background:var(--co);border-color:var(--co);color:#fff}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}.dot.no{background:var(--no);border-color:var(--no);color:#fff}.dot.bl{background:var(--line);color:var(--ink)}
+.secd{margin:0 0 14px}.secd>summary{display:flex;align-items:baseline;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;padding:10px 4px;border-bottom:1px solid var(--line);margin-bottom:10px}.secd>summary::-webkit-details-marker{display:none}.secd>summary .sh{margin:0}.secd>summary::before{content:"▸";color:var(--co);margin-right:6px}.secd[open]>summary::before{content:"▾"}.secd>summary{justify-content:flex-start}.secd>summary .count{margin-left:auto}
+.fig{margin:0 0 16px;color:var(--ink);display:flex;justify-content:center}.fig svg{max-width:100%;height:auto}
+.big-score{font:800 52px "Inter Tight",sans-serif;color:var(--co);line-height:1.1;margin:6px 0}.big-score small{font-size:20px;color:var(--mute)}
+.tag.ms{background:light-dark(#fef3c7,#3a2a07);color:light-dark(#92400e,#fcd34d);border-color:light-dark(#fcd34d,#92400e)}
+.lvbar>span.count{font-weight:400}
+pre.code{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;overflow-x:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.mocklist{display:grid;gap:10px;margin:6px 0 14px}
+.mk{display:flex;gap:14px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.mk b{display:block}.mk small{color:var(--mute)}.mk .big{width:auto;padding:0 22px}
+pre.wq{white-space:pre-wrap;font:500 17px/1.65 "Inter Tight","Noto Sans TC",sans-serif;margin:10px 0 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+textarea.wtxt{min-height:200px}
+p.pre{white-space:pre-wrap}
+.tblwrap{overflow-x:auto}
+table.elig{width:100%;border-collapse:collapse;font-size:15px}
+table.elig th,table.elig td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.elig td.y{color:var(--ok);font-weight:700}table.elig td.n{color:var(--no);font-weight:700}table.elig td.m{font-weight:700}
+@media (max-width:560px){.mk{flex-direction:column;align-items:stretch}.mk .big{width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="topbar"><div><h1 data-zh="英美學科競賽練功房" data-en="UK &amp; US Science Olympiad Dojo">英美學科競賽練功房</h1>
+<p data-zh="UKMT 數學、PhysicsBowl、BPhO、USNCO 與 UK Chemistry Olympiad、USABO・原創英文題、計時模擬考、寫作題、官方歷屆試題、錯題本" data-en="UKMT, PhysicsBowl, BPhO, USNCO, UK ChO and USABO · original questions, timed mocks, written problems, past papers">UKMT 數學、PhysicsBowl、BPhO、USNCO 與 UK Chemistry Olympiad、USABO・原創英文題、計時模擬考、寫作題、官方歷屆試題、錯題本</p></div>
+<button class="lang" id="lang" aria-label="切換語言 Switch language"><span data-l="zh" class="on">中文</span><span data-l="en">English</span></button></div>
+<nav class="tabs" role="tablist">
+<button role="tab" data-v="practice" aria-selected="true" data-zh="練習" data-en="Practice">練習</button><button role="tab" data-v="mock" aria-selected="false" data-zh="模擬考" data-en="Mock exams">模擬考</button><button role="tab" data-v="written" aria-selected="false" data-zh="寫作題" data-en="Written">寫作題</button><button role="tab" data-v="archive" aria-selected="false" data-zh="歷屆試題" data-en="Past papers">歷屆試題</button><button role="tab" data-v="wrong" aria-selected="false" data-zh="錯題本" data-en="Mistakes">錯題本</button><button role="tab" data-v="keys" aria-selected="false" data-zh="比賽與資格" data-en="Contests">比賽與資格</button><button role="tab" data-v="stats" aria-selected="false" data-zh="我的進度" data-en="Progress">我的進度</button>
+</nav>
+</header>
+<main id="app"><p class="empty">題目載入中… Loading…</p></main>
+<template id="keys-ukmt-zh"><article class="card"><h2 class="h2">UKMT 數學挑戰賽</h2><p class="lead">英國數學信託（UKMT）的比賽依年級分三級，都是英文選擇題、不可用計算機。成績好的學生會受邀參加下一輪的 Kangaroo 或奧林匹亞（要寫完整證明）。</p><div class="kp"><section><h3>三級挑戰賽</h3><ul><li>JMC：Year 8（約國一）以下，25 題、60 分鐘。2027 年考試日 5 月 5 日。</li><li>IMC：海外學校 Year 11（約國三～高一）以下，25 題、60 分鐘，題目大致由易到難，官方說明不預期學生寫完。2027 年 1 月 27 日。</li><li>SMC：Year 13（約高三）以下，90 分鐘。2026 年（10 月 7 日）試辦新題型：22 題選擇題＋3 題答案為 000～999 的數字題。</li><li>配分與是否倒扣請看各比賽的「Awards and scoring」頁，每年可能調整。</li></ul></section><section><h3>晉級賽</h3><ul><li>JMC → JMO（Junior Mathematical Olympiad）：6 題、需寫推理。</li><li>IMC → Cayley（Year 9 以下）、Hamilton（Year 10）、Maclaurin（Year 11）奧林匹亞。</li><li>SMC → BMO Round 1 → Round 2，是英國 IMO 國手選拔的開始。</li><li>Kangaroo 系列不開放海外學校經 UKMT 參加。</li></ul></section><section><h3>台灣學校怎麼參加</h3><ul><li>要由學校以考場（centre）身分報名，個人、家長或補習班不能報名。</li><li>海外學校可主辦所有比賽（Kangaroo 與 MOG/MCG 除外），但只能下載試卷自行列印，不能買郵寄紙本。</li><li>答案卷要在考試前一天英國時間下午 5 點前下載。</li><li>比英國快 2 小時以上的地區（台灣快 7～8 小時）要在英國考試日的隔天考。</li><li>奧林匹亞可用 discretionary order 個案申請讓學生參加。</li></ul></section><section><h3>準備方法</h3><ul><li>前 15 題求快又準，後 10 題才是拉開差距的地方。</li><li>常考：數字規律與個位數、整除與因數、面積切割、計數（排列、路徑）、邏輯推理。</li><li>寫過 JMC 後可接著寫 AMC 8；IMC、SMC 的程度大約對應 AMC 10、AMC 12 的前中段。</li><li>奧林匹亞要練「寫給別人看」的完整證明，本站「寫作題」分頁有 6 題附評分重點。</li></ul></section></div></article></template>
+<template id="keys-ukmt-en"><article class="card"><h2 class="h2">UKMT Mathematical Challenges</h2><p class="lead">The UK Mathematics Trust runs three challenges by age, all multiple choice in English with no calculators. High scorers are invited to follow-on Kangaroo or Olympiad rounds, which need full written proofs.</p><div class="kp"><section><h3>The three challenges</h3><ul><li>JMC: Year 8 and below, 25 questions, 60 minutes. 2027 date: 5 May.</li><li>IMC: Year 11 and below for overseas schools, 25 questions, 60 minutes, roughly in order of difficulty; candidates are not expected to finish. 2027 date: 27 January.</li><li>SMC: Year 13 and below, 90 minutes. In 2026 (7 October) UKMT trialled 22 multiple-choice questions plus 3 questions with a 000–999 numerical answer.</li><li>For marking and any penalties, see each challenge's 'Awards and scoring' page; details can change from year to year.</li></ul></section><section><h3>Follow-on rounds</h3><ul><li>JMC → JMO (Junior Mathematical Olympiad): 6 questions with written reasoning.</li><li>IMC → Cayley (Year 9 and below), Hamilton (Year 10) and Maclaurin (Year 11) Olympiads.</li><li>SMC → BMO Round 1 → Round 2, the start of UK IMO selection.</li><li>Kangaroos are not available to overseas schools through UKMT.</li></ul></section><section><h3>Entering from Taiwan</h3><ul><li>The school must enter as a registered centre; individuals, parents and tutors cannot.</li><li>Overseas schools can host every competition except the Kangaroos and MOG/MCG, but must download and print papers (no posted papers).</li><li>Answer sheets must be downloaded by 5 pm UK time the day before.</li><li>Schools more than 2 hours ahead of the UK (Taiwan is 7–8 hours ahead) sit the paper the day after the UK date.</li><li>Olympiad entries can be requested through a discretionary order.</li></ul></section><section><h3>How to prepare</h3><ul><li>Be quick and accurate on the first 15 questions; the last 10 separate the top scores.</li><li>Common themes: number patterns and units digits, divisibility and factors, area by dissection, counting (arrangements, paths) and logic.</li><li>After the JMC, try AMC 8; the IMC and SMC are roughly at the early-to-middle level of AMC 10 and AMC 12.</li><li>Olympiads reward clear written proofs; the Written tab has six problems with marking points.</li></ul></section></div></article></template>
+<template id="keys-pbowl-zh"><article class="card"><h2 class="h2">PhysicsBowl</h2><p class="lead">美國物理教師協會（AAPT）主辦的高中物理選擇題比賽，在學校監考作答，個人與學校隊伍都有排名。</p><div class="kp"><section><h3>賽制</h3><ul><li>40 題選擇題、45 分鐘，答錯不扣分，所以每題都要作答。</li><li>整份試卷 50 題：Division 1 寫第 1～40 題，Division 2 寫第 11～50 題，中間 30 題兩組共同。</li><li>Division 1：第一次修物理的學生（就算第一門就是 AP Physics）；Division 2：修第二門以上或想挑戰的人。</li><li>g 一律取 10 m/s²；可用計算機。學校隊伍成績是前五名學生分數的總和。</li></ul></section><section><h3>時間與報名</h3><ul><li>考試在每年 3 月中到 4 月初之間，學校自選時段（2026 年是 3 月 18 日～4 月 3 日）。</li><li>2027 年報名 12 月開放，2026 年的截止日是 2 月下旬。</li><li>亞洲與中東有 7 個專屬分區，由 ASEEDER 代理；官方列出的國家沒有台灣，台灣的學校請先寫信給 AAPT（programs@aapt.org）確認報名方式與分區。</li><li>一定要有監考老師；自學生要找圖書館或大學人員監考。</li></ul></section><section><h3>範圍</h3><ul><li>高中物理全範圍：力學占最多，其次是電磁、波動與光學、熱學、近代物理。</li><li>Division 2 的最後 10 題常出轉動、電磁感應、電容、RC 電路、相對論與原子物理。</li><li>也會出物理學史與單位、數量級的觀念題。</li></ul></section><section><h3>準備方法</h3><ul><li>每題平均只有 67 秒：先刷熟公式與單位，看到題目能立刻判斷用哪條定律。</li><li>刻意練「消去法」與量綱檢查，常常不用完整計算就能選出答案。</li><li>寫過去 5 年的官方試卷，對答案後把錯的題型記進錯題本。</li></ul></section></div></article></template>
+<template id="keys-pbowl-en"><article class="card"><h2 class="h2">PhysicsBowl</h2><p class="lead">A high-school physics multiple-choice contest run by the American Association of Physics Teachers (AAPT), taken in school under supervision, with rankings for individuals and school teams.</p><div class="kp"><section><h3>Format</h3><ul><li>40 multiple-choice questions in 45 minutes, with no penalty for wrong answers, so answer everything.</li><li>The paper has 50 questions: Division 1 answers 1–40, Division 2 answers 11–50; the middle 30 are shared.</li><li>Division 1 is for students in their first physics course (even if it is AP Physics); Division 2 is for a second course or anyone wanting a challenge.</li><li>Use g = 10 m/s². Calculators are allowed. A school team's score is the sum of its top five students.</li></ul></section><section><h3>Dates and entry</h3><ul><li>The exam window runs from mid-March to early April (18 March–3 April in 2026).</li><li>Registration for 2027 opens in December; the 2026 deadline was in late February.</li><li>Seven regions cover Asia and the Middle East through ASEEDER. Taiwan is not on the listed countries, so Taiwanese schools should email AAPT (programs@aapt.org) to confirm how to enter.</li><li>The exam must be proctored; home-schooled students need an independent proctor.</li></ul></section><section><h3>Content</h3><ul><li>All of high-school physics: mostly mechanics, then electricity and magnetism, waves and optics, thermal physics and modern physics.</li><li>The Division 2-only questions often cover rotation, induction, capacitors, RC circuits, relativity and atomic physics.</li><li>Expect some questions on the history of physics, units and orders of magnitude.</li></ul></section><section><h3>How to prepare</h3><ul><li>You have about 67 seconds per question: know the formulas and units well enough to spot the law needed at once.</li><li>Practise elimination and unit checks; often you can choose without a full calculation.</li><li>Do the last five official papers, check them and log the question types you miss.</li></ul></section></div></article></template>
+<template id="keys-bpho-zh"><article class="card"><h2 class="h2">British Physics Olympiad（BPhO）</h2><p class="lead">英國物理奧林匹亞依年級設計一系列比賽，從 Year 11 的入門題一路到 Year 13 的 Round 1、Round 2，頂尖者參加 IPhO 選拔。</p><div class="kp"><section><h3>比賽階梯</h3><ul><li>Intermediate Physics Challenge（IPC）：Year 11（約國三～高一）。</li><li>Senior Physics Challenge（SPC）：Year 12（約高二），是隔年 Round 1 的暖身。</li><li>Round 0：2025 年新增的資格賽，10 月初開始，用來篩選 Round 1 的參賽者。</li><li>Round 1：Year 13 的 11 月，分 Section 1、2，長篇多小題的陌生情境問題，要寫完整推導。</li><li>Round 2 → 英國 IPhO 選訓營。另有 Physics Challenge（Year 13）、天文挑戰與實驗專題。</li></ul></section><section><h3>報名</h3><ul><li>只有老師可以在 BPhO 網站註冊帳號，每校一位，由老師幫學生報名。</li><li>官方網站沒有寫明海外學校的規定；部分亞洲國家由 ASEEDER 代理 IPC／SPC。台灣的學校請由老師直接寫信向 BPhO 確認。</li><li>官方說明多數試卷約 1 小時，有些可以分兩節考。</li></ul></section><section><h3>範圍與題型</h3><ul><li>以 A Level 物理與力學為基礎，但題目刻意放在不熟悉的情境。</li><li>常見：估算（寫出假設值）、因次分析、圖表判讀、能量與動量、圓周運動與重力、電路、波與光、熱、近代物理。</li><li>Round 1 給部分分數：每一步都寫清楚，比只寫最後答案重要。</li></ul></section><section><h3>準備方法</h3><ul><li>官方網站有 2001 年起的歷屆試題與評分標準，照評分標準自己改。</li><li>養成先寫假設、再列式、最後檢查單位與數量級的習慣。</li><li>本站「寫作題」有 3 題 Round 1 形式的長題。</li></ul></section></div></article></template>
+<template id="keys-bpho-en"><article class="card"><h2 class="h2">British Physics Olympiad (BPhO)</h2><p class="lead">A ladder of physics competitions by year group, from Year 11 challenges up to Round 1 and Round 2 in Year 13, leading to IPhO selection.</p><div class="kp"><section><h3>The ladder</h3><ul><li>Intermediate Physics Challenge (IPC): Year 11.</li><li>Senior Physics Challenge (SPC): Year 12, a warm-up for Round 1 the following year.</li><li>Round 0: a qualifying round added in 2025, starting in early October, to select Round 1 entrants.</li><li>Round 1: November of Year 13, in Sections 1 and 2, with long multi-part problems in unfamiliar settings; full working needed.</li><li>Round 2 → UK IPhO training camp. There are also the Physics Challenge (Year 13), astronomy papers and an experimental project.</li></ul></section><section><h3>Entering</h3><ul><li>Only teachers can register on the BPhO website (one per school) and enter students.</li><li>The website does not set out rules for overseas schools; ASEEDER handles the IPC/SPC in some Asian countries. Teachers in Taiwan should email BPhO directly.</li><li>BPhO says most papers take about an hour, and many can be split into two sessions.</li></ul></section><section><h3>Content and style</h3><ul><li>Built on A Level physics and mechanics, but set in unfamiliar contexts.</li><li>Common: estimation (state your assumptions), dimensional analysis, graphs, energy and momentum, circular motion and gravity, circuits, waves and optics, thermal and modern physics.</li><li>Round 1 gives method marks: clear steps matter more than the final number.</li></ul></section><section><h3>How to prepare</h3><ul><li>The website has papers and mark schemes from 2001; mark your own work with them.</li><li>Get into the habit of: state assumptions, write equations, then check units and orders of magnitude.</li><li>The Written tab has three Round 1-style problems.</li></ul></section></div></article></template>
+<template id="keys-chem-zh"><article class="card"><h2 class="h2">化學：USNCO 與 UK Chemistry Olympiad</h2><p class="lead">美式的 USNCO 是四選一的選擇題加申論與實驗；英式的 UK Chemistry Olympiad Round 1 是 2 小時筆試。兩者在台灣都不容易直接報名，但歷屆試題是非常好的練習材料。</p><div class="kp"><section><h3>USNCO（美國化學會）</h3><ul><li>Local Section Exam：60 題四選一、110 分鐘，只能用不可程式化的計算機。</li><li>National Exam：Part I 60 題選擇 90 分鐘、Part II 申論計算 105 分鐘、Part III 實驗。</li><li>題號依主題分組：1–6 計量、7–12 實驗與元素、13–18 物質狀態、19–24 熱力學、25–30 動力學、31–36 平衡、37–42 氧化還原、43–48 原子結構、49–54 鍵結、55–60 有機與生化。</li><li>資格：由美國各地 ACS 分會辦理；National Exam 限美國公民或永久居民。台灣的學校通常無法參加，但官方公開全部試題與詳解連結。</li></ul></section><section><h3>UK Chemistry Olympiad（RSC）</h3><ul><li>Round 1：2 小時筆試，在學校考，老師依評分標準批改後回報分數。2027 年考試日 1 月 21 日，報名 1 月 11 日截止。</li><li>中國、香港、日本、韓國、新加坡等列名國家的國際學校透過 ASEEDER 報名；其他地區以英文授課、採 IGCSE／A Level 或 IB 的英式國際學校可來信申請（需付費）。台灣不在列名國家中。</li><li>重要改變：RSC 從 2027 年 1 月起不再負責英國代表隊的選拔與 IChO，Round 1 仍照常舉辦。</li><li>題目以真實情境串成大題，常出不熟悉的反應，要從題目給的資訊推論。</li></ul></section><section><h3>準備方法</h3><ul><li>USNCO：每題約 110 秒，先熟悉 10 個主題的固定位置，練到看題型就知道考點。</li><li>UK ChO：練寫完整計算與結構式；評分標準會給部分分數，每小題都要嘗試。</li><li>兩者都要熟：計量與限量試劑、平衡與 Ksp、電化學、VSEPR、有機官能基反應。</li></ul></section></div></article></template>
+<template id="keys-chem-en"><article class="card"><h2 class="h2">Chemistry: USNCO and the UK Chemistry Olympiad</h2><p class="lead">The US National Chemistry Olympiad uses four-option multiple choice plus free response and a lab; the UK Chemistry Olympiad Round 1 is a 2-hour written paper. Neither is easy to enter from Taiwan, but both sets of past papers are excellent practice.</p><div class="kp"><section><h3>USNCO (American Chemical Society)</h3><ul><li>Local Section Exam: 60 four-option questions in 110 minutes; non-programmable calculators only.</li><li>National Exam: Part I 60 multiple choice in 90 minutes, Part II free response in 105 minutes, Part III lab practical.</li><li>Questions are grouped by number: 1–6 stoichiometry, 7–12 descriptive/lab, 13–18 states of matter, 19–24 thermodynamics, 25–30 kinetics, 31–36 equilibrium, 37–42 redox, 43–48 atomic structure, 49–54 bonding, 55–60 organic/biochemistry.</li><li>Eligibility: run by local ACS sections in the US; the National Exam is for US citizens and permanent residents. Schools in Taiwan usually cannot take part, but every paper and solution link is public.</li></ul></section><section><h3>UK Chemistry Olympiad (RSC)</h3><ul><li>Round 1: a 2-hour written paper sat in school and marked by teachers with the mark scheme. 2027 date: 21 January; registration closes 11 January.</li><li>International schools in listed countries (China, Hong Kong, Japan, Korea, Singapore and others) enter via ASEEDER; elsewhere, British international schools teaching in English with IGCSE/A Level or IB can email to enter (fee payable). Taiwan is not on the list.</li><li>Important change: from January 2027 the RSC no longer supports UK team selection or the IChO; Round 1 continues.</li><li>Questions build long problems around real contexts, often with unfamiliar reactions you reason out from the information given.</li></ul></section><section><h3>How to prepare</h3><ul><li>USNCO: about 110 seconds per question; learn where each of the 10 topics sits so you recognise what is tested.</li><li>UK ChO: practise full working and structures; mark schemes give partial credit, so attempt every part.</li><li>For both: stoichiometry and limiting reagents, equilibrium and Ksp, electrochemistry, VSEPR and organic reactions.</li></ul></section></div></article></template>
+<template id="keys-bio-zh"><article class="card"><h2 class="h2">生物：USABO（與 BBO）</h2><p class="lead">美國生物奧林匹亞（USABO）由 CEE 主辦，題目以 IBO 為範本。英式的 British Biology Olympiad 已有專屬的 BBO 練功房。</p><div class="kp"><section><h3>賽制</h3><ul><li>Open Exam：線上選擇題、50 分鐘，在 AoPS 平台作答，由註冊學校的老師監考。</li><li>Semifinal：120 分鐘，選擇題、簡答與多重是非題，Open Exam 前 10% 晉級。</li><li>National Finals（約 20 人）→ 選出 4 人參加 IBO。</li></ul></section><section><h3>台灣學生能不能考</h3><ul><li>官方規則：任何國籍的學生都可以考 Open Exam。</li><li>要晉級 Semifinal 必須是美國公民或永久居民，並提供護照或綠卡證明。</li><li>學生要透過已註冊的學校或考場報名；學校沒註冊的話，可以請已註冊的學校代為主辦。</li><li>結論：台灣多數學生最多考到 Open Exam；有美國籍的學生則可一路晉級。</li></ul></section><section><h3>範圍</h3><ul><li>細胞與分子生物、遺傳與演化、動物解剖生理、植物解剖生理、生態與行為、生物系統分類。</li><li>Semifinal 與 IBO 重視實驗設計與數據判讀（卡方檢定、族群遺傳、圖表）。</li></ul></section><section><h3>準備方法</h3><ul><li>以 Campbell Biology 為主要教科書，搭配歷屆 Open Exam 計時練習。</li><li>Open Exam 每題約 1 分鐘，先求不犯概念錯誤再求速度。</li><li>本站「寫作題」有 2 題 Semifinal 形式的數據分析題。</li><li>英式體系的學生請到 BBO 練功房。</li></ul></section></div></article></template>
+<template id="keys-bio-en"><article class="card"><h2 class="h2">Biology: USABO (and BBO)</h2><p class="lead">The USA Biolympiad (USABO) is run by the Center for Excellence in Education, with questions modelled on the IBO. The British Biology Olympiad has its own BBO dojo.</p><div class="kp"><section><h3>Format</h3><ul><li>Open Exam: online multiple choice, 50 minutes, on the AoPS platform, proctored by a teacher at a registered school.</li><li>Semifinal: 120 minutes, with multiple choice, short answer and multiple true/false; the top 10% of the Open Exam qualify.</li><li>National Finals (about 20 students) → 4 students go to the IBO.</li></ul></section><section><h3>Can students in Taiwan take part?</h3><ul><li>The official rules: any student, regardless of citizenship, may take the Open Exam.</li><li>To advance to the Semifinal you must be a US citizen or permanent resident, with a passport or green card as proof.</li><li>Students register through a registered school or host centre; if your school is not registered, ask a registered school to host you.</li><li>In short: most students in Taiwan can go as far as the Open Exam; students with US citizenship can advance further.</li></ul></section><section><h3>Content</h3><ul><li>Cell and molecular biology, genetics and evolution, animal anatomy and physiology, plant anatomy and physiology, ecology and behaviour, biosystematics.</li><li>The Semifinal and IBO emphasise experimental design and data analysis (chi-squared, population genetics, graphs).</li></ul></section><section><h3>How to prepare</h3><ul><li>Use Campbell Biology as the main text with timed past Open Exams.</li><li>The Open Exam allows about a minute per question: avoid concept errors first, then build speed.</li><li>The Written tab has two Semifinal-style data questions.</li><li>Students on a British curriculum should use the BBO dojo.</li></ul></section></div></article></template>
+<template id="keys-common-zh"><article class="card" style="margin-top:20px"><h2 class="h2">台灣的學生能不能報名？</h2><p class="lead">資格依各主辦單位 2026 年公告整理，每年可能調整，報名前請由學校老師向主辦單位確認。</p>
+<div class="tblwrap"><table class="elig"><thead><tr><th>比賽</th><th>台灣的學校</th><th>說明</th></tr></thead><tbody>
+<tr><td>UKMT（JMC／IMC／SMC）</td><td class="y">可以</td><td>由學校報名當考場；Kangaroo 不開放海外。</td></tr>
+<tr><td>PhysicsBowl</td><td class="m">需確認</td><td>亞洲分區名單沒有台灣，請寫信給 AAPT。</td></tr>
+<tr><td>BPhO</td><td class="m">需確認</td><td>老師註冊帳號；海外規定請直接問 BPhO。</td></tr>
+<tr><td>USNCO</td><td class="n">通常不行</td><td>由美國 ACS 分會辦理，National 限美國公民或永久居民。</td></tr>
+<tr><td>UK Chemistry Olympiad</td><td class="m">英式國際學校可申請</td><td>台灣不在 ASEEDER 名單；以英文授課且採 IGCSE／A Level 或 IB 的學校可來信。</td></tr>
+<tr><td>USABO</td><td class="m">只到 Open Exam</td><td>Open 不限國籍，但要找已註冊學校；Semifinal 限美國公民或永久居民。</td></tr>
+</tbody></table></div>
+<p class="note">年級對照（約略）：英國 Year 8≈國一、Year 11≈國三到高一、Year 13≈高三；實際以出生日期與各比賽規定為準。</p></article></template>
+<template id="keys-common-en"><article class="card" style="margin-top:20px"><h2 class="h2">Can students in Taiwan enter?</h2><p class="lead">Based on each organiser's 2026 information. Rules can change, so teachers should confirm with the organiser before entering.</p>
+<div class="tblwrap"><table class="elig"><thead><tr><th>Contest</th><th>Schools in Taiwan</th><th>Notes</th></tr></thead><tbody>
+<tr><td>UKMT (JMC / IMC / SMC)</td><td class="y">Yes</td><td>The school enters as a centre; Kangaroos are not open to overseas schools.</td></tr>
+<tr><td>PhysicsBowl</td><td class="m">Check</td><td>Taiwan is not on the Asian region list; email AAPT.</td></tr>
+<tr><td>BPhO</td><td class="m">Check</td><td>A teacher registers; ask BPhO about overseas entry.</td></tr>
+<tr><td>USNCO</td><td class="n">Usually not</td><td>Run by US ACS local sections; the National Exam is for US citizens and permanent residents.</td></tr>
+<tr><td>UK Chemistry Olympiad</td><td class="m">British international schools may apply</td><td>Taiwan is not on the ASEEDER list; schools teaching in English with IGCSE/A Level or IB can email.</td></tr>
+<tr><td>USABO</td><td class="m">Open Exam only</td><td>The Open Exam has no citizenship rule but needs a registered school; the Semifinal is for US citizens and permanent residents.</td></tr>
+</tbody></table></div>
+<p class="note">Rough year equivalents: UK Year 8 ≈ Taiwan Grade 7, Year 11 ≈ Grades 9–10, Year 13 ≈ Grade 12. Each contest's own rules decide eligibility.</p></article></template>
+<script>
+/* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
+if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
+</script>
+<script>
+{
+const TR={ukmt:["UKMT 數學","UKMT Maths"],pbowl:["PhysicsBowl","PhysicsBowl"],bpho:["BPhO 物理","BPhO Physics"],chem:["化學","Chemistry"],bio:["生物","Biology"]};
+const TRSUB={ukmt:["JMC・IMC・SMC・奧林匹亞","JMC · IMC · SMC · Olympiads"],pbowl:["美國物理教師協會","AAPT"],bpho:["英國物理奧林匹亞","British Physics Olympiad"],chem:["USNCO・UK Chemistry Olympiad","USNCO · UK Chemistry Olympiad"],bio:["USABO（英式 BBO 另有練功房）","USABO (BBO has its own dojo)"]};
+const PHY={mech:["運動與力","Mechanics"],energy:["能量與動量","Energy & momentum"],rot:["圓周・重力・振動","Circular motion, gravity & SHM"],thermo:["熱學與流體","Thermal physics & fluids"],wave:["波動與光學","Waves & optics"],em:["電磁學","Electricity & magnetism"],mod:["近代物理","Modern physics"],est:["估算與因次","Estimation & units"]};
+const TOPIC={
+ ukmt:{num:["數與數論","Number"],alg:["代數","Algebra"],geo:["幾何","Geometry"],comb:["計數與機率","Counting & probability"],logic:["邏輯推理","Logic"]},
+ pbowl:PHY,bpho:PHY,
+ chem:{stoich:["計量與溶液","Stoichiometry & solutions"],lab:["實驗與元素性質","Descriptive & lab"],states:["物質狀態","States of matter"],thermo:["熱力學","Thermodynamics"],kin:["動力學","Kinetics"],eq:["平衡","Equilibrium"],redox:["氧化還原","Redox"],atom:["原子結構與週期","Atomic structure"],bond:["鍵結與分子結構","Bonding"],org:["有機化學","Organic"]},
+ bio:{cell:["細胞與代謝","Cell biology"],gene:["遺傳與分子","Genetics"],evo:["演化與分類","Evolution"],animal:["動物生理","Animal physiology"],plant:["植物生理","Plant biology"],eco:["生態與行為","Ecology & behaviour"]}};
+const LV={
+ ukmt:{1:["JMC 程度（Year 7–8）","JMC level (Years 7–8)"],2:["IMC 程度（Year 9–11）","IMC level (Years 9–11)"],3:["SMC 程度（Year 12–13）","SMC level (Years 12–13)"]},
+ pbowl:{1:["Division 1 限定（第 1–10 題）","Division 1 only (Q1–10)"],2:["兩組共同（第 11–40 題）","Both divisions (Q11–40)"],3:["Division 2 限定（第 41–50 題）","Division 2 only (Q41–50)"]},
+ bpho:{1:["Intermediate（Year 11）","Intermediate (Year 11)"],2:["Senior（Year 12）","Senior (Year 12)"],3:["Round 0／Round 1（Year 13）","Round 0 / Round 1 (Year 13)"]},
+ chem:{1:["基礎","Basic"],2:["Local Section 程度","Local Section level"],3:["National Part I 程度","National Part I level"]},
+ bio:{1:["基礎","Basic"],2:["Open Exam 程度","Open Exam level"],3:["Semifinal 程度","Semifinal level"]}};
+const MOCKS={
+ ukmt:[{k:"jmc",n:["JMC 模擬卷","JMC mock"],lv:[1],q:12,sec:144},{k:"imc",n:["IMC 模擬卷","IMC mock"],lv:[2],q:12,sec:144},{k:"smc",n:["SMC 模擬卷","SMC mock"],lv:[3],q:12,sec:216}],
+ pbowl:[{k:"d1",n:["Division 1 模擬卷","Division 1 mock"],lv:[1,2],q:16,sec:67.5},{k:"d2",n:["Division 2 模擬卷","Division 2 mock"],lv:[2,3],q:16,sec:67.5}],
+ bpho:[{k:"ys",n:["Year 11–12 限時卷","Years 11–12 timed set"],lv:[1,2],q:10,sec:120},{k:"y13",n:["Year 13 限時卷","Year 13 timed set"],lv:[2,3],q:10,sec:150}],
+ chem:[{k:"loc",n:["USNCO Local 模擬卷","USNCO Local mock"],lv:[1,2,3],q:20,sec:110}],
+ bio:[{k:"open",n:["USABO Open 模擬卷","USABO Open mock"],lv:[1,2,3],q:20,sec:60}]};
+const MOCKNOTE={
+ ukmt:["真正的 JMC、IMC 是 25 題、60 分鐘；SMC 是 90 分鐘。這裡依同樣的每題時間縮成 12 題。UKMT 的配分與是否倒扣以官方「Awards and scoring」頁為準，本站只算答對題數。","The real JMC and IMC are 25 questions in 60 minutes; the SMC is 90 minutes. These mocks keep the same time per question with 12 questions. Check UKMT's 'Awards and scoring' page for official marking; here we simply count correct answers."],
+ pbowl:["正式比賽 40 題、45 分鐘、答錯不扣分。這裡依相同每題時間縮成 16 題、18 分鐘。","The real contest is 40 questions in 45 minutes with no penalty for wrong answers. This mock keeps the same pace: 16 questions in 18 minutes."],
+ bpho:["BPhO 各份試卷題型不同（多數約 1 小時），這裡的限時卷只用來練速度；正式題型請看「歷屆試題」的官方試卷。","BPhO papers vary in format (most take about an hour). These timed sets build speed; use the official papers in Past papers for the real format."],
+ chem:["正式 Local Section Exam 是 60 題四選一、110 分鐘。這裡依相同每題時間縮成 20 題、37 分鐘。","The real Local Section Exam is 60 four-option questions in 110 minutes. This mock keeps the same pace: 20 questions in 37 minutes."],
+ bio:["正式 USABO Open Exam 是線上 50 分鐘選擇題。這裡用每題 1 分鐘的節奏，20 題、20 分鐘。","The real USABO Open Exam is a 50-minute online multiple-choice test. This mock runs at one minute per question: 20 questions in 20 minutes."]};
+const L="ABCDE";
+const KEY="intl-contest-dojo-v1";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let Q=[],A=[],W=[],byQ={},byW={};
+let store={t:"ukmt",lang:"zh",res:{},wrong:{},arc:{},mocks:[],wr:{},fk:[],fd:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.res)store=Object.assign(store,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const T=(z,e)=>store.lang==="en"?e:z;
+const P=p=>Array.isArray(p)?T(p[0],p[1]):p;
+const EX=q=>store.lang==="en"&&q.ee?q.ee:q.e;
+const openSec=new Set();
+let view="practice",sess=null,mock=null,wcur=null,hints={},busy={},fb={},SAMPLE=null,aiOff=false,DL=null,pdfBusy=false,pdfMsg="",tick=null;
+const app=document.getElementById("app");
+const trQ=()=>Q.filter(q=>q.t===store.t);
+const pool=()=>trQ().filter(q=>(!store.fk.length||store.fk.includes(q.k))&&(!store.fd.length||store.fd.includes(q.d)));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function record(id,ok){const r=store.res[id]||{n:0,c:0};r.n++;if(ok)r.c++;r.last=ok;store.res[id]=r;
+  const w=store.wrong[id];if(!ok)store.wrong[id]={times:(w?w.times:0)+1,fixed:false,at:Date.now()};else if(w&&!w.fixed)w.fixed=true}
+function header(){return `<div class="lvbar"><span>${T("競賽","Contest")}</span>${Object.keys(TR).map(k=>`<button class="chip" data-tr="${k}" aria-pressed="${store.t===k}">${P(TR[k])}</button>`).join("")}<span class="count" style="margin-left:auto">${P(TRSUB[store.t])}</span></div>`}
+function qCard(q,pick,show,attr){
+  return `<div class="meta"><span class="tag yr">${P(TR[q.t])}</span><span class="tag">${P(TOPIC[q.t][q.k])}</span><span class="tag">${P(LV[q.t][q.d])}</span></div>
+  <p class="stem" lang="en">${esc(q.q)}</p>
+  <div class="opts four">${q.o.map((o,k)=>{let c="";
+    if(show){if(k===q.a)c="ok";else if(k===pick)c="no"}else if(k===pick)c="pick";
+    return `<button class="opt ${c}" data-${attr}="${k}" aria-pressed="${k===pick}" ${show?"disabled":""}><b>${L[k]}</b><span lang="en">${esc(o)}</span></button>`}).join("")}</div>`;
+}
+/* ---------- practice ---------- */
+function practiceSetup(){
+  const n=pool().length,TP=TOPIC[store.t],LVL=LV[store.t];
+  const chips=(obj,key,arr,num)=>Object.keys(obj).filter(k=>trQ().some(q=>(num?q.d===+k:q.k===k))).map(k=>`<button class="chip" data-f="${key}" data-k="${k}" aria-pressed="${arr.includes(num?+k:k)}">${P(obj[k])}</button>`).join("");
+  const open=Object.entries(store.wrong).filter(([id,w])=>byQ[id]&&byQ[id].t===store.t&&!w.fixed).length;
+  return `${header()}<div class="grid"><aside class="side panel"><h2>${T("練習模式","Practice mode")}</h2><p>${T("選單元與程度，一題一頁，作答後立刻看詳解。","Pick topics and levels. One question per page, with the explanation straight after you answer.")}</p>
+  <p class="count">${T("題目是原創的，依各比賽公開的題型、範圍與難度用英文撰寫，和正式比賽一樣；詳解有中文和英文，右上角可切換。計算題的數字都用程式驗算過。官方歷屆試題請到「歷屆試題」分頁。","All questions are original, written in English in the style, range and level of each contest. Explanations come in Chinese and English (switch at the top right). Numerical answers have been checked by computer. Official past papers are in the Past papers tab.")}</p></aside>
+  <section class="card"><h2 class="h2">${P(TR[store.t])}・${T("開始練習","Start practising")}</h2>
+  <h3 class="sh">${T("單元","Topics")}</h3><div class="chips">${chips(TP,"fk",store.fk)}</div>
+  <h3 class="sh">${T("程度","Level")}</h3><div class="chips">${chips(LVL,"fd",store.fd,1)}</div>
+  <p class="count">${T(`符合條件 ${n} 題（未選＝全部）`,`${n} questions match (none selected = all)`)}</p>
+  <div class="prow"><button class="big" data-act="startPractice" ${n?"":"disabled"}>${T(`開始練習（${Math.min(10,n)} 題）`,`Start (${Math.min(10,n)} questions)`)}</button>
+  ${open?`<button class="ghost" data-act="redoWrong">${T(`重做錯題（${open}）`,`Redo mistakes (${open})`)}</button>`:""}</div></section></div>`;
+}
+function startPractice(ids){sess={ids,i:0,pick:{},shown:{}};hints={};view="practice";render();scrollTo(0,0)}
+function practiceView(){
+  if(!sess)return practiceSetup();
+  if(sess.i>=sess.ids.length)return practiceResult();
+  const id=sess.ids[sess.i],q=byQ[id],pick=sess.pick[id],show=sess.shown[id],ok=show&&pick===q.a;
+  const ai=SAMPLE&&!aiOff&&!show?`<button class="ghost sm" data-act="hint" ${busy[id]?"disabled":""}>${busy[id]?T("想提示中…","Thinking…"):T("給我一個提示","Give me a hint")}</button>`:"";
+  return `<div class="grid"><aside class="side panel"><h2>${T("練習","Practice")}・${sess.i+1} / ${sess.ids.length}</h2>
+  <div class="dots">${sess.ids.map((x,k)=>`<span class="dot ${sess.shown[x]?(sess.pick[x]===byQ[x].a?"ok":"no"):k===sess.i?"cur":""}">${k+1}</span>`).join("")}</div>
+  <button class="ghost" style="width:100%;margin-top:12px" data-act="endPractice">${T("結束並看結果","Finish and see results")}</button></aside>
+  <article class="card">${qCard(q,pick,show,"pick")}
+  <div class="prow">${show?`<button class="big" data-act="next">${sess.i+1<sess.ids.length?T("下一題","Next"):T("看結果","See results")}</button>`:`<button class="big" data-act="check" ${pick===undefined?"disabled":""}>${T("確認答案","Check answer")}</button>`}${ai}</div>
+  ${hints[id]&&!show?`<div class="exp ai"><strong>${T("AI 提示","AI hint")}</strong><p>${esc(hints[id])}</p></div>`:""}
+  ${show?`<div class="exp ${ok?"":"bad"}"><strong>${ok?T("答對了！","Correct!"):T("答錯了・正確答案 ","Not quite. Answer: ")+L[q.a]}</strong><p>${esc(EX(q))}</p></div>`:""}</article></div>`;
+}
+function practiceResult(){
+  const ids=sess.ids.filter(x=>sess.shown[x]),ok=ids.filter(x=>sess.pick[x]===byQ[x].a).length;
+  return `<article class="card"><h2 class="h2">${T("練習結果","Results")}</h2><div class="score"><div><b>${ok} / ${ids.length}</b><span>${T("答對","correct")}</span></div><div><b>${ids.length?Math.round(ok/ids.length*100):0}%</b><span>${T("答對率","accuracy")}</span></div></div>
+  <p class="note">${T("答錯的題目已加入錯題本。","Wrong answers have been added to your mistake book.")}</p><div class="nav"><button class="ghost" data-act="home">${T("回到選單","Back")}</button>${ok<ids.length?`<button class="big" data-act="redoSess">${T("重做這次的錯題","Redo these mistakes")}</button>`:""}</div></article>`;
+}
+async function hint(){
+  const id=sess.ids[sess.i],q=byQ[id];if(!SAMPLE||busy[id])return;busy[id]=1;render();
+  const prompt=`You are a tutor helping a student in Taiwan prepare for the ${P(TR[q.t])} competition. Give ONE hint that helps the student find the method: you may point to the relevant idea, formula or first step, but never state the answer, the option letter or the final value. ${store.lang==="en"?"Reply in simple English":"Reply in Traditional Chinese (繁體中文)"}, at most two sentences.
+Question: ${q.q}
+Options: ${q.o.map((o,k)=>L[k]+". "+o).join("  ")}
+Correct answer (do not reveal): ${L[q.a]}
+Worked explanation (do not copy): ${q.ee}`;
+  try{const r=await SAMPLE(prompt,{modelTier:"quick"});hints[id]=String(r.text||"").trim()||T("先找出題目給的條件和要求的量。","Start by listing what is given and what is asked.")}
+  catch(e){if(e&&e.code==="not_granted")aiOff=true;else hints[id]=e&&e.code==="rate_limited"?T("使用次數暫時太多，請過幾分鐘再試。","Too many requests right now. Try again in a few minutes."):T("暫時無法取得提示，請再試一次。","Could not get a hint. Please try again.")}
+  delete busy[id];render();
+}
+/* ---------- mock ---------- */
+function fmt(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+const mockMin=m=>Math.round(m.q*m.sec/60);
+function startMock(k){
+  const M=MOCKS[store.t].find(m=>m.k===k);if(!M)return;
+  const S=trQ().filter(q=>M.lv.includes(q.d));
+  const ids=shuffle(S).slice(0,M.q).sort((a,b)=>a.d-b.d).map(q=>q.id);
+  mock={ids,pick:{},i:0,end:Date.now()+mockMin(M)*60000,done:false,t:store.t,k,name:M.n};
+  clearInterval(tick);tick=setInterval(()=>{if(!mock||mock.done){clearInterval(tick);return}
+    const c=document.getElementById("mclock");const left=mock.end-Date.now();
+    if(left<=0){submitMock();return}if(c)c.textContent=fmt(left)},1000);
+  view="mock";render();scrollTo(0,0);
+}
+function submitMock(){
+  if(!mock||mock.done)return;mock.done=true;clearInterval(tick);
+  let c=0,b=0,w=0;mock.ids.forEach(id=>{const p=mock.pick[id];if(p===undefined){b++;record(id,false)}else if(p===byQ[id].a){c++;record(id,true)}else{w++;record(id,false)}});
+  mock.c=c;mock.b=b;mock.w=w;mock.pct=Math.round(c/mock.ids.length*100);
+  store.mocks.push({at:Date.now(),t:mock.t,k:mock.k,n:mock.ids.length,pct:mock.pct,c,b,w});save();mock.i=0;render();scrollTo(0,0);
+}
+function mockView(){
+  if(!mock){const ms=store.mocks.filter(m=>m.t===store.t);
+  return `${header()}<div class="grid"><aside class="side panel"><h2>${T("模擬考","Mock exam")}</h2><p>${P(MOCKNOTE[store.t])}</p>
+  <p class="count">${T("時間到自動交卷，交卷後才公布答案。答錯和空白都會收進錯題本。","The paper is submitted automatically when time runs out; answers appear after you submit. Wrong and blank answers go to your mistake book.")}</p></aside>
+  <section class="card"><h2 class="h2">${P(TR[store.t])}・${T("選一份模擬卷","Choose a mock")}</h2>
+  <div class="mocklist">${MOCKS[store.t].map(m=>{const n=Math.min(m.q,trQ().filter(q=>m.lv.includes(q.d)).length);return `<div class="mk"><div><b>${P(m.n)}</b><small>${T(`${n} 題・${mockMin(m)} 分鐘・程度：`,`${n} questions · ${mockMin(m)} min · levels: `)}${m.lv.map(d=>P(LV[store.t][d])).join(T("、",", "))}</small></div><button class="big" data-mock="${m.k}">${T("開始","Start")}</button></div>`}).join("")}</div>
+  ${ms.length?`<h3 class="sh">${T("歷次成績","Past results")}</h3><div class="bars">${ms.slice(-8).map(m=>{const M=MOCKS[store.t].find(x=>x.k===m.k);return `<div class="bar"><span>${fmtDate(m.at)} ${M?P(M.n):""}</span><i><s style="width:${m.pct}%"></s></i><em>${m.c} / ${m.n}</em></div>`}).join("")}</div>`:""}</section></div>`}
+  const id=mock.ids[mock.i],q=byQ[id],pick=mock.pick[id];
+  const dots=`<div class="dots">${mock.ids.map((x,k)=>{let c=k===mock.i?"cur":"";if(mock.done)c+=mock.pick[x]===undefined?" bl":mock.pick[x]===byQ[x].a?" ok":" no";else if(mock.pick[x]!==undefined)c+=" ans";return `<button class="dot ${c}" data-go="${k}">${k+1}</button>`}).join("")}</div>`;
+  if(mock.done){
+    return `<div class="grid"><aside class="side panel"><h2>${P(mock.name)}・${T("成績","Result")}</h2><div class="big-score">${mock.c}<small> / ${mock.ids.length}</small></div>
+    <p class="count">${T(`答對率 ${mock.pct}%・空白 ${mock.b}・答錯 ${mock.w}`,`${mock.pct}% · blank ${mock.b} · wrong ${mock.w}`)}</p>${dots}<p class="count">${T("點數字檢討每一題。綠色答對、紅色答錯、灰色空白。","Tap a number to review. Green = right, red = wrong, grey = blank.")}</p>
+    <button class="ghost" style="width:100%;margin-top:10px" data-act="mockHome">${T("回到模擬考首頁","Back to mock exams")}</button></aside>
+    <article class="card"><h2 class="h2">${T(`第 ${mock.i+1} 題`,`Question ${mock.i+1}`)}</h2>${qCard(q,pick,true,"x")}
+    <div class="exp ${pick===q.a?"":"bad"}"><strong>${pick===undefined?T("空白・正確答案 ","Blank. Answer: ")+L[q.a]:pick===q.a?T("答對了！","Correct!"):T("答錯了・正確答案 ","Not quite. Answer: ")+L[q.a]}</strong><p>${esc(EX(q))}</p></div>
+    <div class="nav"><button class="ghost" data-act="mprev" ${mock.i?"":"disabled"}>${T("上一題","Previous")}</button><button class="ghost" data-act="mnext" ${mock.i<mock.ids.length-1?"":"disabled"}>${T("下一題","Next")}</button></div></article></div>`;
+  }
+  const answered=Object.keys(mock.pick).length;
+  return `<div class="grid"><aside class="side panel sticky"><h2>${P(mock.name)}</h2><div class="timer"><b id="mclock">${fmt(mock.end-Date.now())}</b><span>${T("剩餘時間","left")}</span></div>
+  <p class="count">${T(`已作答 ${answered} / ${mock.ids.length}`,`Answered ${answered} / ${mock.ids.length}`)}</p>${dots}
+  <button class="big" style="width:100%;margin-top:12px" data-act="submitMock">${T("交卷","Submit")}</button></aside>
+  <article class="card"><h2 class="h2">${T(`第 ${mock.i+1} 題`,`Question ${mock.i+1}`)}</h2>${qCard(q,pick,false,"mpick")}
+  <div class="nav"><button class="ghost" data-act="mprev" ${mock.i?"":"disabled"}>${T("上一題","Previous")}</button>${pick!==undefined?`<button class="ghost" data-act="mclear">${T("清除作答","Clear")}</button>`:""}<button class="ghost" data-act="mnext" ${mock.i<mock.ids.length-1?"":"disabled"}>${T("下一題","Next")}</button></div></article></div>`;
+}
+/* ---------- written ---------- */
+function writtenView(){
+  const list=W.filter(w=>w.t===store.t);
+  if(wcur&&byW[wcur]&&byW[wcur].t===store.t)return writtenOne(byW[wcur]);
+  const row=w=>{const r=store.wr[w.id]||{};return `<button class="row" data-w="${w.id}"><span class="tag yr">${esc(w.st)}</span><span lang="en">${esc(w.q.split("\n")[0])}</span><span class="pill ${r.sc!==undefined&&r.sc!==""?"r":"w"}">${r.sc!==undefined&&r.sc!==""?esc(r.sc)+" / "+w.m:r.txt?T("寫到一半","in progress"):T("未作答","not started")}</span></button>`};
+  return `${header()}<div class="grid"><aside class="side panel"><h2>${T("寫作題（完整解答）","Written problems")}</h2>
+  <p>${T("UKMT 奧林匹亞、BPhO Round 1、UK Chemistry Olympiad 和 USABO Semifinal 都要寫出完整推導或說明，選擇題練不到。這裡的題目照這些比賽的形式原創。","UKMT Olympiads, BPhO Round 1, the UK Chemistry Olympiad and the USABO Semifinal all need full written working, which multiple-choice practice cannot train. These original problems follow those formats.")}</p>
+  <ol class="tight"><li>${T("先在紙上或下方框裡寫完整解答。","Write a full solution on paper or in the box.")}</li><li>${T("看參考解答與評分重點，自己給分。","Read the model solution and marking points, then mark yourself.")}</li><li>${T("可以請 AI 依參考解答檢查你的寫法。","Optionally ask the AI to check your write-up against the model solution.")}</li></ol></aside>
+  <section>${list.length?`<div class="list">${list.map(row).join("")}</div>`:`<div class="panel empty">${T("PhysicsBowl 全部是選擇題，沒有寫作題。想練物理的長題，請切換到 BPhO。","PhysicsBowl is all multiple choice. For long physics problems, switch to BPhO.")}</div>`}</section></div>`;
+}
+function writtenOne(w){
+  const r=store.wr[w.id]||{};
+  const aiBtn=SAMPLE&&!aiOff&&r.shown&&(r.txt||"").trim().length>20?`<button class="ghost" data-act="wfb" ${busy["w"+w.id]?"disabled":""}>${busy["w"+w.id]?T("檢查中…","Checking…"):T("請 AI 檢查我的解答","Ask AI to check my solution")}</button>`:"";
+  return `${header()}<article class="card"><div class="meta"><span class="tag yr">${P(TR[w.t])}</span><span class="tag">${esc(w.st)}</span><span class="tag">${T(`滿分 ${w.m}`,`${w.m} marks`)}</span></div>
+  <pre class="wq" lang="en">${esc(w.q)}</pre>
+  <label class="count" for="wtxt">${T("我的解答（自動儲存在這台裝置）","My solution (saved on this device)")}</label>
+  <textarea id="wtxt" class="wtxt" data-wtxt="${w.id}" placeholder="${T("寫下推導、理由與答案","Write your working, reasons and answer")}">${esc(r.txt||"")}</textarea>
+  <div class="prow">${r.shown?"":`<button class="big" data-act="wshow">${T("看參考解答","Show model solution")}</button>`}<button class="ghost" data-act="wback">${T("回到題目列表","Back to list")}</button>${aiBtn}</div>
+  ${r.shown?`<div class="exp"><strong>${T("參考解答與評分重點","Model solution and marking points")}</strong><p class="pre">${esc(store.lang==="en"?w.se:w.s)}</p></div>
+  <div class="prow"><label for="wsc">${T("自評分數","Your mark")}</label><input id="wsc" class="num" type="number" min="0" max="${w.m}" step="0.5" data-wsc="${w.id}" value="${esc(r.sc??"")}"><span class="count">/ ${w.m}</span></div>`:""}
+  ${fb[w.id]?`<div class="exp ai"><strong>${T("AI 回饋","AI feedback")}</strong><p class="pre">${esc(fb[w.id])}</p></div>`:""}</article>`;
+}
+async function wfeedback(){
+  const w=byW[wcur];const r=store.wr[w.id]||{};const key="w"+w.id;if(!SAMPLE||busy[key])return;busy[key]=1;render();
+  const prompt=`You are an experienced coach for the ${P(TR[w.t])} competition (${w.st}). A student in Taiwan wrote the solution below. Compare it with the model solution. Say which marking points they earned, what is missing or wrong, and one concrete way to improve the write-up. Suggest a fair mark out of ${w.m}. Be encouraging but honest. ${store.lang==="en"?"Reply in English":"Reply in Traditional Chinese (繁體中文)"}, under 150 words, plain text without markdown.
+PROBLEM:
+${w.q}
+MODEL SOLUTION:
+${w.se}
+STUDENT SOLUTION:
+${(r.txt||"").slice(0,3000)}`;
+  try{const x=await SAMPLE(prompt,{modelTier:"quick"});fb[w.id]=String(x.text||"").trim()||T("沒有取得回饋，請再試一次。","No feedback returned. Please try again.")}
+  catch(e){if(e&&e.code==="not_granted")aiOff=true;else fb[w.id]=e&&e.code==="rate_limited"?T("使用次數暫時太多，請過幾分鐘再試。","Too many requests right now. Try again in a few minutes."):T("暫時無法取得回饋，請再試一次。","Could not get feedback. Please try again.")}
+  delete busy[key];render();
+}
+/* ---------- mistakes ---------- */
+function wrongView(){
+  const items=Object.entries(store.wrong).filter(([id])=>byQ[id]).map(([id,v])=>({q:byQ[id],v}));
+  const open=items.filter(x=>!x.v.fixed).sort((a,b)=>b.v.times-a.v.times),fixed=items.filter(x=>x.v.fixed);
+  const row=x=>`<button class="row" data-redo="${x.q.id}"><span class="tag yr">${P(TR[x.q.t])}</span><span lang="en">${esc(x.q.q)}</span><span class="pill ${x.v.fixed?"r":"w"}">${x.v.fixed?T("已訂正","fixed"):T(`錯 ${x.v.times} 次`,`wrong ×${x.v.times}`)}</span></button>`;
+  return `<div class="grid"><aside class="side panel"><h2>${T("錯題本","Mistake book")}</h2><p>${T("練習與模擬考答錯（含模擬考空白）的題目會自動收進來，五項比賽都在這裡。點一題重做，答對就標為「已訂正」。","Questions you get wrong (including blanks in mocks) are collected here for all five contests. Tap one to redo it; a correct answer marks it fixed.")}</p>
+  <p class="count">${T(`待訂正 ${open.length} 題・已訂正 ${fixed.length} 題`,`To fix: ${open.length} · fixed: ${fixed.length}`)}</p>
+  ${open.length?`<button class="big" style="width:100%" data-act="redoAll">${T(`重做全部錯題（${open.length}）`,`Redo all (${open.length})`)}</button>`:""}
+  ${fixed.length?`<button class="ghost" style="width:100%;margin-top:8px" data-act="clearFixed">${T("清除已訂正紀錄","Clear fixed items")}</button>`:""}</aside>
+  <section>${open.length?`<h2 class="sh">${T("待訂正（錯越多次排越前面）","To fix (most-missed first)")}</h2><div class="list">${open.map(row).join("")}</div>`:`<div class="panel empty">${T("目前沒有待訂正的錯題。","No mistakes to fix right now.")}</div>`}
+  ${fixed.length?`<h2 class="sh">${T("已訂正","Fixed")}</h2><div class="list">${fixed.map(row).join("")}</div>`:""}</section></div>`;
+}
+/* ---------- archive ---------- */
+function exportBox(){
+  return `<div class="panel exportbox"><h2>${T("學習紀錄","Learning record")}</h2><p>${T("把模擬考、寫作題、歷屆試題筆記、各單元答對率與錯題本整理成一份 PDF。","Download your mocks, written problems, past-paper notes, topic accuracy and mistakes as one PDF.")}</p>
+  <label for="stuname" class="count">${T("姓名（會印在紀錄上）","Name (printed on the record)")}</label><input id="stuname" class="ans" data-name value="${esc(store.name||"")}" placeholder="${T("例如：王小明","e.g. Alex Wang")}" autocomplete="off">
+  ${DL?`<button class="big" style="margin-top:10px" data-act="pdf" ${pdfBusy?"disabled":""}>${pdfBusy?T("產生中…","Making PDF…"):T("下載學習紀錄 PDF","Download PDF")}</button>`:`<p class="count">${T("這個環境不能下載檔案，請用電腦瀏覽器開啟本頁。","Downloads are not available here. Open this page in a desktop browser.")}</p>`}
+  ${pdfMsg?`<p class="count">${esc(pdfMsg)}</p>`:""}</div>`;
+}
+const SEC=[["ukmt",["UKMT 數學","UKMT Maths"]],["pbowl",["PhysicsBowl","PhysicsBowl"]],["bpho",["British Physics Olympiad","British Physics Olympiad"]],["chem",["化學：USNCO 與 UK Chemistry Olympiad","Chemistry: USNCO and UK Chemistry Olympiad"]],["bio",["生物：USABO 與 BBO","Biology: USABO and BBO"]]];
+function archiveView(){
+  const row=a=>{const r=store.arc[a.id]||{};return `<article class="arc ${r.done?"done":""}"><div class="arch"><div><b>${esc(a.t)}</b><small>${esc(a.src)}${a.m?T(`・建議 ${a.m} 分鐘`,` · ${a.m} min`):""}</small></div>
+   <label class="chk"><input type="checkbox" data-done="${a.id}" ${r.done?"checked":""}> ${a.m?T("已完成","done"):T("已讀過","read")}</label></div>
+   <p class="note">${esc(store.lang==="en"?a.ne:a.note)}</p><div class="links">${a.l.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join("")}</div>
+   ${a.m?`<div class="prow"><label for="sc-${a.id}">${T("自評分數","Score")}</label><input id="sc-${a.id}" class="num" type="number" min="0" max="${a.max||100}" step="0.5" data-sc="${a.id}" value="${esc(r.sc??"")}"><span class="count">/ ${a.max||100}</span>
+   <label for="mn-${a.id}">${T("花了","Time")}</label><input id="mn-${a.id}" class="num" type="number" min="0" max="400" data-mn="${a.id}" value="${esc(r.mn??"")}"><span class="count">${T("分鐘","min")}</span></div>
+   <textarea data-nt="${a.id}" placeholder="${T("筆記：哪幾題不會、是哪個單元、正確想法是什麼","Notes: which questions, which topic, what the right idea was")}">${esc(r.nt||"")}</textarea>`:""}</article>`};
+  return `<div class="grid"><aside class="side panel"><h2>${T("歷屆試題怎麼用","Using past papers")}</h2><p class="count">${T("這裡整理各主辦單位公開的官方頁面與試題：UKMT 的 SMC 2026 試題與詳解、PhysicsBowl 2016–2026 試卷、BPhO 各級試卷（多附評分標準）、USNCO Local 與 National 試卷（附詳解連結）、UK Chemistry Olympiad 2003 年起的試卷與評分標準、USABO 歷屆試題。","Official pages and papers from each organiser: UKMT SMC 2026 with solutions, PhysicsBowl 2016–2026, BPhO papers (most with mark schemes), USNCO Local and National exams (with solution links), UK Chemistry Olympiad papers from 2003 with mark schemes, and USABO past papers.")}</p>
+  <ol class="tight"><li>${T("計時寫完，再對答案或評分標準。","Time yourself, then check against the answers or mark scheme.")}</li><li>${T("把分數與花的時間填進來，錯的題目寫進筆記。","Record your score and time, and note what went wrong.")}</li><li>${T("報名前先看「比賽與資格」分頁：有些比賽台灣學生不能報名，但試題仍很適合練習。","Before entering, read the Contests tab: some contests are not open to students in Taiwan, but their papers are still excellent practice.")}</li></ol>
+  <p class="count">${T("試題版權屬各主辦單位，本站只提供連結與練習紀錄。","Papers are copyright of their organisers; this site only links to them and records your practice.")}</p>${exportBox()}</aside>
+  <section>${SEC.map(([k,h])=>{const g=A.filter(a=>a.sec===k);if(!g.length)return "";const d=g.filter(a=>(store.arc[a.id]||{}).done).length;
+    const op=openSec.has(k)||k===store.t;
+    return `<details class="secd" data-sec="${k}" ${op?"open":""}><summary><span class="sh">${P(h)}</span><span class="count">${T(`完成 ${d} / ${g.length} 項`,`${d} / ${g.length} done`)}</span></summary>${g.map(row).join("")}</details>`}).join("")}</section></div>`;
+}
+/* ---------- stats ---------- */
+function acc(filter){let d=0,o=0;Q.filter(filter).forEach(q=>{const r=store.res[q.id];if(r){d++;if(r.last)o++}});return{d,o}}
+function statsView(){
+  const s=store.t,all=acc(q=>q.t===s);
+  const bar=(lab,x,n)=>`<div class="bar"><span>${lab}</span><i><s style="width:${x.d?Math.round(x.o/x.d*100):0}%"></s></i><em>${x.o} / ${x.d}${n?T(`（共 ${n}）`,` (of ${n})`):""}</em></div>`;
+  const ms=store.mocks.filter(m=>m.t===s),best=ms.length?Math.max(...ms.map(m=>m.pct)):null;
+  const ws=W.filter(w=>w.t===s),wd=ws.filter(w=>{const r=store.wr[w.id];return r&&r.sc!==undefined&&r.sc!==""});
+  return `${header()}<article class="card"><h2 class="h2">${T("我的進度","My progress")}・${P(TR[s])}</h2>
+  <div class="score"><div><b>${all.d} / ${trQ().length}</b><span>${T("做過的題目","questions tried")}</span></div><div><b>${all.d?Math.round(all.o/all.d*100):0}%</b><span>${T("最近一次答對率","latest accuracy")}</span></div><div><b>${best??"—"}${best!==null?"%":""}</b><span>${T("模擬考最佳","best mock")}</span></div><div><b>${wd.length} / ${ws.length}</b><span>${T("寫作題已自評","written marked")}</span></div></div>
+  <h3 class="sh">${T("各單元：最近一次答對 / 做過","By topic: latest correct / tried")}</h3><div class="bars">${Object.keys(TOPIC[s]).filter(k=>Q.some(q=>q.t===s&&q.k===k)).map(k=>bar(P(TOPIC[s][k]),acc(q=>q.t===s&&q.k===k),Q.filter(q=>q.t===s&&q.k===k).length)).join("")}</div>
+  <h3 class="sh">${T("各程度","By level")}</h3><div class="bars">${[1,2,3].map(d=>bar(P(LV[s][d]),acc(q=>q.t===s&&q.d===d))).join("")}</div>
+  <h3 class="sh">${T("五項總覽","All five contests")}</h3><div class="bars">${Object.keys(TR).map(t=>bar(P(TR[t]),acc(q=>q.t===t),Q.filter(q=>q.t===t).length)).join("")}</div>
+  <p class="note">${T("進度只存在這台裝置的瀏覽器裡，建議定期下載學習紀錄 PDF 存檔。","Progress is stored only in this browser. Download the PDF record from time to time.")}</p>${exportBox()}
+  <div class="nav"><span></span><button class="ghost" data-act="reset">${T("清除全部進度","Clear all progress")}</button></div></article>`;
+}
+/* ---------- PDF ---------- */
+function loadScript(src){return new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>no(new Error("load"));document.head.appendChild(t)})}
+function fmtDate(t){if(!t)return"";const d=new Date(t);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()}
+function reportHTML(){
+  const s=store.t,all=acc(q=>q.t===s),ms=store.mocks.filter(m=>m.t===s);
+  const arcs=A.filter(a=>{const r=store.arc[a.id]||{};return r.done||r.nt||(r.sc!==undefined&&r.sc!=="")});
+  const wr=Object.entries(store.wrong).filter(([id])=>byQ[id]).map(([id,v])=>({q:byQ[id],v}));
+  const wts=W.filter(w=>{const r=store.wr[w.id];return r&&(r.txt||(r.sc!==undefined&&r.sc!==""))});
+  return `<div class="rp">
+  <div class="blk rph"><h1>${T("英美學科競賽練功房・學習紀錄","UK & US Science Olympiad Dojo · Learning record")}</h1><p>${T("姓名","Name")}：${esc(store.name||"＿＿＿＿＿＿")}　${T("競賽","Contest")}：${P(TR[s])}　${T("日期","Date")}：${fmtDate(Date.now())}</p></div>
+  <div class="blk rps"><div><b>${all.d}</b><span>${T("做過的題目","questions tried")}</span></div><div><b>${all.d?Math.round(all.o/all.d*100):0}%</b><span>${T("最近一次答對率","latest accuracy")}</span></div><div><b>${ms.length?Math.max(...ms.map(m=>m.pct))+"%":"—"}</b><span>${T("模擬考最佳","best mock")}</span></div><div><b>${wr.filter(x=>!x.v.fixed).length}</b><span>${T("待訂正錯題（全部）","mistakes to fix (all)")}</span></div></div>
+  <div class="blk"><h2>${T("模擬考紀錄","Mock exams")}</h2>${ms.length?`<table><thead><tr><th>${T("日期","Date")}</th><th>${T("試卷","Paper")}</th><th>${T("答對","Correct")}</th><th>${T("空白","Blank")}</th><th>${T("答錯","Wrong")}</th></tr></thead><tbody>${ms.map(m=>{const M=MOCKS[s].find(x=>x.k===m.k);return `<tr><td>${fmtDate(m.at)}</td><td>${M?P(M.n):""}</td><td>${m.c} / ${m.n}</td><td>${m.b}</td><td>${m.w}</td></tr>`}).join("")}</tbody></table>`:`<p class="rpm">${T("還沒有模擬考紀錄。","No mock exams yet.")}</p>`}</div>
+  <div class="blk"><h2>${T("各單元答對率","Accuracy by topic")}</h2><table><thead><tr><th>${T("單元","Topic")}</th><th>${T("答對 / 做過","Correct / tried")}</th></tr></thead><tbody>${Object.keys(TOPIC[s]).filter(k=>Q.some(q=>q.t===s&&q.k===k)).map(k=>{const x=acc(q=>q.t===s&&q.k===k);return `<tr><td>${P(TOPIC[s][k])}</td><td>${x.o} / ${x.d}</td></tr>`}).join("")}</tbody></table></div>
+  <div class="blk"><h2>${T("寫作題","Written problems")}</h2>${wts.length?"":`<p class="rpm">${T("還沒有寫作題紀錄。","No written problems yet.")}</p>`}</div>
+  ${wts.map(w=>{const r=store.wr[w.id];return `<div class="blk rpa"><h3>${esc(w.st)}・${esc(w.q.split("\n")[0])}</h3><p class="rpm">${r.sc!==undefined&&r.sc!==""?T("自評 ","Self-mark ")+esc(r.sc)+" / "+w.m:T("未自評","not marked")}</p>${r.txt?`<p class="rpn">${esc(r.txt.slice(0,600))}</p>`:""}</div>`}).join("")}
+  <div class="blk"><h2>${T("歷屆試題紀錄與筆記","Past papers and notes")}</h2>${arcs.length?"":`<p class="rpm">${T("還沒有歷屆試題紀錄。","No past-paper records yet.")}</p>`}</div>
+  ${arcs.map(a=>{const r=store.arc[a.id]||{};return `<div class="blk rpa"><h3>${esc(a.t)}</h3><p class="rpm">${r.done?T("已完成","done"):T("未完成","not done")}${r.at?"・"+fmtDate(r.at):""}${r.sc!==undefined&&r.sc!==""?T("・自評 "," · score ")+esc(r.sc)+" / "+(a.max||100):""}${r.mn?T("・花了 "," · ")+esc(r.mn)+T(" 分鐘"," min"):""}</p>${r.nt?`<p class="rpn">${esc(r.nt)}</p>`:""}</div>`}).join("")}
+  <div class="blk"><h2>${T("錯題本","Mistake book")}</h2>${wr.length?"":`<p class="rpm">${T("沒有錯題紀錄。","No mistakes recorded.")}</p>`}</div>
+  ${wr.sort((a,b)=>(a.v.fixed-b.v.fixed)||b.v.times-a.v.times).map(x=>`<div class="blk rpw"><b>${x.v.fixed?T("已訂正","Fixed"):T(`待訂正・錯 ${x.v.times} 次`,`To fix · wrong ×${x.v.times}`)}</b>　${P(TR[x.q.t])}：${esc(x.q.q)}<br><span class="rpm">${T("正確答案","Answer")}：${L[x.q.a]}. ${esc(x.q.o[x.q.a])}　${esc(EX(x.q))}</span></div>`).join("")}
+  </div>`;
+}
+async function makePDF(){
+  if(pdfBusy||!DL)return;pdfBusy=true;pdfMsg=T("正在產生 PDF…","Making the PDF…");render();
+  try{
+    if(!window.html2canvas)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+    if(!window.jspdf)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    const host=document.createElement("div");host.className="rphost";host.innerHTML=reportHTML();document.body.appendChild(host);
+    const root=host.firstElementChild;
+    const canvas=await html2canvas(root,{scale:2,backgroundColor:"#ffffff",useCORS:true});
+    const Wd=root.offsetWidth,pageH=Math.floor(Wd*297/210)-80;
+    const blocks=[...root.querySelectorAll(".blk")].map(b=>({top:b.offsetTop,bottom:b.offsetTop+b.offsetHeight}));
+    const pages=[];let start=0;
+    for(const b of blocks){if(b.bottom-start>pageH&&b.top>start){pages.push([start,b.top]);start=b.top}}
+    pages.push([start,root.offsetHeight]);
+    const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:"mm",format:"a4"});const mm=190/Wd;
+    pages.forEach(([a,b],i)=>{
+      const h=Math.min(b-a,pageH+400);const c=document.createElement("canvas");c.width=canvas.width;c.height=Math.ceil(h*2);
+      c.getContext("2d").drawImage(canvas,0,a*2,canvas.width,h*2,0,0,canvas.width,h*2);
+      if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",10,10,190,h*mm);
+      pdf.setFontSize(8);pdf.text(`${i+1} / ${pages.length}`,200,290,{align:"right"});
+    });
+    host.remove();
+    const d=new Date(),stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+    await DL.save({filename:`${T("英美學科競賽學習紀錄","olympiad-dojo-record")}_${store.name||T("學生","student")}_${stamp}.pdf`,data:pdf.output("blob")});
+    pdfMsg=T("已下載 PDF。","PDF downloaded.");
+  }catch(e){
+    document.querySelectorAll(".rphost").forEach(x=>x.remove());
+    pdfMsg=e&&e.code==="declined"?T("已取消下載。","Download cancelled."):e&&e.message==="load"?T("PDF 工具載入失敗，請確認網路後再試。","Could not load the PDF tools. Check your connection and try again."):e&&(e.code==="host_unavailable"||e.code==="unavailable")?T("這個環境不能下載檔案，請改用電腦瀏覽器開啟。","Downloads are not available here. Open the page in a desktop browser."):T("產生 PDF 時發生問題，請再試一次。","Something went wrong making the PDF. Please try again.");
+  }
+  pdfBusy=false;render();
+}
+/* ---------- render & events ---------- */
+function chrome(){
+  document.documentElement.lang=store.lang==="en"?"en":"zh-Hant";
+  document.querySelectorAll("[data-zh]").forEach(el=>{el.textContent=store.lang==="en"?el.dataset.en:el.dataset.zh});
+  document.querySelectorAll("#lang span").forEach(s=>s.classList.toggle("on",s.dataset.l===store.lang));
+  document.title=T("英美學科競賽練功房","UK & US Science Olympiad Dojo");
+}
+function render(){
+  chrome();
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===view));
+  if(!Q.length)return;
+  if(view==="practice")app.innerHTML=practiceView();
+  else if(view==="mock")app.innerHTML=mockView();
+  else if(view==="written")app.innerHTML=writtenView();
+  else if(view==="archive")app.innerHTML=archiveView();
+  else if(view==="wrong")app.innerHTML=wrongView();
+  else if(view==="keys")app.innerHTML=header()+document.getElementById(`keys-${store.t}-${store.lang==="en"?"en":"zh"}`).innerHTML+document.getElementById(`keys-common-${store.lang==="en"?"en":"zh"}`).innerHTML;
+  else app.innerHTML=statsView();
+}
+document.getElementById("lang").addEventListener("click",()=>{store.lang=store.lang==="zh"?"en":"zh";save();render()});
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.v==="practice"&&view==="practice"&&sess&&sess.i>=sess.ids.length)sess=null;
+  if(b.dataset.v==="written"&&view==="written")wcur=null;
+  view=b.dataset.v;render()});
+app.addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.name!==undefined){store.name=t.value.trim().slice(0,20);save();return}
+  if(t.dataset.wtxt){const r=store.wr[t.dataset.wtxt]=store.wr[t.dataset.wtxt]||{};r.txt=t.value.slice(0,6000);r.at=Date.now();save();return}
+  if(t.dataset.wsc){const w=byW[t.dataset.wsc],r=store.wr[w.id]=store.wr[w.id]||{};r.sc=t.value===""?"":Math.max(0,Math.min(w.m,+t.value));save();return}
+  const id=t.dataset.sc||t.dataset.mn||t.dataset.nt;if(!id)return;const r=store.arc[id]=store.arc[id]||{};
+  if(t.dataset.sc){const a=A.find(x=>x.id===t.dataset.sc);r.sc=t.value===""?"":Math.max(0,Math.min(a&&a.max||100,+t.value))}
+  if(t.dataset.mn)r.mn=t.value===""?"":Math.max(0,Math.round(+t.value));
+  if(t.dataset.nt)r.nt=t.value;save()});
+app.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.sec){d.open?openSec.add(d.dataset.sec):openSec.delete(d.dataset.sec)}},true);
+app.addEventListener("change",e=>{const t=e.target;if(t.dataset.done){const r=store.arc[t.dataset.done]=store.arc[t.dataset.done]||{};r.done=t.checked;if(t.checked&&!r.at)r.at=Date.now();save();render()}});
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  if(b.dataset.tr){if(mock&&!mock.done)return;store.t=b.dataset.tr;store.fk=[];store.fd=[];save();sess=null;mock=null;wcur=null;render();return}
+  if(b.dataset.f){const arr=store[b.dataset.f],k=b.dataset.f==="fd"?+b.dataset.k:b.dataset.k,i=arr.indexOf(k);i<0?arr.push(k):arr.splice(i,1);save();render();return}
+  if(b.dataset.pick!==undefined){sess.pick[sess.ids[sess.i]]=+b.dataset.pick;render();return}
+  if(b.dataset.mpick!==undefined){const id=mock.ids[mock.i],k=+b.dataset.mpick;if(mock.pick[id]===k)delete mock.pick[id];else mock.pick[id]=k;render();return}
+  if(b.dataset.go!==undefined){mock.i=+b.dataset.go;render();return}
+  if(b.dataset.mock){startMock(b.dataset.mock);return}
+  if(b.dataset.w){wcur=b.dataset.w;render();scrollTo(0,0);return}
+  if(b.dataset.redo){startPractice([b.dataset.redo]);return}
+  const a=b.dataset.act;
+  if(a==="startPractice")startPractice(shuffle(pool().map(q=>q.id)).slice(0,10).sort((x,y)=>byQ[x].d-byQ[y].d));
+  else if(a==="redoWrong")startPractice(Object.keys(store.wrong).filter(id=>byQ[id]&&byQ[id].t===store.t&&!store.wrong[id].fixed));
+  else if(a==="redoAll")startPractice(Object.keys(store.wrong).filter(id=>byQ[id]&&!store.wrong[id].fixed));
+  else if(a==="redoSess")startPractice(sess.ids.filter(x=>sess.shown[x]&&sess.pick[x]!==byQ[x].a));
+  else if(a==="check"){const id=sess.ids[sess.i];if(sess.pick[id]===undefined)return;sess.shown[id]=true;record(id,sess.pick[id]===byQ[id].a);save();render()}
+  else if(a==="next"){sess.i++;render();scrollTo(0,0)}
+  else if(a==="endPractice"){sess.i=sess.ids.length;render()}
+  else if(a==="home"){sess=null;render()}
+  else if(a==="hint")hint();
+  else if(a==="submitMock"){if(b.dataset.sure)submitMock();else{b.dataset.sure="1";b.textContent=T("再按一次確認交卷","Tap again to submit")}}
+  else if(a==="mprev"){mock.i--;render()}
+  else if(a==="mnext"){mock.i++;render()}
+  else if(a==="mclear"){delete mock.pick[mock.ids[mock.i]];render()}
+  else if(a==="mockHome"){mock=null;render()}
+  else if(a==="wshow"){const r=store.wr[wcur]=store.wr[wcur]||{};r.shown=true;save();render()}
+  else if(a==="wback"){wcur=null;render()}
+  else if(a==="wfb")wfeedback();
+  else if(a==="pdf")makePDF();
+  else if(a==="clearFixed"){Object.keys(store.wrong).forEach(k=>{if(store.wrong[k].fixed)delete store.wrong[k]});save();render()}
+  else if(a==="reset"){if(b.dataset.sure){store={t:store.t,lang:store.lang,res:{},wrong:{},arc:{},mocks:[],wr:{},fk:[],fd:[]};sess=null;mock=null;wcur=null;save();render()}else{b.dataset.sure="1";b.textContent=T("再按一次確認清除","Tap again to clear")}}
+});
+render();
+if(window.claude&&window.claude.use)window.claude.use("sample").then(x=>{SAMPLE=x;render()}).catch(()=>{});
+if(window.claude&&window.claude.use)window.claude.use("downloads").then(x=>{DL=x;render()}).catch(()=>{});
+Promise.all([fetch("questions.json").then(r=>r.json()),fetch("archive.json").then(r=>r.json()),fetch("written.json").then(r=>r.json())]).then(([q,a,w])=>{Q=q;A=a;W=w;Q.forEach(x=>byQ[x.id]=x);W.forEach(x=>byW[x.id]=x);render()}).catch(()=>{app.innerHTML='<p class="empty">'+T("資料載入失敗，請重新整理頁面。","Could not load the data. Please reload the page.")+'</p>'});
+}
+
+</script>
+</body>
+</html>
