@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學科能力競賽練功房</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE focused practice for the International Junior Science Olympiad, calm and exact
+   IDEA a science answer sheet: lettered bubbles A–D, a ticking clock, a score out of 30
+   PICTURE the question in large type with four option bubbles beneath
+   COLOUR white paper, deep magenta #0e5e7a cover, green for right, coral for wrong */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f1f);--paper:light-dark(#f1f4fb,#0f1730);--ink:light-dark(#10131f,#eef1ff);--mute:light-dark(#4b5368,#b4c0dc);--line:light-dark(#d3dcf1,#2b3a63);--co:#0e5e7a;--co2:light-dark(#0e5e7a,#7dd3fc);--ok:light-dark(#0f8a6a,#3fd2a5);--okbg:light-dark(#e3f6ef,#0f2f28);--no:light-dark(#d4321c,#ff7a66);--nobg:light-dark(#fde9e5,#3a1712)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Inter Tight",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.top{background:var(--co);color:#fff;padding:14px max(4vw,16px) 0}
+.top h1{margin:0;font:700 clamp(24px,3.4vw,34px)/1.1 "Inter Tight","Noto Sans TC",sans-serif;letter-spacing:-.02em}
+.top p{margin:4px 0 12px;opacity:.85;font-size:14px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;color:#fff;padding:10px 16px;min-height:44px;border-radius:10px 10px 0 0;opacity:.8;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 8px;font-size:15px}
+.panel h2+p{margin:-4px 0 10px;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.big{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--co);color:#fff;font-weight:700;font-size:16px}
+.ghost{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 16px;font-weight:500}
+.count{font:600 13px "Inter Tight",sans-serif;color:var(--mute);margin:8px 0 0}
+.bubbles{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
+.bubbles button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font:600 11px "Inter Tight",sans-serif;padding:0}
+.bubbles .cur{border-color:var(--co2);box-shadow:0 0 0 2px var(--co2)}
+.bubbles .r{background:var(--ok);border-color:var(--ok);color:#fff}
+.bubbles .w{background:var(--no);border-color:var(--no);color:#fff}
+.bubbles .d{background:var(--co);border-color:var(--co);color:#fff}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:12px}
+.tag{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.tag.yr{background:var(--co);color:#fff;border-color:var(--co);font:600 13px "Inter Tight",sans-serif}
+.star{margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px}
+.star[aria-pressed=true]{background:#ffd84d;color:#10131f;border-color:#e0b800}
+.stem{font:500 clamp(18px,2.1vw,21px)/1.5 "Inter Tight",sans-serif;margin:0 0 10px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 14px}
+.hint button{border:0;background:none;color:var(--co2);font-weight:700;padding:4px 0;min-height:32px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:52px;font:16px/1.45 "Inter Tight","Noto Sans TC",sans-serif}
+.opt b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--co2)}
+.opt.pick b{background:var(--co);border-color:var(--co);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.no b{background:var(--no);border-color:var(--no);color:#fff}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--paper);border-left:5px solid var(--ok)}
+.exp.bad{border-left-color:var(--no)}
+.exp strong{display:block;margin-bottom:4px}
+.exp p{margin:0}
+.src{font-size:12px;color:var(--mute);margin-top:6px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.nav .big{width:auto;padding:0 24px}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:12px 0 18px}
+.score div{background:var(--paper);border-radius:12px;padding:12px 14px}
+.score b{display:block;font:700 clamp(26px,4vw,40px)/1.1 "Inter Tight",sans-serif}
+.score span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar i s{display:block;height:100%;background:var(--co2);text-decoration:none}
+.bar em{font:600 13px "Inter Tight",sans-serif;font-style:normal;text-align:right;white-space:nowrap}
+.list{display:grid;gap:8px;margin:12px 0}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);text-align:left;width:100%}
+.row small{color:var(--mute)}
+.pill{font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.w{background:var(--nobg);color:var(--no)}
+.pill.r{background:var(--okbg);color:var(--ok)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.hide{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+@media(max-width:600px){.tabs button{padding:8px 10px;font-size:14px}.bar{grid-template-columns:7em minmax(0,1fr) 4em}.nav .big,.nav .ghost{flex:1}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lang{border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;min-height:40px;padding:0 6px;display:flex;align-items:center;gap:2px;font-weight:700}
+.lang span{padding:4px 12px;border-radius:999px}
+.lang span.on{background:#fff;color:var(--co)}
+.seg{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.oqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.oqcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:120px;display:grid;gap:6px;align-content:start}
+.oqcard b{font-size:17px}
+.oqcard small{color:var(--mute)}
+.scen{background:var(--paper);border-radius:12px;padding:14px 16px;margin:0 0 16px;font:16px/1.6 "Inter Tight","Noto Sans TC",sans-serif}
+.part{border-top:1px solid var(--line);padding:16px 0}
+.part h3{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:baseline}
+.part h3 span{font:600 13px "Inter Tight",sans-serif;color:var(--co2);white-space:nowrap}
+.part p.q{margin:0 0 10px;font:16px/1.55 "Inter Tight","Noto Sans TC",sans-serif}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:16px/1.5 "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--co2);outline-offset:1px}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.prow label{font-size:14px;color:var(--mute)}
+.prow input{width:5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.kp section{background:var(--paper);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.kp h3{margin:0 0 8px;font-size:17px}
+.kp ul{margin:0;padding-left:1.2em}
+.kp li{margin:4px 0}
+.kp code{font:600 14px "Inter Tight",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px;white-space:nowrap}
+.fmt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 18px}
+.fmt th,.fmt td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.fmt th{font-weight:700}
+
+.lvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.lvbar>span{font-weight:700;margin-right:4px}
+.sh{font-size:17px;margin:4px 0 10px}
+.h2{margin:0 0 8px;font-size:24px}
+.lead{color:var(--mute);margin:0 0 14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:18px}
+.pcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.pcard b{font-size:17px}
+.pcard small{color:var(--mute)}
+.pl{justify-self:start;font:600 12px "Inter Tight",sans-serif;border-radius:999px;padding:2px 9px;color:#fff;background:var(--co)}
+.pl.basic{background:#0f8a6a}.pl.challenge{background:#3b2a6b}
+.meter{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--co2)}
+em.bad{color:var(--no);font-style:normal;font-weight:700}
+table.data{border-collapse:collapse;min-width:60%;margin:10px 0;font:16px/1.4 "Inter Tight","Noto Sans TC",sans-serif}
+table.data th{background:var(--paper);text-align:left;padding:8px 12px;border-bottom:2px solid var(--line)}
+table.data td{padding:7px 12px;border-bottom:1px solid var(--line)}
+table.data.bigtxt td:first-child,.opt.bigtxt span{font-size:30px;line-height:1.2}
+.qrow{border-top:1px solid var(--line);padding:14px 0}
+.qhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.qhead .pill{margin-left:auto}
+input.ans{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:18px "Inter Tight","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
+input.ans:focus{outline:3px solid var(--co2);outline-offset:1px}
+input.ans.okb{border-color:var(--ok);background:var(--okbg)}
+input.ans.nob{border-color:var(--no);background:var(--nobg)}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.big.sm,.ghost.sm{min-height:40px;padding:0 16px;width:auto;font-size:15px}
+.timer{display:flex;align-items:baseline;gap:10px;margin:6px 0 8px}
+.timer b{font:700 34px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.timer span{color:var(--mute);font-size:14px}
+@media(min-width:861px){.sticky{position:sticky;top:12px}}
+.arc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--bg)}
+.arc.done{background:var(--paper)}
+.arch{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.arch b{display:block;font-size:16px}
+.arch small{color:var(--mute)}
+.chk{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:14px}
+.chk input{width:20px;height:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);color:var(--co2);font-weight:600;text-decoration:none;background:var(--bg)}
+.links a:hover{border-color:var(--co2)}
+.num{width:5.5em;min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:16px "Inter Tight",sans-serif;background:var(--bg);color:var(--ink)}
+.arc textarea{min-height:64px;margin-top:8px}
+ol.tight{margin:0;padding-left:1.2em;font-size:14px;line-height:1.7}
+.kp ol{margin:0;padding-left:1.2em}.kp ol li{margin:4px 0}
+.brl{display:inline-block;width:.9em;height:1.35em;vertical-align:middle;margin-right:.18em}
+.brl .on{fill:currentColor}.brl .off{fill:var(--line)}
+table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
+
+.exportbox{margin-top:14px;background:var(--bg)}
+.exportbox input.ans{max-width:100%;margin-top:4px}
+.rphost{position:fixed;left:-10000px;top:0}
+.rp{width:760px;background:#fff;color:#111;padding:8px 4px;font:15px/1.6 "Noto Sans TC","Inter Tight",sans-serif}
+.rp h1{font-size:24px;margin:0 0 4px;color:#0e5e7a}
+.rp h2{font-size:18px;margin:18px 0 6px;border-bottom:2px solid #0e5e7a;padding-bottom:4px}
+.rp h3{font-size:16px;margin:0 0 2px}
+.rp .rph p{margin:0;color:#444}
+.rps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.rps div{background:#f1f4fb;border-radius:8px;padding:8px 10px}
+.rps b{display:block;font-size:22px}.rps span{font-size:12px;color:#555}
+.rpa{border-bottom:1px solid #d3dcf1;padding:8px 0}
+.rpm{color:#555;font-size:13px;margin:0}
+.rpn{white-space:pre-wrap;margin:4px 0 0;background:#faf7f8;border-radius:6px;padding:6px 8px}
+.rp table{width:100%;border-collapse:collapse;font-size:13px}
+.rp th,.rp td{border-bottom:1px solid #d3dcf1;padding:5px 6px;text-align:left}
+.rpw{border-bottom:1px solid #d3dcf1;padding:6px 0;font-size:13px}
+.rp .brl .off{fill:#e5d5db}
+
+.pl.bbo{background:#9a3412}.pl.bc{background:#1e3a8a}
+.langsw{display:inline-flex;gap:6px;margin-left:auto}
+.kind{font:600 12px "Inter Tight",sans-serif;font-style:normal;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:8px;color:var(--mute)}
+.opt.sq b{border-radius:7px}
+.tfs{display:grid;gap:8px}
+.tfr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.tfr.ok{border-color:var(--ok);background:var(--okbg)}.tfr.no{border-color:var(--no);background:var(--nobg)}
+.tfn{font:700 14px "Inter Tight",sans-serif;color:var(--mute)}
+.tfb{display:flex;gap:6px}
+.tfbtn{min-width:52px;min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700}
+.tfbtn.on{background:var(--co);border-color:var(--co);color:#fff}
+.tfbtn.key:not(.on){border-color:var(--ok);color:var(--ok)}
+.numrow{display:flex;align-items:center;gap:10px}.numrow .ans{max-width:220px}
+.unit{font-weight:700;color:var(--mute)}
+.count.bad{color:var(--no)}
+@media (max-width:560px){.tfr{grid-template-columns:22px minmax(0,1fr)}.tfb{grid-column:2}.langsw{margin-left:0}}
+
+.stem{font-size:20px;line-height:1.6;margin:10px 0 16px}
+.opts.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font:600 13px "Inter Tight",sans-serif;color:var(--mute);padding:0}
+.dot.cur{border-color:var(--co);color:var(--co);box-shadow:0 0 0 2px var(--co) inset}
+.dot.ans{background:var(--co);border-color:var(--co);color:#fff}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}.dot.no{background:var(--no);border-color:var(--no);color:#fff}.dot.bl{background:var(--line);color:var(--ink)}
+.secd{margin:0 0 14px}.secd>summary{display:flex;align-items:baseline;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;padding:10px 4px;border-bottom:1px solid var(--line);margin-bottom:10px}.secd>summary::-webkit-details-marker{display:none}.secd>summary .sh{margin:0}.secd>summary::before{content:"▸";color:var(--co);margin-right:6px}.secd[open]>summary::before{content:"▾"}.secd>summary{justify-content:flex-start}.secd>summary .count{margin-left:auto}
+.fig{margin:0 0 16px;color:var(--ink);display:flex;justify-content:center}.fig svg{max-width:100%;height:auto}
+.big-score{font:800 52px "Inter Tight",sans-serif;color:var(--co);line-height:1.1;margin:6px 0}.big-score small{font-size:20px;color:var(--mute)}
+.tag.ms{background:light-dark(#fef3c7,#3a2a07);color:light-dark(#92400e,#fcd34d);border-color:light-dark(#fcd34d,#92400e)}
+.lvbar>span.count{font-weight:400}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="topbar"><div><h1>學科能力競賽練功房</h1>
+<p>高中數理及資訊學科能力競賽（物理、化學、生物、地球科學）・原創練習題、計時模擬考、歷屆決賽與複賽試題、錯題本</p></div></div>
+<nav class="tabs" role="tablist">
+<button role="tab" data-v="practice" aria-selected="true">練習</button>
+<button role="tab" data-v="mock" aria-selected="false">模擬考</button>
+<button role="tab" data-v="archive" aria-selected="false">歷屆試題</button>
+<button role="tab" data-v="wrong" aria-selected="false">錯題本</button>
+<button role="tab" data-v="keys" aria-selected="false">比賽與重點</button>
+<button role="tab" data-v="stats" aria-selected="false">我的進度</button>
+</nav>
+</header>
+<main id="app"><p class="empty">題目載入中…</p></main>
+<template id="keys-phy"><article class="card"><h2 class="h2">物理科重點</h2><p class="lead">複賽與決賽筆試以計算、推導題為主，每一步都有部分分數；實驗題要自己規劃裝置、測量、作圖並估計誤差。</p><div class="kp"><section><h3>力學</h3><ul><li>等加速度三公式；斜拋分解成水平等速與鉛直等加速度。</li><li>牛頓第二定律先畫力圖：每個物體分開列式，連結體看整體求 a。</li><li>圓周運動 F向＝mv²／r；鉛直圓周最低點 T＝mg＋mv²／r。</li><li>萬有引力 g＝GM／R²；克卜勒第三定律 T² ∝ r³。</li><li>力矩平衡：對任一點力矩和為 0，常選未知力通過的點。</li></ul></section><section><h3>能量與動量</h3><ul><li>功能定理 W合＝ΔK；保守力作功＝−ΔU。</li><li>碰撞一定動量守恆；彈性碰撞動能也守恆，完全非彈性碰撞動能損失最多。</li><li>滾動不滑動：K＝½Mv²＋½Iω²，v＝Rω。</li><li>彈簧 U＝½kx²，簡諧運動週期 T＝2π√(m／k)。</li></ul></section><section><h3>熱、波、光</h3><ul><li>Q＝mcΔT；理想氣體 PV＝nRT，溫度一定用 K。</li><li>熱力學第一定律 ΔU＝Q − W；絕熱過程 Q＝0。</li><li>駐波：兩端固定 L＝nλ／2；開管、閉管要分清楚。</li><li>折射 n₁sinθ₁＝n₂sinθ₂；全反射只在光密到光疏。</li><li>雙狹縫 Δy＝λL／d；薄透鏡 1／p＋1／q＝1／f。</li></ul></section><section><h3>電磁與近代</h3><ul><li>串聯電流相同、並聯電壓相同；P＝VI＝I²R。</li><li>帶電粒子在磁場 r＝mv／qB，週期 T＝2πm／qB 與速率無關。</li><li>動生電動勢 ε＝BLv，冷次定律判斷方向。</li><li>光電效應 Kmax＝hf − W；物質波 λ＝h／p。</li></ul></section></div></article></template>
+<template id="keys-chem"><article class="card"><h2 class="h2">化學科重點</h2><p class="lead">決賽筆試共 4 份、每份 45 分鐘，題型有單選、複選（全對才給分）與計算申論題；實驗設計與操作占總成績近一半。</p><div class="kp"><section><h3>原子與鍵結</h3><ul><li>電子組態：過渡金屬陽離子先失去 4s 電子。</li><li>游離能例外：第 2 族＞第 13 族、第 15 族＞第 16 族。</li><li>VSEPR：數電子對（含孤對）→ 電子對排列 → 只看原子得分子形狀。</li><li>極性：鍵偶極能否抵消；氫鍵讓 HF、H₂O、NH₃ 沸點特別高。</li></ul></section><section><h3>計量與溶液</h3><ul><li>先寫平衡方程式，兩種反應物都給量時找限量試劑。</li><li>PV＝nRT（R＝0.082 atm·L/mol·K），莫耳質量＝dRT／P。</li><li>濃度換算：取 1 L 溶液，由密度與重量百分率求莫耳數。</li><li>依數性質：ΔTf＝Kf × m × i，電解質要乘粒子數 i。</li></ul></section><section><h3>能量、速率、平衡</h3><ul><li>赫士定律：反應式相加減，ΔH 也跟著加減。</li><li>速率定律由實驗決定；一級反應半生期固定。</li><li>阿瑞尼斯：ln(k₂／k₁)＝(Ea／R)(1／T₁ − 1／T₂)。</li><li>勒沙特列原理；K 只隨溫度改變。</li><li>弱酸 [H⁺]≈√(KaC)；緩衝 pH＝pKa＋log([A⁻]／[HA])；共同離子效應降低溶解度。</li></ul></section><section><h3>氧化還原與有機</h3><ul><li>氧化數規則；氧化劑得電子、被還原。</li><li>電池：負極（陽極）氧化，E°電池＝E°陰極 − E°陽極。</li><li>法拉第定律：電量 ÷ 96500＝電子莫耳數。</li><li>官能基與命名；異構物先列碳骨架再放取代基；乙醇 170 °C 脫水成乙烯、140 °C 成乙醚。</li></ul></section></div></article></template>
+<template id="keys-bio"><article class="card"><h2 class="h2">生物科重點</h2><p class="lead">114 學年度決賽：筆試 1 場 80 分鐘、實驗設計與操作 3 場各 60 分鐘、口試 4 場。113 學年度決賽筆試是 100 題四選一單選、答錯不倒扣。</p><div class="kp"><section><h3>細胞與代謝</h3><ul><li>胞器分工：核糖體合成蛋白、粗糙內質網＋高基氏體負責分泌。</li><li>主動運輸消耗 ATP；鈉鉀幫浦每個 ATP 送出 3 Na⁺、送入 2 K⁺。</li><li>光反應（類囊體）產生 ATP、NADPH、O₂；卡爾文循環（基質）固定 CO₂。</li><li>糖解在細胞質，淨 2 ATP；C₄、CAM 植物減少光呼吸。</li><li>競爭性抑制：Km 增加、Vmax 不變。</li></ul></section><section><h3>遺傳</h3><ul><li>單因子 1 : 2 : 1；雙因子獨立分配 9 : 3 : 3 : 1，分開算再相乘。</li><li>性聯遺傳：注意題目問「所有子女中」還是「女兒中」的機率。</li><li>聯鎖：重組率＝重組型 ÷ 總數，1% ＝1 cM。</li><li>哈溫平衡 p²＋2pq＋q²＝1，先由隱性表現型求 q。</li><li>框架位移突變：插入或缺失不是 3 的倍數。</li></ul></section><section><h3>生理</h3><ul><li>消化：澱粉從口腔、蛋白質從胃、脂質在小腸開始分解。</li><li>腎臟：葡萄糖在近曲小管再吸收。</li><li>動作電位：Na⁺ 流入去極化、K⁺ 流出再極化。</li><li>血糖：胰島素（β 細胞）降、升糖素（α 細胞）升。</li><li>免疫：疫苗是主動免疫；漿細胞分泌抗體；HIV 攻擊輔助型 T 細胞。</li></ul></section><section><h3>演化與生態</h3><ul><li>同源構造（共同祖先）與同功構造（趨同演化）。</li><li>天擇類型：定向、穩定、分歧。</li><li>生殖隔離：合子前與合子後（雜種不育，如騾）。</li><li>能量每階層約傳 10%；標記重捕 N＝M × C ÷ R。</li><li>邏輯斯成長在 K／2 時增加最快。</li></ul></section></div></article></template>
+<template id="keys-earth"><article class="card"><h2 class="h2">地球科學科重點</h2><p class="lead">部分分區的複賽（如 108 學年度北二區）依地質、地球物理、大氣、海洋、天文分卷作答；決賽有筆試與口試，口試要能邊畫圖邊解釋。全國決賽一、二等獎可直接進入國際地科奧林匹亞選訓決賽營。</p><div class="kp"><section><h3>固體地球</h3><ul><li>三大岩類與岩石循環；花岡岩是深成岩、玄武岩是火山岩。</li><li>P、S 波到時差定震源距離，三個測站定震央。</li><li>規模每增 1，能量約增 32 倍。</li><li>相對定年：疊置定律、截切律、不整合；絕對定年用半衰期。</li><li>地殼均衡：冰融後地殼回彈；海底擴張速率＝距離 ÷ 年齡。</li></ul></section><section><h3>大氣</h3><ul><li>大氣分層與溫度變化；臭氧層在平流層。</li><li>乾絕熱 10 °C/km、濕絕熱約 6 °C/km；焚風是背風側乾絕熱增溫。</li><li>地轉風：氣壓梯度力＝科氏力，平行等壓線，北半球低壓在左。</li><li>北半球低壓逆時針向內吹；颱風前進方向右側風最強。</li><li>史蒂芬－波茲曼 E＝σT⁴；韋恩 λmax × T＝常數。</li></ul></section><section><h3>海洋</h3><ul><li>鹽度：降水、河川注入使其降低，蒸發與結冰使其升高。</li><li>艾克曼輸送：北半球淨輸送在風向右方 90°，形成沿岸湧升。</li><li>聖嬰：信風減弱、東太平洋增溫、秘魯湧升減弱。</li><li>大潮在朔、望；淺水波 v＝√(gd)。</li><li>溫鹽環流：北大西洋又冷又鹹的海水下沉。</li></ul></section><section><h3>天文</h3><ul><li>月相與出沒時間：上弦月日落時在南方中天。</li><li>星等差 5 等＝亮度差 100 倍；距離模數 m − M＝5 log d − 5。</li><li>克卜勒第三定律 P²＝a³（年、AU）。</li><li>恆星每天提早約 4 分鐘中天，一個月提早約 2 小時。</li><li>正午太陽仰角＝90° −｜緯度 − 太陽直射緯度｜。</li></ul></section></div></article></template>
+<template id="keys-common"><article class="card" style="margin-top:20px"><h2 class="h2">比賽怎麼進行</h2><div class="kp">
+<section><h3>三個階段</h3><ul><li><b>校內初賽</b>：各校自行辦理，選出代表參加分區複賽。</li><li><b>分區複賽</b>：依學校所在地參加，每人以 1 科為限，通常在 11 月中旬前完成。</li><li><b>全國決賽</b>：各區依名額選派，約在 12 月中下旬舉行。</li></ul></section>
+<section><h3>參加資格</h3><ul><li>高級中等學校各年級的普通科、綜合高中一年級與二、三年級學術學程學生。</li><li>經主管機關許可的非學校型態實驗教育學生也可參加。</li><li>命題以普通型高中課程為原則，包含部分相關的基礎科學理論。</li></ul></section>
+<section><h3>決賽怎麼考（114 學年度）</h3><ul><li><b>化學</b>：筆試 4 次、每次 45 分鐘（40%）；實驗設計與操作 2 次、每次 100 分鐘（45%）；另有專題講座測驗。</li><li><b>生物</b>：筆試 80 分鐘；實驗設計與操作 3 場各 60 分鐘；口試 4 場。</li><li><b>物理</b>：筆試兩份計算推導題加實驗題（依歷屆試題）。</li><li><b>地科</b>：歷屆決賽有筆試與口試。</li></ul></section>
+<section><h3>練習建議</h3><ul><li>非選題一定寫出公式、代入與單位，部分分數很重要。</li><li>實驗題：寫清楚變因、步驟、數據表，作圖用斜率求物理量，最後討論誤差來源。</li><li>生物、地科口試：練習用一張圖加一段話，在 2 分鐘內講清楚一個觀念。</li><li>每科的詳細日期與名額，以當年度實施計畫為準（見「歷屆試題」的比賽資訊）。</li></ul></section>
+</div></article></template>
+<script>
+/* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
+if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
+</script>
+<script>
+{
+const SUB={phy:"物理",chem:"化學",bio:"生物",earth:"地球科學"};
+const TOPIC={
+ phy:{mech:"運動與力",energy:"能量與動量",rot:"圓周・重力・轉動",thermo:"熱學",wave:"波動與光學",em:"電磁學",mod:"近代物理"},
+ chem:{atom:"原子構造與週期表",bond:"化學鍵與分子",stoich:"計量・氣體・溶液",energy:"熱化學與反應速率",eq:"平衡・酸鹼・溶解度",redox:"氧化還原與電化學",org:"有機化學"},
+ bio:{cell:"細胞與代謝",gene:"遺傳與分子生物",evo:"演化與分類",animal:"動物生理",plant:"植物生理",eco:"生態"},
+ earth:{geo:"固體地球",atmo:"大氣",ocean:"海洋",astro:"天文"}};
+const DIF={1:"基礎（高中課本）",2:"複賽程度",3:"決賽挑戰"};
+const L="ABCDE";
+const KEY="sci-contest-dojo-v1";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let Q=[],A=[],byQ={};
+let store={sub:"phy",res:{},wrong:{},arc:{},mocks:[],fk:[],fd:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.res)store=Object.assign(store,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const openSec=new Set(["info"]);
+let view="practice",sess=null,mock=null,hints={},busy={},SAMPLE=null,aiOff=false,DL=null,pdfBusy=false,pdfMsg="",tick=null;
+const app=document.getElementById("app");
+const multi=q=>Array.isArray(q.a);
+const same=(q,p)=>{if(p===undefined||p===null)return false;if(!multi(q))return p===q.a;const s=[...p].sort().join(),t=[...q.a].sort().join();return s===t};
+const ansTxt=q=>multi(q)?q.a.map(k=>L[k]).join("、"):L[q.a];
+const subQ=()=>Q.filter(q=>q.t===store.sub);
+const pool=()=>subQ().filter(q=>(!store.fk.length||store.fk.includes(q.k))&&(!store.fd.length||store.fd.includes(q.d)));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function record(id,ok){const r=store.res[id]||{n:0,c:0};r.n++;if(ok)r.c++;r.last=ok;store.res[id]=r;
+  const w=store.wrong[id];if(!ok)store.wrong[id]={times:(w?w.times:0)+1,fixed:false,at:Date.now()};else if(w&&!w.fixed)w.fixed=true}
+function header(){return `<div class="lvbar"><span>科目</span>${Object.keys(SUB).map(k=>`<button class="chip" data-sub="${k}" aria-pressed="${store.sub===k}">${SUB[k]}</button>`).join("")}<span class="count" style="margin-left:auto">學科能力競賽每人只能報一科，先選你要準備的科目</span></div>`}
+function qCard(q,pick,show,attr){
+  const sel=k=>multi(q)?(pick||[]).includes(k):k===pick;
+  return `<div class="meta"><span class="tag yr">${SUB[q.t]}</span><span class="tag">${TOPIC[q.t][q.k]}</span><span class="tag">${DIF[q.d]}</span>${multi(q)?`<span class="tag ms">多選・全對才得分</span>`:""}</div>
+  <p class="stem">${esc(q.q)}</p>
+  <div class="opts four">${q.o.map((o,k)=>{let c="";const right=multi(q)?q.a.includes(k):k===q.a;
+    if(show){if(right)c="ok";else if(sel(k))c="no"}else if(sel(k))c="pick";
+    return `<button class="opt ${multi(q)?"sq":""} ${c}" data-${attr}="${k}" aria-pressed="${sel(k)}" ${show?"disabled":""}><b>${L[k]}</b><span>${esc(o)}</span></button>`}).join("")}</div>`;
+}
+const togglePick=(q,cur,k)=>{if(!multi(q))return k;const s=new Set(cur||[]);s.has(k)?s.delete(k):s.add(k);return s.size?[...s].sort():undefined};
+/* ---------- practice ---------- */
+function practiceSetup(){
+  const n=pool().length,T=TOPIC[store.sub];
+  const chips=(obj,key,arr,num)=>Object.keys(obj).map(k=>`<button class="chip" data-f="${key}" data-k="${k}" aria-pressed="${arr.includes(num?+k:k)}">${obj[k]}</button>`).join("");
+  const open=Object.entries(store.wrong).filter(([id,w])=>byQ[id]&&byQ[id].t===store.sub&&!w.fixed).length;
+  return `${header()}<div class="grid"><aside class="side panel"><h2>練習模式</h2><p>選單元與難度，一題一頁，作答後立刻看詳解。</p>
+  <p class="count">本站題目全部原創，依高中課程與歷屆複賽、決賽筆試的題型和難度撰寫；計算題的數字都用程式驗算過。真正的歷屆試題請到「歷屆試題」分頁。</p>
+  <p class="count">標示「多選」的題目可以選兩個以上選項，全部選對才算答對，和決賽複選題的計分方式相同。</p></aside>
+  <section class="card"><h2 class="h2">${SUB[store.sub]}・開始練習</h2>
+  <h3 class="sh">單元</h3><div class="chips">${chips(T,"fk",store.fk)}</div>
+  <h3 class="sh">難度</h3><div class="chips">${chips(DIF,"fd",store.fd,1)}</div>
+  <p class="count">符合條件 ${n} 題（未選＝全部）</p>
+  <div class="prow"><button class="big" data-act="startPractice" ${n?"":"disabled"}>開始練習（${Math.min(10,n)} 題）</button>
+  ${open?`<button class="ghost" data-act="redoWrong">重做${SUB[store.sub]}錯題（${open}）</button>`:""}</div></section></div>`;
+}
+function startPractice(ids){sess={ids,i:0,pick:{},shown:{}};hints={};view="practice";render();scrollTo(0,0)}
+function practiceView(){
+  if(!sess)return practiceSetup();
+  if(sess.i>=sess.ids.length)return practiceResult();
+  const id=sess.ids[sess.i],q=byQ[id],pick=sess.pick[id],show=sess.shown[id];
+  const ok=show&&same(q,pick);
+  const ai=SAMPLE&&!aiOff&&!show?`<button class="ghost sm" data-act="hint" ${busy[id]?"disabled":""}>${busy[id]?"想提示中…":"給我一個提示"}</button>`:"";
+  return `<div class="grid"><aside class="side panel"><h2>練習・${sess.i+1} / ${sess.ids.length}</h2>
+  <div class="dots">${sess.ids.map((x,k)=>`<span class="dot ${sess.shown[x]?(same(byQ[x],sess.pick[x])?"ok":"no"):k===sess.i?"cur":""}">${k+1}</span>`).join("")}</div>
+  <button class="ghost" style="width:100%;margin-top:12px" data-act="endPractice">結束並看結果</button></aside>
+  <article class="card">${qCard(q,pick,show,"pick")}
+  <div class="prow">${show?`<button class="big" data-act="next">${sess.i+1<sess.ids.length?"下一題":"看結果"}</button>`:`<button class="big" data-act="check" ${pick===undefined?"disabled":""}>確認答案</button>`}${ai}</div>
+  ${hints[id]&&!show?`<div class="exp ai"><strong>AI 提示</strong><p>${esc(hints[id])}</p></div>`:""}
+  ${show?`<div class="exp ${ok?"":"bad"}"><strong>${ok?"答對了！":"答錯了・正確答案 "+ansTxt(q)}</strong><p>${esc(q.e)}</p></div>`:""}</article></div>`;
+}
+function practiceResult(){
+  const ids=sess.ids.filter(x=>sess.shown[x]),ok=ids.filter(x=>same(byQ[x],sess.pick[x])).length;
+  return `<article class="card"><h2 class="h2">練習結果</h2><div class="score"><div><b>${ok} / ${ids.length}</b><span>答對</span></div><div><b>${ids.length?Math.round(ok/ids.length*100):0}%</b><span>答對率</span></div></div>
+  <p class="note">答錯的題目已加入錯題本。</p><div class="nav"><button class="ghost" data-act="home">回到選單</button>${ok<ids.length?`<button class="big" data-act="redoSess">重做這次的錯題</button>`:""}</div></article>`;
+}
+async function hint(){
+  const id=sess.ids[sess.i],q=byQ[id];if(!SAMPLE||busy[id])return;busy[id]=1;render();
+  const prompt=`你是準備高中學科能力競賽（${SUB[q.t]}科）的家教，學生是台灣的高中生。請給「一個」提示，引導學生自己想出解法：可以提醒相關觀念、公式或第一步，但絕對不要說出答案、選項代號或最後的數值。用繁體中文，兩句以內。
+【題目】${q.q}
+【選項】${q.o.map((o,k)=>L[k]+". "+o).join("　")}
+【正確答案（不可透露）】${ansTxt(q)}
+【詳解（不可照抄）】${q.e}`;
+  try{const r=await SAMPLE(prompt,{modelTier:"quick"});hints[id]=String(r.text||"").trim()||"先找出題目給的條件和要求的量。"}
+  catch(e){if(e&&e.code==="not_granted")aiOff=true;else hints[id]=e&&e.code==="rate_limited"?"使用次數暫時太多，請過幾分鐘再試。":"暫時無法取得提示，請再試一次。"}
+  delete busy[id];render();
+}
+/* ---------- mock exam ---------- */
+const MOCK={n:20,min:40,mix:[[1,4],[2,11],[3,5]]};
+function startMock(){
+  let ids=[];const S=subQ();
+  for(const [d,k] of MOCK.mix){ids=ids.concat(shuffle(S.filter(q=>q.d===d)).slice(0,k).map(q=>q.id))}
+  if(ids.length<MOCK.n)ids=ids.concat(shuffle(S.filter(q=>!ids.includes(q.id))).slice(0,MOCK.n-ids.length).map(q=>q.id));
+  ids=shuffle(ids);
+  mock={ids,pick:{},i:0,end:Date.now()+MOCK.min*60000,done:false,sub:store.sub};
+  clearInterval(tick);tick=setInterval(()=>{if(!mock||mock.done){clearInterval(tick);return}
+    const c=document.getElementById("mclock");const left=mock.end-Date.now();
+    if(left<=0){submitMock();return}if(c)c.textContent=fmt(left)},1000);
+  view="mock";render();scrollTo(0,0);
+}
+function fmt(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function submitMock(){
+  if(!mock||mock.done)return;mock.done=true;clearInterval(tick);
+  let c=0,b=0,w=0;mock.ids.forEach(id=>{const p=mock.pick[id];if(p===undefined){b++;record(id,false)}else if(same(byQ[id],p)){c++;record(id,true)}else{w++;record(id,false)}});
+  mock.score=c*5;mock.c=c;mock.b=b;mock.w=w;
+  store.mocks.push({at:Date.now(),sub:mock.sub,n:mock.ids.length,score:mock.score,c,b,w});save();mock.i=0;render();scrollTo(0,0);
+}
+function mockView(){
+  if(!mock){const ms=store.mocks.filter(m=>m.sub===store.sub);
+  return `${header()}<div class="grid"><aside class="side panel"><h2>模擬考</h2><p>20 題、40 分鐘，每題 5 分、滿分 100。多選題全對才給分，答錯不倒扣，所以每題都要作答。時間到自動交卷，交卷後才公布答案。</p>
+  <p class="count">真正的複賽與決賽筆試以計算、申論題為主，選擇題只占一部分。模擬考用來檢查觀念與速度；寫完再到「歷屆試題」練非選題。</p></aside>
+  <section class="card"><h2 class="h2">${SUB[store.sub]}模擬考</h2>
+  <p>基礎 4 題、複賽程度 11 題、決賽挑戰 5 題，從 ${SUB[store.sub]} 題庫隨機抽出。</p>
+  ${ms.length?`<h3 class="sh">歷次成績</h3><div class="bars">${ms.slice(-8).map(m=>`<div class="bar"><span>${fmtDate(m.at)}</span><i><s style="width:${m.score}%"></s></i><em>${m.score} 分</em></div>`).join("")}</div>`:""}
+  <div class="prow"><button class="big" data-act="startMock">開始模擬考</button></div></section></div>`}
+  const id=mock.ids[mock.i],q=byQ[id],pick=mock.pick[id];
+  const dots=`<div class="dots">${mock.ids.map((x,k)=>{let c=k===mock.i?"cur":"";if(mock.done)c+=mock.pick[x]===undefined?" bl":same(byQ[x],mock.pick[x])?" ok":" no";else if(mock.pick[x]!==undefined)c+=" ans";return `<button class="dot ${c}" data-go="${k}">${k+1}</button>`}).join("")}</div>`;
+  if(mock.done){
+    return `<div class="grid"><aside class="side panel"><h2>模擬考成績</h2><div class="big-score">${mock.score}<small> / 100</small></div>
+    <p class="count">答對 ${mock.c}・空白 ${mock.b}・答錯 ${mock.w}</p>${dots}<p class="count">點上方數字檢討每一題。綠色答對、紅色答錯、灰色空白。</p>
+    <button class="ghost" style="width:100%;margin-top:10px" data-act="mockHome">回到模擬考首頁</button></aside>
+    <article class="card"><h2 class="h2">第 ${mock.i+1} 題</h2>${qCard(q,pick,true,"x")}
+    <div class="exp ${same(q,pick)?"":"bad"}"><strong>${pick===undefined?"空白・正確答案 "+ansTxt(q):same(q,pick)?"答對了！（+5）":"答錯了・正確答案 "+ansTxt(q)}</strong><p>${esc(q.e)}</p></div>
+    <div class="nav"><button class="ghost" data-act="mprev" ${mock.i?"":"disabled"}>上一題</button><button class="ghost" data-act="mnext" ${mock.i<mock.ids.length-1?"":"disabled"}>下一題</button></div></article></div>`;
+  }
+  const answered=Object.keys(mock.pick).length;
+  return `<div class="grid"><aside class="side panel sticky"><h2>${SUB[mock.sub]}模擬考</h2><div class="timer"><b id="mclock">${fmt(mock.end-Date.now())}</b><span>剩餘時間</span></div>
+  <p class="count">已作答 ${answered} / ${mock.ids.length}</p>${dots}
+  <button class="big" style="width:100%;margin-top:12px" data-act="submitMock">交卷</button></aside>
+  <article class="card"><h2 class="h2">第 ${mock.i+1} 題</h2>${qCard(q,pick,false,"mpick")}
+  <div class="nav"><button class="ghost" data-act="mprev" ${mock.i?"":"disabled"}>上一題</button>${pick!==undefined?`<button class="ghost" data-act="mclear">清除作答</button>`:""}<button class="ghost" data-act="mnext" ${mock.i<mock.ids.length-1?"":"disabled"}>下一題</button></div></article></div>`;
+}
+/* ---------- wrong book ---------- */
+function wrongView(){
+  const items=Object.entries(store.wrong).filter(([id])=>byQ[id]).map(([id,v])=>({q:byQ[id],v}));
+  const open=items.filter(x=>!x.v.fixed).sort((a,b)=>b.v.times-a.v.times),fixed=items.filter(x=>x.v.fixed);
+  const row=x=>`<button class="row" data-redo="${x.q.id}"><span class="tag yr">${SUB[x.q.t]}</span><span>${esc(x.q.q)}</span><span class="pill ${x.v.fixed?"r":"w"}">${x.v.fixed?"已訂正":"錯 "+x.v.times+" 次"}</span></button>`;
+  return `<div class="grid"><aside class="side panel"><h2>錯題本</h2><p>練習和模擬考答錯（含模擬考空白）的題目會自動收進來，四科都在這裡。點一題重做，答對就標為「已訂正」。</p>
+  <p class="count">待訂正 ${open.length} 題・已訂正 ${fixed.length} 題</p>
+  ${open.length?`<button class="big" style="width:100%" data-act="redoAll">重做全部錯題（${open.length}）</button>`:""}
+  ${fixed.length?`<button class="ghost" style="width:100%;margin-top:8px" data-act="clearFixed">清除已訂正紀錄</button>`:""}</aside>
+  <section>${open.length?`<h2 class="sh">待訂正（錯越多次排越前面）</h2><div class="list">${open.map(row).join("")}</div>`:`<div class="panel empty">目前沒有待訂正的錯題。</div>`}
+  ${fixed.length?`<h2 class="sh">已訂正</h2><div class="list">${fixed.map(row).join("")}</div>`:""}</section></div>`;
+}
+/* ---------- archive ---------- */
+function exportBox(){
+  return `<div class="panel exportbox"><h2>學習紀錄</h2><p>把模擬考成績、歷屆試題筆記、各單元答對率與錯題本整理成一份 PDF，可以存檔或放進學習歷程。</p>
+  <label for="stuname" class="count">姓名（會印在紀錄上）</label><input id="stuname" class="ans" data-name value="${esc(store.name||"")}" placeholder="例如：王小明" autocomplete="off">
+  ${DL?`<button class="big" style="margin-top:10px" data-act="pdf" ${pdfBusy?"disabled":""}>${pdfBusy?"產生中…":"下載學習紀錄 PDF"}</button>`:`<p class="count">這個環境不能下載檔案，請用電腦瀏覽器開啟本頁。</p>`}
+  ${pdfMsg?`<p class="count">${esc(pdfMsg)}</p>`:""}</div>`;
+}
+const SEC=[["info","比賽制度與決賽資訊"],["phy","物理科"],["chem","化學科"],["bio","生物科"],["earth","地球科學科"],["learn","準備方法"]];
+function archiveView(){
+  const row=a=>{const r=store.arc[a.id]||{};return `<article class="arc ${r.done?"done":""}"><div class="arch"><div><b>${esc(a.t)}</b><small>${esc(a.src)}${a.m?`・建議 ${a.m} 分鐘`:""}</small></div>
+   <label class="chk"><input type="checkbox" data-done="${a.id}" ${r.done?"checked":""}> ${a.m?"已完成":"已讀過"}</label></div>
+   <p class="note">${esc(a.note)}</p><div class="links">${a.l.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join("")}</div>
+   ${a.m?`<div class="prow"><label for="sc-${a.id}">自評分數</label><input id="sc-${a.id}" class="num" type="number" min="0" max="${a.max||100}" step="0.5" data-sc="${a.id}" value="${esc(r.sc??"")}"><span class="count">/ ${a.max||100}</span>
+   <label for="mn-${a.id}">花了</label><input id="mn-${a.id}" class="num" type="number" min="0" max="400" data-mn="${a.id}" value="${esc(r.mn??"")}"><span class="count">分鐘</span></div>
+   <textarea data-nt="${a.id}" placeholder="筆記：哪幾題不會、是哪個單元、正確想法是什麼">${esc(r.nt||"")}</textarea>`:""}</article>`};
+  return `<div class="grid"><aside class="side panel"><h2>歷屆試題怎麼用</h2><p class="count">這裡整理各大學與高中公開的決賽、分區複賽與校內初賽試題連結。物理有高雄師大物理系的完整目錄（92–114 學年度），化學有臺師大化學系的決賽試題，生物有 113 學年度決賽 100 題與參考解答。</p>
+  <ol class="tight"><li>先做有解答的：物理（高雄師大，多附參考解）、生物 113 決賽、化學 102 決賽。</li><li>計時寫完再對答案，把分數填進自評分數。</li><li>沒有解答的試卷，可以和同學、老師對答案，或把不會的題目記在筆記。</li></ol>
+  <p class="count">試題版權屬各命題與承辦單位，本站只提供連結與練習紀錄。部分舊連結可能失效，請以各校網站為準。</p>${exportBox()}</aside>
+  <section>${SEC.map(([k,h])=>{const g=A.filter(a=>a.sec===k);if(!g.length)return "";const d=g.filter(a=>(store.arc[a.id]||{}).done).length;
+    const op=openSec.has(k)||k===store.sub;
+    return `<details class="secd" data-sec="${k}" ${op?"open":""}><summary><span class="sh">${h}</span><span class="count">${k==="info"||k==="learn"?`${g.length} 項`:`完成 ${d} / ${g.length} 項`}</span></summary>${g.map(row).join("")}</details>`}).join("")}</section></div>`;
+}
+/* ---------- stats ---------- */
+function acc(filter){let d=0,o=0;Q.filter(filter).forEach(q=>{const r=store.res[q.id];if(r){d++;if(r.last)o++}});return{d,o}}
+function statsView(){
+  const s=store.sub,all=acc(q=>q.t===s);
+  const bar=(lab,x,n)=>`<div class="bar"><span>${lab}</span><i><s style="width:${x.d?Math.round(x.o/x.d*100):0}%"></s></i><em>${x.o} / ${x.d}${n?"（共 "+n+"）":""}</em></div>`;
+  const ms=store.mocks.filter(m=>m.sub===s),best=ms.length?Math.max(...ms.map(m=>m.score)):null;
+  return `${header()}<article class="card"><h2 class="h2">我的進度・${SUB[s]}</h2>
+  <div class="score"><div><b>${all.d} / ${subQ().length}</b><span>做過的題目</span></div><div><b>${all.d?Math.round(all.o/all.d*100):0}%</b><span>最近一次答對率</span></div><div><b>${best??"—"}</b><span>模擬考最高分</span></div><div><b>${Object.entries(store.wrong).filter(([id,v])=>byQ[id]&&byQ[id].t===s&&!v.fixed).length}</b><span>待訂正錯題</span></div></div>
+  <h3 class="sh">各單元：最近一次答對 / 做過</h3><div class="bars">${Object.keys(TOPIC[s]).map(k=>bar(TOPIC[s][k],acc(q=>q.t===s&&q.k===k),Q.filter(q=>q.t===s&&q.k===k).length)).join("")}</div>
+  <h3 class="sh">各難度</h3><div class="bars">${[1,2,3].map(d=>bar(DIF[d],acc(q=>q.t===s&&q.d===d))).join("")}</div>
+  <h3 class="sh">四科總覽</h3><div class="bars">${Object.keys(SUB).map(t=>bar(SUB[t],acc(q=>q.t===t),Q.filter(q=>q.t===t).length)).join("")}</div>
+  <p class="note">進度只存在這台裝置的瀏覽器裡，建議定期下載學習紀錄 PDF 存檔。</p>${exportBox()}
+  <div class="nav"><span></span><button class="ghost" data-act="reset">清除全部進度</button></div></article>`;
+}
+/* ---------- PDF ---------- */
+function loadScript(src){return new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>no(new Error("load"));document.head.appendChild(t)})}
+function fmtDate(t){if(!t)return"";const d=new Date(t);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()}
+function reportHTML(){
+  const s=store.sub,all=acc(q=>q.t===s),ms=store.mocks.filter(m=>m.sub===s);
+  const arcs=A.filter(a=>{const r=store.arc[a.id]||{};return r.done||r.nt||(r.sc!==undefined&&r.sc!=="")});
+  const wr=Object.entries(store.wrong).filter(([id])=>byQ[id]).map(([id,v])=>({q:byQ[id],v}));
+  return `<div class="rp">
+  <div class="blk rph"><h1>學科能力競賽練功房・學習紀錄</h1><p>姓名：${esc(store.name||"＿＿＿＿＿＿")}　科目：${SUB[s]}　產出日期：${fmtDate(Date.now())}</p></div>
+  <div class="blk rps"><div><b>${all.d}</b><span>做過的題目</span></div><div><b>${all.d?Math.round(all.o/all.d*100):0}%</b><span>最近一次答對率</span></div><div><b>${ms.length?Math.max(...ms.map(m=>m.score)):"—"}</b><span>模擬考最高分</span></div><div><b>${wr.filter(x=>!x.v.fixed).length}</b><span>待訂正錯題（四科）</span></div></div>
+  <div class="blk"><h2>模擬考紀錄</h2>${ms.length?`<table><thead><tr><th>日期</th><th>分數</th><th>答對</th><th>空白</th><th>答錯</th></tr></thead><tbody>${ms.map(m=>`<tr><td>${fmtDate(m.at)}</td><td>${m.score} / 100</td><td>${m.c}</td><td>${m.b}</td><td>${m.w}</td></tr>`).join("")}</tbody></table>`:"<p class=\"rpm\">還沒有模擬考紀錄。</p>"}</div>
+  <div class="blk"><h2>各單元答對率</h2><table><thead><tr><th>單元</th><th>答對 / 做過</th></tr></thead><tbody>${Object.keys(TOPIC[s]).map(k=>{const x=acc(q=>q.t===s&&q.k===k);return `<tr><td>${TOPIC[s][k]}</td><td>${x.o} / ${x.d}</td></tr>`}).join("")}</tbody></table></div>
+  <div class="blk"><h2>歷屆試題紀錄與筆記</h2>${arcs.length?"":"<p class=\"rpm\">還沒有歷屆試題紀錄。</p>"}</div>
+  ${arcs.map(a=>{const r=store.arc[a.id]||{};return `<div class="blk rpa"><h3>${esc(a.t)}</h3><p class="rpm">${r.done?"已完成":"未完成"}${r.at?"・"+fmtDate(r.at):""}${r.sc!==undefined&&r.sc!==""?"・自評 "+esc(r.sc)+" / "+(a.max||100):""}${r.mn?"・花了 "+esc(r.mn)+" 分鐘":""}</p>${r.nt?`<p class="rpn">${esc(r.nt)}</p>`:""}</div>`}).join("")}
+  <div class="blk"><h2>錯題本</h2>${wr.length?"":"<p class=\"rpm\">沒有錯題紀錄。</p>"}</div>
+  ${wr.sort((a,b)=>(a.v.fixed-b.v.fixed)||b.v.times-a.v.times).map(x=>`<div class="blk rpw"><b>${x.v.fixed?"已訂正":"待訂正・錯 "+x.v.times+" 次"}</b>　${SUB[x.q.t]}：${esc(x.q.q)}<br><span class="rpm">正確答案：${ansTxt(x.q)}　${esc(x.q.e)}</span></div>`).join("")}
+  </div>`;
+}
+async function makePDF(){
+  if(pdfBusy||!DL)return;pdfBusy=true;pdfMsg="正在產生 PDF…";render();
+  try{
+    if(!window.html2canvas)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+    if(!window.jspdf)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    const host=document.createElement("div");host.className="rphost";host.innerHTML=reportHTML();document.body.appendChild(host);
+    const root=host.firstElementChild;
+    const canvas=await html2canvas(root,{scale:2,backgroundColor:"#ffffff",useCORS:true});
+    const W=root.offsetWidth,pageH=Math.floor(W*297/210)-80;
+    const blocks=[...root.querySelectorAll(".blk")].map(b=>({top:b.offsetTop,bottom:b.offsetTop+b.offsetHeight}));
+    const pages=[];let start=0;
+    for(const b of blocks){if(b.bottom-start>pageH&&b.top>start){pages.push([start,b.top]);start=b.top}}
+    pages.push([start,root.offsetHeight]);
+    const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:"mm",format:"a4"});const mm=190/W;
+    pages.forEach(([a,b],i)=>{
+      const h=Math.min(b-a,pageH+400);const c=document.createElement("canvas");c.width=canvas.width;c.height=Math.ceil(h*2);
+      c.getContext("2d").drawImage(canvas,0,a*2,canvas.width,h*2,0,0,canvas.width,h*2);
+      if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",10,10,190,h*mm);
+      pdf.setFontSize(8);pdf.text(`${i+1} / ${pages.length}`,200,290,{align:"right"});
+    });
+    host.remove();
+    const d=new Date(),stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+    await DL.save({filename:`學科能力競賽學習紀錄_${store.name||"學生"}_${stamp}.pdf`,data:pdf.output("blob")});
+    pdfMsg="已下載 PDF。";
+  }catch(e){
+    document.querySelectorAll(".rphost").forEach(x=>x.remove());
+    pdfMsg=e&&e.code==="declined"?"已取消下載。":e&&e.message==="load"?"PDF 工具載入失敗，請確認網路後再試。":e&&(e.code==="host_unavailable"||e.code==="unavailable")?"這個環境不能下載檔案，請改用電腦瀏覽器開啟。":"產生 PDF 時發生問題，請再試一次。";
+  }
+  pdfBusy=false;render();
+}
+/* ---------- render & events ---------- */
+function render(){
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===view));
+  if(!Q.length)return;
+  if(view==="practice")app.innerHTML=practiceView();
+  else if(view==="mock")app.innerHTML=mockView();
+  else if(view==="archive")app.innerHTML=archiveView();
+  else if(view==="wrong")app.innerHTML=wrongView();
+  else if(view==="keys")app.innerHTML=header()+document.getElementById("keys-"+store.sub).innerHTML+document.getElementById("keys-common").innerHTML;
+  else app.innerHTML=statsView();
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.v==="practice"&&view==="practice"&&sess&&sess.i>=sess.ids.length)sess=null;
+  view=b.dataset.v;render()});
+app.addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.name!==undefined){store.name=t.value.trim().slice(0,20);save();return}
+  const id=t.dataset.sc||t.dataset.mn||t.dataset.nt;if(!id)return;const r=store.arc[id]=store.arc[id]||{};
+  if(t.dataset.sc){const a=A.find(x=>x.id===t.dataset.sc);r.sc=t.value===""?"":Math.max(0,Math.min(a&&a.max||100,+t.value))}
+  if(t.dataset.mn)r.mn=t.value===""?"":Math.max(0,Math.round(+t.value));
+  if(t.dataset.nt)r.nt=t.value;save()});
+app.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.sec){d.open?openSec.add(d.dataset.sec):openSec.delete(d.dataset.sec)}},true);
+app.addEventListener("change",e=>{const t=e.target;if(t.dataset.done){const r=store.arc[t.dataset.done]=store.arc[t.dataset.done]||{};r.done=t.checked;if(t.checked&&!r.at)r.at=Date.now();save();render()}});
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  if(b.dataset.sub){if(mock&&!mock.done)return;store.sub=b.dataset.sub;store.fk=[];save();sess=null;mock=null;render();return}
+  if(b.dataset.f){const arr=store[b.dataset.f],k=b.dataset.f==="fd"?+b.dataset.k:b.dataset.k,i=arr.indexOf(k);i<0?arr.push(k):arr.splice(i,1);save();render();return}
+  if(b.dataset.pick!==undefined){const id=sess.ids[sess.i];sess.pick[id]=togglePick(byQ[id],sess.pick[id],+b.dataset.pick);render();return}
+  if(b.dataset.mpick!==undefined){const id=mock.ids[mock.i];mock.pick[id]=togglePick(byQ[id],mock.pick[id],+b.dataset.mpick);if(mock.pick[id]===undefined)delete mock.pick[id];render();return}
+  if(b.dataset.go!==undefined){mock.i=+b.dataset.go;render();return}
+  if(b.dataset.redo){startPractice([b.dataset.redo]);return}
+  const a=b.dataset.act;
+  if(a==="startPractice")startPractice(shuffle(pool().map(q=>q.id)).slice(0,10).sort((x,y)=>byQ[x].d-byQ[y].d));
+  else if(a==="redoWrong")startPractice(Object.keys(store.wrong).filter(id=>byQ[id]&&byQ[id].t===store.sub&&!store.wrong[id].fixed));
+  else if(a==="redoAll")startPractice(Object.keys(store.wrong).filter(id=>byQ[id]&&!store.wrong[id].fixed));
+  else if(a==="redoSess")startPractice(sess.ids.filter(x=>sess.shown[x]&&!same(byQ[x],sess.pick[x])));
+  else if(a==="check"){const id=sess.ids[sess.i];if(sess.pick[id]===undefined)return;sess.shown[id]=true;record(id,same(byQ[id],sess.pick[id]));save();render()}
+  else if(a==="next"){sess.i++;render();scrollTo(0,0)}
+  else if(a==="endPractice"){sess.i=sess.ids.length;render()}
+  else if(a==="home"){sess=null;render()}
+  else if(a==="hint")hint();
+  else if(a==="startMock")startMock();
+  else if(a==="submitMock"){if(b.dataset.sure)submitMock();else{b.dataset.sure="1";b.textContent="再按一次確認交卷"}}
+  else if(a==="mprev"){mock.i--;render()}
+  else if(a==="mnext"){mock.i++;render()}
+  else if(a==="mclear"){delete mock.pick[mock.ids[mock.i]];render()}
+  else if(a==="mockHome"){mock=null;render()}
+  else if(a==="pdf")makePDF();
+  else if(a==="clearFixed"){Object.keys(store.wrong).forEach(k=>{if(store.wrong[k].fixed)delete store.wrong[k]});save();render()}
+  else if(a==="reset"){if(b.dataset.sure){store={sub:store.sub,res:{},wrong:{},arc:{},mocks:[],fk:[],fd:[]};sess=null;mock=null;save();render()}else{b.dataset.sure="1";b.textContent="再按一次確認清除"}}
+});
+render();
+if(window.claude&&window.claude.use)window.claude.use("sample").then(x=>{SAMPLE=x;render()}).catch(()=>{});
+if(window.claude&&window.claude.use)window.claude.use("downloads").then(x=>{DL=x;render()}).catch(()=>{});
+Promise.all([fetch("questions.json").then(r=>r.json()),fetch("archive.json").then(r=>r.json())]).then(([q,a])=>{Q=q;A=a;Q.forEach(x=>byQ[x.id]=x);render()}).catch(()=>{app.innerHTML='<p class="empty">資料載入失敗，請重新整理頁面。</p>'});
+}
+
+</script>
+</body>
+</html>
