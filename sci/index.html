@@ -403,7 +403,7 @@ function exportBox(){
   ${DL?`<button class="big" style="margin-top:10px" data-act="pdf" ${pdfBusy?"disabled":""}>${pdfBusy?"產生中…":"下載學習紀錄 PDF"}</button>`:`<p class="count">這個環境不能下載檔案，請用電腦瀏覽器開啟本頁。</p>`}
   ${pdfMsg?`<p class="count">${esc(pdfMsg)}</p>`:""}</div>`;
 }
-const SEC=[["gen","比賽制度與決賽資訊"],["math","數學科"],["phy","物理科"],["chem","化學科"],["bio","生物科"],["earth","地球科學科"],["info","資訊科"],["learn","準備方法"]];
+const SEC=[["gen","比賽制度與決賽資訊"],["math","數學科"],["phy","物理科"],["chem","化學科"],["bio","生物科"],["earth","地球科學科"],["info","資訊科"],["school","各縣市明星高中"],["learn","準備方法"]];
 function archiveView(){
   const row=a=>{const r=store.arc[a.id]||{};return `<article class="arc ${r.done?"done":""}"><div class="arch"><div><b>${esc(a.t)}</b><small>${esc(a.src)}${a.m?`・建議 ${a.m} 分鐘`:""}</small></div>
    <label class="chk"><input type="checkbox" data-done="${a.id}" ${r.done?"checked":""}> ${a.m?"已完成":"已讀過"}</label></div>
@@ -411,12 +411,12 @@ function archiveView(){
    ${a.m?`<div class="prow"><label for="sc-${a.id}">自評分數</label><input id="sc-${a.id}" class="num" type="number" min="0" max="${a.max||100}" step="0.5" data-sc="${a.id}" value="${esc(r.sc??"")}"><span class="count">/ ${a.max||100}</span>
    <label for="mn-${a.id}">花了</label><input id="mn-${a.id}" class="num" type="number" min="0" max="400" data-mn="${a.id}" value="${esc(r.mn??"")}"><span class="count">分鐘</span></div>
    <textarea data-nt="${a.id}" placeholder="筆記：哪幾題不會、是哪個單元、正確想法是什麼">${esc(r.nt||"")}</textarea>`:""}</article>`};
-  return `<div class="grid"><aside class="side panel"><h2>歷屆試題怎麼用</h2><p class="count">這裡整理各大學與高中公開的決賽、分區複賽與校內初賽試題連結。數學有臺師大數學系 106–110 學年度決賽與 110 各區複賽（都附解答）；物理有高雄師大物理系的完整目錄（92–114 學年度）；化學有臺師大化學系的決賽試題；生物有 113 學年度決賽 100 題與參考解答；資訊有 2013–2024 年決賽題目與線上解題系統。</p>
+  return `<div class="grid"><aside class="side panel"><h2>歷屆試題怎麼用</h2><p class="count">這裡整理各大學與高中公開的決賽、分區複賽與校內初賽試題連結。數學有臺師大數學系 106–110 學年度決賽與 110 各區複賽（都附解答）；物理有高雄師大物理系的完整目錄（92–114 學年度）；化學有臺師大化學系的決賽試題；生物有 113 學年度決賽 100 題與參考解答；資訊有 2013–2024 年決賽題目與線上解題系統。「各縣市明星高中」依分區整理建中、附中、新竹高中、花蓮高中、臺中一中、彰化高中、嘉義高中、臺南一中、高雄中學等校公開的試卷、校內初賽範圍與複賽計畫。</p>
   <ol class="tight"><li>先做有解答的：數學（臺師大，全附解答）、物理（高雄師大，多附參考解）、生物 113 決賽、化學 102 決賽；資訊直接上線上解題系統繳交程式。</li><li>計時寫完再對答案，把分數填進自評分數。</li><li>沒有解答的試卷，可以和同學、老師對答案，或把不會的題目記在筆記。</li></ol>
   <p class="count">試題版權屬各命題與承辦單位，本站只提供連結與練習紀錄。部分舊連結可能失效，請以各校網站為準。</p>${exportBox()}</aside>
   <section>${SEC.map(([k,h])=>{const g=A.filter(a=>a.sec===k);if(!g.length)return "";const d=g.filter(a=>(store.arc[a.id]||{}).done).length;
     const op=openSec.has(k)||k===store.sub;
-    return `<details class="secd" data-sec="${k}" ${op?"open":""}><summary><span class="sh">${h}</span><span class="count">${k==="gen"||k==="learn"?`${g.length} 項`:`完成 ${d} / ${g.length} 項`}</span></summary>${g.map(row).join("")}</details>`}).join("")}</section></div>`;
+    return `<details class="secd" data-sec="${k}" ${op?"open":""}><summary><span class="sh">${h}</span><span class="count">${k==="gen"||k==="learn"||k==="school"?`${g.length} 項`:`完成 ${d} / ${g.length} 項`}</span></summary>${g.map(row).join("")}</details>`}).join("")}</section></div>`;
 }
 /* ---------- stats ---------- */
 function acc(filter){let d=0,o=0;Q.filter(filter).forEach(q=>{const r=store.res[q.id];if(r){d++;if(r.last)o++}});return{d,o}}

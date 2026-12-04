@@ -1164,6 +1164,312 @@
 "note": "早年決賽有 50 題選擇題（每題 2 分），考計算機概論與邏輯，和現在只考上機不同，但可以練習程式追蹤與基礎觀念。"
 },
 {
+"id": "mathR109",
+"sec": "math",
+"t": "數學科分區複賽 109 學年度（北一區、北二區、中投區）",
+"src": "臺師大數學系",
+"m": 180,
+"max": 100,
+"l": [
+{
+"n": "北一區（花蓮高中）筆試一",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/109hsm/files/109北一區複試筆試一.pdf"
+},
+{
+"n": "北一區 筆試二",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/109hsm/files/109北一區複試筆試二.pdf"
+},
+{
+"n": "北一區 筆試二答案",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/109hsm/files/109北一區複試筆試二解答.pdf"
+},
+{
+"n": "北二區（新竹高中）筆試二",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/109hsm/files/109北二區複試筆試二.pdf"
+},
+{
+"n": "北二區 筆試二答案",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/109hsm/files/109北二區複試筆試二解答.pdf"
+},
+{
+"n": "北二區 口試",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/109hsm/files/109北二區複試口試.pdf"
+},
+{
+"n": "中投區 筆試一",
+"u": "https://www.math.ntnu.edu.tw/workshop/109hsm/files/109中投區複試筆試一.pdf"
+},
+{
+"n": "中投區 筆試二",
+"u": "https://www.math.ntnu.edu.tw/workshop/109hsm/files/109中投區複試筆試二.pdf"
+}
+],
+"note": "筆試一是 2 小時的計算證明題，筆試二是 1 小時的填充題（每題 3 分）。北二區口試：思考 15 分鐘、答辯 15 分鐘，重視解題技巧、表達與邏輯。"
+},
+{
+"id": "mathR108",
+"sec": "math",
+"t": "數學科分區複賽 108 學年度（中投、北二、嘉義區）",
+"src": "壽山高中公開典藏",
+"m": 120,
+"max": 100,
+"l": [
+{
+"n": "中投區 試題（一）",
+"u": "https://www.sssh.tyc.edu.tw/wp-content/uploads/doc/sssh214/108-中投-數學-試題(一).pdf"
+},
+{
+"n": "北二區（新竹高中）",
+"u": "https://www.sssh.tyc.edu.tw/wp-content/uploads/doc/sssh214/108-新竹-數學.pdf"
+},
+{
+"n": "嘉義區 試題（一）",
+"u": "https://www.sssh.tyc.edu.tw/wp-content/uploads/doc/sssh214/108-嘉義-數學-試題(一).pdf"
+}
+],
+"note": "各區筆試（一）都是 2 小時的計算證明題、滿分 49 分，只有試題沒有解答。"
+},
+{
+"id": "phySch113",
+"sec": "phy",
+"t": "校內初賽範例：彰化高中 113 學年度物理科",
+"src": "彰化高中",
+"m": 120,
+"max": 180,
+"l": [
+{
+"n": "試題 PDF",
+"u": "https://www.chsh.chc.edu.tw/var/file/9/1009/attach/20/pta_177306_66598_48639.pdf"
+}
+],
+"note": "45 題填充、每格 4 分、共 180 分，前幾題考微分與積分，之後是力學。可以看出明星高中校內初賽的難度。"
+},
+{
+"id": "schTP",
+"sec": "school",
+"t": "臺北市：建國中學、師大附中、北一女中",
+"src": "各校網站",
+"m": 0,
+"max": 100,
+"l": [
+{
+"n": "建中 115 學年度校內競賽計畫",
+"u": "https://www.ck.tp.edu.tw/uploads/17824432737084unQlEoC.pdf"
+},
+{
+"n": "附中 113 學年度第一階段實施要點",
+"u": "https://www.hs.ntnu.edu.tw/static/webroot/G162269184378195/application/NN174919526157186.pdf"
+},
+{
+"n": "北一女生物科能力競賽頁（舊）",
+"u": "https://web.fg.tp.edu.tw/~biology/blog/?page_id=12"
+}
+],
+"note": "建中校內初試：物理考「力學」與「熱學」，化學、生物考高中課程範圍，資訊為程式設計實地測試；物理、化學、生物、地科每人最多報兩科。附中第一階段筆試：數學、物理、化學各 100 分鐘，生物 70 分鐘，地科 50 分鐘，通過後參加暑期培訓。臺北市三校沒有公開歷屆試卷，115 學年度臺北市複賽由建中承辦。"
+},
+{
+"id": "schHC",
+"sec": "school",
+"t": "桃竹苗（北二區）：新竹高中、武陵高中",
+"src": "新竹高中、臺師大數學系、壽山高中典藏",
+"m": 0,
+"max": 100,
+"l": [
+{
+"n": "新竹高中 114 數學科選拔通告",
+"u": "https://www.hchs.hc.edu.tw/ischool/wr/file/1/2109/83670b5e4fe51961bb111d421ee22db2.pdf"
+},
+{
+"n": "112 北二區複賽實施計畫",
+"u": "https://www.hchs.hc.edu.tw/ischool/public/resource_view/openfid.php?id=3166"
+},
+{
+"n": "109 北二區數學筆試二＋答案",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/109hsm/files/109北二區複試筆試二解答.pdf"
+},
+{
+"n": "108 北二區數學",
+"u": "https://www.sssh.tyc.edu.tw/wp-content/uploads/doc/sssh214/108-新竹-數學.pdf"
+},
+{
+"n": "108 北二區化學選擇題",
+"u": "https://www.sssh.tyc.edu.tw/wp-content/uploads/doc/sssh214/108-新竹-化學-筆試2-選擇題.pdf"
+},
+{
+"n": "壽山高中典藏頁",
+"u": "https://www.sssh.tyc.edu.tw/office/div_210/section_214/%e5%ad%b8%e7%a7%91%e8%83%bd%e5%8a%9b%e7%ab%b6%e8%b3%bd%e8%a4%87%e8%b3%bd%e8%80%83%e5%8f%a4%e9%a1%8c/"
+}
+],
+"note": "北二區複賽由新竹高中承辦。新竹高中的數學代表選拔分筆試（一）計算或證明題（2 小時）與筆試（二）填空題（50 分鐘），各占 60%、40%，錄取 5 名。108 學年度北二區各科試卷（數學、化學、生物、地科）收在桃園壽山高中的典藏頁。"
+},
+{
+"id": "schHL",
+"sec": "school",
+"t": "宜花東（北一區）：花蓮高中",
+"src": "花蓮高中、臺師大數學系",
+"m": 0,
+"max": 100,
+"l": [
+{
+"n": "花中 115 學年度校內初賽要點",
+"u": "https://www.hlhs.hlc.edu.tw/static/webroot/G159859767518927/application/NN178590931908518.pdf"
+},
+{
+"n": "109 北一區數學筆試一",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/109hsm/files/109北一區複試筆試一.pdf"
+},
+{
+"n": "109 北一區數學筆試二答案",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/109hsm/files/109北一區複試筆試二解答.pdf"
+},
+{
+"n": "110 北一區數學（含解答）",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/110北一區筆試一試題(含解答).pdf"
+},
+{
+"n": "108 花蓮區物理理論試題",
+"u": "https://www.sssh.tyc.edu.tw/wp-content/uploads/doc/sssh214/108-%E8%8A%B1%E8%93%AE-%E7%89%A9%E7%90%86-%E7%90%86%E8%AB%96%E8%A9%A6%E9%A1%8C.pdf"
+}
+],
+"note": "北一區複賽由花蓮高中承辦。花中校內初賽每科選派至多 5 人參加複賽，資訊科解題語言限 C/C++；資優班每人可報 1～2 科（數學與生物擇一、物理與化學擇一）。"
+},
+{
+"id": "schTC",
+"sec": "school",
+"t": "中投：臺中一中、臺中二中",
+"src": "臺中一中、臺師大數學系、壽山高中典藏",
+"m": 0,
+"max": 100,
+"l": [
+{
+"n": "臺中一中 110 校內競賽要點",
+"u": "https://tc.edu.tw/news-file/612dc3c9191e23789e6a3833.cab"
+},
+{
+"n": "109 中投區數學筆試一",
+"u": "https://www.math.ntnu.edu.tw/workshop/109hsm/files/109中投區複試筆試一.pdf"
+},
+{
+"n": "109 中投區數學筆試二",
+"u": "https://www.math.ntnu.edu.tw/workshop/109hsm/files/109中投區複試筆試二.pdf"
+},
+{
+"n": "110 中投區數學（含解答）",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/110中投區筆試一試題(含解答).pdf"
+},
+{
+"n": "108 中投區數學試題（一）",
+"u": "https://www.sssh.tyc.edu.tw/wp-content/uploads/doc/sssh214/108-中投-數學-試題(一).pdf"
+},
+{
+"n": "113 中投區複賽實施計畫",
+"u": "https://www.vtsh.tc.edu.tw/wp-content/uploads/doc/Vtsh200/113學年高中數理及資訊學科能力競賽 中投區複賽實施計畫.pdf"
+}
+],
+"note": "中投區複賽由臺中一中、臺中二中承辦。臺中一中 110 學年度校內初賽範圍：數學、化學、生物以高一到高三上為主，地科以高一課程為主，物理不含電磁學及近代物理；資訊考電腦原理、資料結構、作業系統、資料庫與網路。"
+},
+{
+"id": "schCH",
+"sec": "school",
+"t": "彰雲嘉（第三區）：彰化高中、嘉義高中",
+"src": "彰化高中、嘉義高中、壽山高中典藏",
+"m": 0,
+"max": 100,
+"l": [
+{
+"n": "彰中 114 校內競賽辦法",
+"u": "https://www.chsh.chc.edu.tw/var/file/9/1009/attach/29/pta_216720_5714609_29484.pdf"
+},
+{
+"n": "彰中 113 物理初賽",
+"u": "https://www.chsh.chc.edu.tw/var/file/9/1009/attach/20/pta_177306_66598_48639.pdf"
+},
+{
+"n": "彰中 114 物理初賽",
+"u": "https://www.chsh.chc.edu.tw/var/file/9/1009/attach/1/pta_219960_2834747_35856.pdf"
+},
+{
+"n": "彰中 113 數學初賽（附答案）",
+"u": "https://www.chsh.chc.edu.tw/var/file/9/1009/attach/20/pta_181035_5138927_78518.pdf"
+},
+{
+"n": "彰中 114 生物初賽",
+"u": "https://www.chsh.chc.edu.tw/var/file/9/1009/attach/1/pta_219962_1295092_35856.pdf"
+},
+{
+"n": "彰中 115 地科初選",
+"u": "https://www.chsh.chc.edu.tw/var/file/9/1009/attach/1/pta_219963_6174588_35857.pdf"
+},
+{
+"n": "嘉中 114 第三區複賽範圍表",
+"u": "https://www.tssh.cyc.edu.tw/df_ufiles/g/114A203224_3_16133533175.pdf"
+},
+{
+"n": "108 嘉義區數學試題（一）",
+"u": "https://www.sssh.tyc.edu.tw/wp-content/uploads/doc/sssh214/108-嘉義-數學-試題(一).pdf"
+}
+],
+"note": "彰化高中是公開校內初賽最完整的學校：物理、數學、生物、地科都有試卷，第一階段筆試各 120 分鐘，資訊科用線上評測、限 C/C++，通過後 6 月到 10 月初培訓，前 5 名代表學校參加分區複賽。第三區複賽由嘉義高中承辦，生物範圍是生物（全）與選修生物 1～4。"
+},
+{
+"id": "schTN",
+"sec": "school",
+"t": "臺南（第四區）：臺南一中、臺南女中",
+"src": "臺南女中",
+"m": 0,
+"max": 100,
+"l": [
+{
+"n": "113 第四區數學、物理、地科複賽計畫",
+"u": "https://www.tngs.tn.edu.tw/wp-content/uploads/sites/54/2024/09/數學、物理及地科複賽實施計畫.pdf"
+},
+{
+"n": "112 第四區化學、生物、資訊複賽計畫",
+"u": "https://www.tngs.tn.edu.tw/wp-content/uploads/sites/54/2023/09/競賽簡章.pdf"
+},
+{
+"n": "110 第四區數學（含解答）",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/110第四區(南一中)複賽筆試一試題(含解答).pdf"
+}
+],
+"note": "臺南市的複賽分兩校承辦：臺南一中辦數學、物理、地科，臺南女中辦化學、生物、資訊。"
+},
+{
+"id": "schKH",
+"sec": "school",
+"t": "高雄、屏東（第五區）：高雄中學、屏東女中",
+"src": "高雄中學、屏東女中",
+"m": 0,
+"max": 100,
+"l": [
+{
+"n": "113 高雄市化學筆試",
+"u": "https://www.kshs.kh.edu.tw/df_ufiles/035/113高雄市化學筆試試題.pdf"
+},
+{
+"n": "113 高雄市化學實驗",
+"u": "https://www.kshs.kh.edu.tw/df_ufiles/035/113高雄市化學實驗試題.pdf"
+},
+{
+"n": "113 高雄市生物",
+"u": "https://www.kshs.kh.edu.tw/df_ufiles/035/113高雄市生物科試題.pdf"
+},
+{
+"n": "112 高雄市生物",
+"u": "https://www.kshs.kh.edu.tw/df_ufiles/035/112高雄市生物試題.pdf"
+},
+{
+"n": "100 物理科決賽（雄中物理科網頁）",
+"u": "http://web.kshs.kh.edu.tw/physics/ability%20competition.files/file/%E5%85%A8%E5%9C%8B%E8%B3%BD/100%E5%B9%B4%E5%AD%B8%E7%A7%91%E8%83%BD%E5%8A%9B%E7%AB%B6%E8%B3%BD-%E5%85%A8%E5%9C%8B%E6%B1%BA%E8%B3%BD%E7%AD%86%E8%A9%A6%E5%92%8C%E5%AF%A6%E9%A9%97.pdf"
+},
+{
+"n": "113 第五區物理、化學、地科複賽計畫",
+"u": "https://nehs.ptc.edu.tw/uploads/1726790119740IbqAGhcO.pdf"
+}
+],
+"note": "高雄市複賽由高雄中學承辦，雄中公開了化學、生物的複賽試卷；雄中物理科網頁還有 100 學年度全國決賽的筆試與實驗（含參考解）。原高雄縣、屏東、澎湖屬第五區，由屏東女中等校承辦。"
+},
+{
 "id": "howto",
 "sec": "learn",
 "t": "學科能力競賽的準備順序",
