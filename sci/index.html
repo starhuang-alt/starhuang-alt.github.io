@@ -215,12 +215,13 @@ table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
 .big-score{font:800 52px "Inter Tight",sans-serif;color:var(--co);line-height:1.1;margin:6px 0}.big-score small{font-size:20px;color:var(--mute)}
 .tag.ms{background:light-dark(#fef3c7,#3a2a07);color:light-dark(#92400e,#fcd34d);border-color:light-dark(#fcd34d,#92400e)}
 .lvbar>span.count{font-weight:400}
+pre.code{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;overflow-x:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
 </style>
 </head>
 <body>
 <header class="top">
 <div class="topbar"><div><h1>學科能力競賽練功房</h1>
-<p>高中數理及資訊學科能力競賽（物理、化學、生物、地球科學）・原創練習題、計時模擬考、歷屆決賽與複賽試題、錯題本</p></div></div>
+<p>高中數理及資訊學科能力競賽（數學、物理、化學、生物、地球科學、資訊）・原創練習題、計時模擬考、歷屆決賽與複賽試題、錯題本</p></div></div>
 <nav class="tabs" role="tablist">
 <button role="tab" data-v="practice" aria-selected="true">練習</button>
 <button role="tab" data-v="mock" aria-selected="false">模擬考</button>
@@ -231,14 +232,17 @@ table.data.bigtxt td:first-child .brl,.opt.bigtxt .brl{width:20px;height:30px}
 </nav>
 </header>
 <main id="app"><p class="empty">題目載入中…</p></main>
-<template id="keys-phy"><article class="card"><h2 class="h2">物理科重點</h2><p class="lead">複賽與決賽筆試以計算、推導題為主，每一步都有部分分數；實驗題要自己規劃裝置、測量、作圖並估計誤差。</p><div class="kp"><section><h3>力學</h3><ul><li>等加速度三公式；斜拋分解成水平等速與鉛直等加速度。</li><li>牛頓第二定律先畫力圖：每個物體分開列式，連結體看整體求 a。</li><li>圓周運動 F向＝mv²／r；鉛直圓周最低點 T＝mg＋mv²／r。</li><li>萬有引力 g＝GM／R²；克卜勒第三定律 T² ∝ r³。</li><li>力矩平衡：對任一點力矩和為 0，常選未知力通過的點。</li></ul></section><section><h3>能量與動量</h3><ul><li>功能定理 W合＝ΔK；保守力作功＝−ΔU。</li><li>碰撞一定動量守恆；彈性碰撞動能也守恆，完全非彈性碰撞動能損失最多。</li><li>滾動不滑動：K＝½Mv²＋½Iω²，v＝Rω。</li><li>彈簧 U＝½kx²，簡諧運動週期 T＝2π√(m／k)。</li></ul></section><section><h3>熱、波、光</h3><ul><li>Q＝mcΔT；理想氣體 PV＝nRT，溫度一定用 K。</li><li>熱力學第一定律 ΔU＝Q − W；絕熱過程 Q＝0。</li><li>駐波：兩端固定 L＝nλ／2；開管、閉管要分清楚。</li><li>折射 n₁sinθ₁＝n₂sinθ₂；全反射只在光密到光疏。</li><li>雙狹縫 Δy＝λL／d；薄透鏡 1／p＋1／q＝1／f。</li></ul></section><section><h3>電磁與近代</h3><ul><li>串聯電流相同、並聯電壓相同；P＝VI＝I²R。</li><li>帶電粒子在磁場 r＝mv／qB，週期 T＝2πm／qB 與速率無關。</li><li>動生電動勢 ε＝BLv，冷次定律判斷方向。</li><li>光電效應 Kmax＝hf − W；物質波 λ＝h／p。</li></ul></section></div></article></template>
+<template id="keys-math"><article class="card"><h2 class="h2">數學科重點</h2><p class="lead">決賽筆試兩份、每份 2 小時，每題 7 分、不可使用計算器，題型是證明與求解題；另有口試。前三等獎可被推薦參加國際與亞太數學奧林匹亞研習營。</p><div class="kp"><section><h3>代數</h3><ul><li>乘法公式與對稱式：x²＋1/x²＝(x＋1/x)² − 2。</li><li>餘式定理、因式定理；除式為二次時設餘式 ax＋b。</li><li>根與係數：α＋β＋γ、αβ＋βγ＋γα、αβγ。</li><li>a³＋b³＋c³ − 3abc＝(a＋b＋c)(a²＋b²＋c² − ab − bc − ca)。</li></ul></section><section><h3>數論</h3><ul><li>質因數分解求因數個數與最大公因數、最小公倍數。</li><li>同餘：找次方的循環，如 2³≡1（mod 7）、7⁴≡1（mod 100）。</li><li>不定方程：因式分解後討論奇偶與因數配對。</li><li>輾轉相除法與貝祖等式。</li></ul></section><section><h3>組合與機率</h3><ul><li>相鄰用綑綁、不相鄰用插空；正整數解用隔板法。</li><li>排容原理與錯排 Dₙ＝(n − 1)(Dₙ₋₁＋Dₙ₋₂)。</li><li>條件機率與貝氏定理：先畫樹狀圖。</li><li>遞迴關係是組合計數最常見的證明工具。</li></ul></section><section><h3>幾何、數列、不等式</h3><ul><li>正弦定理 a／sinA＝2R；餘弦定理；海龍公式；中線定理。</li><li>點到直線距離｜ax₀＋by₀＋c｜／√(a²＋b²)。</li><li>等差、等比、遞迴數列；裂項相消求和。</li><li>算幾不等式與柯西不等式求極值，記得寫等號成立條件。</li></ul></section></div></article></template>
+<template id="keys-info"><article class="card"><h2 class="h2">資訊科重點</h2><p class="lead">複賽與決賽都是上機程式設計，線上自動評分，每題有不同難度的測試資料可拿部分分數。早年決賽還有計算機概論選擇題。</p><div class="kp"><section><h3>基礎</h3><ul><li>二進位、十六進位轉換；n 位元二補數範圍 −2ⁿ⁻¹～2ⁿ⁻¹ − 1。</li><li>注意整數溢位：超過 int 範圍改用 long long。</li><li>位元運算：&、|、^、<<、>>；XOR 一真一假才為真。</li></ul></section><section><h3>演算法與複雜度</h3><ul><li>二分搜尋 O(log n)；排序 O(n log n)。</li><li>n≤10⁵ 時 O(n²) 通常會超時，要找 O(n log n) 的方法。</li><li>穩定排序：插入、合併、氣泡；選擇排序與一般快速排序不穩定。</li><li>輾轉相除法 gcd 是 O(log n)。</li></ul></section><section><h3>資料結構</h3><ul><li>堆疊後進先出、佇列先進先出。</li><li>二元樹走訪：前序（根左右）、中序（左根右）、後序（左右根）。</li><li>堆積（priority queue）取最小值 O(log n)。</li><li>不平衡的二元搜尋樹可能退化成鏈。</li></ul></section><section><h3>圖論與動態規劃</h3><ul><li>無權圖最短路徑用 BFS；非負權重用 Dijkstra；有負權重用 Bellman-Ford。</li><li>樹有 n − 1 條邊；連通圖至少 n − 1 條邊。</li><li>動態規劃：定狀態、寫轉移、決定計算順序；背包、LCS、路徑計數是基本題型。</li><li>遞迴加記憶化可以避免重複計算。</li></ul></section></div></article></template>
+<template id="keys-phy"><article class="card"><h2 class="h2">物理科重點</h2><p class="lead">複賽與決賽筆試以計算、推導題為主，每一步都有部分分數；實驗題要自己規劃裝置、測量、作圖並估計誤差。114 學年度中投區複賽計畫寫明物理範圍不含選修的電磁現象 I、II 與量子現象，請以各區當年計畫為準。</p><div class="kp"><section><h3>力學</h3><ul><li>等加速度三公式；斜拋分解成水平等速與鉛直等加速度。</li><li>牛頓第二定律先畫力圖：每個物體分開列式，連結體看整體求 a。</li><li>圓周運動 F向＝mv²／r；鉛直圓周最低點 T＝mg＋mv²／r。</li><li>萬有引力 g＝GM／R²；克卜勒第三定律 T² ∝ r³。</li><li>力矩平衡：對任一點力矩和為 0，常選未知力通過的點。</li></ul></section><section><h3>能量與動量</h3><ul><li>功能定理 W合＝ΔK；保守力作功＝−ΔU。</li><li>碰撞一定動量守恆；彈性碰撞動能也守恆，完全非彈性碰撞動能損失最多。</li><li>滾動不滑動：K＝½Mv²＋½Iω²，v＝Rω。</li><li>彈簧 U＝½kx²，簡諧運動週期 T＝2π√(m／k)。</li></ul></section><section><h3>熱、波、光</h3><ul><li>Q＝mcΔT；理想氣體 PV＝nRT，溫度一定用 K。</li><li>熱力學第一定律 ΔU＝Q − W；絕熱過程 Q＝0。</li><li>駐波：兩端固定 L＝nλ／2；開管、閉管要分清楚。</li><li>折射 n₁sinθ₁＝n₂sinθ₂；全反射只在光密到光疏。</li><li>雙狹縫 Δy＝λL／d；薄透鏡 1／p＋1／q＝1／f。</li></ul></section><section><h3>電磁與近代</h3><ul><li>串聯電流相同、並聯電壓相同；P＝VI＝I²R。</li><li>帶電粒子在磁場 r＝mv／qB，週期 T＝2πm／qB 與速率無關。</li><li>動生電動勢 ε＝BLv，冷次定律判斷方向。</li><li>光電效應 Kmax＝hf − W；物質波 λ＝h／p。</li></ul></section></div></article></template>
 <template id="keys-chem"><article class="card"><h2 class="h2">化學科重點</h2><p class="lead">決賽筆試共 4 份、每份 45 分鐘，題型有單選、複選（全對才給分）與計算申論題；實驗設計與操作占總成績近一半。</p><div class="kp"><section><h3>原子與鍵結</h3><ul><li>電子組態：過渡金屬陽離子先失去 4s 電子。</li><li>游離能例外：第 2 族＞第 13 族、第 15 族＞第 16 族。</li><li>VSEPR：數電子對（含孤對）→ 電子對排列 → 只看原子得分子形狀。</li><li>極性：鍵偶極能否抵消；氫鍵讓 HF、H₂O、NH₃ 沸點特別高。</li></ul></section><section><h3>計量與溶液</h3><ul><li>先寫平衡方程式，兩種反應物都給量時找限量試劑。</li><li>PV＝nRT（R＝0.082 atm·L/mol·K），莫耳質量＝dRT／P。</li><li>濃度換算：取 1 L 溶液，由密度與重量百分率求莫耳數。</li><li>依數性質：ΔTf＝Kf × m × i，電解質要乘粒子數 i。</li></ul></section><section><h3>能量、速率、平衡</h3><ul><li>赫士定律：反應式相加減，ΔH 也跟著加減。</li><li>速率定律由實驗決定；一級反應半生期固定。</li><li>阿瑞尼斯：ln(k₂／k₁)＝(Ea／R)(1／T₁ − 1／T₂)。</li><li>勒沙特列原理；K 只隨溫度改變。</li><li>弱酸 [H⁺]≈√(KaC)；緩衝 pH＝pKa＋log([A⁻]／[HA])；共同離子效應降低溶解度。</li></ul></section><section><h3>氧化還原與有機</h3><ul><li>氧化數規則；氧化劑得電子、被還原。</li><li>電池：負極（陽極）氧化，E°電池＝E°陰極 − E°陽極。</li><li>法拉第定律：電量 ÷ 96500＝電子莫耳數。</li><li>官能基與命名；異構物先列碳骨架再放取代基；乙醇 170 °C 脫水成乙烯、140 °C 成乙醚。</li></ul></section></div></article></template>
 <template id="keys-bio"><article class="card"><h2 class="h2">生物科重點</h2><p class="lead">114 學年度決賽：筆試 1 場 80 分鐘、實驗設計與操作 3 場各 60 分鐘、口試 4 場。113 學年度決賽筆試是 100 題四選一單選、答錯不倒扣。</p><div class="kp"><section><h3>細胞與代謝</h3><ul><li>胞器分工：核糖體合成蛋白、粗糙內質網＋高基氏體負責分泌。</li><li>主動運輸消耗 ATP；鈉鉀幫浦每個 ATP 送出 3 Na⁺、送入 2 K⁺。</li><li>光反應（類囊體）產生 ATP、NADPH、O₂；卡爾文循環（基質）固定 CO₂。</li><li>糖解在細胞質，淨 2 ATP；C₄、CAM 植物減少光呼吸。</li><li>競爭性抑制：Km 增加、Vmax 不變。</li></ul></section><section><h3>遺傳</h3><ul><li>單因子 1 : 2 : 1；雙因子獨立分配 9 : 3 : 3 : 1，分開算再相乘。</li><li>性聯遺傳：注意題目問「所有子女中」還是「女兒中」的機率。</li><li>聯鎖：重組率＝重組型 ÷ 總數，1% ＝1 cM。</li><li>哈溫平衡 p²＋2pq＋q²＝1，先由隱性表現型求 q。</li><li>框架位移突變：插入或缺失不是 3 的倍數。</li></ul></section><section><h3>生理</h3><ul><li>消化：澱粉從口腔、蛋白質從胃、脂質在小腸開始分解。</li><li>腎臟：葡萄糖在近曲小管再吸收。</li><li>動作電位：Na⁺ 流入去極化、K⁺ 流出再極化。</li><li>血糖：胰島素（β 細胞）降、升糖素（α 細胞）升。</li><li>免疫：疫苗是主動免疫；漿細胞分泌抗體；HIV 攻擊輔助型 T 細胞。</li></ul></section><section><h3>演化與生態</h3><ul><li>同源構造（共同祖先）與同功構造（趨同演化）。</li><li>天擇類型：定向、穩定、分歧。</li><li>生殖隔離：合子前與合子後（雜種不育，如騾）。</li><li>能量每階層約傳 10%；標記重捕 N＝M × C ÷ R。</li><li>邏輯斯成長在 K／2 時增加最快。</li></ul></section></div></article></template>
 <template id="keys-earth"><article class="card"><h2 class="h2">地球科學科重點</h2><p class="lead">部分分區的複賽（如 108 學年度北二區）依地質、地球物理、大氣、海洋、天文分卷作答；決賽有筆試與口試，口試要能邊畫圖邊解釋。全國決賽一、二等獎可直接進入國際地科奧林匹亞選訓決賽營。</p><div class="kp"><section><h3>固體地球</h3><ul><li>三大岩類與岩石循環；花岡岩是深成岩、玄武岩是火山岩。</li><li>P、S 波到時差定震源距離，三個測站定震央。</li><li>規模每增 1，能量約增 32 倍。</li><li>相對定年：疊置定律、截切律、不整合；絕對定年用半衰期。</li><li>地殼均衡：冰融後地殼回彈；海底擴張速率＝距離 ÷ 年齡。</li></ul></section><section><h3>大氣</h3><ul><li>大氣分層與溫度變化；臭氧層在平流層。</li><li>乾絕熱 10 °C/km、濕絕熱約 6 °C/km；焚風是背風側乾絕熱增溫。</li><li>地轉風：氣壓梯度力＝科氏力，平行等壓線，北半球低壓在左。</li><li>北半球低壓逆時針向內吹；颱風前進方向右側風最強。</li><li>史蒂芬－波茲曼 E＝σT⁴；韋恩 λmax × T＝常數。</li></ul></section><section><h3>海洋</h3><ul><li>鹽度：降水、河川注入使其降低，蒸發與結冰使其升高。</li><li>艾克曼輸送：北半球淨輸送在風向右方 90°，形成沿岸湧升。</li><li>聖嬰：信風減弱、東太平洋增溫、秘魯湧升減弱。</li><li>大潮在朔、望；淺水波 v＝√(gd)。</li><li>溫鹽環流：北大西洋又冷又鹹的海水下沉。</li></ul></section><section><h3>天文</h3><ul><li>月相與出沒時間：上弦月日落時在南方中天。</li><li>星等差 5 等＝亮度差 100 倍；距離模數 m − M＝5 log d − 5。</li><li>克卜勒第三定律 P²＝a³（年、AU）。</li><li>恆星每天提早約 4 分鐘中天，一個月提早約 2 小時。</li><li>正午太陽仰角＝90° −｜緯度 − 太陽直射緯度｜。</li></ul></section></div></article></template>
 <template id="keys-common"><article class="card" style="margin-top:20px"><h2 class="h2">比賽怎麼進行</h2><div class="kp">
 <section><h3>三個階段</h3><ul><li><b>校內初賽</b>：各校自行辦理，選出代表參加分區複賽。</li><li><b>分區複賽</b>：依學校所在地參加，每人以 1 科為限，通常在 11 月中旬前完成。</li><li><b>全國決賽</b>：各區依名額選派，約在 12 月中下旬舉行。</li></ul></section>
 <section><h3>參加資格</h3><ul><li>高級中等學校各年級的普通科、綜合高中一年級與二、三年級學術學程學生。</li><li>經主管機關許可的非學校型態實驗教育學生也可參加。</li><li>命題以普通型高中課程為原則，包含部分相關的基礎科學理論。</li></ul></section>
-<section><h3>決賽怎麼考（114 學年度）</h3><ul><li><b>化學</b>：筆試 4 次、每次 45 分鐘（40%）；實驗設計與操作 2 次、每次 100 分鐘（45%）；另有專題講座測驗。</li><li><b>生物</b>：筆試 80 分鐘；實驗設計與操作 3 場各 60 分鐘；口試 4 場。</li><li><b>物理</b>：筆試兩份計算推導題加實驗題（依歷屆試題）。</li><li><b>地科</b>：歷屆決賽有筆試與口試。</li></ul></section>
+<section><h3>決賽怎麼考（114 學年度）</h3><ul><li><b>化學</b>：筆試 4 次、每次 45 分鐘（40%）；實驗設計與操作 2 次、每次 100 分鐘（45%）；另有專題講座測驗。</li><li><b>生物</b>：筆試 80 分鐘；實驗設計與操作 3 場各 60 分鐘；口試 4 場。</li><li><b>物理</b>：筆試兩份計算推導題加實驗題（依歷屆試題）。</li><li><b>地科</b>：歷屆決賽有筆試與口試。</li><li><b>數學</b>：筆試兩份各 2 小時（每題 7 分、不可用計算器）、口試，另有獨立研究與成果評鑑。</li><li><b>資訊</b>：上機程式設計，線上自動評分。</li></ul></section>
+<section><h3>獎勵</h3><ul><li>113 學年度六科決賽共 299 人參加。</li><li>各科一等獎 3 名（獎學金 1 萬 5 千元）、二等獎 7 名（1 萬元）、三等獎 10 名（7 千 5 百元）。</li><li>前三等獎可被推薦參加國際奧林匹亞研習營；地科一、二等獎可直接進入國際地科奧林匹亞選訓決賽營。</li></ul></section>
 <section><h3>練習建議</h3><ul><li>非選題一定寫出公式、代入與單位，部分分數很重要。</li><li>實驗題：寫清楚變因、步驟、數據表，作圖用斜率求物理量，最後討論誤差來源。</li><li>生物、地科口試：練習用一張圖加一段話，在 2 分鐘內講清楚一個觀念。</li><li>每科的詳細日期與名額，以當年度實施計畫為準（見「歷屆試題」的比賽資訊）。</li></ul></section>
 </div></article></template>
 <script>
@@ -247,12 +251,19 @@ if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Prom
 </script>
 <script>
 {
-const SUB={phy:"物理",chem:"化學",bio:"生物",earth:"地球科學"};
+const SUB={math:"數學",phy:"物理",chem:"化學",bio:"生物",earth:"地球科學",info:"資訊"};
 const TOPIC={
+ math:{alg:"代數與多項式",nt:"數論",comb:"排列組合與機率",geo:"幾何與三角",seq:"數列與級數",ineq:"不等式",func:"指對數與複數"},
+ info:{basic:"數字系統與邏輯",code:"程式追蹤",algo:"演算法與複雜度",ds:"資料結構",graph:"圖論",dp:"遞迴與動態規劃"},
  phy:{mech:"運動與力",energy:"能量與動量",rot:"圓周・重力・轉動",thermo:"熱學",wave:"波動與光學",em:"電磁學",mod:"近代物理"},
  chem:{atom:"原子構造與週期表",bond:"化學鍵與分子",stoich:"計量・氣體・溶液",energy:"熱化學與反應速率",eq:"平衡・酸鹼・溶解度",redox:"氧化還原與電化學",org:"有機化學"},
  bio:{cell:"細胞與代謝",gene:"遺傳與分子生物",evo:"演化與分類",animal:"動物生理",plant:"植物生理",eco:"生態"},
  earth:{geo:"固體地球",atmo:"大氣",ocean:"海洋",astro:"天文"}};
+const SCOPE={
+ math:"真正的數學科複賽、決賽是填充與計算證明題，不能用計算機；這裡用選擇題練觀念與速度，證明題請做「歷屆試題」裡附解答的決賽卷。",
+ phy:"注意範圍：114 學年度中投區複賽計畫寫明物理科不含選修的電磁現象 I、II 與量子現象。本站「電磁學」「近代物理」單元有部分屬於選修，請依你所在分區當年的計畫決定要不要練。",
+ chem:"114 學年度中投區複賽計畫寫明化學科不涉及離子晶體、金屬晶體的晶格計算。",
+ info:"資訊科複賽、決賽是上機程式設計（線上自動評分），這裡的選擇題練程式追蹤、演算法與資料結構觀念；實際寫程式請到「歷屆試題」的線上解題系統。"};
 const DIF={1:"基礎（高中課本）",2:"複賽程度",3:"決賽挑戰"};
 const L="ABCDE";
 const KEY="sci-contest-dojo-v1";
@@ -261,7 +272,7 @@ let Q=[],A=[],byQ={};
 let store={sub:"phy",res:{},wrong:{},arc:{},mocks:[],fk:[],fd:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.res)store=Object.assign(store,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
-const openSec=new Set(["info"]);
+const openSec=new Set(["gen"]);
 let view="practice",sess=null,mock=null,hints={},busy={},SAMPLE=null,aiOff=false,DL=null,pdfBusy=false,pdfMsg="",tick=null;
 const app=document.getElementById("app");
 const multi=q=>Array.isArray(q.a);
@@ -276,7 +287,7 @@ function header(){return `<div class="lvbar"><span>科目</span>${Object.keys(SU
 function qCard(q,pick,show,attr){
   const sel=k=>multi(q)?(pick||[]).includes(k):k===pick;
   return `<div class="meta"><span class="tag yr">${SUB[q.t]}</span><span class="tag">${TOPIC[q.t][q.k]}</span><span class="tag">${DIF[q.d]}</span>${multi(q)?`<span class="tag ms">多選・全對才得分</span>`:""}</div>
-  <p class="stem">${esc(q.q)}</p>
+  <p class="stem">${esc(q.q)}</p>${q.c?`<pre class="code">${esc(q.c)}</pre>`:""}
   <div class="opts four">${q.o.map((o,k)=>{let c="";const right=multi(q)?q.a.includes(k):k===q.a;
     if(show){if(right)c="ok";else if(sel(k))c="no"}else if(sel(k))c="pick";
     return `<button class="opt ${multi(q)?"sq":""} ${c}" data-${attr}="${k}" aria-pressed="${sel(k)}" ${show?"disabled":""}><b>${L[k]}</b><span>${esc(o)}</span></button>`}).join("")}</div>`;
@@ -288,7 +299,7 @@ function practiceSetup(){
   const chips=(obj,key,arr,num)=>Object.keys(obj).map(k=>`<button class="chip" data-f="${key}" data-k="${k}" aria-pressed="${arr.includes(num?+k:k)}">${obj[k]}</button>`).join("");
   const open=Object.entries(store.wrong).filter(([id,w])=>byQ[id]&&byQ[id].t===store.sub&&!w.fixed).length;
   return `${header()}<div class="grid"><aside class="side panel"><h2>練習模式</h2><p>選單元與難度，一題一頁，作答後立刻看詳解。</p>
-  <p class="count">本站題目全部原創，依高中課程與歷屆複賽、決賽筆試的題型和難度撰寫；計算題的數字都用程式驗算過。真正的歷屆試題請到「歷屆試題」分頁。</p>
+  <p class="count">本站題目全部原創，依高中課程與歷屆複賽、決賽筆試的題型和難度撰寫；計算題的數字都用程式驗算過。真正的歷屆試題請到「歷屆試題」分頁。</p>${SCOPE[store.sub]?`<p class="count">${SCOPE[store.sub]}</p>`:""}
   <p class="count">標示「多選」的題目可以選兩個以上選項，全部選對才算答對，和決賽複選題的計分方式相同。</p></aside>
   <section class="card"><h2 class="h2">${SUB[store.sub]}・開始練習</h2>
   <h3 class="sh">單元</h3><div class="chips">${chips(T,"fk",store.fk)}</div>
@@ -378,7 +389,7 @@ function wrongView(){
   const items=Object.entries(store.wrong).filter(([id])=>byQ[id]).map(([id,v])=>({q:byQ[id],v}));
   const open=items.filter(x=>!x.v.fixed).sort((a,b)=>b.v.times-a.v.times),fixed=items.filter(x=>x.v.fixed);
   const row=x=>`<button class="row" data-redo="${x.q.id}"><span class="tag yr">${SUB[x.q.t]}</span><span>${esc(x.q.q)}</span><span class="pill ${x.v.fixed?"r":"w"}">${x.v.fixed?"已訂正":"錯 "+x.v.times+" 次"}</span></button>`;
-  return `<div class="grid"><aside class="side panel"><h2>錯題本</h2><p>練習和模擬考答錯（含模擬考空白）的題目會自動收進來，四科都在這裡。點一題重做，答對就標為「已訂正」。</p>
+  return `<div class="grid"><aside class="side panel"><h2>錯題本</h2><p>練習和模擬考答錯（含模擬考空白）的題目會自動收進來，六科都在這裡。點一題重做，答對就標為「已訂正」。</p>
   <p class="count">待訂正 ${open.length} 題・已訂正 ${fixed.length} 題</p>
   ${open.length?`<button class="big" style="width:100%" data-act="redoAll">重做全部錯題（${open.length}）</button>`:""}
   ${fixed.length?`<button class="ghost" style="width:100%;margin-top:8px" data-act="clearFixed">清除已訂正紀錄</button>`:""}</aside>
@@ -392,7 +403,7 @@ function exportBox(){
   ${DL?`<button class="big" style="margin-top:10px" data-act="pdf" ${pdfBusy?"disabled":""}>${pdfBusy?"產生中…":"下載學習紀錄 PDF"}</button>`:`<p class="count">這個環境不能下載檔案，請用電腦瀏覽器開啟本頁。</p>`}
   ${pdfMsg?`<p class="count">${esc(pdfMsg)}</p>`:""}</div>`;
 }
-const SEC=[["info","比賽制度與決賽資訊"],["phy","物理科"],["chem","化學科"],["bio","生物科"],["earth","地球科學科"],["learn","準備方法"]];
+const SEC=[["gen","比賽制度與決賽資訊"],["math","數學科"],["phy","物理科"],["chem","化學科"],["bio","生物科"],["earth","地球科學科"],["info","資訊科"],["learn","準備方法"]];
 function archiveView(){
   const row=a=>{const r=store.arc[a.id]||{};return `<article class="arc ${r.done?"done":""}"><div class="arch"><div><b>${esc(a.t)}</b><small>${esc(a.src)}${a.m?`・建議 ${a.m} 分鐘`:""}</small></div>
    <label class="chk"><input type="checkbox" data-done="${a.id}" ${r.done?"checked":""}> ${a.m?"已完成":"已讀過"}</label></div>
@@ -400,12 +411,12 @@ function archiveView(){
    ${a.m?`<div class="prow"><label for="sc-${a.id}">自評分數</label><input id="sc-${a.id}" class="num" type="number" min="0" max="${a.max||100}" step="0.5" data-sc="${a.id}" value="${esc(r.sc??"")}"><span class="count">/ ${a.max||100}</span>
    <label for="mn-${a.id}">花了</label><input id="mn-${a.id}" class="num" type="number" min="0" max="400" data-mn="${a.id}" value="${esc(r.mn??"")}"><span class="count">分鐘</span></div>
    <textarea data-nt="${a.id}" placeholder="筆記：哪幾題不會、是哪個單元、正確想法是什麼">${esc(r.nt||"")}</textarea>`:""}</article>`};
-  return `<div class="grid"><aside class="side panel"><h2>歷屆試題怎麼用</h2><p class="count">這裡整理各大學與高中公開的決賽、分區複賽與校內初賽試題連結。物理有高雄師大物理系的完整目錄（92–114 學年度），化學有臺師大化學系的決賽試題，生物有 113 學年度決賽 100 題與參考解答。</p>
-  <ol class="tight"><li>先做有解答的：物理（高雄師大，多附參考解）、生物 113 決賽、化學 102 決賽。</li><li>計時寫完再對答案，把分數填進自評分數。</li><li>沒有解答的試卷，可以和同學、老師對答案，或把不會的題目記在筆記。</li></ol>
+  return `<div class="grid"><aside class="side panel"><h2>歷屆試題怎麼用</h2><p class="count">這裡整理各大學與高中公開的決賽、分區複賽與校內初賽試題連結。數學有臺師大數學系 106–110 學年度決賽與 110 各區複賽（都附解答）；物理有高雄師大物理系的完整目錄（92–114 學年度）；化學有臺師大化學系的決賽試題；生物有 113 學年度決賽 100 題與參考解答；資訊有 2013–2024 年決賽題目與線上解題系統。</p>
+  <ol class="tight"><li>先做有解答的：數學（臺師大，全附解答）、物理（高雄師大，多附參考解）、生物 113 決賽、化學 102 決賽；資訊直接上線上解題系統繳交程式。</li><li>計時寫完再對答案，把分數填進自評分數。</li><li>沒有解答的試卷，可以和同學、老師對答案，或把不會的題目記在筆記。</li></ol>
   <p class="count">試題版權屬各命題與承辦單位，本站只提供連結與練習紀錄。部分舊連結可能失效，請以各校網站為準。</p>${exportBox()}</aside>
   <section>${SEC.map(([k,h])=>{const g=A.filter(a=>a.sec===k);if(!g.length)return "";const d=g.filter(a=>(store.arc[a.id]||{}).done).length;
     const op=openSec.has(k)||k===store.sub;
-    return `<details class="secd" data-sec="${k}" ${op?"open":""}><summary><span class="sh">${h}</span><span class="count">${k==="info"||k==="learn"?`${g.length} 項`:`完成 ${d} / ${g.length} 項`}</span></summary>${g.map(row).join("")}</details>`}).join("")}</section></div>`;
+    return `<details class="secd" data-sec="${k}" ${op?"open":""}><summary><span class="sh">${h}</span><span class="count">${k==="gen"||k==="learn"?`${g.length} 項`:`完成 ${d} / ${g.length} 項`}</span></summary>${g.map(row).join("")}</details>`}).join("")}</section></div>`;
 }
 /* ---------- stats ---------- */
 function acc(filter){let d=0,o=0;Q.filter(filter).forEach(q=>{const r=store.res[q.id];if(r){d++;if(r.last)o++}});return{d,o}}
@@ -417,7 +428,7 @@ function statsView(){
   <div class="score"><div><b>${all.d} / ${subQ().length}</b><span>做過的題目</span></div><div><b>${all.d?Math.round(all.o/all.d*100):0}%</b><span>最近一次答對率</span></div><div><b>${best??"—"}</b><span>模擬考最高分</span></div><div><b>${Object.entries(store.wrong).filter(([id,v])=>byQ[id]&&byQ[id].t===s&&!v.fixed).length}</b><span>待訂正錯題</span></div></div>
   <h3 class="sh">各單元：最近一次答對 / 做過</h3><div class="bars">${Object.keys(TOPIC[s]).map(k=>bar(TOPIC[s][k],acc(q=>q.t===s&&q.k===k),Q.filter(q=>q.t===s&&q.k===k).length)).join("")}</div>
   <h3 class="sh">各難度</h3><div class="bars">${[1,2,3].map(d=>bar(DIF[d],acc(q=>q.t===s&&q.d===d))).join("")}</div>
-  <h3 class="sh">四科總覽</h3><div class="bars">${Object.keys(SUB).map(t=>bar(SUB[t],acc(q=>q.t===t),Q.filter(q=>q.t===t).length)).join("")}</div>
+  <h3 class="sh">六科總覽</h3><div class="bars">${Object.keys(SUB).map(t=>bar(SUB[t],acc(q=>q.t===t),Q.filter(q=>q.t===t).length)).join("")}</div>
   <p class="note">進度只存在這台裝置的瀏覽器裡，建議定期下載學習紀錄 PDF 存檔。</p>${exportBox()}
   <div class="nav"><span></span><button class="ghost" data-act="reset">清除全部進度</button></div></article>`;
 }
@@ -430,7 +441,7 @@ function reportHTML(){
   const wr=Object.entries(store.wrong).filter(([id])=>byQ[id]).map(([id,v])=>({q:byQ[id],v}));
   return `<div class="rp">
   <div class="blk rph"><h1>學科能力競賽練功房・學習紀錄</h1><p>姓名：${esc(store.name||"＿＿＿＿＿＿")}　科目：${SUB[s]}　產出日期：${fmtDate(Date.now())}</p></div>
-  <div class="blk rps"><div><b>${all.d}</b><span>做過的題目</span></div><div><b>${all.d?Math.round(all.o/all.d*100):0}%</b><span>最近一次答對率</span></div><div><b>${ms.length?Math.max(...ms.map(m=>m.score)):"—"}</b><span>模擬考最高分</span></div><div><b>${wr.filter(x=>!x.v.fixed).length}</b><span>待訂正錯題（四科）</span></div></div>
+  <div class="blk rps"><div><b>${all.d}</b><span>做過的題目</span></div><div><b>${all.d?Math.round(all.o/all.d*100):0}%</b><span>最近一次答對率</span></div><div><b>${ms.length?Math.max(...ms.map(m=>m.score)):"—"}</b><span>模擬考最高分</span></div><div><b>${wr.filter(x=>!x.v.fixed).length}</b><span>待訂正錯題（全部科目）</span></div></div>
   <div class="blk"><h2>模擬考紀錄</h2>${ms.length?`<table><thead><tr><th>日期</th><th>分數</th><th>答對</th><th>空白</th><th>答錯</th></tr></thead><tbody>${ms.map(m=>`<tr><td>${fmtDate(m.at)}</td><td>${m.score} / 100</td><td>${m.c}</td><td>${m.b}</td><td>${m.w}</td></tr>`).join("")}</tbody></table>`:"<p class=\"rpm\">還沒有模擬考紀錄。</p>"}</div>
   <div class="blk"><h2>各單元答對率</h2><table><thead><tr><th>單元</th><th>答對 / 做過</th></tr></thead><tbody>${Object.keys(TOPIC[s]).map(k=>{const x=acc(q=>q.t===s&&q.k===k);return `<tr><td>${TOPIC[s][k]}</td><td>${x.o} / ${x.d}</td></tr>`}).join("")}</tbody></table></div>
   <div class="blk"><h2>歷屆試題紀錄與筆記</h2>${arcs.length?"":"<p class=\"rpm\">還沒有歷屆試題紀錄。</p>"}</div>

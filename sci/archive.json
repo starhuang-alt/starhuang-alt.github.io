@@ -1,7 +1,7 @@
 [
 {
 "id": "plan115",
-"sec": "info",
+"sec": "gen",
 "t": "115 學年度國教署負責區複賽實施計畫",
 "src": "教育部國民及學前教育署",
 "m": 0,
@@ -16,7 +16,7 @@
 },
 {
 "id": "tp115",
-"sec": "info",
+"sec": "gen",
 "t": "臺北市 115 學年度數學及自然學科能力競賽實施計畫",
 "src": "臺北市政府教育局",
 "m": 0,
@@ -31,7 +31,7 @@
 },
 {
 "id": "zt114",
-"sec": "info",
+"sec": "gen",
 "t": "114 學年度中投區複賽實施計畫",
 "src": "臺中市政府教育局",
 "m": 0,
@@ -42,11 +42,11 @@
 "u": "https://www.hn.thu.edu.tw/upload/announcement_upload/12222_387050400U_1140009182_ATTACH1.pdf"
 }
 ],
-"note": "上一年度的中投區計畫，可以看出分區複賽的報名方式與命題範圍：以普通型高中課程為原則，並包含部分相關的基礎科學理論。"
+"note": "上一年度的中投區計畫寫出各科命題範圍：數學分競賽（一）仿國際數學奧林匹亞方式、競賽（二）測基本能力；物理不含選修的電磁現象 I、II 與量子現象；化學不涉及離子晶體、金屬晶體的晶格計算。"
 },
 {
 "id": "chemplan",
-"sec": "info",
+"sec": "gen",
 "t": "化學科決賽：實施計畫、日程表與示範試題（114 學年度）",
 "src": "臺師大化學系",
 "m": 0,
@@ -69,7 +69,7 @@
 },
 {
 "id": "bioplan",
-"sec": "info",
+"sec": "gen",
 "t": "生物科決賽網頁",
 "src": "臺師大生命科學系",
 "m": 0,
@@ -84,7 +84,7 @@
 },
 {
 "id": "iesoplan",
-"sec": "info",
+"sec": "gen",
 "t": "地科決賽與國際地科奧林匹亞的關係",
 "src": "臺師大地球科學系",
 "m": 0,
@@ -782,6 +782,388 @@
 "note": "地科能力競賽和國際地科奧林匹亞的範圍高度重疊。IESO 練功房有分科練習題與歷屆初選連結。"
 },
 {
+"id": "awards",
+"sec": "gen",
+"t": "決賽獎勵與人數",
+"src": "教育部、中央社",
+"m": 0,
+"max": 100,
+"l": [
+{
+"n": "113 學年度決賽新聞",
+"u": "https://www.cna.com.tw/news/ait/202501070094.aspx"
+},
+{
+"n": "114 學年度數學科決賽實施計畫",
+"u": "https://math.ncue.edu.tw/var/file/42/1042/img/1136/603508276.pdf"
+}
+],
+"note": "113 學年度六科決賽共 299 名學生參加，各科一等獎 3 名、二等獎 7 名、三等獎 10 名，獎學金分別為 1 萬 5 千元、1 萬元、7 千 5 百元。前三等獎學生可被推薦參加國際奧林匹亞研習營。"
+},
+{
+"id": "mathF110",
+"sec": "math",
+"t": "數學科決賽 110 學年度（含解答）",
+"src": "臺師大數學系",
+"m": 240,
+"max": 42,
+"l": [
+{
+"n": "試題及參考解答",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/110決賽試題(含解答).pdf"
+}
+],
+"note": "筆試（一）、（二）各 2 小時，每題 7 分、不可使用計算器，題型是證明與求解題（代數方程、幾何共圓、數列與多項式），和國際數學奧林匹亞的形式相同。"
+},
+{
+"id": "mathF109",
+"sec": "math",
+"t": "數學科決賽 109 學年度（含解答）",
+"src": "臺師大數學系",
+"m": 240,
+"max": 100,
+"l": [
+{
+"n": "試題及參考解答",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/109決賽試題-含解答.pdf"
+}
+],
+"note": "試題與參考解答合併為一個檔案。"
+},
+{
+"id": "mathF108",
+"sec": "math",
+"t": "數學科決賽 108 學年度",
+"src": "臺師大數學系",
+"m": 240,
+"max": 100,
+"l": [
+{
+"n": "筆試一",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/108全國決賽筆試一.pdf"
+},
+{
+"n": "筆試一解答",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/108全國決賽筆試一解答.pdf"
+},
+{
+"n": "筆試二",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/108全國決賽筆試二.pdf"
+},
+{
+"n": "筆試二解答",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/108全國決賽筆試二解答.pdf"
+},
+{
+"n": "口試",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/108全國決賽口試.pdf"
+},
+{
+"n": "口試解答",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/108全國決賽口試解答.pdf"
+}
+],
+"note": "筆試一、筆試二與口試，每份都有參考解答。"
+},
+{
+"id": "mathF107",
+"sec": "math",
+"t": "數學科決賽 107 學年度",
+"src": "臺師大數學系",
+"m": 240,
+"max": 100,
+"l": [
+{
+"n": "筆試一",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/107全國決賽筆試一.pdf"
+},
+{
+"n": "筆試一解答",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/107全國決賽筆試一解答.pdf"
+},
+{
+"n": "筆試二",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/107全國決賽筆試二.pdf"
+},
+{
+"n": "筆試二解答",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/107全國決賽筆試二解答.pdf"
+},
+{
+"n": "口試",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/107全國決賽口試.pdf"
+},
+{
+"n": "口試解答",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/107全國決賽口試解答.pdf"
+}
+],
+"note": "筆試一、筆試二與口試，每份都有參考解答。"
+},
+{
+"id": "mathF106",
+"sec": "math",
+"t": "數學科決賽 106 學年度",
+"src": "臺師大數學系",
+"m": 240,
+"max": 100,
+"l": [
+{
+"n": "筆試一",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/106全國決賽筆試一.pdf"
+},
+{
+"n": "筆試一解答",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/106全國決賽筆試一解答.pdf"
+},
+{
+"n": "筆試二",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/106全國決賽筆試二.pdf"
+},
+{
+"n": "筆試二解答",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/106全國決賽筆試二解答.pdf"
+},
+{
+"n": "口試",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/106全國決賽口試.pdf"
+},
+{
+"n": "口試解答",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/106全國決賽口試解答.pdf"
+}
+],
+"note": "筆試一、筆試二與口試，每份都有參考解答。"
+},
+{
+"id": "mathR110",
+"sec": "math",
+"t": "數學科分區複賽 110 學年度（各區，含解答）",
+"src": "臺師大數學系",
+"m": 180,
+"max": 100,
+"l": [
+{
+"n": "北一區 筆試一",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/110北一區筆試一試題(含解答).pdf"
+},
+{
+"n": "北一區 筆試二",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/110北一區筆試二試題(含解答).pdf"
+},
+{
+"n": "臺北市 筆試一",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/110北市筆試一試題含解答.pdf"
+},
+{
+"n": "臺北市 筆試二",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/110北市筆試二試題含解答.pdf"
+},
+{
+"n": "新北市 筆試一",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/110新北筆試一試題含解答.pdf"
+},
+{
+"n": "新北市 筆試二",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/110新北筆試二試題含解答.pdf"
+},
+{
+"n": "中投區 筆試一",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/110中投區筆試一試題(含解答).pdf"
+},
+{
+"n": "嘉義區 筆試一",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/110嘉義區筆試一試題(含解答).pdf"
+},
+{
+"n": "臺南區 筆試一",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/110第四區(南一中)複賽筆試一試題(含解答).pdf"
+},
+{
+"n": "高雄市 筆試一",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/files/110高雄筆試一試題含解答.pdf"
+},
+{
+"n": "全部各區試題頁",
+"u": "https://cantor.math.ntnu.edu.tw/workshop/110hsm/index.php?menu=Exam"
+}
+],
+"note": "110 學年度九個分區的複賽試題，全部附解答。各區都有筆試一、筆試二，部分分區另有口試；這裡列出常用的幾份，其餘請看全部各區試題頁。"
+},
+{
+"id": "mathOld",
+"sec": "math",
+"t": "數學科 104 學年度以前的複賽與決賽",
+"src": "非想非非想數學網（臺師大數學系許志農教授）",
+"m": 0,
+"max": 100,
+"l": [
+{
+"n": "網站",
+"u": "http://pisa.math.ntnu.edu.tw/"
+}
+],
+"note": "根據臺師大科教中心的資料，這個網站整理了 104 年以前各地區複賽與全國決賽的試題。"
+},
+{
+"id": "mathSch",
+"sec": "math",
+"t": "校內初賽範例：彰化高中 113 學年度數學科（附答案）",
+"src": "彰化高中",
+"m": 100,
+"max": 100,
+"l": [
+{
+"n": "試題與答案",
+"u": "https://www.chsh.chc.edu.tw/var/file/9/1009/attach/20/pta_181035_5138927_78518.pdf"
+}
+],
+"note": "分「課內知識」與「延伸知識」兩部分的填充題，附答案，適合檢查自己能不能進入複賽。"
+},
+{
+"id": "infoF",
+"sec": "info",
+"t": "資訊科決賽 2013–2024 題目、題解與成績",
+"src": "nhspc-fin 典藏",
+"m": 300,
+"max": 100,
+"l": [
+{
+"n": "典藏首頁",
+"u": "https://sorahisa-rank.github.io/nhspc-fin/"
+},
+{
+"n": "2024 題目",
+"u": "https://sorahisa-rank.github.io/nhspc-fin/2024/problems.pdf"
+},
+{
+"n": "2023 題目",
+"u": "https://sorahisa-rank.github.io/nhspc-fin/2023/problems.pdf"
+},
+{
+"n": "2022 題目",
+"u": "https://sorahisa-rank.github.io/nhspc-fin/2022/problems.pdf"
+},
+{
+"n": "2021 題目",
+"u": "https://sorahisa-rank.github.io/nhspc-fin/2021/problems.pdf"
+},
+{
+"n": "2021 題解",
+"u": "https://sorahisa-rank.github.io/nhspc-fin/2021/editorial.pdf"
+},
+{
+"n": "2020 題目",
+"u": "https://sorahisa-rank.github.io/nhspc-fin/2020/problems.pdf"
+},
+{
+"n": "2020 題解",
+"u": "https://sorahisa-rank.github.io/nhspc-fin/2020/editorial.pdf"
+},
+{
+"n": "2019 題目",
+"u": "https://sorahisa-rank.github.io/nhspc-fin/2019/problems.pdf"
+},
+{
+"n": "2019 題解",
+"u": "https://sorahisa-rank.github.io/nhspc-fin/2019/editorial.pdf"
+}
+],
+"note": "年份是西元年（2024＝113 學年度）。決賽為上機程式設計，線上自動評分。2019–2024 多數有題解，2025 只有成績公告。"
+},
+{
+"id": "infoTIOJ",
+"sec": "info",
+"t": "在線上解題系統練資訊科決賽題",
+"src": "TIOJ（建國中學）、ZeroJudge",
+"m": 0,
+"max": 100,
+"l": [
+{
+"n": "TIOJ 2024（nhspc113）",
+"u": "https://tioj.ck.tp.edu.tw/problems/tag/nhspc113"
+},
+{
+"n": "TIOJ 2023（nhspc112）",
+"u": "https://tioj.ck.tp.edu.tw/problems/tag/nhspc112"
+},
+{
+"n": "TIOJ 2021（nhspc110）",
+"u": "https://tioj.ck.tp.edu.tw/problems/tag/nhspc110"
+},
+{
+"n": "TIOJ 2020（nhspc109）",
+"u": "https://tioj.ck.tp.edu.tw/problems/tag/nhspc109"
+},
+{
+"n": "ZeroJudge 107 學年度",
+"u": "https://zerojudge.tw/Problems?tag=107%E5%AD%B8%E5%B9%B4%E5%BA%A6"
+},
+{
+"n": "ZeroJudge 108 學年度",
+"u": "https://zerojudge.tw/Problems?tag=108%E5%AD%B8%E5%B9%B4%E5%BA%A6"
+}
+],
+"note": "決賽題目已放上線上解題系統，可以直接繳交程式看分數，部分年份缺幾題。"
+},
+{
+"id": "infoReg",
+"sec": "info",
+"t": "資訊科歷屆全國賽與分區複賽（86–110 學年度）",
+"src": "HackMD 整理（嘉義高中資訊科檔案）",
+"m": 0,
+"max": 100,
+"l": [
+{
+"n": "歷屆試題整理",
+"u": "https://hackmd.io/@cube/B1UpZzJmY"
+},
+{
+"n": "TOI 初選歷屆考題",
+"u": "https://yuihuang.com/toi-pre/"
+}
+],
+"note": "收錄 86–110 學年度全國賽，以及臺中區、彰雲嘉區 87～108 學年度的複賽題目，許多年份附測試資料。另附資訊奧林匹亞 TOI 初選考古題。"
+},
+{
+"id": "infoN2",
+"sec": "info",
+"t": "資訊科複賽 110 學年度北二區",
+"src": "itouOJ",
+"m": 0,
+"max": 100,
+"l": [
+{
+"n": "題目列表（學科能力競賽標籤）",
+"u": "https://oj.itousouta.me/problems?tag=%E5%AD%B8%E7%A7%91%E8%83%BD%E5%8A%9B%E7%AB%B6%E8%B3%BD"
+},
+{
+"n": "原始試卷（壽山高中典藏）",
+"u": "https://www.sssh.tyc.edu.tw/wp-content/uploads/doc/sssh214/110-%E7%AC%AC2%E5%8D%80-%E8%B3%87%E8%A8%8A.pdf"
+}
+],
+"note": "110 學年度北二區複賽題目已移植到線上解題系統，使用自製測資、全部通過才算對，原賽有子任務部分給分。"
+},
+{
+"id": "infoOld",
+"sec": "info",
+"t": "資訊科決賽 88、92 學年度筆試選擇題",
+"src": "早年試卷",
+"m": 0,
+"max": 100,
+"l": [
+{
+"n": "88 學年度決賽選擇題",
+"u": "https://haning47.github.io/homepage/Exam/tw88/bcc.pdf"
+},
+{
+"n": "92 學年度決賽選擇題",
+"u": "https://haning47.github.io/homepage/Exam/tw92/bcc.pdf"
+}
+],
+"note": "早年決賽有 50 題選擇題（每題 2 分），考計算機概論與邏輯，和現在只考上機不同，但可以練習程式追蹤與基礎觀念。"
+},
+{
 "id": "howto",
 "sec": "learn",
 "t": "學科能力競賽的準備順序",
@@ -794,6 +1176,6 @@
 "u": "https://www.sec.ntnu.edu.tw/"
 }
 ],
-"note": "1. 先把高一到高三的課本觀念讀完，用本站練習題檢查。2. 做近 3 年的分區複賽，注意計算題要寫出完整過程。3. 進入決賽前練實驗設計：寫出變因、步驟、數據表與誤差來源。4. 生物、地科決賽有口試，練習在 2 分鐘內用圖和一段話說清楚一個觀念。"
+"note": "1. 先把高一到高三的課本觀念讀完，用本站練習題檢查。2. 做近 3 年的分區複賽，注意計算題要寫出完整過程。3. 進入決賽前練實驗設計：寫出變因、步驟、數據表與誤差來源。4. 生物、地科決賽有口試，練習在 2 分鐘內用圖和一段話說清楚一個觀念。5. 數學：證明題要寫完整推理，先做附解答的決賽卷再對照評分。6. 資訊：在 TIOJ、ZeroJudge 上限時寫歷屆決賽題，熟悉輸入輸出格式與時間限制。"
 }
 ]
