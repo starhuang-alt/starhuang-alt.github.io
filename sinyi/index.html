@@ -133,6 +133,84 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 #sx-tour-ov button:disabled{opacity:.35;cursor:default}
 @media(max-width:640px){.series{flex-wrap:nowrap;overflow-x:auto;gap:4px}.series>*{flex-shrink:0}.series b{display:none}.series .sx-sp{flex:0 0 4px}}
 @media(prefers-reduced-motion:reduce){#sx-tour-ov .sx-hole{transition:none}}
+</style><style id="theme-css">/* card theme: light gray ground, white rounded cards, soft shadow, capsule nav; teal = done/ok, orange = reminder */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f3f5,#131517);--card:light-dark(#ffffff,#1d2024);--ink:light-dark(#1f2328,#eceef1);--mute:light-dark(#5f6670,#a3aab3);
+--line:light-dark(#e5e7eb,#2d3137);--main:light-dark(#2b2f36,#e3e6ea);--sky:var(--main);--tint:light-dark(#f4f5f7,#24282d);--sky2:var(--tint);
+--acc:light-dark(#0e9384,#3cc8b6);--ok:var(--acc);--red:light-dark(#d9661f,#f39a55);
+--shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.07);--r:22px}
+body{background:var(--bg);font-size:16px;line-height:1.7}
+.band{background:transparent;padding:clamp(22px,3.5vw,44px) max(4vw,16px)}
+header.top{background:transparent!important;background-image:none!important;color:var(--ink);padding:clamp(26px,4vw,48px) max(4vw,16px) 8px}
+header.top::before,header.top::after{display:none!important}
+header.top h1{color:var(--ink);font-size:clamp(28px,4.2vw,44px);line-height:1.2;letter-spacing:-.01em}
+header.top p{color:var(--mute);opacity:1;max-width:68ch}
+header.top a{color:var(--ink)!important}
+.meta{gap:8px;margin-top:18px}
+.meta>span{background:var(--card);border-radius:999px;padding:5px 14px;box-shadow:var(--shadow);font-size:14px}
+.count{background:color-mix(in srgb,var(--acc) 12%,var(--card))!important;color:var(--acc)!important;box-shadow:none!important}
+.route{gap:8px;margin:18px -12px 0;padding:8px 12px 22px;scrollbar-width:none;overflow-x:auto;scroll-snap-type:x proximity}
+.stn{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border-radius:999px!important;padding:8px 16px 8px 8px;box-shadow:var(--shadow);min-height:44px}
+.stn::before{display:none!important}
+.stamp{width:28px;height:28px;border-radius:50%!important;border:0!important;font-size:13px;background:var(--tint);color:var(--ink);box-shadow:none}
+.stn .t{margin:0;font-weight:700;white-space:nowrap}
+.stn .s{display:none}
+.stn:hover{background:color-mix(in srgb,var(--ink) 5%,var(--card))}
+.stn[aria-current=true]{background:var(--main);color:var(--bg)}
+.stn[aria-current=true] .stamp{background:var(--bg);color:var(--main)}
+.stn:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.25;letter-spacing:-.01em;margin-bottom:12px}
+h3{font-size:18px;margin-bottom:10px}
+.lead{margin-bottom:26px}
+.grid2,.grid3{gap:20px}
+.panel,.case,.out-box{background:var(--card);border:0!important;border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.tint{background:var(--card)!important;box-shadow:var(--shadow),inset 4px 0 0 var(--acc)}
+.figs{gap:16px;margin:8px 0 28px}
+.fg{background:var(--card);border:0!important;border-radius:18px;box-shadow:var(--shadow);padding:16px 18px}
+.fg b{font-size:clamp(24px,3vw,34px);color:var(--ink)}
+.fg.hot b{color:var(--acc)}
+.cases{gap:18px}
+.case{gap:8px}
+.case .out{border-top:1px solid var(--line)}
+.tag{background:var(--tint);color:var(--ink);font-weight:500;padding:3px 10px}
+.tag.acc,.tag.ok{background:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--acc)}
+.tag.red{background:color-mix(in srgb,var(--red) 14%,var(--card));color:var(--red)}
+.tag.ink{background:var(--main);color:var(--bg)}
+.chips{gap:8px}
+.chip{border:0;background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:6px 16px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--main);color:var(--bg)}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.tools input,.tools select{box-shadow:var(--shadow);border-color:transparent}
+button.b{border-radius:999px;background:var(--main);border-color:var(--main);color:var(--bg);padding:9px 20px}
+button.b.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.out-box{top:16px}
+.good,.warn{font-size:14px;margin:6px 0;padding:7px 12px;border-radius:12px}
+.good{color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.warn{color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.bars .trk{background:var(--tint);border-radius:999px;height:18px}
+.bars .fill{background:color-mix(in srgb,var(--main) 70%,var(--card));border-radius:999px}
+.bars .fill.a,.bars .fill.ok{background:var(--acc)}
+.bars .fill.r{background:var(--red)}
+.tbl th,.tbl td{border-bottom:1px solid var(--line)}
+.tl li{border-bottom:1px solid var(--line)}.tl li.now b{color:var(--acc)}
+.crit{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:6px 20px 12px}
+.crit summary{border-bottom:1px solid var(--line)}
+.chk{border-bottom:1px solid var(--line)}.chk:last-child{border-bottom:0}
+.chk input{accent-color:var(--acc)}
+.cnt.over{color:var(--red)}
+.toast{background:var(--main);color:var(--bg)}
+footer{border-top:0;background:transparent}
+@media(max-width:640px){.band{padding:22px 16px}.panel,.case,.out-box{padding:18px;border-radius:18px}.stn{padding:6px 14px 6px 6px}.fg{padding:14px}}
+/* series bar */
+.series{background:var(--bg);color:var(--ink);padding:12px max(4vw,16px) 0;gap:6px}
+.series a{color:var(--mute);background:var(--card);box-shadow:var(--shadow)}
+.series a:hover{background:color-mix(in srgb,var(--ink) 6%,var(--card));color:var(--ink)}
+.series a[aria-current=page]{background:var(--main);color:var(--bg)}
+.series button{background:var(--main);color:var(--bg)}
+.series button.sx-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+#sx-tour-ov .sx-card{border-radius:20px}
+#sx-tour-ov .sx-next{background:#2b2f36}
 </style></head>
 <body>
 <nav class="series" aria-label="獎學金與計畫申請系列"><b>獎學金與計畫申請</b><a href="../dream/">海外圓夢提案站</a><a href="../volunteer/">青志獎提案站</a><a href="../ysd/">青培計畫提案站</a><a href="../taishin/">台新志工菁英獎提案站</a><a href="../sinyi/" aria-current="page">信義房屋社區一家</a><a href="../chimei/">奇美藝術獎準備站</a><a href="../corp/">奇鋐獎學金</a><a href="../hotai/">和泰公益夢想家</a><a href="../ase/">日月光永續創新</a><a href="../ntpc/">新北圓夢計畫</a><a href="../apply/">全部總覽</a><span class="sx-sp"></span><button type="button" id="sx-tour" class="sx-ghost">導覽</button><button type="button" id="sx-lang">EN</button></nav>
