@@ -133,7 +133,12 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 #sx-tour-ov button:disabled{opacity:.35;cursor:default}
 @media(max-width:640px){.series{flex-wrap:nowrap;overflow-x:auto;gap:4px}.series>*{flex-shrink:0}.series b{display:none}.series .sx-sp{flex:0 0 4px}}
 @media(prefers-reduced-motion:reduce){#sx-tour-ov .sx-hole{transition:none}}
-</style><style id="theme-css">/* card theme: light gray ground, white rounded cards, soft shadow, capsule nav; teal = done/ok, orange = reminder */
+</style><script>(function(){var k="sx-theme",m;try{m=localStorage.getItem(k)}catch(e){}if(m)document.documentElement.style.colorScheme=m;
+function dark(){var c=document.documentElement.style.colorScheme;return c?c=="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+function paint(){var b=document.getElementById("sx-theme");if(!b)return;var d=dark();b.textContent=d?"☀":"☾";b.setAttribute("aria-pressed",d?"true":"false")}
+document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("sx-theme");if(!b)return;paint();
+b.addEventListener("click",function(){var n=dark()?"light":"dark";document.documentElement.style.colorScheme=n;try{localStorage.setItem(k,n)}catch(e){}paint()});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paint)})})();</script><style id="theme-css">/* card theme: light gray ground, white rounded cards, soft shadow, capsule nav; teal = done/ok, orange = reminder */
 :root{color-scheme:light dark;
 --bg:light-dark(#f2f3f5,#131517);--card:light-dark(#ffffff,#1d2024);--ink:light-dark(#1f2328,#eceef1);--mute:light-dark(#5f6670,#a3aab3);
 --line:light-dark(#e5e7eb,#2d3137);--main:light-dark(#2b2f36,#e3e6ea);--sky:var(--main);--tint:light-dark(#f4f5f7,#24282d);--sky2:var(--tint);
@@ -211,9 +216,10 @@ footer{border-top:0;background:transparent}
 .series button.sx-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 #sx-tour-ov .sx-card{border-radius:20px}
 #sx-tour-ov .sx-next{background:#2b2f36}
+#sx-theme{width:40px;padding:0;font-size:17px;line-height:1}
 </style></head>
 <body>
-<nav class="series" aria-label="獎學金與計畫申請系列"><b>獎學金與計畫申請</b><a href="../dream/">海外圓夢提案站</a><a href="../volunteer/">青志獎提案站</a><a href="../ysd/">青培計畫提案站</a><a href="../taishin/">台新志工菁英獎提案站</a><a href="../sinyi/">信義房屋社區一家</a><a href="../chimei/">奇美藝術獎準備站</a><a href="../corp/" aria-current="page">奇鋐獎學金</a><a href="../hotai/">和泰公益夢想家</a><a href="../ase/">日月光永續創新</a><a href="../ntpc/">新北圓夢計畫</a><a href="../apply/">全部總覽</a><span class="sx-sp"></span><button type="button" id="sx-tour" class="sx-ghost">導覽</button><button type="button" id="sx-lang">EN</button></nav>
+<nav class="series" aria-label="獎學金與計畫申請系列"><b>獎學金與計畫申請</b><a href="../dream/">海外圓夢提案站</a><a href="../volunteer/">青志獎提案站</a><a href="../ysd/">青培計畫提案站</a><a href="../taishin/">台新志工菁英獎提案站</a><a href="../sinyi/">信義房屋社區一家</a><a href="../chimei/">奇美藝術獎準備站</a><a href="../corp/" aria-current="page">奇鋐獎學金</a><a href="../hotai/">和泰公益夢想家</a><a href="../ase/">日月光永續創新</a><a href="../ntpc/">新北圓夢計畫</a><a href="../apply/">全部總覽</a><span class="sx-sp"></span><button type="button" id="sx-theme" class="sx-ghost" aria-label="切換深色或淺色" title="切換深色／淺色"></button><button type="button" id="sx-tour" class="sx-ghost">導覽</button><button type="button" id="sx-lang">EN</button></nav>
 <header class="top">
  <div class="wrap">
   <h1>企業獎學金：成績與自述，換兩萬元與一段學習資源</h1>
@@ -500,7 +506,7 @@ const run=root=>{if(root.nodeType===3){doText(root);return}if(root.nodeType!==1)
   doEl(root);root.querySelectorAll("[placeholder],[aria-label],[title]").forEach(doEl)};
 let zhTitle=document.title;
 const all=()=>{run(document.body);document.title=L==="en"?(D[zhTitle]||zhTitle):zhTitle;document.documentElement.lang=L==="en"?"en":"zh-Hant";
-  const b=document.getElementById("sx-lang");if(b){b.textContent=L==="en"?"中文":"EN";b.setAttribute("aria-label",L==="en"?"切換為中文":"Switch to English")}
+  const b=document.getElementById("sx-lang");if(b){b.textContent=L==="en"?"中文":"EN";b.setAttribute("aria-label",L==="en"?"切換為中文":"Switch to English")}const th=document.getElementById("sx-theme");if(th){th.setAttribute("aria-label",L==="en"?"Switch dark or light mode":"切換深色或淺色");th.title=L==="en"?"Dark / light":"切換深色／淺色"}
   const t=document.getElementById("sx-tour");if(t)t.textContent=L==="en"?"Tour":"導覽";};
 new MutationObserver(ms=>{if(L!=="en"){for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===3&&/[一-鿿]/.test(n.nodeValue)&&!orig.has(n))orig.set(n,n.nodeValue)});return}
   for(const m of ms)m.addedNodes.forEach(run)}).observe(document.body,{childList:true,subtree:true});
