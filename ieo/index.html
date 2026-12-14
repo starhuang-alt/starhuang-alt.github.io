@@ -96,6 +96,7 @@ main{padding:20px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
 .lang span{padding:4px 12px;border-radius:999px}
 .lang span.on{background:#fff;color:var(--co)}
 .seg{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.oqy{font-size:16px;margin:18px 0 10px}.oqy:first-child{margin-top:0}
 .oqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
 .oqcard{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:120px;display:grid;gap:6px;align-content:start}
 .oqcard b{font-size:17px}
@@ -391,6 +392,8 @@ div.hint{border-left:3px solid var(--line,#d6d3cc);padding:6px 12px}div.hint>b{d
 
 
 
+
+
 <script>
 /* GitHub 版：沒有 Claude 平台時，用瀏覽器一般下載存 PDF；AI 提示自動隱藏 */
 if(!window.claude){window.claude={use:function(n){if(n==="downloads")return Promise.resolve({save:function(o){var u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return Promise.resolve()}});return Promise.reject(new Error("unavailable"))}}}
@@ -477,7 +480,7 @@ I18N.add({
 "開放題怎麼練":"How to practise open questions","正式比賽 5 題擇優計 4 題，每題 30 分，要用英文寫出推理過程。":"In the real exam the best 4 of 5 questions count, 30 points each, and you must explain your reasoning in English.",
 "先自己在框內作答（會自動保存）。":"Write your answer in the box first (it saves automatically).",
 "按「AI 批改與修正建議」，看缺了哪些得分點，修改後可再批改。":"Press \"AI marking and feedback\" to see which marking points are missing, then revise and mark again.",
-"按「看參考解答」對照官方評分重點，給自己打分數。":"Press \"See model answer\" to compare with the official marking points and score yourself.",
+"按「看參考解答」對照評分重點，給自己打分數。":"Press \"See model answer\" to compare with the marking points and score yourself.",
 "在這裡寫下你的答案（正式比賽要用英文作答）":"Write your answer here (the real exam is answered in English)",
 "看參考解答":"See model answer","參考解答與評分重點":"Model answer and marking points","自評分數":"Self-score","回到題目列表":"Back to question list","清除這題的作答":"Clear this question's answers",
 "AI 批改與修正建議":"AI marking and feedback","修改後重新批改":"Mark again after revising","寫完至少 15 個字就能送出批改":"Write at least 15 characters to send for marking",
@@ -623,6 +626,15 @@ I18N.add({
 "還沒有學生的雲端紀錄。學生用自己的 Claude 帳號登入並做題後，就會出現在這裡。":"No student records yet. Students appear here after they sign in with their own Claude account and practise.",
 "只有用 Claude 帳號登入、而且有寫入權限（貴校組織成員，或被加為「參與者」）的學生才會同步；其他人的進度只存在自己的瀏覽器。":"Only students signed in to Claude with write access (members of your school's organization, or added as Contributors) are synced; everyone else's progress stays in their own browser."
 },[[/^共 (\d+) 位學生有雲端紀錄・依最近練習排序$/,"$1 students with cloud records · most recent first"],[/^學生 (.+)$/,"Student $1"]]);
+
+I18N.add({
+"每題 30 分，要用英文寫出推理過程（2020、2022 年規定 5 題選 4 題計分）。":"Each question is worth 30 points and needs reasoning written in English (in 2020 and 2022, the best 4 of 5 counted).",
+"參考解答與評分重點（整理自官方解答）":"Model answer and marking points (summarised from the official solutions)",
+"參考解答與評分重點（本站撰寫，非官方）":"Model answer and marking points (written for this site, not official)",
+"AI 依參考解答與評分重點給的建議，僅供參考；最後分數請自己判斷。":"AI suggestions based on the model answer and marking points, for reference only; decide your final mark yourself."
+},[[/^(\d{4})・Open Question (\d+)・30 分・官方解答$/,"$1 · Open Question $2 · 30 pts · official solution"],[/^(\d{4})・Open Question (\d+)・30 分・本站參考解答$/,"$1 · Open Question $2 · 30 pts · site-written solution"],
+[/^(\d{4}) 年・(\d+) 題$/,"$1 · $2 questions"],
+[/^本頁收錄 2020、2022～2026 年共 (\d+) 題。.*$/,"This page has $1 questions from 2020 and 2022–2026. Model answers for 2020, 2024 and 2025 are summarised from the official solutions and marking schemes. No official solutions were published for 2022, 2023 and 2026, so those model answers were written for this site; calculations were checked by computer, and the marking points are a guide only."]]);
 
 </script>
 <script>
@@ -788,10 +800,10 @@ function wrongView(){
 }
 function oqScore(o){const s=store.oq[o.id]||{};let got=0,tot=0,done=0;o.parts.forEach((p,k)=>{tot+=p[0];const v=s[k];if(v&&v.sc!==undefined&&v.sc!==""){got+=+v.sc;done++}});return{got,tot,done}}
 function openList(){
-  return `<div class="grid"><aside class="side panel"><h2>開放題怎麼練</h2><p>正式比賽 5 題擇優計 4 題，每題 30 分，要用英文寫出推理過程。</p>
-  <ol style="margin:0;padding-left:1.2em;font-size:14px;line-height:1.7"><li>先自己在框內作答（會自動保存）。</li><li>按「AI 批改與修正建議」，看缺了哪些得分點，修改後可再批改。</li><li>按「看參考解答」對照官方評分重點，給自己打分數。</li></ol>
-  <p class="note">參考解答整理自官方解答與評分標準；本頁收錄 2024、2025 兩屆共 10 題。</p></aside>
-  <section><div class="oqgrid">${OQ.map(o=>{const s=oqScore(o);return `<button class="oqcard" data-oq="${o.id}"><small>${o.y}・Open Question ${o.id.split("-")[1]}・30 分</small><b>${esc(zh()?o.tz:o.te)}</b><small>${esc(o.k)}</small><small>${s.done?`自評 ${s.got} / ${s.tot}（已批 ${s.done} / ${o.parts.length} 小題）`:"尚未作答"}</small></button>`}).join("")}</div></section></div>`;
+  return `<div class="grid"><aside class="side panel"><h2>開放題怎麼練</h2><p>每題 30 分，要用英文寫出推理過程（2020、2022 年規定 5 題選 4 題計分）。</p>
+  <ol style="margin:0;padding-left:1.2em;font-size:14px;line-height:1.7"><li>先自己在框內作答（會自動保存）。</li><li>按「AI 批改與修正建議」，看缺了哪些得分點，修改後可再批改。</li><li>按「看參考解答」對照評分重點，給自己打分數。</li></ol>
+  <p class="note">本頁收錄 2020、2022～2026 年共 ${OQ.length} 題。2020、2024、2025 年的參考解答整理自官方解答與評分標準；2022、2023、2026 年官方沒有公布解答，參考解答由本站撰寫，計算題都用程式驗算過，評分重點僅供參考。</p></aside>
+  <section>${[...new Set(OQ.map(o=>o.y))].map(y=>`<h3 class="oqy">${y} 年・${OQ.filter(o=>o.y===y).length} 題</h3><div class="oqgrid">${OQ.filter(o=>o.y===y).map(o=>{const s=oqScore(o);return `<button class="oqcard" data-oq="${o.id}"><small>${o.y}・Open Question ${o.id.split("-")[1]}・30 分・${o.o?"官方解答":"本站參考解答"}</small><b>${esc(zh()?o.tz:o.te)}</b><small>${esc(o.k)}</small><small>${s.done?`自評 ${s.got} / ${s.tot}（已批 ${s.done} / ${o.parts.length} 小題）`:"尚未作答"}</small></button>`}).join("")}</div>`).join("")}</section></div>`;
 }
 
 function aiBox(o,p,k,v){
@@ -804,7 +816,7 @@ function aiBox(o,p,k,v){
    ${fb.fix&&fb.fix.length?`<p class="lbl">修改建議</p><ul>${fb.fix.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
    ${fb.english?`<p class="lbl">英文用語提醒</p><p>${esc(fb.english)}</p>`:""}
    ${fb.model?`<p class="lbl">示範改寫（英文）</p><p class="model">${esc(fb.model)}</p>`:""}
-   <div class="src">AI 依官方評分重點給的建議，僅供參考；最後分數請自己判斷。</div>
+   <div class="src">AI 依參考解答與評分重點給的建議，僅供參考；最後分數請自己判斷。</div>
    ${v.sc===undefined||v.sc===""?`<div class="prow"><button class="ghost" data-useai="${k}">採用建議分數並看參考解答</button></div>`:""}</div>`;
   const ok=SAMPLE&&!aiOff;
   const len=(v.txt||"").trim().length;
@@ -815,13 +827,13 @@ async function runAI(k){
   const o=OQ.find(x=>x.id===openId),p=o.parts[k],s=store.oq[o.id]=store.oq[o.id]||{},v=s[k]=s[k]||{},key=o.id+"/"+k;
   if(!SAMPLE||busy[key])return;
   busy[key]="正在對照評分重點閱讀你的答案";render();
-  const prompt=`你是國際經濟學奧林匹亞（IEO）開放題的評審兼家教，對象是台灣的中學生。請依官方評分重點批改學生的答案，並給具體的修正建議。
+  const prompt=`你是國際經濟學奧林匹亞（IEO）開放題的評審兼家教，對象是台灣的中學生。請依下方參考解答與評分重點批改學生的答案，並給具體的修正建議。
 
 【題目情境】
 ${o.se}
 【這一小題（滿分 ${p[0]} 分）】
 ${p[1]}
-【官方參考解答與評分重點（中文整理）】
+【參考解答與評分重點（中文整理）】
 ${p[3]}
 【學生的答案】
 ${v.txt}
@@ -886,7 +898,7 @@ function openView(){
   <p class="q">${esc(zh()?p[2]:p[1])}</p>
   <textarea data-ans="${k}" placeholder="${zh()?"在這裡寫下你的答案（正式比賽要用英文作答）":"Write your answer here"}">${esc(v.txt||"")}</textarea>
   ${aiBox(o,p,k,v)}
-  ${v.show?`<div class="exp"><strong>參考解答與評分重點</strong><p>${esc(p[3])}</p></div><div class="prow"><label for="sc-${k}">自評分數</label><input id="sc-${k}" type="number" min="0" max="${p[0]}" step="1" data-sc="${k}" value="${v.sc??""}"><span class="count">/ ${p[0]}</span></div>`:`<div class="prow"><button class="ghost" data-reveal="${k}">看參考解答</button></div>`}</div>`}).join("");
+  ${v.show?`<div class="exp"><strong>${o.o?"參考解答與評分重點（整理自官方解答）":"參考解答與評分重點（本站撰寫，非官方）"}</strong><p>${esc(p[3])}</p></div><div class="prow"><label for="sc-${k}">自評分數</label><input id="sc-${k}" type="number" min="0" max="${p[0]}" step="1" data-sc="${k}" value="${v.sc??""}"><span class="count">/ ${p[0]}</span></div>`:`<div class="prow"><button class="ghost" data-reveal="${k}">看參考解答</button></div>`}</div>`}).join("");
   return `<article class="card"><div class="meta"><span class="tag yr">${o.y} OQ${o.id.split("-")[1]}</span><span class="tag">${esc(o.k)}</span><span>自評 ${sc.got} / ${sc.tot}</span></div>
   <h2 style="margin:0 0 10px;font-size:24px">${esc(zh()?o.tz:o.te)}</h2>
   <div class="scen">${esc(zh()?o.sz:o.se)}</div>${parts}
