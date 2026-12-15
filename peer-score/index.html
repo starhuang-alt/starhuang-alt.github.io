@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>自主學習報告｜同儕評分</title>
+<meta name="claude:search" content="A mobile peer-scoring form for student self-directed learning presentations (downloaded as a Markdown file for Google Classroom), for solo or group (2–3 people) talks where the poster score is shared and volume and delivery are scored per person. Raters pick their class, their own name and the presenter from that class roster, then score poster content, poster layout, talk time with a built-in stopwatch, volume and delivery against a four-level rubric; the total adds up live.">
+<style>
+  :root{
+    --ink:#1f2a37; --muted:#6b7280; --line:#e5e7eb; --bg:#f6f7f4; --card:#fff;
+    --accent:#2f6f5e; --accent-soft:#e3efe9; --warn:#b45309; --warn-soft:#fef3c7; --bad:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:110px}
+  header{background:var(--accent);color:#fff;padding:18px 16px 16px}
+  header h1{margin:0;font-size:20px;letter-spacing:.5px}
+  header p{margin:4px 0 0;font-size:13px;opacity:.85}
+  main{max-width:760px;margin:0 auto;padding:14px}
+  .demo{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+        background:var(--accent);color:#fff;font-size:12px;flex:none}
+  .row{display:flex;flex-wrap:wrap;gap:8px}
+  button{font:inherit;cursor:pointer}
+  .cls{flex:1 1 70px;padding:12px 0;border:2px solid var(--line);background:#fff;border-radius:12px;font-size:18px;font-weight:700}
+  .cls.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .idrow{display:flex;gap:8px}
+  .idrow input{flex:1;font:inherit;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;letter-spacing:1px;text-transform:uppercase}
+  .meline{margin-top:8px;font-size:16px;min-height:24px}
+  .meline.ok{color:var(--accent);font-weight:700} .meline.err{color:var(--bad)}
+  select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+  .chip{padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;position:relative}
+  .chip small{display:block;color:var(--muted);font-size:11px}
+  .chip.on{border:2px solid var(--accent);background:var(--accent-soft)}
+  .chip.done::after{content:"✓";position:absolute;top:2px;right:6px;color:var(--accent);font-weight:700}
+  .chip.done{background:#f3f4f6}
+  .grp{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:6px 10px;margin:4px 0 12px}
+  .member{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+  .member .mname{font-size:16px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between}
+  .member .mname span{color:var(--accent)}
+  .crit{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+  .crit:first-of-type{border-top:none;margin-top:0;padding-top:0}
+  .crit h3{margin:0 0 2px;font-size:15px;display:flex;justify-content:space-between}
+  .crit h3 span{color:var(--muted);font-weight:400;font-size:13px}
+  .crit .focus{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+  .levels{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .lv{text-align:left;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:12.5px;line-height:1.4}
+  .lv b{display:block;font-size:14px;margin-bottom:2px}
+  .lv.on{border:2px solid var(--accent);background:var(--accent-soft)}
+  @media (max-width:560px){.levels{grid-template-columns:1fr 1fr}}
+  .timer{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .clock{font-variant-numeric:tabular-nums;font-size:28px;font-weight:700;min-width:96px}
+  .clock.ok{color:var(--accent)} .clock.over{color:var(--bad)}
+  .tbtn{white-space:nowrap;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff}
+  .tbtn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+       box-shadow:0 -4px 16px rgba(0,0,0,.06);padding:10px 14px}
+  .bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .total{flex:1}
+  .total .who{font-size:12.5px;color:var(--muted)}
+  .total .num{font-size:26px;font-weight:800}
+  .total .multi{font-size:15px;font-weight:700;line-height:1.35}
+  .total .multi b{font-size:20px}
+  .total .num small{font-size:14px;color:var(--muted);font-weight:400}
+  .submit{padding:12px 22px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-size:16px;font-weight:700}
+  .submit:disabled{background:#c7cdd4}
+  .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;
+         padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1}
+  .hidden{display:none}
+  details{font-size:13px;color:var(--muted)}
+  table.rub{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;color:var(--ink)}
+  table.rub th,table.rub td{border:1px solid var(--line);padding:6px;vertical-align:top}
+  table.rub th{background:#f3f4f6}
+</style>
+</head>
+<body>
+<header>
+  <h1>自主學習報告｜同儕評分</h1>
+  <p>海報內容 30 ＋ 海報排版 20 ＋ 報告時間 15 ＋ 音量 15 ＋ 口條 20 ＝ 100 分</p>
+</header>
+<main>
+  <div class="demo">評完所有同學後，到最下方「我的評分清單」下載評分檔（.md），再上傳到 <b>Google Classroom</b> 的作業並按「繳交」。</div>
+
+  <section class="card">
+    <h2><span class="step">1</span>選擇你的班級</h2>
+    <div class="row" id="clsRow"></div>
+  </section>
+
+  <section class="card hidden" id="meCard">
+    <h2><span class="step">2</span>輸入你的學號（評分者）</h2>
+    <div class="idrow">
+      <input id="sid" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="例如 J15055" maxlength="8">
+      <button class="tbtn primary" id="sidGo">確認</button>
+    </div>
+    <div class="meline" id="meline"></div>
+    <div class="hint">只能輸入本班學號。確認後，下方不會出現你自己的名字。</div>
+  </section>
+
+  <section class="card hidden" id="whoCard">
+    <h2><span class="step">3</span>現在報告的同學</h2>
+    <div class="hint" style="margin:-4px 0 8px">一人報告點 1 位；同組一起報告就把組員都點起來（最多 3 位），再按「開始評分」。</div>
+    <div class="chips" id="chips"></div>
+    <div class="row" style="margin-top:10px;align-items:center">
+      <div id="picked" class="hint" style="flex:1;margin:0"></div>
+      <button class="tbtn primary" id="startRate" disabled>開始評分</button>
+    </div>
+    <div class="hint">打 ✓ 代表你已評過；再評一次會覆蓋前一次的分數。</div>
+  </section>
+
+  <section class="card hidden" id="rubCard">
+    <h2><span class="step">4</span>依評分規準評分</h2>
+    <div id="crits"></div>
+  </section>
+
+  <section class="card hidden" id="expCard">
+    <h2><span class="step">5</span>我的評分清單 → 下載後上傳 Classroom</h2>
+    <div class="scroll"><table class="rub" id="expTable"></table></div>
+    <div class="row" style="margin-top:12px">
+      <button class="tbtn primary" id="dlBtn">下載評分檔（.md）</button>
+      <button class="tbtn" id="cpBtn">複製評分內容</button>
+    </div>
+    <div class="hint" id="expHint">寄到<br>若下載沒有反應，請改按「複製評分內容」，在 Classroom 作業按「新增或建立 → 文件」，貼上後繳交。</div>
+    <textarea id="expText" class="hidden" readonly style="width:100%;height:160px;margin-top:8px;font:12px/1.4 monospace"></textarea>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>查看完整評分規準</summary>
+      <table class="rub" id="rubTable"></table>
+    </details>
+  </section>
+</main>
+
+<div class="bar">
+  <div class="in">
+    <div class="total">
+      <div class="who" id="who">請先選擇班級、自己與報告者</div>
+      <div class="num"><span id="sum">0</span> <small>/ 100</small></div>
+    </div>
+    <button class="submit" id="submit" disabled>儲存這筆</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 名單（學號以雜湊值保存，不公開原始學號）===== */
+const ROSTER = {
+  "701": [[1,"76916613fa7f","王廷聿"],[2,"cad8916d412d","李承諭"],[3,"c843f6c74e82","周子鈞"],[4,"54d9ddaf1b5c","林羿呈"],[5,"5c7ff5512cd8","林朕宇"],[6,"f4de6484f16d","林敬耘"],[8,"5746b9f744c9","洪楚翔"],[9,"c1b09f424c52","徐得開"],[10,"8c309bc1e1eb","高敬玹"],[11,"111b88c8d9d8","陳達上"],[12,"ec4b91f9f6f9","楊文善"],[13,"57e9b41f2958","楊翔勛"],[14,"827cb228f623","鄭有宸"],[15,"7b6110f69860","鄭詠安"],[16,"df7f35adaa12","鍾坤翰"],[17,"c4edd373cb81","黃品惇"],[26,"44b8660d4e74","杜安心"],[27,"6c0f9832ae26","林依依"],[28,"d2d51a8abcb5","林檎麟"],[29,"553df92a349f","洪睦新"],[30,"8c861e0a19e1","唐郁安"],[31,"a1a52b6ee907","張宇菲"],[32,"54f7d8f7d8af","許辰晞"],[33,"98062db619fd","陳映彤"],[34,"8570375ea125","游涵勻"],[35,"73f4adf48c42","黃子柔"],[36,"b81de81b7e6e","黃詠妡"],[37,"d3f87d068ed7","楊傳悠"],[38,"4d1045df3195","蔡宜鈞"],[39,"c451a172441a","鄭篠媛"],[40,"fca1bfbc19ca","顏楨庭"],[41,"7111b1626911","蘇翊菲"],[42,"bd83a7b009c2","鄭叡恩"]],
+  "702": [[1,"9a547270e5d1","王柏宇"],[2,"18f965eccda1","田家康"],[3,"86240629454e","周楷崴"],[4,"37aaff052cdf","林樂心"],[5,"f08f25595376","胡磊"],[6,"9ee33446310d","張唯恆"],[7,"950cec69e9a6","郭愷頤"],[8,"9dcb504118a7","陳宏硯"],[9,"114d5c8d65f8","陳奕華"],[10,"6d75b5d000e9","陳柏安"],[11,"1b9e3e3ffed4","曾子軒"],[12,"e5e745948cab","黃子宸"],[13,"65b5afc8a948","黃可維"],[14,"179d79753b49","董尚諺"],[15,"08bd3709ff23","蘇睦軒"],[16,"37d5df0cfbc1","蘇柏予"],[26,"f9b492fa70bf","王宥棠"],[27,"9d9c96a2fcdf","王禹絜"],[28,"172feaf00588","王智君"],[29,"5be6cfdf8b56","吳利雅"],[30,"d10767ffe979","吳芷安"],[31,"6d02b79f349f","吳茹儒"],[32,"93f25e9a6703","吳瑀芯"],[33,"233d153ff54b","武小僊"],[34,"471d2f45c790","胡羽岑"],[36,"fc1ebf3500db","游佳芯"],[37,"1ef3577d99c3","葉柔希"],[38,"ec9d224f968e","劉姵岑"],[39,"697df6752440","薛安婷"],[40,"81b5f0693e16","謝向晴"],[41,"37be111042d8","鍾依珊"],[42,"e859b3856d7a","魏佐晏"]],
+  "703": [[1,"734ff72e32f1","于楚弦"],[2,"395c512a0ee7","方紹宇"],[4,"b3fd11ff9712","林家佑"],[5,"44ed2348e0b1","洪孟辰"],[6,"541fb79d32eb","徐翔一"],[7,"96689865834c","張宸齊"],[8,"8d22eb0f54f3","陳儁諠"],[9,"15616d03b6e6","黃允澤"],[10,"39732952bec6","黃璽恩"],[11,"a09bce7ccf98","楊修齊"],[12,"221d58e51e6d","賈斯博"],[13,"2d5cb6d0f293","鄭翔太"],[14,"729083624487","鍾宇威"],[15,"e4c0e947c81c","魏振宇"],[16,"a2f127ef5b98","魏赫愷"],[26,"9a801eb840fe","王語涵"],[27,"bffea2b7cd35","宋芷安"],[28,"ef62b53fbcae","李芯語"],[29,"ce7e9fb06e88","林佑宣"],[30,"26cebbe4a8be","林芷妍"],[31,"f4acdf4bffe0","林柔昕"],[32,"3f573944fc68","洪采嫻"],[33,"499cc8aeaf8e","張芯榕"],[34,"71d802c42a59","許姿昀"],[35,"bb2e60fe249f","陳允愛"],[36,"578124dcb427","陳昱蓉"],[37,"4931043ce764","黃俞甯"],[38,"f833c23f3d70","楊詠晴"],[39,"b267b3370155","劉欣芃"],[40,"c36da5d7d797","蔡倢芮"],[41,"d4f33b216844","蘇以安"],[42,"22bf9a47d75c","郭又菁"]],
+  "704": [[1,"276466c9df36","王大仁"],[2,"e5ae64d735b4","王茗澤"],[3,"0cbad3880883","谷荃德"],[4,"dfaf72295d42","林振廷"],[5,"75ba20e24aec","林睦桐"],[6,"8cdb17c9f585","柳宗樂"],[7,"105b8240b31f","許尹實"],[8,"f6bed37eb48c","許愷哲"],[9,"e6f3c2747034","陳奕翔"],[10,"7a6d264c4a74","陳宥睿"],[11,"086693496a92","傅松敬"],[12,"51710202ac97","楊尚勳"],[13,"dbdad2d12bdf","潘旭亮"],[14,"b21ecd7118fa","鄭宇宸"],[15,"bea769d203fd","賴品希"],[16,"ed8be56e96f5","薛天安"],[26,"d887fb9c8b21","文芷菲"],[27,"a278764ddbd9","王云希"],[28,"bfed1f881d0a","王荺琋"],[29,"79aa05541447","田亞櫻"],[30,"a88d841bd80b","朱禹帆"],[31,"a99de9a16ad6","吳家銨"],[32,"a7fc8cfcdbe3","周羽婕"],[33,"b8edead6916e","林喬晞"],[34,"7a54d1e03fc8","陳玥縈"],[35,"bd7a0ddd9b56","劉依檠"],[36,"5ddc9b887b30","劉柏孜"],[37,"974e28a4ac9d","蔡語芯"],[38,"937e67c7636a","鄭亦璟"],[39,"30b26d469b3a","薛心喻"],[40,"baf0c0381241","謝薇"],[41,"52ad52944d37","譚曉琳"]]
+};
+
+/* ===== 評分規準 ===== */
+const LV = ["優秀","良好","尚可","待加強"];
+const CRITERIA = [
+  { key:"content", name:"海報內容", max:30, shared:true,
+    focus:"看：研究動機／問題、過程與方法、成果與反思、資料來源",
+    levels:[
+      [30,"動機與問題清楚具體；過程、方法完整；有成果也有反思；註明資料來源"],
+      [24,"四項大致都有，但其中一項較簡略"],
+      [18,"只有部分項目，內容偏少或不夠具體"],
+      [10,"內容零散、主題不明，或大多直接抄錄資料"]]},
+  { key:"layout", name:"海報排版", max:20, shared:true,
+    focus:"看：標題醒目、分區清楚、圖文搭配、字在遠處看得清楚",
+    levels:[
+      [20,"標題醒目、分區清楚有閱讀順序；圖表與文字搭配好；字夠大、配色舒服"],
+      [16,"版面大致整齊，有一兩處擁擠或字偏小"],
+      [12,"分區不明顯、文字過多或圖片與內容關聯弱"],
+      [7,"版面雜亂，難以看出重點"]]},
+  { key:"time", name:"報告時間", max:15, shared:true,
+    focus:"目標：2 分 30 秒～5 分鐘（可用下方碼表，按停止會自動選分）",
+    levels:[
+      [15,"2:30～5:00"],
+      [11,"2:00～2:29 或 5:01～5:30"],
+      [7,"1:30～1:59 或 5:31～6:00"],
+      [3,"未滿 1:30 或超過 6:00"]]},
+  { key:"volume", name:"音量大小", max:15,
+    focus:"看：坐在後排也聽得清楚嗎？整場是否穩定",
+    levels:[
+      [15,"全場（含後排）都清楚，音量穩定"],
+      [11,"大致聽得到，偶爾變小聲"],
+      [7,"常常需要很專心才聽得到"],
+      [3,"大部分內容聽不清楚"]]},
+  { key:"speech", name:"報告口條", max:20,
+    focus:"看：流暢度、速度、是否照念、眼神交流、說明有條理",
+    levels:[
+      [20,"流暢自然、速度適中、不照念；有眼神交流，說明有條理"],
+      [16,"大致流暢，偶有停頓或看稿"],
+      [12,"停頓多或語速過快／過慢，經常看稿"],
+      [7,"多半照念或斷斷續續，難以理解"]]}
+];
+
+/* ===== 評分存在這台裝置，最後匯出 .md 寄給老師 ===== */
+const TEACHER_MAIL = "starhuang@kcis.com.tw";
+const MEM = {};
+const recKey = (c,m)=>"ssr-rec-"+c+"-"+m;
+function loadRecs(c,m){ try{ const v=localStorage.getItem(recKey(c,m)); if(v) return JSON.parse(v); }catch(e){} return MEM[recKey(c,m)]||{}; }
+function saveRecs(c,m,r){ MEM[recKey(c,m)]=r; try{ localStorage.setItem(recKey(c,m), JSON.stringify(r)); }catch(e){} }
+function call(fn, ...args){
+  if (fn === "getRated") return Promise.resolve(Object.keys(loadRecs(args[0],args[1])).map(Number));
+  if (fn === "submitScore") {
+    const d=args[0], r=loadRecs(d.cls,d.raterSeat);
+    const group = d.members.length>1 ? d.members.map(m=>m.seat+" "+m.name).join("、") : "";
+    d.members.forEach(m=>{
+      const x={ps:m.seat, pn:m.name, group, content:d.shared.content, layout:d.shared.layout, time:d.shared.time,
+               volume:m.volume, speech:m.speech, secs:d.seconds||0, t:Date.now()};
+      x.total=x.content+x.layout+x.time+x.volume+x.speech; r[m.seat]=x;
+    });
+    saveRecs(d.cls,d.raterSeat,r); return Promise.resolve({ok:true});
+  }
+}
+
+/* ===== 狀態 ===== */
+const S = { cls:null, me:null, picks:[], who:[], shared:{}, ind:{}, rated:[], secs:0 };
+const SHARED = CRITERIA.filter(c=>c.shared), INDIV = CRITERIA.filter(c=>!c.shared);
+const MAXG = 3;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+const nameOf = n => ROSTER[S.cls].find(r=>r[0]===n)[2];
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2400); }
+
+/* 1. 班級 */
+Object.keys(ROSTER).forEach(c=>{
+  const b = el("button","cls",c);
+  b.onclick = ()=>pickClass(c);
+  $("clsRow").appendChild(b);
+});
+function pickClass(c){
+  S.cls=c; S.me=null; S.picks=[]; S.who=[]; S.rated=[]; resetScores();
+  [...$("clsRow").children].forEach(b=>b.classList.toggle("on", b.textContent===c));
+  $("sid").value=""; $("meline").textContent=""; $("meline").className="meline";
+  $("meCard").classList.remove("hidden");
+  $("whoCard").classList.add("hidden"); $("rubCard").classList.add("hidden");
+  renderExport(); save(); update();
+}
+
+/* 2. 評分者：輸入學號 → 顯示姓名 */
+async function setMe(seat){
+  S.me=seat; S.picks=[]; S.who=[]; S.rated=[]; resetScores();
+  $("rubCard").classList.add("hidden");
+  if (S.me){ $("whoCard").classList.remove("hidden"); renderChips();
+    try { S.rated = await call("getRated", S.cls, S.me); } catch(err){} }
+  else $("whoCard").classList.add("hidden");
+  renderChips(); renderExport(); save(); update();
+}
+async function hashId(id){
+  const buf=await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kcis-ssr:"+id));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,12);
+}
+async function checkId(){
+  const id=$("sid").value.trim().toUpperCase(), ml=$("meline");
+  if (!S.cls) return;
+  const h = id ? await hashId(id) : "";
+  const hit=ROSTER[S.cls].find(r=>r[1]===h);
+  if (hit){
+    S.meId=id;
+    ml.textContent="✔ "+S.cls+" 班 "+hit[0]+" 號　"+hit[2]; ml.className="meline ok";
+    setMe(hit[0]);
+  } else {
+    let other=null; for (const c in ROSTER){ if (h && ROSTER[c].some(r=>r[1]===h)) other=c; }
+    ml.textContent = !id ? "請輸入學號" : other ? "這個學號屬於 "+other+" 班，只能評自己班的同學" : "找不到這個學號，請再確認";
+    ml.className="meline err"; setMe(null);
+  }
+}
+$("sidGo").onclick=checkId;
+$("sid").addEventListener("keydown",e=>{ if(e.key==="Enter") checkId(); });
+
+/* 3. 報告者：可選 1～3 人（同組） */
+function renderChips(){
+  const box=$("chips"); box.innerHTML="";
+  if (!S.cls || !S.me) return;
+  ROSTER[S.cls].filter(([n])=>n!==S.me).forEach(([n,,name])=>{
+    const b=el("button","chip"); b.appendChild(el("small",null,n+" 號")); b.appendChild(document.createTextNode(name));
+    if (S.rated.includes(n)) b.classList.add("done");
+    if (S.picks.includes(n)) b.classList.add("on");
+    b.onclick=()=>{
+      if (S.picks.includes(n)) S.picks=S.picks.filter(x=>x!==n);
+      else if (S.picks.length>=MAXG) { toast("一組最多 "+MAXG+" 人"); return; }
+      else S.picks.push(n);
+      renderChips(); update();
+    };
+    box.appendChild(b);
+  });
+  $("picked").textContent = S.picks.length ? "已選："+S.picks.map(nameOf).join("、")+(S.picks.length>1?"（同組）":"") : "尚未選擇報告者";
+  $("startRate").disabled = !S.picks.length;
+}
+$("startRate").onclick=()=>{
+  S.who=S.picks.slice().sort((a,b)=>a-b); resetScores();
+  $("rubCard").classList.remove("hidden");
+  $("rubCard").scrollIntoView({behavior:"smooth",block:"start"}); update();
+};
+
+/* 4. 評分項目：海報內容、排版、時間全組同分；音量、口條每人分開 */
+function levelButtons(c, onPick, isOn){
+  const g=el("div","levels");
+  c.levels.forEach(([pts,desc],i)=>{
+    const b=el("button","lv");
+    b.appendChild(el("b",null,LV[i]+"　"+pts+" 分")); b.appendChild(document.createTextNode(desc));
+    if (isOn(pts)) b.classList.add("on");
+    b.onclick=()=>{ onPick(pts); renderCrits(); update(); };
+    g.appendChild(b);
+  });
+  return g;
+}
+function critBlock(c, wrap, onPick, isOn, withTimer){
+  const w=el("div","crit");
+  const h=el("h3",null,c.name); h.appendChild(el("span",null,"滿分 "+c.max)); w.appendChild(h);
+  w.appendChild(el("p","focus",c.focus));
+  if (withTimer) w.appendChild(timerUI());
+  w.appendChild(levelButtons(c,onPick,isOn));
+  wrap.appendChild(w);
+}
+function renderCrits(){
+  const box=$("crits"); box.innerHTML="";
+  if (!S.who.length) return;
+  const group=S.who.length>1;
+  box.appendChild(el("div","grp", group ? "全組同分：海報內容、海報排版、報告時間（"+S.who.map(nameOf).join("、")+"）" : "評分對象："+S.who[0]+" 號 "+nameOf(S.who[0])));
+  SHARED.forEach(c=>critBlock(c, box, p=>S.shared[c.key]=p, p=>S.shared[c.key]===p, c.key==="time"));
+  if (group) box.appendChild(el("div","grp","每人分開評：音量、口條"));
+  S.who.forEach(n=>{
+    const m = group ? el("div","member") : box;
+    if (group){
+      const t=el("div","mname",n+" 號 "+nameOf(n)); t.appendChild(el("span",null,memberTotal(n)+" 分")); m.appendChild(t);
+    }
+    INDIV.forEach(c=>critBlock(c, m, p=>{S.ind[n]=S.ind[n]||{}; S.ind[n][c.key]=p;}, p=>(S.ind[n]||{})[c.key]===p, false));
+    if (group) box.appendChild(m);
+  });
+  tick();
+}
+function memberTotal(n){
+  return SHARED.reduce((a,c)=>a+(S.shared[c.key]||0),0) + INDIV.reduce((a,c)=>a+((S.ind[n]||{})[c.key]||0),0);
+}
+
+/* 碼表 */
+let tStart=0, tAcc=0, tH=null;
+function timerUI(){
+  const w=el("div","timer");
+  const clk=el("div","clock","0:00"); clk.id="clock";
+  const go=el("button","tbtn primary", tH?"停止":(tAcc?"繼續":"開始")); go.id="tgo";
+  const rs=el("button","tbtn","歸零");
+  go.onclick=()=>{ if(tH){ stopTimer(); } else { tStart=Date.now(); tH=setInterval(tick,250); go.textContent="停止"; } };
+  rs.onclick=()=>{ if(tH) clearInterval(tH); tH=null; tAcc=0; S.secs=0; $("tgo").textContent="開始"; tick(); };
+  w.append(clk,go,rs); return w;
+}
+function elapsed(){ return Math.floor((tAcc + (tH? Date.now()-tStart : 0))/1000); }
+function tick(){
+  const s=elapsed(), c=$("clock"); if(!c) return;
+  c.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+  c.className="clock"+(s>=150&&s<=300?" ok":s>300?" over":"");
+}
+function stopTimer(){
+  tAcc += Date.now()-tStart; clearInterval(tH); tH=null;
+  S.secs=elapsed(); S.shared.time = timeScore(S.secs); renderCrits(); update();
+  toast("報告時間 "+$("clock").textContent+"，已自動選「時間」分數，可再調整");
+}
+function timeScore(s){
+  if (s>=150 && s<=300) return 15;
+  if ((s>=120 && s<150) || (s>300 && s<=330)) return 11;
+  if ((s>=90 && s<120) || (s>330 && s<=360)) return 7;
+  return 3;
+}
+function resetScores(){
+  S.shared={}; S.ind={}; S.secs=0; if(tH) clearInterval(tH); tH=null; tAcc=0;
+  renderCrits();
+}
+
+/* 加總與送出 */
+function missing(){
+  let m=SHARED.filter(c=>S.shared[c.key]==null).length;
+  S.who.forEach(n=>m+=INDIV.filter(c=>(S.ind[n]||{})[c.key]==null).length);
+  return m;
+}
+function update(){
+  const box=$("sum").parentNode;
+  if (S.who.length>1){
+    box.className="num multi";
+    box.innerHTML=""; S.who.forEach((n,i)=>{ if(i) box.appendChild(document.createTextNode("　")); box.appendChild(document.createTextNode(nameOf(n)+" ")); box.appendChild(el("b",null,String(memberTotal(n)))); });
+    const sp=el("span"); sp.id="sum"; sp.hidden=true; box.appendChild(sp);
+  } else {
+    box.className="num"; box.innerHTML='<span id="sum">0</span> <small>/ 100</small>';
+    $("sum").textContent = S.who.length ? memberTotal(S.who[0]) : 0;
+  }
+  const miss=missing(), ready=S.cls && S.me && S.who.length && !miss;
+  $("who").textContent = !S.cls ? "請先選擇班級" : !S.me ? S.cls+"｜請輸入自己的學號"
+    : !S.who.length ? S.cls+"｜請點選報告的同學，按「開始評分」"
+    : S.cls+"｜"+(S.who.length>1?"同組 "+S.who.length+" 人":"評 "+S.who[0]+" 號 "+nameOf(S.who[0]))+(miss?"（還有 "+miss+" 項未評）":"");
+  $("submit").disabled = !ready;
+  if (S.who.length>1) document.querySelectorAll(".member .mname span").forEach((sp,i)=>sp.textContent=memberTotal(S.who[i])+" 分");
+}
+$("submit").onclick = async ()=>{
+  const btn=$("submit"); btn.disabled=true; btn.textContent="儲存中…";
+  if (tH) stopTimer();
+  const meR = ROSTER[S.cls].find(r=>r[0]===S.me);
+  const members = S.who.map(n=>({seat:n, name:nameOf(n), volume:S.ind[n].volume, speech:S.ind[n].speech}));
+  try{
+    await call("submitScore",{cls:S.cls, raterSeat:S.me, raterId:S.meId||"", raterName:meR[2],
+      shared:S.shared, members, seconds:S.secs});
+    S.who.forEach(n=>{ if(!S.rated.includes(n)) S.rated.push(n); });
+    toast("已儲存："+S.who.map(n=>nameOf(n)+" "+memberTotal(n)+" 分").join("、"));
+    renderExport();
+    S.picks=[]; S.who=[]; resetScores(); renderChips(); $("rubCard").classList.add("hidden");
+    $("whoCard").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(err){
+    toast("送出失敗，請再按一次（"+(err && err.message || "網路問題")+"）");
+  }finally{
+    btn.textContent="儲存這筆"; update();
+  }
+};
+
+/* 5. 匯出 .md */
+const pad=n=>String(n).padStart(2,"0");
+function nowStr(){ const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes()); }
+const mmss=s=>s?Math.floor(s/60)+":"+pad(s%60):"—";
+function buildMd(){
+  const meR=ROSTER[S.cls].find(r=>r[0]===S.me), recs=Object.values(loadRecs(S.cls,S.me)).sort((a,b)=>a.ps-b.ps);
+  const L=["# 自主學習報告｜同儕評分","",
+    "- 班級："+S.cls, "- 評分者："+meR[0]+" 號 "+meR[2]+"（"+(S.meId||"")+"）", "- 匯出時間："+nowStr(), "- 評分筆數："+recs.length,"",
+    "| 報告者 | 同組 | 海報內容(30) | 海報排版(20) | 時間(15) | 音量(15) | 口條(20) | 總分(100) | 報告時間 |",
+    "|---|---|---|---|---|---|---|---|---|"];
+  recs.forEach(r=>L.push("| "+r.ps+" "+r.pn+" | "+(r.group||"")+" | "+r.content+" | "+r.layout+" | "+r.time+" | "+r.volume+" | "+r.speech+" | "+r.total+" | "+mmss(r.secs)+" |"));
+  const data={v:1,cls:S.cls,rater:{seat:meR[0],id:S.meId||"",name:meR[2]},exported:Date.now(),records:recs};
+  L.push("","<!-- SCORE-DATA（老師匯入用，請勿修改）","SCORE-DATA:"+btoa(unescape(encodeURIComponent(JSON.stringify(data)))),"-->","");
+  return L.join("\n");
+}
+function fileName(){ const meR=ROSTER[S.cls].find(r=>r[0]===S.me); return "自主學習評分_"+S.cls+"_"+pad(meR[0])+"_"+meR[2]+".md"; }
+function renderExport(){
+  const card=$("expCard");
+  if (!S.cls||!S.me){ card.classList.add("hidden"); return; }
+  const recs=Object.values(loadRecs(S.cls,S.me)).sort((a,b)=>a.ps-b.ps);
+  if (!recs.length){ card.classList.add("hidden"); return; }
+  card.classList.remove("hidden");
+  const t=$("expTable"); t.innerHTML="";
+  const hr=t.insertRow(); ["報告者","內容","排版","時間","音量","口條","總分"].forEach(x=>hr.appendChild(el("th",null,x)));
+  recs.forEach(r=>{ const tr=t.insertRow();
+    [r.ps+" "+r.pn+(r.group?"（同組）":""),r.content,r.layout,r.time,r.volume,r.speech,r.total].forEach(v=>tr.insertCell().textContent=v); });
+  const others=ROSTER[S.cls].length-1;
+  $("expHint").firstChild.textContent="已評 "+recs.length+" / "+others+" 人。全部評完後按「下載評分檔」，到 Google Classroom 作業上傳這個 .md 檔並繳交。";
+}
+let dl=null; (async()=>{ try{ dl = window.claude && await window.claude.use("downloads"); }catch(e){ dl=null; } })();
+$("dlBtn").onclick=async()=>{
+  const md=buildMd(), name=fileName();
+  if (dl){ try{ await dl.save({filename:name, data:md}); toast("已下載 "+name+"，請上傳到 Classroom"); return; }catch(e){} }
+  try{
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([md],{type:"text/markdown;charset=utf-8"}));
+    a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    toast("已下載 "+name+"，請上傳到 Classroom");
+  }catch(e){ toast("無法下載，請改用「複製評分內容」"); }
+  $("expText").value=md; $("expText").classList.remove("hidden");
+};
+$("cpBtn").onclick=async()=>{
+  const md=buildMd(); $("expText").value=md; $("expText").classList.remove("hidden");
+  try{ await navigator.clipboard.writeText(md); toast("已複製，請在 Classroom 作業建立文件並貼上"); }
+  catch(e){ $("expText").select(); toast("請長按下方文字全選複製"); }
+};
+
+/* 完整規準表 */
+(function(){
+  const t=$("rubTable"); const hr=t.insertRow();
+  ["面向", ...LV].forEach(x=>{ const th=el("th",null,x); hr.appendChild(th); });
+  CRITERIA.forEach(c=>{
+    const r=t.insertRow(); const h=el("th",null,c.name+"（"+c.max+"）"); r.appendChild(h);
+    c.levels.forEach(([p,d])=>{ const td=r.insertCell(); td.textContent=p+" 分："+d; });
+  });
+})();
+
+/* 記住這台裝置選過的班級與評分者 */
+function save(){ try{ localStorage.setItem("ssr-me", JSON.stringify({cls:S.cls, sid:S.me?$("sid").value.trim().toUpperCase():""})); }catch(e){} }
+(function restore(){
+  try{
+    const v=JSON.parse(localStorage.getItem("ssr-me")||"null");
+    if (v && ROSTER[v.cls]) { pickClass(v.cls); if (v.sid){ $("sid").value=v.sid; checkId(); } }
+  }catch(e){}
+})();
+renderChips(); update();
+</script>
+</body>
+</html>
