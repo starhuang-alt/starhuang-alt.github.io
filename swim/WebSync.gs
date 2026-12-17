@@ -20,6 +20,7 @@ function addWebMenu() {
 
 /** 安裝觸發器：編輯秩序冊時同步＋每 5 分鐘備援同步 */
 function setupWebSync() {
+  syncWebData(); // 先產生「網站資料」，就算下面的觸發器失敗也看得到結果
   var ss = SpreadsheetApp.getActive();
   ScriptApp.getProjectTriggers().forEach(function (t) {
     var f = t.getHandlerFunction();
@@ -28,7 +29,7 @@ function setupWebSync() {
   ScriptApp.newTrigger('addWebMenu').forSpreadsheet(ss).onOpen().create();
   ScriptApp.newTrigger('onWebEdit').forSpreadsheet(ss).onEdit().create();
   ScriptApp.newTrigger('syncWebData').timeBased().everyMinutes(5).create();
-  syncWebData();
+  ss.setActiveSheet(ss.getSheetByName(WEB_SHEET));
   var msg = '已安裝自動同步，並完成第一次同步。下一步：檔案 → 共用 → 發佈到網路 → 只選「網站資料」→ 逗號分隔值 (.csv)。';
   try { SpreadsheetApp.getUi().alert(msg); } catch (err) { Logger.log(msg); }
 }
@@ -41,6 +42,7 @@ function onWebEdit(e) {
 function syncWebData() {
   var lock = LockService.getDocumentLock();
   if (!lock.tryLock(20000)) return;
+  Logger.log('開始同步網站資料');
   try {
     var ss = SpreadsheetApp.getActive();
     var results = readResults_(ss.getSheetByName('秩序冊'));
@@ -63,6 +65,7 @@ function syncWebData() {
     var extra = sh.getLastRow() - out.length;
     if (extra > 0) sh.getRange(out.length + 1, 1, extra, sh.getMaxColumns()).clearContent();
     sh.setFrozenRows(1);
+    Logger.log('網站資料已更新：' + (out.length - 1) + ' 列');
   } finally {
     lock.releaseLock();
   }
