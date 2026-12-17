@@ -22,6 +22,7 @@ h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
@@ -134,6 +135,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:9px 6px;border-bottom:1px solid var(--line)}
 td.r,th.r{text-align:right}
+.tb{display:flex;align-items:center;gap:12px;min-width:14em}.tb .tr{flex:1;height:10px;display:flex}.tb i{display:block;height:100%;border-radius:0 6px 6px 0;background:var(--aq)}.tb .num{font-size:17px;min-width:4.2em;text-align:right}
+.et td{vertical-align:middle}.et td:nth-child(3),.et td:nth-child(4){font-size:13px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px;text-align:start}.stack td:empty{display:none}.tb{min-width:0}.tb .num{text-align:start}}
 .rules{margin:0;padding-left:1.2em;display:grid;gap:8px}
 .g2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .note{font-size:13px;color:var(--mute)}
@@ -149,15 +153,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const CFG=Object.assign({csvUrl:'',refreshSeconds:60,term:'115學年度第1學期'},window.SWIM_CONFIG||{});
 const st={lang:'zh',slot:0,ev:'all',q:'',cls:'',grade:7};
 try{Object.assign(st,JSON.parse(localStorage.getItem('kcswim')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('kcswim',JSON.stringify({lang:st.lang,slot:st.slot,cls:st.cls,grade:st.grade}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('kcswim',JSON.stringify({lang:st.lang,slot:st.slot,cls:st.cls,grade:st.grade,evt:st.evt,eg:st.eg}))}catch(e){}};
 const T={
- zh:{title:'康橋班際游泳賽戰情板',lg:CFG.term+'｜班際游泳賽',upd:'最後更新 ',live:'● 即時連線',backup:'備份資料',home:'總覽',order:'秩序冊',find:'找選手',class:'班級',rank:'成績榜',rules:'比賽規則',dark:'深色',light:'淺色',
+ zh:{title:'康橋班際游泳賽戰情板',lg:CFG.term+'｜班際游泳賽',upd:'最後更新 ',live:'● 即時連線',backup:'備份資料',home:'總覽',order:'秩序冊',find:'找選手',class:'班級',event:'項目',allG:'全部年級',cmp:'同項目比較',cmpSub:'有比賽成績的依秒數排序；還沒比賽的依級數與報名成績排在後面。',gap:'與第一名差距',notYet:'尚未比賽',where:'時段／組／水道',rank:'成績榜',rules:'比賽規則',dark:'深色',light:'淺色',
   done:'已完賽組數',slots:'比賽時段',heats:'賽程組數',indiv:'個人賽人次',relay:'接力隊數',classes:'參賽班級',week:'一週賽程',weekSub:'點時段看該節秩序冊',
   days:['星期一','星期二','星期三','星期四','星期五'],per:['第1–2節','第3–4節','第5–6節','第7–8節'],all:'全部項目',heat:'第{0}組',lane:'水道',cls:'班級',name:'選手',seed:'報名成績',res:'比賽成績',rk:'名次',
   finished:'已完賽',noOne:'空水道',lv:'級',search:'輸入姓名或班級，例如：陳希、7D',found:'找到 {0} 筆',none:'找不到符合的選手',typeHint:'輸入至少一個字開始搜尋',
   pickCls:'選擇班級',entries:'參賽項目',grade:['七年級','八年級','九年級','十年級','十一年級','十二年級'],top:'前八名',noRes:'成績尚未登錄',noResSub:'比賽成績登錄後，這裡會自動依秒數排出各項目前八名。',
   rulesT:'報名與分組規則',print:'列印本時段',foot:'資料來源：班際游泳賽 Google 試算表「網站資料」（同步 {0}），每分鐘自動重新讀取。頁面不顯示學號與教練評語。',slotN:'{0} 組',pplN:'{0} 人次',hint:'提示：手機可左右滑動時段',goal:'各組完賽進度'},
- en:{title:'KCIS Inter-class Swim Meet',lg:'Fall 2026 · Inter-class Swim Meet',upd:'Updated ',live:'● Live',backup:'Offline copy',home:'Overview',order:'Heat sheet',find:'Find swimmer',class:'By class',rank:'Rankings',rules:'Rules',dark:'Dark',light:'Light',
+ en:{title:'KCIS Inter-class Swim Meet',lg:'Fall 2026 · Inter-class Swim Meet',upd:'Updated ',live:'● Live',backup:'Offline copy',home:'Overview',order:'Heat sheet',find:'Find swimmer',class:'By class',event:'By event',allG:'All grades',cmp:'Compare an event',cmpSub:'Swimmers with times are ranked by time; the rest follow by level and entry time.',gap:'Behind 1st',notYet:'Not swum',where:'Session / heat / lane',rank:'Rankings',rules:'Rules',dark:'Dark',light:'Light',
   done:'Heats finished',slots:'Sessions',heats:'Heats',indiv:'Individual starts',relay:'Relay teams',classes:'Classes',week:'Weekly schedule',weekSub:'Tap a session for its heat sheet',
   days:['Mon','Tue','Wed','Thu','Fri'],per:['P1–2','P3–4','P5–6','P7–8'],all:'All events',heat:'Heat {0}',lane:'Lane',cls:'Class',name:'Swimmer',seed:'Entry',res:'Time',rk:'Place',
   finished:'Finished',noOne:'Empty lane',lv:'Lv',search:'Name or class, e.g. 7D',found:'{0} found',none:'No match',typeHint:'Type a name or class to search',
@@ -200,10 +204,10 @@ async function load(first){let txt='',live=false;
  const f=document.getElementById('q');if(!first&&f&&document.activeElement===f){f.dispatchEvent(new Event('input'));return}route()}
 const rank=x=>{const n=parseInt(x);return n>=1&&n<=3?`<span class="medal m${n}">${n}</span>`:x?`<span class="medal">${esc(x)}</span>`:''};
 
-const tabs=['home','order','find','class','rank','rules'];
+const tabs=['home','order','find','class','event','rank','rules'];
 function route(){const r=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'home';
  $('#tabs').innerHTML=tabs.map(k=>`<a href="#${k}"${k===r?' aria-current="page"':''}>${t(k)}</a>`).join('');
- ({home,order,find,class:byClass,rank:ranks,rules})[r]();}
+ ({home,order,find,class:byClass,event:byEvent,rank:ranks,rules})[r]();}
 function chrome(){document.documentElement.lang=st.lang==='zh'?'zh-Hant':'en';$('#ttl').textContent=t('title');$('#lg').textContent=t('lg');$('#upd').textContent=(LIVE?t('live'):t('backup'))+' · '+t('upd')+(DATA.updated||'—');$('#upd').className=LIVE?'on':'';
  $('#langBtn').textContent=st.lang==='zh'?'EN':'中文';const d=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);$('#themeTx').textContent=d?t('light'):t('dark');
  $('#foot').textContent=t('foot',DATA.updated||'—');document.title=t('title')}
@@ -273,6 +277,25 @@ function ranks(){
  $('#view').innerHTML=`<section class="card"><div class="chd"><h2>${t('rank')} · ${t('top')}</h2></div><div class="pills">${gs.map(g=>`<button class="pillb" data-g="${g}" aria-pressed="${g===st.grade}">${t('grade')[g-7]}</button>`).join('')}</div></section>
  ${blocks?`<div class="g2">${blocks}</div>`:`<section class="card empty2"><b>0</b>${t('noRes')}<p class="note">${t('noResSub')}</p></section>`}`;
  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{st.grade=+b.dataset.g;save();ranks()});
+}
+function seedKey(x){const m=String(x.sd).match(/(\d+)m (?:(\d+):)?(\d+(?:\.\d+)?)/);return m?((+(m[2]||0))*60+ +m[3])/+m[1]:1e9}
+function byEvent(){
+ const evs=[...new Set(S.flatMap(s=>s.e.map(e=>e.n)))];
+ if(!evs.includes(st.evt))st.evt=evs[0];
+ const gs=[...new Set(CLS.map(grade))].filter(Boolean).sort((a,b)=>a-b);
+ const l=ALL.filter(x=>x.e===st.evt&&(!st.eg||grade(x.c)===st.eg));
+ const done=l.filter(x=>sec(x.res)!=null).sort((a,b)=>sec(a.res)-sec(b.res));
+ const rest=l.filter(x=>sec(x.res)==null).sort((a,b)=>(b.lv||0)-(a.lv||0)||seedKey(a)-seedKey(b));
+ const best=done.length?sec(done[0].res):0,worst=done.length?sec(done[done.length-1].res):0;
+ const row=(x,i)=>{const v=sec(x.res);const w=v!=null?Math.max(8,100-(v-best)/Math.max(worst-best,1)*85):0;
+  return `<tr><td>${v!=null?rank(String(i+1)):''}</td><td><b>${x.names.map(esc).join('・')}</b> <span class="ct">${esc(x.c)}</span></td><td class="mute">${esc(slotName(x.s))}<br>${t('heat',x.g)} · ${t('lane')} ${x.lane}</td><td class="mute">${x.lv?x.lv+t('lv')+' ':''}${esc(x.sd)}</td><td class="r"><div class="tb"><span class="tr">${v!=null?`<i style="width:${w}%"></i>`:''}</span><span class="num">${v!=null?esc(x.res):`<span class="mute" style="font-size:13px">${t('notYet')}</span>`}</span></div></td><td class="r num mute">${v!=null&&i?'+'+(v-best).toFixed(2):''}</td></tr>`};
+ $('#view').innerHTML=`<section class="card"><div class="chd"><h2>${t('cmp')}</h2><span class="mute">${t('pplN',l.length)}</span></div>
+ <div class="pills" id="evp">${evs.map(e=>`<button class="pillb s" data-e="${esc(e)}" aria-pressed="${e===st.evt}">${esc(evName(e))}</button>`).join('')}</div>
+ <div class="pills" id="egp"><button class="pillb s" data-g="0" aria-pressed="${!st.eg}">${t('allG')}</button>${gs.map(g=>`<button class="pillb s" data-g="${g}" aria-pressed="${st.eg===g}">${t('grade')[g-7]||g}</button>`).join('')}</div>
+ <p class="note" style="margin:6px 0 0">${t('cmpSub')}</p></section>
+ <section class="card"><h2 style="margin-bottom:10px">${esc(evName(st.evt))}${st.eg?' · '+t('grade')[st.eg-7]:''}</h2><div class="scroll"><table class="stack et"><thead><tr><th>${t('rk')}</th><th>${t('name')}</th><th>${t('where')}</th><th>${t('seed')}</th><th class="r">${t('res')}</th><th class="r">${t('gap')}</th></tr></thead><tbody>${done.map(row).join('')}${rest.map(x=>row(x,-1)).join('')}</tbody></table></div></section>`;
+ document.querySelectorAll('#evp [data-e]').forEach(b=>b.onclick=()=>{st.evt=b.dataset.e;save();byEvent()});
+ document.querySelectorAll('#egp [data-g]').forEach(b=>b.onclick=()=>{st.eg=+b.dataset.g;save();byEvent()});
 }
 function rules(){
  const zh=['每項個人賽，每班最多報名 3 人。','每位選手最多參加 3 項個人賽及 1 項接力。','接力可男女混合；兩項接力不可重複選手。','混合式接力棒次依序為：仰式、蛙式、蝶式、自由式。','依「級數」優先排序；同級且同距離時再比較秒數。缺成績者排在較慢端。','每組最多 7 人；第 1 組較慢，最後一組最快。','水道由快到慢依序為 4、5、3、6、2、7、1 道。'];
