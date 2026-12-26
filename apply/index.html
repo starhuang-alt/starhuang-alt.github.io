@@ -51,6 +51,18 @@ ul.f{margin:0 0 18px;padding-left:1.1em;font-size:.9rem;color:var(--mute)}
 .tbl th{color:var(--mute);font-weight:500}
 .scroll{overflow-x:auto}
 footer{color:var(--mute);font-size:.85rem;text-align:center;padding:0 24px 40px}
+
+#trip .lead{color:var(--mute);margin:0 0 6px;font-size:.95rem}
+#trip h4{margin:22px 0 4px;font-size:1.05rem}
+#trip .tc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:10px}
+#trip .it{border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;background:#fff;display:flex;flex-direction:column}
+#trip .it h5{margin:6px 0 6px;font-size:1rem;line-height:1.45}
+#trip .it dl{margin:0;font-size:.88rem}#trip .it dt{font-weight:700;margin-top:6px;color:var(--ink)}#trip .it dd{margin:0;color:#374151}
+#trip .it a{font-size:.86rem;font-weight:700;margin-top:10px;color:#0e7c70}
+#trip .pl{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;margin-right:4px}
+#trip .pl.g{background:#e3f5f2;color:#0e7c70}#trip .pl.o{background:#fdeee3;color:#b4541a}#trip .pl.n{background:#eef1f4;color:#374151}
+#trip ol{margin:8px 0 0;padding-left:1.2em;font-size:.92rem}#trip ol li{margin:4px 0}
+#trip .note{font-size:.82rem;color:var(--mute);margin-top:14px}
 </style>
 </head>
 <body>
@@ -71,9 +83,41 @@ footer{color:var(--mute);font-size:.85rem;text-align:center;padding:0 24px 40px}
 <h3 data-zh="十個計畫怎麼選" data-en="Which program fits">十個計畫怎麼選</h3>
 <div class="scroll"><table class="tbl" id="cmp"></table></div>
 </section>
+<section class="common" id="trip">
+<h3 data-zh="公費遊學與出國交流" data-en="Funded study trips and exchanges">公費遊學與出國交流</h3>
+<div id="tripBody"></div>
+</section>
 </div></main>
 <footer data-zh="設計：黃子欣老師（新北市康橋高級中學）・資料整理自各計畫官網、簡章、入選名單與新聞報導，日期以官方最新公告為準" data-en="Designed by 黃子欣 (Kang Chiao International School, New Taipei) · Compiled from official sites, guidelines, selection lists and news; check the latest official notices for dates">設計：黃子欣老師（新北市康橋高級中學）・資料整理自各計畫官網、簡章、入選名單與新聞報導，日期以官方最新公告為準</footer>
 <div id="tov" role="dialog" aria-modal="true" aria-labelledby="tt"><div class="hole"></div><div class="tc"><p class="st" id="tst"></p><h3 id="tt"></h3><div id="tbody"></div><div class="tb"><button class="sk" id="tsk"></button><span></span><button id="tpv"></button><button class="nx" id="tnx"></button></div></div></div>
+<script>
+const TRIP={
+lead:["分兩類看：先看真的不用自掏腰包的公費管道，再看常被叫做「遊學」、其實是免費國內營隊或自費的機會。綠色＝公費全額或免費，橘色＝部分補助、限定對象或自費。","Two groups: first the truly funded routes, then opportunities often called “study trips” that are actually free local camps or self-paid. Green = fully funded or free; orange = partial, restricted or self-paid."],
+g1:["一、公費／政府補助","1. Government-funded"],
+g2:["二、營隊／競賽／國際交流（不一定是公費）","2. Camps, contests and exchanges (not always funded)"],
+lb:{zh:["補助內容","資格","時程"],en:["Funding","Eligibility","Timing"]},
+a:[
+{p:["g","全額公費","Fully funded"],zh:["日本櫻花科學計畫（SAKURA Science）","國教署委託臺師大甄選，赴日一週參訪大學、研究機構並做實驗。補助來回機票、在日住宿、餐飲、日本國內交通與七日旅平險。","具本國籍（有身分證）、就讀高中且滿 15 歲、理科成績優秀品行良好、具英語溝通能力、無慢性疾病或食物過敏；未曾因日本招待計畫在日停留超過一週，且未錄取過本活動。","2026 梯次 6/28–7/4。2025 年選 8 名學生、3 月下旬截止。2027 年預估 2～3 月由學校轉發公告。"],en:["SAKURA Science High School Program (Japan)","Selected by NTNU for the K-12 Education Administration: one week in Japan visiting universities and labs. Covers return flights, lodging, meals, local transport and 7-day travel insurance.","Taiwanese citizen with ID, high school student aged 15+, strong in science, good conduct, English communication, no chronic illness or food allergy; never stayed in Japan over a week on a Japanese hosted program and never selected before.","2026 trip: Jun 28–Jul 4. In 2025, 8 students were picked; deadline late March. Expect the 2027 notice around Feb–Mar via schools."]},
+{p:["o","學校申請","School applies"],zh:["教育部「增進高級中等學校學生國際視野」海外交流","補助學校組團出國做體驗學習、服務學習或技能實習，每團至少 10 名學生；弱勢學生另有補助規定。","個人不能直接申請，要由學校提案組團。想去的學生先問學校國際教育處室有沒有申請。","依學校提案時程。"],en:["MOE program for high school students’ global outlook","Funds school-organized overseas learning, service or skills trips; at least 10 students per group; extra rules for disadvantaged students.","Students cannot apply individually; the school must propose the group. Ask your school’s international office.","Follows each school’s proposal schedule."]},
+{p:["o","部分補助","Partial"],zh:["國教署 新住民子女國際交流（校際互訪）","學校與海外學校互訪，每團 12～24 人、5～7 天。新住民子女學生每人最高補助 3 萬元，一般學生最高 1.5 萬元。","由學校申請；新住民子女優先受惠。","依學校申請時程。"],en:["Exchange for children of new immigrants (school visits)","School-to-school visits, 12–24 people, 5–7 days. Up to NT$30,000 per child of new immigrants, NT$15,000 per other student.","School applies; children of new immigrants benefit most.","Follows school applications."]},
+{p:["o","限國立高中","National schools only"],zh:["國教署 選送學生赴國外學校修習課程","到英語系國家同級學校讀一學期或一學年。","由國立高中選送；私立學校學生不適用。","依各國立高中公告。"],en:["Semester or year abroad (K-12 Education Administration)","One semester or year at a school in an English-speaking country.","Nominated by national high schools; not for private-school students.","Per each national school’s notice."]},
+{p:["o","部分補助","Partial"],zh:["高雄市青年局 國際研修與培訓補助","國際研修（海外同級學校至少一學期，補機票）與國際培訓，皆補實際支出 50%、最高 3 萬元。","高中職或五專一至三年級本國生；設籍高雄滿 3 個月、在同一教育階段就讀一學期以上；扶養人綜所稅率 30% 以上不補助；原住民、新住民子女與中低收入戶優先。","2026 年受理 7/15–11/30（已截止）。研修須出國前 60 天、培訓須活動前 30 天申請。"],en:["Kaohsiung Youth Bureau overseas study and training subsidy","Study abroad (1+ semester, airfare) or training; 50% of actual cost, max NT$30,000.","Year 1–3 high school or junior college students who are citizens; registered in Kaohsiung 3+ months; no subsidy if parents’ tax rate is 30%+; priority for Indigenous, new-immigrant and low-income families.","2026 window: Jul 15–Nov 30 (closed). Apply 60 days before study, 30 days before training."]},
+{p:["o","限技職","Vocational only"],zh:["新北市 金手國際見學","薦送金手獎優秀技職師生赴義大利、日本、韓國等地入班與企業參訪，2026 年已邁入第 10 年、累計逾 500 人。","新北市技職學生，多為金手獎得主；部分見學方案需家長負擔旅費。","依新北市教育局年度公告。"],en:["New Taipei “Golden Hands” international visits","Sends top vocational students and teachers to Italy, Japan, Korea and more; 10th year in 2026, 500+ people so far.","New Taipei vocational students, mostly Golden Hands winners; some programs require families to pay travel.","Per the city’s yearly notice."]},
+{p:["g","公費提案","Funded proposals"],zh:["青年百億海外圓夢基金","築夢工場組自己提案出國，每案最高 200 萬；海外翱翔組參加已開好的行程。詳見海外圓夢提案站。","15～30 歲，高中生可申請。","依青年署公告。"],en:["Overseas Dream Fund (Youth Development Administration)","Dream Workshop: propose your own trip, up to NT$2 million; Soaring Abroad: join ready-made trips. See the Overseas Dream site.","Ages 15–30; high school students qualify.","Per the agency’s notice."],href:"../dream/"}
+],
+b:[
+{p:["g","免費（國內）","Free (in Taiwan)"],zh:["傅爾布萊特高中國際英語營","學術交流基金會與國教署合辦的一日全英語營，由美籍傅爾布萊特學人帶分組討論與簡報，完成可拿研習證書。在台灣辦，不出國。","全臺高中在學生。錄取未到者會失去往後參加資格。","114 學年度辦五場（台北、台中、高雄）；115 學年度規劃高雄、台北兩場。"],en:["Fulbright High School English Camp","One-day all-English camp by the Foundation for Scholarly Exchange and the K-12 Education Administration, led by US Fulbright fellows; certificate on completion. Held in Taiwan, not abroad.","Any high school student in Taiwan. No-shows lose future eligibility.","Five sessions in 2025–26 (Taipei, Taichung, Kaohsiung); two planned for 2026–27 (Kaohsiung, Taipei)."]},
+{p:["o","自費","Self-paid"],zh:["亞洲青年領袖遊學營（AYLTLC）","五天領袖與跨文化營隊，2027 年報名費 100 美元、活動費 980 美元，不是公費。","以大學生為主，也收部分高中生；多由學校轉發邀請。","2027 年 2/18–22 在新加坡。"],en:["Asian Youth Leaders Travel and Learning Camp (AYLTLC)","Five-day leadership camp; 2027 fees are US$100 registration plus US$980 program. Not funded.","Mainly university students, some high schools; invitations go through schools.","Feb 18–22, 2027, Singapore."]},
+{p:["o","依縣市財力補助","Partial by city"],zh:["國教署 補助學生出國參加國際性技藝能競賽","補助比率依縣市財力級次，第一級最高 70%。不含科展、表演賽與邀請賽。","進入國際性技藝能競賽的高中職學生（近三年平均 10 國以上參賽）。","依各競賽時程。"],en:["Subsidy for international skills competitions","Rate depends on the city’s fiscal tier, up to 70% for tier 1. Science fairs, exhibitions and invitationals excluded.","High school students entering international skills contests (10+ countries on average).","Per each contest."]}
+],
+mine:["申請前先核對五件事","Five checks before applying"],
+m:[["「公費」不等於全包：看清楚含不含機票、簽證、保險、當地交通與保證金。","“Funded” isn’t all-inclusive: check flights, visa, insurance, local transport and deposits."],["交流紀錄限制：櫻花科學計畫不收曾因日本招待計畫在日停留超過一週或已錄取過的學生。","Past-trip limits: SAKURA Science excludes students who stayed in Japan over a week on a hosted program or were selected before."],["戶籍、學籍綁定：縣市補助多看設籍或就讀地，例如高雄要設籍滿 3 個月。","Residency rules: city subsidies check household registration or school location, e.g. Kaohsiung requires 3 months."],["學校申請制：教育部國際視野、新住民子女交流都要學校提案，個人不能直接報。","School-run programs: the MOE outlook and new-immigrant exchanges need a school proposal; individuals can’t apply."],["國籍：櫻花科學計畫要求本國籍身分證，國際部學生先確認身分。","Citizenship: SAKURA Science requires a Taiwanese ID; international-section students should check first."]],
+note:["資料整理自各計畫簡章、學校轉發公文與新聞（2026 年 12 月），日期與名額以主辦單位最新公告為準。","Compiled from guidelines, school notices and news (Dec 2026); check organizers’ latest notices for dates and quotas."]
+};
+function drawTrip(){const z=(typeof L==="undefined"||L==="zh"),i=z?0:1,lb=TRIP.lb[z?"zh":"en"];
+const card=x=>{const t=z?x.zh:x.en;return `<div class="it"><div><span class="pl ${x.p[0]}">${x.p[1+i]}</span></div><h5>${t[0]}</h5><dl><dt>${lb[0]}</dt><dd>${t[1]}</dd><dt>${lb[1]}</dt><dd>${t[2]}</dd><dt>${lb[2]}</dt><dd>${t[3]}</dd></dl>${x.href?`<a href="${x.href}">${z?"前往提案站 →":"Open the guide →"}</a>`:""}</div>`};
+document.getElementById("tripBody").innerHTML=`<p class="lead">${TRIP.lead[i]}</p><h4>${TRIP.g1[i]}</h4><div class="tc">${TRIP.a.map(card).join("")}</div><h4>${TRIP.g2[i]}</h4><div class="tc">${TRIP.b.map(card).join("")}</div><h4>${TRIP.mine[i]}</h4><ol>${TRIP.m.map(x=>`<li>${x[i]}</li>`).join("")}</ol><p class="note">${TRIP.note[i]}</p>`}
+</script>
 <script>
 const S=[
 {dir:"dream",c:"#1f5bd6",zh:"海外圓夢提案站",en:"Overseas dream fund guide",live:"https://claude.ai/artifact/76cZfnetGkmtooLY8esvR1",wzh:"第 2 梯次預計 116 年上半年開放",wen:"Round 2 expected in the first half of 2027",dzh:"教育部青年署「青年百億海外圓夢基金計畫」：築夢工場組自主提案出國蹲點，海外翱翔組參加開好的行程。",den:"The Ministry of Education's NT$10 billion overseas dream fund: self-proposed overseas placements or ready-made group programs.",fzh:["40 個築夢工場入選案","新聞報導、官員提醒與 116 年新制","一句話企劃、評分檢核、寫給海外機構的信"],fen:["40 selected self-proposed projects","News, officials' tips and 2027 rule changes","One-line pitch, scoring checklist, outreach email"]},
@@ -93,7 +137,7 @@ const CMP={head:[["","",""],["海外圓夢","Overseas dream fund"],["青志獎",
 [["得到什麼","What you get"],["出國經費與孵化輔導","Funding and mentoring abroad"],["1–10 萬元獎金與參訪","NT$10k–100k and study visits"],["證書獎章；以得主名義捐款給公益團體","Certificate and medal; a donation to a charity in the winner's name"],["5–20 萬元圓夢金執行計畫","NT$50k–200k to carry out the plan"],["每月 3 萬元、為期一年","NT$30k a month for a year"],["2 萬元（台積電可連續兩年）","NT$20k (TSMC for two years)"],["1–30 萬元實作經費與業師","NT$10k–300k plus mentors"]],
 [["適合誰","Best for"],["有專長、想把海外經驗帶回台灣","Students with a skill to take abroad and bring back"],["長期經營志工服務的團隊","Teams with ongoing volunteer service"],["一個人也長期服務的學生，或服務性社團","Individual long-term volunteers or service clubs"],["想和社區居民一起解決在地問題","Students who want to tackle a local issue with residents"],["美術班、音樂班的長期準備","Long-term preparation for art and music students"],["成績穩定的理工與資優學生","Strong-grade STEM and gifted students"],["想把永續點子做出來的團隊，國際學校也適用","Teams who want to build a sustainability idea, international schools included"]]]};
 let L="zh";try{L=localStorage.getItem("pf-lang")||"zh"}catch(e){}
-function draw(){const z=L==="zh";
+function draw(){drawTrip();const z=L==="zh";
 document.getElementById("grid").innerHTML=S.map(s=>`<article class="card"><div class="band" style="background:${s.c}"></div><div class="body"><h2>${z?s.zh:s.en}</h2><p class="en">${z?s.en:s.zh}</p><p class="when" style="color:${s.c}">${z?s.wzh:s.wen}</p><p class="d">${z?s.dzh:s.den}</p><ul class="f">${(z?s.fzh:s.fen).map(x=>`<li>${x}</li>`).join("")}</ul><div class="btns"><a class="main" style="background:${s.c}" href="../${s.dir}/">${z?"開啟":"Open"}</a><a class="alt" style="color:${s.c}" href="${s.live}" target="_blank" rel="noopener">${z?"Claude 線上版":"On Claude"}</a></div></div></article>`).join("");
 document.getElementById("steps").innerHTML=STEP.map(x=>`<div><b>${z?x[0]:x[1]}</b>${z?x[2]:x[3]}</div>`).join("");
 const i=z?0:1;
