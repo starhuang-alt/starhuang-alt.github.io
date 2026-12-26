@@ -63,6 +63,43 @@ footer{color:var(--mute);font-size:.85rem;text-align:center;padding:0 24px 40px}
 #trip .pl.g{background:#e3f5f2;color:#0e7c70}#trip .pl.o{background:#fdeee3;color:#b4541a}#trip .pl.n{background:#eef1f4;color:#374151}
 #trip ol{margin:8px 0 0;padding-left:1.2em;font-size:.92rem}#trip ol li{margin:4px 0}
 #trip .note{font-size:.82rem;color:var(--mute);margin-top:14px}
+:root{--bg:#f2f3f5;--ink:#1f2328;--mute:#5f6670;--line:#e5e7eb;--acc:#0e9384;--or:#d9661f;--sh:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.07)}
+header{background:var(--bg)!important;color:var(--ink)!important;padding:40px 24px 8px!important}
+header p{color:var(--mute)!important}header a.back{color:var(--mute)!important}
+.lang{color:var(--ink)!important;border-color:var(--line)!important;background:#fff!important}.tourbtn{background:#2b2f36!important;color:#fff!important}
+.card,.common{border:0!important;border-radius:22px!important;box-shadow:var(--sh)}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.jump a{background:#fff;border-radius:999px;padding:7px 16px;box-shadow:var(--sh);text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem}
+.jump a:hover{background:#2b2f36;color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{border:0;background:#fff;box-shadow:var(--sh);border-radius:999px;padding:6px 14px;min-height:38px;font:inherit;font-size:.92rem;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:#2b2f36;color:#fff}
+.mq{margin:12px 0}.mq>b{font-size:.92rem}
+.mcount{color:var(--mute);font-size:.9rem;margin:16px 0 8px}
+.mres{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.mr{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+.mr:hover{border-color:#2b2f36}
+.mh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.mr p{margin:6px 0 0;font-size:.88rem;color:#374151}.mr .ok{color:var(--acc);font-weight:700}.mr .wn{color:var(--or);font-weight:700}
+.pl{display:inline-block;font-size:.76rem;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.pl.g{background:#e3f5f2;color:#0e7c70}.pl.o{background:#fdeee3;color:#b4541a}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--mute);margin:6px 0 10px}
+.legend .c{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.c.pr,td.pr{background:#e8eaee}.c.ap,td.ap{background:#0e9384}.c.es,td.es{background:repeating-linear-gradient(45deg,#f6c7a6 0 4px,#fdeee3 4px 8px)}.c.now{outline:2px solid #d9661f;background:#fff}
+.pl-t{border-collapse:separate;border-spacing:3px;font-size:.85rem;min-width:760px;width:100%}
+.pl-t th{font-weight:700;color:var(--mute);text-align:center;padding:4px}
+.pl-t tbody th{text-align:left;white-space:nowrap;position:sticky;left:0;background:#fff;padding-right:10px}
+.pl-t tbody th a{color:var(--ink);text-decoration:none}.pl-t tbody th a:hover{text-decoration:underline}
+.pl-t td{height:24px;border-radius:6px;background:#f6f7f9}
+.pl-t td.pr{background:#e3e6eb}.pl-t td.ap{background:#0e9384}.pl-t td.es{background:repeating-linear-gradient(45deg,#f6c7a6 0 4px,#fdeee3 4px 8px)}
+.pl-t .nowc{box-shadow:inset 0 0 0 2px #d9661f}th.nowc{color:#d9661f;box-shadow:none}
+.nowbox{margin-top:16px;border-radius:16px;padding:14px 16px;background:#fff7f0;border:1px solid #f6d6bf}
+.nowbox h5{margin:0 0 6px;font-size:1rem;color:#b4541a}.nowbox p{margin:4px 0;font-size:.92rem}.nowbox a{color:var(--ink);font-weight:700}
+.sea{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.sea div{border-top:3px solid #0e9384;padding-top:8px}.sea p{margin:4px 0 0;font-size:.9rem;color:#374151}
+#gridFilter{margin:0 0 14px}
+.sec-h{margin:34px 0 4px;font-size:1.25rem}
+.sec-lead{margin:0 0 12px;color:var(--mute);font-size:.95rem}
 </style>
 </head>
 <body>
@@ -71,20 +108,24 @@ footer{color:var(--mute);font-size:.85rem;text-align:center;padding:0 24px 40px}
 <button class="tourbtn" id="tourbtn" data-zh="逐站導覽" data-en="Guided tour">逐站導覽</button>
 <a class="back" href="../" data-zh="← 教學作品集" data-en="← Teaching portfolio">← 教學作品集</a>
 <h1 data-zh="獎學金與計畫申請" data-en="Scholarships and Programs">獎學金與計畫申請</h1>
-<p data-zh="帶學生從認識計畫、觀摩學長姐、發想題目，一路修到能入選，最後寫成學習歷程。每個提案站都整理了官方規則、歷屆入選名單、新聞報導與可行性分析。" data-en="Guides that take students from understanding a program and studying past winners, through ideation and revision, to a portfolio entry. Each site gathers the official rules, past selections, news coverage and a feasibility analysis.">帶學生從認識計畫、觀摩學長姐、發想題目，一路修到能入選，最後寫成學習歷程。每個提案站都整理了官方規則、歷屆入選名單、新聞報導與可行性分析。</p>
+<p data-zh="給國高中生與老師的申請地圖：先用「找適合我的計畫」篩出能申請的項目，再看「年度準備時程」知道什麼時候該開始準備。每個計畫都有提案站，整理官方規則、歷屆入選名單、新聞與可行性分析，帶你從認識計畫、發想、修正一路寫到學習歷程。" data-en="An application map for students and teachers: filter the programs you can apply for, then use the yearly timeline to see when to start. Each program has a guide with official rules, past selections, news and feasibility analysis, from first idea to portfolio entry.">給國高中生與老師的申請地圖：先用「找適合我的計畫」篩出能申請的項目，再看「年度準備時程」知道什麼時候該開始準備。每個計畫都有提案站，整理官方規則、歷屆入選名單、新聞與可行性分析，帶你從認識計畫、發想、修正一路寫到學習歷程。</p>
+<nav class="jump" aria-label="頁內導覽"><a href="#match" data-zh="① 找適合我的計畫" data-en="① Find my program">① 找適合我的計畫</a><a href="#plan" data-zh="② 年度準備時程" data-en="② Yearly timeline">② 年度準備時程</a><a href="#all" data-zh="③ 十個提案站" data-en="③ Ten guides">③ 十個提案站</a><a href="#cmpsec" data-zh="④ 怎麼選" data-en="④ Compare">④ 怎麼選</a><a href="#trip" data-zh="⑤ 公費遊學" data-en="⑤ Funded trips">⑤ 公費遊學</a></nav>
 </div></header>
 <main><div class="wrap">
+<section class="common" id="match"><h3 data-zh="① 找適合我的計畫" data-en="① Find the right program">① 找適合我的計畫</h3><p class="sec-lead" data-zh="選年級、想做的事、隊伍人數和學校所在地，下面會列出你能申請的計畫和最近的報名時間。點卡片可以進入提案站。" data-en="Choose your grade, interests, team size and school location to see the programs you can apply for and their next deadline. Tap a card to open its guide.">選年級、想做的事、隊伍人數和學校所在地，下面會列出你能申請的計畫和最近的報名時間。點卡片可以進入提案站。</p><div id="matchBody"></div></section>
+<section class="common" id="plan"><h3 data-zh="② 年度準備時程" data-en="② Yearly timeline">② 年度準備時程</h3><p class="sec-lead" data-zh="灰色是建議開始準備的月份，綠色是報名或送件，斜線是還沒公告、依往年預估。月份以往年為準，實際以主辦單位公告為準。" data-en="Grey: start preparing; green: apply; striped: expected from past years, not yet announced. Always check the organizer’s notice.">灰色是建議開始準備的月份，綠色是報名或送件，斜線是還沒公告、依往年預估。月份以往年為準，實際以主辦單位公告為準。</p><div id="planBody"></div></section>
+<h3 class="sec-h" id="all" data-zh="③ 十個提案站" data-en="③ Ten application guides">③ 十個提案站</h3><p class="sec-lead" data-zh="依類型篩選；每張卡片下方有開啟提案站與 Claude 線上版。" data-en="Filter by type; each card opens its guide or the Claude version.">依類型篩選；每張卡片下方有開啟提案站與 Claude 線上版。</p><div class="chips" id="gridFilter"></div>
 <div class="grid" id="grid"></div>
 <section class="common">
 <h3 data-zh="每個提案站都有" data-en="Every site includes">每個提案站都有</h3>
 <div class="steps" id="steps"></div>
 </section>
 <section class="common">
-<h3 data-zh="十個計畫怎麼選" data-en="Which program fits">十個計畫怎麼選</h3>
+<h3 id="cmpsec" data-zh="④ 十個計畫怎麼選" data-en="④ Which program fits">④ 十個計畫怎麼選</h3>
 <div class="scroll"><table class="tbl" id="cmp"></table></div>
 </section>
 <section class="common" id="trip">
-<h3 data-zh="公費遊學與出國交流" data-en="Funded study trips and exchanges">公費遊學與出國交流</h3>
+<h3 data-zh="⑤ 公費遊學與出國交流" data-en="⑤ Funded study trips and exchanges">⑤ 公費遊學與出國交流</h3>
 <div id="tripBody"></div>
 </section>
 </div></main>
@@ -134,6 +175,72 @@ const card=(x,L2)=>{const lb=L2||lb0,t=z?x.zh:x.en;return `<div class="it"><div>
 document.getElementById("tripBody").innerHTML=`<p class="lead">${TRIP.lead[i]}</p><h4>${TRIP.g1[i]}</h4><div class="tc">${TRIP.a.map(x=>card(x)).join("")}</div><h4>${TRIP.g2[i]}</h4><div class="tc">${TRIP.b.map(x=>card(x)).join("")}</div><h4>${TRIP.g3[i]}</h4><p class="lead">${TRIP.g3lead[i]}</p><div class="tc">${TRIP.c.map(x=>card(x,TRIP.lb2[z?"zh":"en"])).join("")}</div><p class="lead" style="margin-top:12px"><b>${TRIP.learn[i]}</b></p><h4>${TRIP.mine[i]}</h4><ol>${TRIP.m.map(x=>`<li>${x[i]}</li>`).join("")}</ol><p class="note">${TRIP.note[i]}</p>`}
 </script>
 <script>
+function dAway(p,mo){const dd=new Date().getDate();let d=99,m0=0;for(const m of p.ap){let x=(m-mo+12)%12;if(x===0&&p.end&&p.end[0]===m&&dd>p.end[1])x=12;if(x===0&&p.end&&p.ap[p.ap.length-1]!==m){}if(x<d){d=x;m0=m}}
+ if(p.end&&mo===p.end[0]&&dd>p.end[1]){d=99;m0=0;for(const m of p.ap){const x=(m-mo+12)%12||12;if(x<d){d=x;m0=m}}}return {d,m0}}
+const PG=[
+{id:"ysd",href:"../ysd/",zh:"青培計畫",en:"Science Talent Program",g:[8,9,10,11],it:["sci"],tm:[1,3],ap:[2,3],pr:[11,12,1],nzh:"國二到高二；個人或 3 人以內。2～3 月交研究計畫，通過後配對大學教授。",nen:"Grades 8–11; alone or up to 3. Submit a research plan in Feb–Mar; accepted students get a professor."},
+{id:"sakura",href:"#trip",zh:"日本櫻花科學計畫",en:"SAKURA Science (Japan)",g:[10,11,12],it:["sci","abroad"],tm:[1,1],ap:[2,3],pr:[11,12,1],nzh:"全額公費赴日一週；要滿 15 歲、本國籍、英語好。有奧林匹亞選拔營或全國科展前三名成績會優先。",nen:"Fully funded week in Japan; 15+, Taiwanese citizen, good English. Olympiad camp or top-3 science fair results help."},
+{id:"jtea",href:"#trip",zh:"交流協會 赴日留學一年",en:"Year in Japan (Exchange Association)",g:[10,11],it:["abroad"],tm:[1,1],ap:[1,2],pr:[9,10,11,12],nzh:"高一、高二、未滿 18、日檢 N4；學校推薦。11 月出簡章，約 2 月前送件，4 月面試。",nen:"Year 10–11, under 18, JLPT N4; school-nominated. Guidelines in Nov, apply by about Feb, interview in Apr."},
+{id:"sinyi",href:"../sinyi/",zh:"信義房屋社區一家",en:"Sinyi Family of Communities",g:[7,8,9,10,11,12],it:["social"],tm:[1,99],ap:[3,4],pr:[1,2],nzh:"中學師生組或個人類，提社區行動計畫，最高 15–20 萬元圓夢金。",nen:"School group or individual track; propose a community action plan, grants up to NT$150–200k."},
+{id:"hotai",href:"../hotai/",zh:"和泰公益夢想家",en:"Hotai Dream Fighter",g:[10,11,12],it:["social","esg"],tm:[2,6],ap:[3,4],pr:[1,2],nzh:"高中職 2～6 人提公益企劃，入選 10 隊各最高 20 萬元與業師。",nen:"High school teams of 2–6 propose a social project; 10 teams get up to NT$200k and mentors."},
+{id:"ase",href:"../ase/",zh:"日月光永續創新",en:"ASE Sustainable Innovation",g:[10,11,12],it:["esg","sci"],tm:[4,5],ap:[4,5],pr:[2,3],nzh:"高中職 4～5 人，淨零、生物多樣性、循環經濟擇一；首獎 30 萬元。",nen:"Teams of 4–5 on net-zero, biodiversity or circularity; NT$300k first prize."},
+{id:"dream",href:"../dream/",zh:"青年百億海外圓夢",en:"Overseas Dream Fund",g:[10,11,12],it:["abroad","social"],tm:[1,20],ap:[3,4,5,6],est:1,pr:[1,2],nzh:"15～30 歲；築夢工場自己提案出國，海外翱翔組參加開好的行程。第 2 梯次預計 116 年上半年。",nen:"Ages 15–30; propose your own trip or join a ready-made one. Round 2 expected in the first half of 2027."},
+{id:"fsecamp",href:"#trip",zh:"傅爾布萊特高中英語營",en:"Fulbright English Camp",g:[10,11,12],it:["abroad"],tm:[1,1],ap:[3,4,5],est:1,pr:[],nzh:"國內一日全英語營，免費；適合想先練英語簡報、準備出國交流的學生。往年春季有場次，有時秋季也有，以學校轉發公告為準。",nen:"Free one-day all-English camp in Taiwan; good practice before going abroad. Usually spring sessions, sometimes autumn; watch for school notices."},
+{id:"corp",href:"../corp/",zh:"台積電／奇鋐獎學金",en:"TSMC / AVC scholarships",g:[10,11,12],it:["grade"],tm:[1,1],ap:[7,8,9,10],pr:[5,6],nzh:"學校推薦、看成績，不用提案。台積電給合作高中高二理工生，7～9 月；奇鋐給資優或科學班，9/15～10/15。",nen:"School-nominated, grade-based, no proposal. TSMC for Year 11 STEM at partner schools (Jul–Sep); AVC for gifted or science classes (Sep 15–Oct 15)."},
+{id:"taishin",href:"../taishin/",zh:"台新志工菁英獎",en:"Taishin Volunteer Award",g:[7,8,9,10,11,12],it:["vol"],tm:[1,99],ap:[9,10],pr:[7,8],nzh:"國一到高三個人或服務性社團，以服務事蹟參選；9～10 月報名，暑假整理事蹟。",nen:"Grades 7–12, individuals or service clubs; apply Sep–Oct with your service record, prepare in summer."},
+{id:"chimei",href:"../chimei/",zh:"奇美藝術獎",en:"Chi Mei Arts Award",g:[10,11,12],it:["art"],tm:[1,1],ap:[10],pr:[6,7,8,9],nzh:"美術 16～30 歲、音樂依組別；每月 3 萬元一年。10 月報名，暑假完成作品或錄影。",nen:"Art 16–30, music by category; NT$30k a month for a year. Apply in October; finish works or recordings in summer."},
+{id:"ntpc",href:"../ntpc/",zh:"新北圓夢計畫",en:"New Taipei Dream",g:[10,11,12],it:["social","esg"],tm:[1,5],ap:[9,10,11],pr:[7,8],city:"ntpc",nzh:"限新北市高中職，1～5 人；9 月啟動、約 11 月中截止。",nen:"New Taipei high schools only, 1–5 people; opens in September, closes around mid-November."},
+{id:"tiysf",href:"#trip",zh:"臺北國際青年科學論壇",en:"Taipei Int’l Youth Science Forum",g:[10,11,12],it:["sci"],tm:[1,99],ap:[11],pr:[5,6,7,8,9,10],nzh:"臺北市學生免費；外縣市由學校受邀推薦，要帶研究作品。學校 5 月回覆意向，11 月舉辦。",nen:"Free for Taipei students; other schools are invited and bring a research project. Schools reply in May; held in November."},
+{id:"volunteer",href:"../volunteer/",zh:"青志獎",en:"Youth Volunteer Award",g:[10,11,12],it:["vol"],tm:[6,99],ap:[10,11,12],est:1,end:[12,21],pr:[7,8,9],nzh:"15～35 歲、6 人以上團隊，以當年度服務成果參賽；第 4 屆 115/12/21 截止，下一屆預估同期。",nen:"Ages 15–35, teams of 6+, judged on the year’s service; round 4 closed 21 Dec 2026, next expected at a similar time."}
+];
+const IT=[["sci","科學研究","Science research"],["vol","志工服務","Volunteering"],["social","社區／社會議題","Community and social issues"],["esg","永續 ESG","Sustainability"],["abroad","出國交流","Going abroad"],["art","藝術音樂","Art and music"],["grade","成績獎學金","Grade-based scholarships"]];
+const GR=[[7,"國一","Gr 7"],[8,"國二","Gr 8"],[9,"國三","Gr 9"],[10,"高一","Gr 10"],[11,"高二","Gr 11"],[12,"高三","Gr 12"]];
+const TMS=[["1","一個人","Just me",1,1],["s","2～5 人","2–5 people",2,5],["l","6 人以上","6 or more",6,99]];
+const CITY=[["ntpc","新北市","New Taipei"],["tpe","臺北市","Taipei"],["other","其他縣市","Elsewhere"]];
+const MS={g:11,it:new Set(),tm:"",city:"ntpc"};
+function chipRow(name,arr,cur,multi,i){return arr.map(a=>{const v=String(a[0]),on=multi?cur.has(v):String(cur)===v;return `<button type="button" class="chip" data-k="${name}" data-v="${v}" aria-pressed="${on}">${a[1+i]}</button>`}).join("")}
+function drawMatch(){const z=(typeof L==="undefined"||L==="zh"),i=z?0:1,now=new Date(),mo=now.getMonth()+1;
+const box=document.getElementById("matchBody");
+let html=`<div class="mq"><b>${z?"我現在是":"I am in"}</b><div class="chips">${chipRow("g",GR,MS.g,0,i)}</div></div>
+<div class="mq"><b>${z?"我想做（可複選）":"I want to (pick any)"}</b><div class="chips">${chipRow("it",IT,MS.it,1,i)}</div></div>
+<div class="mq"><b>${z?"隊伍人數":"Team size"}</b><div class="chips">${chipRow("tm",TMS,MS.tm,0,i)}<button type="button" class="chip" data-k="tm" data-v="" aria-pressed="${MS.tm===""}">${z?"還沒決定":"Not sure"}</button></div></div>
+<div class="mq"><b>${z?"學校在":"My school is in"}</b><div class="chips">${chipRow("city",CITY,MS.city,0,i)}</div></div>`;
+const t=TMS.find(x=>x[0]===MS.tm);
+const res=PG.map(p=>{let ok=p.g.includes(MS.g),why=[],warn=[];
+ if(!ok)return null;
+ if(p.city==="ntpc"&&MS.city!=="ntpc")return null;
+ if(t&&(t[4]<p.tm[0]||t[3]>p.tm[1]))warn.push(p.tm[1]===1?(z?"個人申請":"Individual application"):(z?`人數要 ${p.tm[0]}${p.tm[1]>20?" 人以上":"～"+p.tm[1]+" 人"}`:`needs ${p.tm[0]}${p.tm[1]>20?"+":"–"+p.tm[1]} people`));
+ const hit=p.it.filter(x=>MS.it.has(x));
+ if(MS.it.size&&!hit.length)return null;
+ if(p.id==="tiysf"&&MS.city!=="tpe")warn.push(z?"外縣市要由學校受邀推薦":"Outside Taipei: school invitation needed");
+ const next=nextApply(p,mo);
+ return {p,hit,warn,next,score:hit.length*10-(warn.length*3)-next.d/12}}).filter(Boolean).sort((a,b)=>b.score-a.score);
+html+=`<p class="mcount">${z?`符合 ${res.length} 個計畫，依「興趣符合度」和「最快能報名」排序。`:`${res.length} matches, sorted by interest fit and soonest deadline.`}</p><div class="mres">`+
+res.map(r=>`<a class="mr" href="${r.p.href}"><div class="mh"><b>${z?r.p.zh:r.p.en}</b><span class="pl ${r.next.d<=3?"o":"g"}">${r.next.txt}</span></div><p>${z?r.p.nzh:r.p.nen}</p>${r.hit.length?`<p class="ok">✓ ${r.hit.map(h=>IT.find(x=>x[0]===h)[1+i]).join("、")}</p>`:""}${r.warn.map(w=>`<p class="wn">! ${w}</p>`).join("")}</a>`).join("")+`</div>`;
+box.innerHTML=html;
+box.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;if(k==="it"){MS.it.has(v)?MS.it.delete(v):MS.it.add(v)}else if(k==="g"){MS.g=+v}else MS[k]=v;drawMatch()});
+function nextApply(p,mo){const {d,m0}=dAway(p,mo);
+ const zz=z;const lab=d===0?(zz?"本月可報名":"Open this month"):(zz?`${d} 個月後報名（${m0} 月${p.est?"，預估":""}）`:`Opens in ${d} mo (${["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m0]}${p.est?", est.":""})`);return {d,txt:lab}}
+}
+function drawPlan(){const z=(typeof L==="undefined"||L==="zh"),i=z?0:1,mo=new Date().getMonth()+1;
+const MN=z?["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"]:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const order=[...PG].sort((a,b)=>a.ap[0]-b.ap[0]);
+let h=`<div class="legend"><span><i class="c pr"></i>${z?"準備":"Prepare"}</span><span><i class="c ap"></i>${z?"報名／送件":"Apply"}</span><span><i class="c es"></i>${z?"預估（等公告）":"Expected"}</span><span><i class="c now"></i>${z?"本月":"This month"}</span></div>
+<div class="scroll"><table class="pl-t"><thead><tr><th>${z?"計畫":"Program"}</th>${MN.map((m,k)=>`<th class="${k+1===mo?"nowc":""}">${m}</th>`).join("")}</tr></thead><tbody>`+
+order.map(p=>`<tr><th><a href="${p.href}">${z?p.zh:p.en}</a></th>${MN.map((m,k)=>{const n=k+1,c=p.ap.includes(n)?(p.est?"es":"ap"):p.pr.includes(n)?"pr":"";return `<td class="${c} ${n===mo?"nowc":""}"></td>`}).join("")}</tr>`).join("")+`</tbody></table></div>`;
+const soon=PG.map(p=>({p,d:dAway(p,mo).d})).filter(x=>x.d<=3).sort((a,b)=>a.d-b.d);
+const prep=PG.filter(p=>p.pr.includes(mo));
+h+=`<div class="nowbox"><h5>${z?`現在是 ${mo} 月，該做什麼`:`It’s ${MN[mo-1]}: what to do now`}</h5><p><b>${z?"三個月內報名：":"Applications within 3 months: "}</b>${soon.map(x=>`<a href="${x.p.href}">${z?x.p.zh:x.p.en}</a>`).join(z?"、":", ")||(z?"無":"none")}</p><p><b>${z?"這個月要開始準備：":"Start preparing this month: "}</b>${prep.map(p=>`<a href="${p.href}">${z?p.zh:p.en}</a>`).join(z?"、":", ")||(z?"無":"none")}</p></div>`;
+const SEA=z?[["寒假（1–2 月）","選題、找隊友：青培研究計畫、櫻花科學、社區一家與和泰企劃草稿；赴日留學由學校推薦。"],["春季（3–5 月）","報名高峰：青培、社區一家、和泰、日月光、海外圓夢；參加傅爾布萊特英語營練英語。"],["暑假（6–8 月）","執行計畫、累積成果：整理志工事蹟、完成藝術作品與錄影、準備獎學金文件。"],["秋季（9–12 月）","第二波報名：台積電／奇鋐、台新、奇美、新北圓夢、青志獎；11 月開始為隔年寒假選題。"]]:[["Winter break (Jan–Feb)","Pick topics and teammates: research plans, SAKURA, Sinyi and Hotai drafts; schools nominate for the year in Japan."],["Spring (Mar–May)","Peak season: science talent program, Sinyi, Hotai, ASE, Overseas Dream; practise English at the Fulbright camp."],["Summer (Jun–Aug)","Carry out projects and build records: service logs, artworks and recordings, scholarship documents."],["Autumn (Sep–Dec)","Second wave: TSMC/AVC, Taishin, Chi Mei, New Taipei Dream, volunteer award; start next winter’s topic in November."]];
+h+=`<div class="sea">${SEA.map(s=>`<div><b>${s[0]}</b><p>${s[1]}</p></div>`).join("")}</div>`;
+document.getElementById("planBody").innerHTML=h}
+const CAT={dream:["abroad","social"],volunteer:["vol"],taishin:["vol"],ysd:["sci"],sinyi:["social"],chimei:["art"],corp:["grade"],hotai:["social","esg"],ase:["esg","sci"],ntpc:["social","esg"]};
+let GF="";
+function drawFilter(){const z=(typeof L==="undefined"||L==="zh"),i=z?0:1;const f=document.getElementById("gridFilter");
+f.innerHTML=`<button type="button" class="chip" data-v="" aria-pressed="${GF===""}">${z?"全部":"All"}</button>`+IT.filter(x=>Object.values(CAT).flat().includes(x[0])).map(x=>`<button type="button" class="chip" data-v="${x[0]}" aria-pressed="${GF===x[0]}">${x[1+i]}</button>`).join("");
+f.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{GF=b.dataset.v;drawFilter()});
+document.querySelectorAll("#grid .card").forEach((c,k)=>{const d=S[k].dir;c.style.display=!GF||CAT[d].includes(GF)?"":"none"})}
+
 const S=[
 {dir:"dream",c:"#1f5bd6",zh:"海外圓夢提案站",en:"Overseas dream fund guide",live:"https://claude.ai/artifact/76cZfnetGkmtooLY8esvR1",wzh:"第 2 梯次預計 116 年上半年開放",wen:"Round 2 expected in the first half of 2027",dzh:"教育部青年署「青年百億海外圓夢基金計畫」：築夢工場組自主提案出國蹲點，海外翱翔組參加開好的行程。",den:"The Ministry of Education's NT$10 billion overseas dream fund: self-proposed overseas placements or ready-made group programs.",fzh:["40 個築夢工場入選案","新聞報導、官員提醒與 116 年新制","一句話企劃、評分檢核、寫給海外機構的信"],fen:["40 selected self-proposed projects","News, officials' tips and 2027 rule changes","One-line pitch, scoring checklist, outreach email"]},
 {dir:"volunteer",c:"#d4520f",zh:"青志獎提案站",en:"Youth volunteer award guide",live:"https://claude.ai/artifact/5MUiPEnZL35JZg6jgDErDe",wzh:"第 4 屆收件至 115/12/21 中午",wen:"Round 4 closes 21 Dec 2026, noon",dzh:"教育部青年署「青年志工行動競賽表揚計畫」：6 人以上志工團隊以當年度服務成果參賽，最高獎金 10 萬元。",den:"The Youth Development Administration's volunteer team award: teams of six or more compete on the year's service, with prizes up to NT$100,000.",fzh:["第 3 屆高中職組 24 支決選隊與獎項","評分比重與決選簡報規則","服務方案摘要、12/21 前倒數清單"],fen:["24 senior-high finalists and their awards","Scoring weights and final presentation rules","Service summary builder, countdown checklist"]},
@@ -154,6 +261,7 @@ const CMP={head:[["","",""],["海外圓夢","Overseas dream fund"],["青志獎",
 let L="zh";try{L=localStorage.getItem("pf-lang")||"zh"}catch(e){}
 function draw(){drawTrip();const z=L==="zh";
 document.getElementById("grid").innerHTML=S.map(s=>`<article class="card"><div class="band" style="background:${s.c}"></div><div class="body"><h2>${z?s.zh:s.en}</h2><p class="en">${z?s.en:s.zh}</p><p class="when" style="color:${s.c}">${z?s.wzh:s.wen}</p><p class="d">${z?s.dzh:s.den}</p><ul class="f">${(z?s.fzh:s.fen).map(x=>`<li>${x}</li>`).join("")}</ul><div class="btns"><a class="main" style="background:${s.c}" href="../${s.dir}/">${z?"開啟":"Open"}</a><a class="alt" style="color:${s.c}" href="${s.live}" target="_blank" rel="noopener">${z?"Claude 線上版":"On Claude"}</a></div></div></article>`).join("");
+drawMatch();drawPlan();drawFilter();
 document.getElementById("steps").innerHTML=STEP.map(x=>`<div><b>${z?x[0]:x[1]}</b>${z?x[2]:x[3]}</div>`).join("");
 const i=z?0:1;
 document.getElementById("cmp").innerHTML=`<thead><tr><th></th>${CMP.head.slice(1).map(h=>`<th>${h[i]}</th>`).join("")}</tr></thead><tbody>${CMP.rows.map(r=>`<tr><th>${r[0][i]}</th>${r.slice(1).map(c=>`<td>${c[i]}</td>`).join("")}</tr>`).join("")}</tbody>`;
@@ -165,7 +273,9 @@ draw();
 
 // 逐站導覽：[dir 或選擇器, 中標題, 中內容{是什麼,適合誰,時程,網站怎麼用}, 英標題, 英內容]
 const TG=[
-["", "十個計畫，一次看懂", {t:"這裡收了十個高中生可以申請的計畫與獎學金。導覽會一張卡片一張卡片介紹：它是什麼、適合誰、什麼時候申請、網站怎麼用。約兩分鐘。"},"Ten programs at a glance",{t:"Ten programs and scholarships high schoolers can apply for. The tour introduces each card: what it is, who it suits, when to apply and how to use its site. About two minutes."}],
+["", "十個計畫，一次看懂", {t:"這頁分五區：找適合我的計畫、年度準備時程、十個提案站、怎麼選、公費遊學。導覽先帶你看前兩區，再一張卡片一張卡片介紹每個計畫。約三分鐘。"},"Ten programs at a glance",{t:"Five parts: find my program, yearly timeline, ten guides, compare, and funded trips. The tour starts with the first two, then introduces each program card. About three minutes."}],["#match","① 找適合我的計畫",{t:"先選年級、想做的事、人數和學校所在地，就會列出能申請的計畫，依興趣符合度與最快報名時間排序。橘色標籤代表三個月內就要報名。"},"① Find the right program",{t:"Pick your grade, interests, team size and school location to list the programs you can apply for, sorted by fit and soonest deadline. Orange tags mean the deadline is within three months."}],
+["#plan","② 年度準備時程",{t:"一張表看全年：灰色開始準備、綠色報名、斜線是依往年預估。下方會自動列出這個月該報名或該開始準備的計畫，以及寒假、春季、暑假、秋季各做什麼。"},"② Yearly timeline",{t:"The whole year in one table: grey to prepare, green to apply, striped for expected dates. Below it lists what to apply for or start this month, and what to do each season."}],
+
 ["dream","海外圓夢提案站",{a:"教育部青年署出經費，讓 15–30 歲青年自己提案出國蹲點，或參加開好的海外行程。",b:"有一項專長、想把海外經驗帶回台灣解決問題的學生。",c:"第 2 梯次預計 116 年上半年開放。",d:"先看 40 個入選案，再用「一句話企劃」寫出誰去、跟誰合作、帶回什麼；修正站可寫給海外機構的信。"},"Overseas Dream Fund",{a:"Government funding for ages 15–30 to propose an overseas placement or join a ready-made program.",b:"Students with a skill who want to bring overseas experience back to Taiwan.",c:"Round 2 expected in the first half of 2027.",d:"Study 40 selected projects, then write a one-line pitch: who goes, with whom, and what comes back. The revise station drafts an email to the host."}],
 ["volunteer","青志獎提案站",{a:"青年署的志工團隊競賽，以當年度已完成的服務成果參賽，最高獎金 10 萬元。",b:"6 人以上、長期經營服務的社團或團隊。",c:"第 4 屆收件到 115/12/21 中午。",d:"看第 3 屆高中職組 24 支決選隊，用服務方案摘要整理成果，倒數清單確認截止前要交的東西。"},"Youth Volunteer Award",{a:"A national volunteer-team competition based on service already completed this year, with prizes up to NT$100,000.",b:"Teams of six or more with ongoing service.",c:"Round 4 closes at noon, 21 Dec 2026.",d:"See 24 senior-high finalists, build a service summary and use the countdown checklist before the deadline."}],
 ["taishin","台新志工菁英獎提案站",{a:"台新青少年基金會的志工獎，個人或服務性社團以服務事蹟參選，獎金以得主名義捐給公益團體。",b:"一個人也長期服務的國高中生，或服務性社團。",c:"第 28 屆預計 116/9/1–10/31 報名。",d:"看 30 位得主的切入點，切換個人組／社團組評分比重，依五個面向寫服務事蹟並準備面談。"},"Taishin Volunteer Award",{a:"A foundation award for individuals or service clubs; prize money is donated to a charity in the winner's name.",b:"Students who volunteer long-term on their own, or service clubs.",c:"Round 28 expected 1 Sep–31 Oct 2027.",d:"See how 30 winners framed their service, switch weights for individuals and clubs, write a five-part record and prepare for the interview."}],
