@@ -102,6 +102,7 @@ a.cell:hover{transform:translateY(-2px);border-color:var(--sw)}
 .heat{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
 .hh{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 14px;background:var(--soft);font-size:14px}
 .hh b{font-family:Oswald,"Noto Sans TC",sans-serif;font-weight:500;font-size:15px}
+.lvb{border:1px solid var(--line);background:var(--card);color:var(--sw);font:500 13px "Noto Sans TC",sans-serif;border-radius:999px;padding:4px 10px;min-height:32px;cursor:pointer;margin-right:6px}.lvb:focus-visible{outline:3px solid var(--sw);outline-offset:2px}
 .done{font-size:12px;border-radius:999px;padding:2px 9px;background:var(--sws);color:var(--sw);font-weight:700}
 .lane{display:grid;grid-template-columns:2.6em 3.6em minmax(0,1fr) 7.6em 5.4em 3.6em;gap:8px;align-items:center;padding:8px 14px;position:relative;font-size:15px}
 .lane+.lane{border-top:4px dotted var(--rp)}
@@ -153,18 +154,18 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const CFG=Object.assign({csvUrl:'',refreshSeconds:60,term:'115學年度第1學期'},window.SWIM_CONFIG||{});
 const st={lang:'zh',slot:0,ev:'all',q:'',cls:'',grade:7};
 try{Object.assign(st,JSON.parse(localStorage.getItem('kcswim')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('kcswim',JSON.stringify({lang:st.lang,slot:st.slot,cls:st.cls,grade:st.grade,evt:st.evt,eg:st.eg}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('kcswim',JSON.stringify({lang:st.lang,slot:st.slot,cls:st.cls,grade:st.grade,evt:st.evt,eg:st.eg,lv:st.lv}))}catch(e){}};
 const T={
  zh:{title:'康橋班際游泳賽戰情板',lg:CFG.term+'｜班際游泳賽',upd:'最後更新 ',live:'● 即時連線',backup:'備份資料',home:'總覽',order:'秩序冊',find:'找選手',class:'班級',event:'項目',allG:'全部年級',cmp:'同項目比較',cmpSub:'有比賽成績的依秒數排序；還沒比賽的依級數與報名成績排在後面。',gap:'與第一名差距',notYet:'尚未比賽',where:'時段／組／水道',rank:'成績榜',rules:'比賽規則',dark:'深色',light:'淺色',
   done:'已完賽組數',slots:'比賽時段',heats:'賽程組數',indiv:'個人賽人次',relay:'接力隊數',classes:'參賽班級',week:'一週賽程',weekSub:'點時段看該節秩序冊',
   days:['星期一','星期二','星期三','星期四','星期五'],per:['第1–2節','第3–4節','第5–6節','第7–8節'],all:'全部項目',heat:'第{0}組',lane:'水道',cls:'班級',name:'選手',seed:'報名成績',res:'比賽成績',rk:'名次',
-  finished:'已完賽',noOne:'空水道',lv:'級',search:'輸入姓名或班級，例如：陳希、7D',found:'找到 {0} 筆',none:'找不到符合的選手',typeHint:'輸入至少一個字開始搜尋',
+  finished:'已完賽',byRank:'依名次排',byLane:'依水道排',noOne:'空水道',lv:'級',search:'輸入姓名或班級，例如：陳希、7D',found:'找到 {0} 筆',none:'找不到符合的選手',typeHint:'輸入至少一個字開始搜尋',
   pickCls:'選擇班級',entries:'參賽項目',grade:['七年級','八年級','九年級','十年級','十一年級','十二年級'],top:'前八名',noRes:'成績尚未登錄',noResSub:'比賽成績登錄後，這裡會自動依秒數排出各項目前八名。',
   rulesT:'報名與分組規則',print:'列印本時段',foot:'資料來源：班際游泳賽 Google 試算表「網站資料」（同步 {0}），每分鐘自動重新讀取。頁面不顯示學號與教練評語。',slotN:'{0} 組',pplN:'{0} 人次',hint:'提示：手機可左右滑動時段',goal:'各組完賽進度'},
  en:{title:'KCIS Inter-class Swim Meet',lg:'Fall 2026 · Inter-class Swim Meet',upd:'Updated ',live:'● Live',backup:'Offline copy',home:'Overview',order:'Heat sheet',find:'Find swimmer',class:'By class',event:'By event',allG:'All grades',cmp:'Compare an event',cmpSub:'Swimmers with times are ranked by time; the rest follow by level and entry time.',gap:'Behind 1st',notYet:'Not swum',where:'Session / heat / lane',rank:'Rankings',rules:'Rules',dark:'Dark',light:'Light',
   done:'Heats finished',slots:'Sessions',heats:'Heats',indiv:'Individual starts',relay:'Relay teams',classes:'Classes',week:'Weekly schedule',weekSub:'Tap a session for its heat sheet',
   days:['Mon','Tue','Wed','Thu','Fri'],per:['P1–2','P3–4','P5–6','P7–8'],all:'All events',heat:'Heat {0}',lane:'Lane',cls:'Class',name:'Swimmer',seed:'Entry',res:'Time',rk:'Place',
-  finished:'Finished',noOne:'Empty lane',lv:'Lv',search:'Name or class, e.g. 7D',found:'{0} found',none:'No match',typeHint:'Type a name or class to search',
+  finished:'Finished',byRank:'Sort by place',byLane:'Sort by lane',noOne:'Empty lane',lv:'Lv',search:'Name or class, e.g. 7D',found:'{0} found',none:'No match',typeHint:'Type a name or class to search',
   pickCls:'Choose class',entries:'Events entered',grade:['Grade 7','Grade 8','Grade 9','Grade 10','Grade 11','Grade 12'],top:'Top 8',noRes:'No times yet',noResSub:'Once race times are entered, each event’s top 8 will appear here automatically.',
   rulesT:'Entry & seeding rules',print:'Print session',foot:'Source: the meet’s Google Sheet (synced {0}), re-read every minute. Student IDs and coach notes are not shown.',slotN:'{0} heats',pplN:'{0} starts',hint:'',goal:'Heats finished'}};
 const t=(k,...a)=>{let s=T[st.lang][k];a.forEach((v,i)=>s=s.replace('{'+i+'}',v));return s};
@@ -192,7 +193,9 @@ function build(txt){const rows=parseCSV(txt);const H=rows.shift();const ix=k=>H.
  const slots=[...sm].sort((a,b)=>slotKey(a[0])-slotKey(b[0])).map(([s,em])=>{const e=[...em].map(([n,hm])=>({n,h:[...hm.values()].sort((a,b)=>a.g-b.g).map(h=>(h.l.sort((a,b)=>a[0]-b[0]),h))}));
   const c=[...new Set(e.flatMap(x=>x.h.flatMap(h=>h.l.map(l=>l[1]))))].sort((a,b)=>a.localeCompare(b,'zh',{numeric:true}));return{s,c,e}});
  return{term:CFG.term,updated:upd,slots}}
-function prep(){S=DATA.slots;ALL=[];S.forEach((s,si)=>s.e.forEach(e=>e.h.forEach(h=>h.l.forEach(x=>ALL.push({si,s:s.s,e:e.n,h,g:h.g,lane:x[0],c:x[1],names:x[2],lv:x[3],sd:x[4],res:x[5],rk:x[6]})))));
+function autoRank(h){h.l.forEach(x=>x[7]='');if(!isDone(h))return;const tl=h.l.filter(x=>sec(x[5])!=null).sort((a,b)=>sec(a[5])-sec(b[5]));tl.forEach((x,i)=>{x[7]=String(i&&sec(x[5])===sec(tl[i-1][5])?tl[i-1][7]:i+1)})}
+const showRk=x=>x[6]||x[7]||'';
+function prep(){S=DATA.slots;S.forEach(s=>s.e.forEach(e=>e.h.forEach(autoRank)));ALL=[];S.forEach((s,si)=>s.e.forEach(e=>e.h.forEach(h=>h.l.forEach(x=>ALL.push({si,s:s.s,e:e.n,h,g:h.g,lane:x[0],c:x[1],names:x[2],lv:x[3],sd:x[4],res:x[5],rk:showRk(x)})))));
  nHeats=S.reduce((a,s)=>a+s.e.reduce((b,e)=>b+e.h.length,0),0);nDone=S.reduce((a,s)=>a+s.e.reduce((b,e)=>b+e.h.filter(isDone).length,0),0);
  nRelay=ALL.filter(x=>x.e.includes('接力')).length;nInd=ALL.length-nRelay;CLS=[...new Set(ALL.map(x=>x.c))].sort((a,b)=>grade(a)-grade(b)||a.localeCompare(b,'zh',{numeric:true}))}
 async function load(first){let txt='',live=false;
@@ -234,10 +237,12 @@ function home(){
  document.querySelectorAll('.cell[data-slot]').forEach(a=>a.onclick=()=>{st.slot=+a.dataset.slot;st.ev='all';save()});
  $('#hq').onkeydown=e=>{if(e.key==='Enter'){st.q=e.target.value.trim();location.hash='find'}};
 }
-function laneRows(h,hl){const by={};h.l.forEach(x=>by[x[0]]=x);let o=`<div class="lane hdr"><span>${t('lane')}</span><span class="cls">${t('cls')}</span><span>${t('name')}</span><span class="sd">${t('seed')}</span><span class="rs">${t('res')}</span><span class="rk">${t('rk')}</span></div>`;
- for(let i=1;i<=7;i++){const x=by[i];if(!x){o+=`<div class="lane empty"><span class="ln">${i}</span><span></span><span>${t('noOne')}</span></div>`;continue}
-  const hit=hl&&(x[2].some(n=>n.includes(hl))||x[1]===hl);
-  o+=`<div class="lane${hit?' hit':''}"><span class="ln">${i}</span><span class="cls"><span class="ct">${esc(x[1])}</span></span><span class="nm">${x[2].map(esc).join('<small>・</small>')}</span><span class="sd">${x[3]?x[3]+t('lv')+' ':''}${esc(x[4])}</span><span class="rs">${esc(x[5])}</span><span class="rk">${rank(x[6])}</span></div>`}
+function laneRows(h,hl){const byRank=isDone(h)&&st.lv!=='lane';let o=`<div class="lane hdr"><span>${t('lane')}</span><span class="cls">${t('cls')}</span><span>${t('name')}</span><span class="sd">${t('seed')}</span><span class="rs">${t('res')}</span><span class="rk">${t('rk')}</span></div>`;
+ const row=x=>{const hit=hl&&(x[2].some(n=>n.includes(hl))||x[1]===hl);
+  return `<div class="lane${hit?' hit':''}"><span class="ln">${x[0]}</span><span class="cls"><span class="ct">${esc(x[1])}</span></span><span class="nm">${x[2].map(esc).join('<small>・</small>')}</span><span class="sd">${x[3]?x[3]+t('lv')+' ':''}${esc(x[4])}</span><span class="rs">${esc(x[5])}</span><span class="rk">${rank(showRk(x))}</span></div>`};
+ if(byRank){const k=x=>{const r=parseInt(showRk(x));return isNaN(r)?99:r};return o+[...h.l].sort((a,b)=>k(a)-k(b)||a[0]-b[0]).map(row).join('')}
+ const by={};h.l.forEach(x=>by[x[0]]=x);
+ for(let i=1;i<=7;i++){const x=by[i];o+=x?row(x):`<div class="lane empty"><span class="ln">${i}</span><span></span><span>${t('noOne')}</span></div>`}
  return o}
 function order(){
  st.slot=Math.min(st.slot,S.length-1);const s=S[st.slot];
@@ -247,9 +252,10 @@ function order(){
  <p class="note" style="margin:4px 0 10px">${st.lang==='zh'?'參賽班級：':'Classes: '}${s.c.map(c=>`<span class="ct">${esc(c)}</span>`).join(' ')}</p>
  <div class="pills" id="ep"><button class="pillb s" data-e="all" aria-pressed="${st.ev==='all'}">${t('all')}</button>${s.e.map(e=>`<button class="pillb s" data-e="${esc(e.n)}" aria-pressed="${st.ev===e.n}">${esc(evName(e.n))}</button>`).join('')}</div></section>
  ${evs.map((e,ei)=>`<section class="card ev"><div class="evh"><h2>${esc(evName(e.n))}</h2><span class="mute">${t('slotN',e.h.length)} · ${t('pplN',e.h.reduce((a,h)=>a+h.l.length,0))}</span></div>
-  ${e.h.map(h=>`<div class="heat"><div class="hh"><b>${t('heat',h.g)}</b><span class="mute num">${esc(h.m)}${isDone(h)?` <span class="done">${t('finished')}</span>`:''}</span></div>${laneRows(h,st.hl)}</div>`).join('')}</section>`).join('')}`;
+  ${e.h.map(h=>`<div class="heat"><div class="hh"><b>${t('heat',h.g)}</b><span class="mute num">${isDone(h)?`<button class="lvb" type="button">${st.lv==='lane'?t('byRank'):t('byLane')}</button> `:''}${esc(h.m)}${isDone(h)?` <span class="done">${t('finished')}</span>`:''}</span></div>${laneRows(h,st.hl)}</div>`).join('')}</section>`).join('')}`;
  document.querySelectorAll('#sp .pillb').forEach(b=>b.onclick=()=>{st.slot=+b.dataset.i;st.ev='all';st.hl='';save();order()});
  document.querySelectorAll('#ep .pillb').forEach(b=>b.onclick=()=>{st.ev=b.dataset.e;order()});
+ document.querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{st.lv=st.lv==='lane'?'rank':'lane';save();order()});
  {const sp=$('#sp'),b=sp.querySelector('[aria-pressed=true]');if(b)sp.scrollLeft=b.offsetLeft-sp.clientWidth/2+b.clientWidth/2}
  $('#pr').onclick=()=>{try{print()}catch(e){}};
 }
