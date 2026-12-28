@@ -5,5 +5,11 @@ window.SWIM_CONFIG = {
   // 網頁每隔幾秒重新讀取一次（最少 30）
   refreshSeconds: 60,
   // 顯示在標題下的學期
-  term: '115學年度第1學期'
+  term: '115學年度第1學期',
+  // 獎狀：每個年級、每個項目頒到第幾名
+  awardTop: 8,
+  // 獎狀上的日期與英文學期
+  awardDateZh: '中華民國 116 年 1 月 8 日',
+  awardDateEn: 'Presented on January 8th, 2027',
+  awardTermEn: 'in the 1st semester, 2026-2027.'
 };
