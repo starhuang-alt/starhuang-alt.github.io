@@ -196,6 +196,7 @@ function prep(){S=DATA.slots;ALL=[];S.forEach((s,si)=>s.e.forEach(e=>e.h.forEach
  nHeats=S.reduce((a,s)=>a+s.e.reduce((b,e)=>b+e.h.length,0),0);nDone=S.reduce((a,s)=>a+s.e.reduce((b,e)=>b+e.h.filter(isDone).length,0),0);
  nRelay=ALL.filter(x=>x.e.includes('接力')).length;nInd=ALL.length-nRelay;CLS=[...new Set(ALL.map(x=>x.c))].sort((a,b)=>grade(a)-grade(b)||a.localeCompare(b,'zh',{numeric:true}))}
 async function load(first){let txt='',live=false;
+ try{const c=await (await fetch('config.js?t='+Date.now(),{cache:'no-store'})).text();const m=c.match(/csvUrl:\s*'([^']*)'/);if(m&&m[1])CFG.csvUrl=m[1]}catch(e){}
  if(CFG.csvUrl){try{const r=await fetch(CFG.csvUrl+(CFG.csvUrl.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(r.ok){txt=await r.text();live=true}}catch(e){}}
  if(!txt&&first){try{txt=await (await fetch('snapshot.csv',{cache:'no-store'})).text()}catch(e){}}
  if(!txt)return;if(txt===RAWTXT&&live===LIVE)return;
