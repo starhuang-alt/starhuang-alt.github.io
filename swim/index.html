@@ -117,6 +117,7 @@ a.cell:hover{transform:translateY(-2px);border-color:var(--sw)}
 .lane .rk{text-align:center}
 .medal{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font:700 14px Oswald,sans-serif;background:var(--soft)}
 .m1{background:#f2c230;color:#3a2a00}.m2{background:#c9d2da;color:#26313a}.m3{background:#d99a62;color:#3b2210}
+.subt{font:500 12px "Noto Sans TC",sans-serif;background:var(--rps);color:var(--rp);border-radius:6px;padding:1px 6px;white-space:nowrap}
 .lane.hit{background:var(--rps)}
 .hdr{font-size:12px;color:var(--mute);padding-block:6px;background:var(--card)}
 .hdr .sd,.hdr .rs{font:12px "Noto Sans TC",sans-serif;text-align:right}
@@ -182,14 +183,14 @@ function splitRelay(c,s,known){s=s.trim();if(/\s/.test(s)&&!/[A-Za-z]/.test(s))r
  while(i<s.length){const h=ns.find(n=>s.startsWith(n,i));if(h){if(buf.trim())out.push(buf.trim());buf='';out.push(h);i+=h.length}else buf+=s[i++]}
  if(buf.trim())out.push(buf.trim());const r=[];out.forEach(x=>{if(/^\(?IB\)?$/.test(x)&&r.length)r[r.length-1]+='(IB)';else r.push(x)});return r.length>=2?r:[s]}
 function build(txt){const rows=parseCSV(txt);const H=rows.shift();const ix=k=>H.indexOf(k);
- const I={s:ix('時段'),e:ix('項目'),g:ix('組別'),m:ix('場次'),l:ix('水道'),c:ix('班級'),n:ix('選手'),lv:ix('級數'),sd:ix('報名成績'),r:ix('比賽成績'),k:ix('名次'),u:ix('同步時間')};
+ const I={s:ix('時段'),e:ix('項目'),g:ix('組別'),m:ix('場次'),l:ix('水道'),c:ix('班級'),n:ix('選手'),lv:ix('級數'),sd:ix('報名成績'),r:ix('比賽成績'),k:ix('名次'),u:ix('同步時間'),x:ix('異動')};
  if(I.s<0||I.e<0||I.l<0)throw new Error('欄位不符');
  const known={};rows.forEach(r=>{if(!r[I.e].includes('接力'))(known[r[I.c]]??=new Set).add(r[I.n].trim())});
  const sm=new Map();let upd='';
  rows.forEach(r=>{if(r[I.u])upd=r[I.u];const sl=r[I.s].trim();if(!sl)return;
   if(!sm.has(sl))sm.set(sl,new Map());const em=sm.get(sl);const e=r[I.e].trim();if(!em.has(e))em.set(e,new Map());const hm=em.get(e);const g=+r[I.g]||1;
   if(!hm.has(g))hm.set(g,{m:r[I.m],g,l:[]});const nm=r[I.n].trim();
-  hm.get(g).l.push([+r[I.l],r[I.c].trim(),e.includes('接力')?splitRelay(r[I.c].trim(),nm,known):[nm],r[I.lv]?+r[I.lv]:null,r[I.sd]||'',(r[I.r]||'').trim(),(r[I.k]||'').trim()])});
+  hm.get(g).l.push([+r[I.l],r[I.c].trim(),e.includes('接力')?splitRelay(r[I.c].trim(),nm,known):[nm],r[I.lv]?+r[I.lv]:null,r[I.sd]||'',(r[I.r]||'').trim(),(r[I.k]||'').trim(),'',I.x>=0?(r[I.x]||'').trim():''])});
  const slots=[...sm].sort((a,b)=>slotKey(a[0])-slotKey(b[0])).map(([s,em])=>{const e=[...em].map(([n,hm])=>({n,h:[...hm.values()].sort((a,b)=>a.g-b.g).map(h=>(h.l.sort((a,b)=>a[0]-b[0]),h))}));
   const c=[...new Set(e.flatMap(x=>x.h.flatMap(h=>h.l.map(l=>l[1]))))].sort((a,b)=>a.localeCompare(b,'zh',{numeric:true}));return{s,c,e}});
  return{term:CFG.term,updated:upd,slots}}
@@ -240,7 +241,7 @@ function home(){
 }
 function laneRows(h,hl){const byRank=isDone(h)&&st.lv!=='lane';let o=`<div class="lane hdr"><span>${t('lane')}</span><span class="cls">${t('cls')}</span><span>${t('name')}</span><span class="sd">${t('seed')}</span><span class="rs">${t('res')}</span><span class="rk">${t('grk')}</span></div>`;
  const row=x=>{const hit=hl&&(x[2].some(n=>n.includes(hl))||x[1]===hl);
-  return `<div class="lane${hit?' hit':''}"><span class="ln">${x[0]}</span><span class="cls"><span class="ct">${esc(x[1])}</span></span><span class="nm">${x[2].map(esc).join('<small>・</small>')}</span><span class="sd">${x[3]?x[3]+t('lv')+' ':''}${esc(x[4])}</span><span class="rs">${esc(x[5])}</span><span class="rk">${rank(showRk(x))}</span></div>`};
+  return `<div class="lane${hit?' hit':''}"><span class="ln">${x[0]}</span><span class="cls"><span class="ct">${esc(x[1])}</span></span><span class="nm">${x[2].map(esc).join('<small>・</small>')}${x[8]?` <span class="subt">${esc(st.lang==='zh'?x[8]:(x[8]==='換人'?'Sub':'Added'))}</span>`:''}</span><span class="sd">${x[3]?x[3]+t('lv')+' ':''}${esc(x[4])}</span><span class="rs">${esc(x[5])}</span><span class="rk">${rank(showRk(x))}</span></div>`};
  if(byRank){const k=x=>{const r=parseInt(showRk(x));return isNaN(r)?99:r};return o+[...h.l].sort((a,b)=>k(a)-k(b)||a[0]-b[0]).map(row).join('')}
  const by={};h.l.forEach(x=>by[x[0]]=x);
  for(let i=1;i<=7;i++){const x=by[i];o+=x?row(x):`<div class="lane empty"><span class="ln">${i}</span><span></span><span>${t('noOne')}</span></div>`}
