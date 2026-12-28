@@ -118,8 +118,6 @@ a.cell:hover{transform:translateY(-2px);border-color:var(--sw)}
 .medal{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font:700 14px Oswald,sans-serif;background:var(--soft)}
 .m1{background:#f2c230;color:#3a2a00}.m2{background:#c9d2da;color:#26313a}.m3{background:#d99a62;color:#3b2210}
 .dlb{display:flex;gap:8px;flex-wrap:wrap}.tbtn.dl{background:var(--sw);color:#fff}.tbtn.dl[data-f=csv]{background:var(--card);color:var(--sw)}.tbtn:disabled{opacity:.6}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pill);color:var(--pillink);padding:12px 18px;border-radius:14px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:20}#toast.on{opacity:1}
-.tbtn.aw{background:var(--rp);color:#fff}
 .subt{font:500 12px "Noto Sans TC",sans-serif;background:var(--rps);color:var(--rp);border-radius:6px;padding:1px 6px;white-space:nowrap}
 .lane.hit{background:var(--rps)}
 .hdr{font-size:12px;color:var(--mute);padding-block:6px;background:var(--card)}
@@ -155,7 +153,7 @@ td.r,th.r{text-align:right}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CFG=Object.assign({csvUrl:'',refreshSeconds:60,term:'115學年度第1學期',awardTop:8,awardDateZh:'中華民國 116 年 1 月 8 日',awardDateEn:'Presented on January 8th, 2027',awardTermEn:'in the 1st semester, 2026-2027.'},window.SWIM_CONFIG||{});
+const CFG=Object.assign({csvUrl:'',refreshSeconds:60,term:'115學年度第1學期'},window.SWIM_CONFIG||{});
 const st={lang:'zh',slot:0,ev:'all',q:'',cls:'',grade:7};
 try{Object.assign(st,JSON.parse(localStorage.getItem('kcswim')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('kcswim',JSON.stringify({lang:st.lang,slot:st.slot,cls:st.cls,grade:st.grade,evt:st.evt,eg:st.eg,lv:st.lv}))}catch(e){}};
@@ -163,13 +161,13 @@ const T={
  zh:{title:'康橋班際游泳賽戰情板',lg:CFG.term+'｜班際游泳賽',upd:'最後更新 ',live:'● 即時連線',backup:'備份資料',home:'總覽',order:'秩序冊',find:'找選手',class:'班級',event:'項目',allG:'全部年級',cmp:'同項目比較',cmpSub:'有比賽成績的依秒數排序；還沒比賽的依級數與報名成績排在後面。',gap:'與第一名差距',notYet:'尚未比賽',where:'時段／組／水道',rank:'成績榜',rules:'比賽規則',dark:'深色',light:'淺色',
   done:'已完賽組數',slots:'比賽時段',heats:'賽程組數',indiv:'個人賽人次',relay:'接力隊數',classes:'參賽班級',week:'一週賽程',weekSub:'點時段看該節秩序冊',
   days:['星期一','星期二','星期三','星期四','星期五'],per:['第1–2節','第3–4節','第5–6節','第7–8節'],all:'全部項目',heat:'第{0}組',lane:'水道',cls:'班級',name:'選手',seed:'報名成績',res:'比賽成績',rk:'名次',
-  finished:'已完賽',grk:'年級名次',dlX:'下載成績 Excel',awG:'獎狀（本年級）',awA:'獎狀（全部）',awNone:'這個範圍還沒有得獎名單，請等成績登錄後再下載。',dlC:'CSV',dlWait:'準備中…',rkNote:'名次＝同一項目、同一年級所有組別合併比秒數；有新成績進來會自動更新。',byRank:'依名次排',byLane:'依水道排',noOne:'空水道',lv:'級',search:'輸入姓名或班級，例如：陳希、7D',found:'找到 {0} 筆',none:'找不到符合的選手',typeHint:'輸入至少一個字開始搜尋',
+  finished:'已完賽',grk:'年級名次',dlX:'下載成績 Excel',dlC:'CSV',dlWait:'準備中…',rkNote:'名次＝同一項目、同一年級所有組別合併比秒數；有新成績進來會自動更新。',byRank:'依名次排',byLane:'依水道排',noOne:'空水道',lv:'級',search:'輸入姓名或班級，例如：陳希、7D',found:'找到 {0} 筆',none:'找不到符合的選手',typeHint:'輸入至少一個字開始搜尋',
   pickCls:'選擇班級',entries:'參賽項目',grade:['七年級','八年級','九年級','十年級','十一年級','十二年級'],top:'前八名',noRes:'成績尚未登錄',noResSub:'比賽成績登錄後，這裡會自動依秒數排出各項目前八名。',
   rulesT:'報名與分組規則',print:'列印本時段',foot:'資料來源：班際游泳賽 Google 試算表「網站資料」（同步 {0}），每分鐘自動重新讀取。頁面不顯示學號與教練評語。',slotN:'{0} 組',pplN:'{0} 人次',hint:'提示：手機可左右滑動時段',goal:'各組完賽進度'},
  en:{title:'KCIS Inter-class Swim Meet',lg:'Fall 2026 · Inter-class Swim Meet',upd:'Updated ',live:'● Live',backup:'Offline copy',home:'Overview',order:'Heat sheet',find:'Find swimmer',class:'By class',event:'By event',allG:'All grades',cmp:'Compare an event',cmpSub:'Swimmers with times are ranked by time; the rest follow by level and entry time.',gap:'Behind 1st',notYet:'Not swum',where:'Session / heat / lane',rank:'Rankings',rules:'Rules',dark:'Dark',light:'Light',
   done:'Heats finished',slots:'Sessions',heats:'Heats',indiv:'Individual starts',relay:'Relay teams',classes:'Classes',week:'Weekly schedule',weekSub:'Tap a session for its heat sheet',
   days:['Mon','Tue','Wed','Thu','Fri'],per:['P1–2','P3–4','P5–6','P7–8'],all:'All events',heat:'Heat {0}',lane:'Lane',cls:'Class',name:'Swimmer',seed:'Entry',res:'Time',rk:'Place',
-  finished:'Finished',grk:'Grade place',dlX:'Download results (Excel)',awG:'Certificates (this grade)',awA:'Certificates (all)',awNone:'No winners yet in this range — try again once times are entered.',dlC:'CSV',dlWait:'Preparing…',rkNote:'Place = rank by time among all swimmers of the same grade in this event, across every heat; updates as new times come in.',byRank:'Sort by place',byLane:'Sort by lane',noOne:'Empty lane',lv:'Lv',search:'Name or class, e.g. 7D',found:'{0} found',none:'No match',typeHint:'Type a name or class to search',
+  finished:'Finished',grk:'Grade place',dlX:'Download results (Excel)',dlC:'CSV',dlWait:'Preparing…',rkNote:'Place = rank by time among all swimmers of the same grade in this event, across every heat; updates as new times come in.',byRank:'Sort by place',byLane:'Sort by lane',noOne:'Empty lane',lv:'Lv',search:'Name or class, e.g. 7D',found:'{0} found',none:'No match',typeHint:'Type a name or class to search',
   pickCls:'Choose class',entries:'Events entered',grade:['Grade 7','Grade 8','Grade 9','Grade 10','Grade 11','Grade 12'],top:'Top 8',noRes:'No times yet',noResSub:'Once race times are entered, each event’s top 8 will appear here automatically.',
   rulesT:'Entry & seeding rules',print:'Print session',foot:'Source: the meet’s Google Sheet (synced {0}), re-read every minute. Student IDs and coach notes are not shown.',slotN:'{0} heats',pplN:'{0} starts',hint:'',goal:'Heats finished'}};
 const t=(k,...a)=>{let s=T[st.lang][k];a.forEach((v,i)=>s=s.replace('{'+i+'}',v));return s};
@@ -286,7 +284,7 @@ function ranks(){
  const r=ALL.filter(x=>grade(x.c)===st.grade&&sec(x.res)!=null);
  const blocks=evs.map(e=>{const l=r.filter(x=>x.e===e).sort((a,b)=>sec(a.res)-sec(b.res)).slice(0,8);if(!l.length)return'';
   return `<section class="card"><h3 style="margin-bottom:8px">${esc(evName(e))}</h3><table><thead><tr><th>${t('rk')}</th><th>${t('name')}</th><th>${t('cls')}</th><th class="r">${t('res')}</th></tr></thead><tbody>${l.map((x,i)=>`<tr><td>${rank(String(i+1))}</td><td><b>${x.names.map(esc).join('・')}</b></td><td><span class="ct">${esc(x.c)}</span></td><td class="r num">${esc(x.res)}</td></tr>`).join('')}</tbody></table></section>`}).join('');
- $('#view').innerHTML=`<section class="card"><div class="chd"><h2>${t('rank')} · ${t('top')}</h2><div class="dlb"><button class="tbtn aw" data-a="g" type="button">${t('awG')}</button><button class="tbtn aw" data-a="all" type="button">${t('awA')}</button><button class="tbtn dl" data-f="xlsx" type="button">${t('dlX')}</button><button class="tbtn dl" data-f="csv" type="button">${t('dlC')}</button></div></div><div class="pills">${gs.map(g=>`<button class="pillb" data-g="${g}" aria-pressed="${g===st.grade}">${t('grade')[g-7]}</button>`).join('')}</div></section>
+ $('#view').innerHTML=`<section class="card"><div class="chd"><h2>${t('rank')} · ${t('top')}</h2><div class="dlb"><button class="tbtn dl" data-f="xlsx" type="button">${t('dlX')}</button><button class="tbtn dl" data-f="csv" type="button">${t('dlC')}</button></div></div><div class="pills">${gs.map(g=>`<button class="pillb" data-g="${g}" aria-pressed="${g===st.grade}">${t('grade')[g-7]}</button>`).join('')}</div></section>
  ${blocks?`<div class="g2">${blocks}</div>`:`<section class="card empty2"><b>0</b>${t('noRes')}<p class="note">${t('noResSub')}</p></section>`}`;
  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{st.grade=+b.dataset.g;save();ranks()});
 }
@@ -319,33 +317,9 @@ $('#langBtn').onclick=()=>{st.lang=st.lang==='zh'?'en':'zh';save();chrome();rout
 $('#themeBtn').onclick=()=>{const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark';chrome()};
 addEventListener('hashchange',()=>{route();scrollTo({top:0})});
 document.addEventListener('click',e=>{const b=e.target.closest('.dl');if(b)download(b.dataset.f,b)});
-document.addEventListener('click',e=>{const b=e.target.closest('.aw');if(b)makeAwards(b.dataset.a==='g'?st.grade:0,b)});
-const ZHN=['','一','二','三','四','五','六','七','八','九','十'],ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
-function awardEvent(n){const m=n.match(/(\d+)公尺(.+?)(?:（(.)）)?$/);if(!m)return[n,n];const zh=(m[3]?(m[3]==='男'?'男子':'女子'):'')+m[1]+'公尺'+m[2];
- const en=(m[3]?(m[3]==='男'?"Boys' ":"Girls' "):'')+m[1]+'m '+(EV[m[2]]||m[2]);return[zh,en]}
-function winners(g){const evs=[...new Set(S.flatMap(s=>s.e.map(e=>e.n)))];const top=+CFG.awardTop||8,out=[];
- S.forEach(s=>s.e.forEach(e=>e.h.forEach(h=>h.l.forEach(l=>{const r=parseInt(l[7]);const gr=grade(l[1]);if(r&&r<=top&&(!g||gr===g))out.push({gr,ei:evs.indexOf(e.n),e:e.n,r,c:l[1],names:l[2],en:l[9]||''})}))));
- return out.sort((a,b)=>a.gr-b.gr||a.ei-b.ei||a.r-b.r||a.c.localeCompare(b.c))}
-const xesc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-async function makeAwards(g,btn){const list=winners(g);if(!list.length){alert2(t('awNone'));return}
- const old=btn.textContent;btn.textContent=t('dlWait');btn.disabled=true;
- try{if(!window.JSZip)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
-  const zip=await JSZip.loadAsync(await (await fetch('award-template.docx',{cache:'no-store'})).arrayBuffer());
-  const doc=await zip.file('word/document.xml').async('string');const a=doc.indexOf('<w:body>')+8,b=doc.lastIndexOf('<w:sectPr');
-  const tpl=doc.slice(a,b).replace(/<w:bookmark(Start|End)[^>]*\/>/g,'').replace(/ w14:(paraId|textId)="[^"]*"/g,'');
-  const pages=list.map((w,i)=>{const[ez,ee]=awardEvent(w.e);const relay=w.e.includes('接力');
-   const nm=relay?w.c+' '+w.names.join('、'):w.c+w.names[0],nmEn=w.c+' '+(w.en||w.names.join(', '));
-   const v={NAME_ZH:nm,TERM_ZH:CFG.term,EVENT_ZH:ez,PLACE_ZH:'第'+(ZHN[w.r]||w.r)+'名',DATE_ZH:CFG.awardDateZh,NAME_EN:nmEn,
-    PLACE_EN:'won '+ord(w.r)+' Place in '+ee,COMP_EN:'in the Inter-Class Swimming Competition',TERM_EN:CFG.awardTermEn,DATE_EN:CFG.awardDateEn};
-   let x=tpl.replace(/\{\{(\w+)\}\}/g,(m,k)=>k in v?xesc(v[k]):m);if(i)x=x.replace('<w:pPr>','<w:pPr><w:pageBreakBefore/>');return x});
-  zip.file('word/document.xml',doc.slice(0,a)+pages.join('')+doc.slice(b));
-  const blob=await zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
-  saveFile(blob,'班際游泳賽獎狀_'+(g?t('grade')[g-7]:'全部')+'_'+list.length+'張.docx')}
- catch(e){alert2('獎狀產生失敗：'+e.message)}finally{btn.textContent=old;btn.disabled=false}}
-function alert2(msg){let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=msg;d.className='on';clearTimeout(d._t);d._t=setTimeout(()=>d.className='',4000)}
 function resultRows(){const evs=[...new Set(S.flatMap(s=>s.e.map(e=>e.n)))];
- const H=['年級','項目','年級名次','班級','選手','比賽成績','名次／備註','報名成績','時段','組別','水道','異動'];
- const rows=ALL.map(x=>{const lane=x.h.l.find(l=>l[0]===x.lane)||[];return{g:grade(x.c),ei:evs.indexOf(x.e),r:parseInt(lane[7])||9999,v:[t('grade')[grade(x.c)-7]||'',x.e,lane[7]?+lane[7]:'',x.c,x.names.join('、'),x.res,lane[6]||'',(x.lv?x.lv+'級 ':'')+(x.sd||''),x.s,x.g,x.lane,lane[8]||'']}});
+ const H=['年級','項目','年級名次','班級','選手','英文姓名','比賽成績','名次／備註','報名成績','時段','組別','水道','異動'];
+ const rows=ALL.map(x=>{const lane=x.h.l.find(l=>l[0]===x.lane)||[];return{g:grade(x.c),ei:evs.indexOf(x.e),r:parseInt(lane[7])||9999,v:[t('grade')[grade(x.c)-7]||'',x.e,lane[7]?+lane[7]:'',x.c,x.names.join('、'),lane[9]||'',x.res,lane[6]||'',(x.lv?x.lv+'級 ':'')+(x.sd||''),x.s,x.g,x.lane,lane[8]||'']}});
  rows.sort((a,b)=>a.g-b.g||a.ei-b.ei||a.r-b.r);return{H,rows}}
 function saveFile(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 async function download(f,btn){const{H,rows}=resultRows();const stamp=(DATA.updated||'').replace(/[^0-9]/g,'').slice(0,12)||'now';const base='班際游泳賽成績_'+stamp;
@@ -353,7 +327,7 @@ async function download(f,btn){const{H,rows}=resultRows();const stamp=(DATA.upda
   saveFile(new Blob(['\ufeff'+[H,...rows.map(r=>r.v)].map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}),base+'.csv');return}
  const old=btn.textContent;btn.textContent=t('dlWait');btn.disabled=true;
  try{if(!window.XLSX)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
-  const wb=XLSX.utils.book_new();const add=(name,list)=>{const ws=XLSX.utils.aoa_to_sheet([H,...list.map(r=>r.v)]);ws['!cols']=[6,20,8,7,22,10,10,16,14,6,6,8].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,name)};
+  const wb=XLSX.utils.book_new();const add=(name,list)=>{const ws=XLSX.utils.aoa_to_sheet([H,...list.map(r=>r.v)]);ws['!cols']=[6,20,8,7,22,20,10,10,16,14,6,6,8].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,name)};
   add('全部',rows);[...new Set(rows.map(r=>r.g))].filter(Boolean).forEach(g=>add(t('grade')[g-7]||('G'+g),rows.filter(r=>r.g===g)));
   XLSX.writeFile(wb,base+'.xlsx')}
  catch(e){download('csv',btn)}finally{btn.textContent=old;btn.disabled=false}}
