@@ -1,7 +1,7 @@
 // 青山校區水上運動會戰情板設定（接手老師只需要改這個檔案）
 window.SWIM_CONFIG = {
   // Google 試算表「成績登錄」→ 檔案 → 共用 → 發佈到網路 → 選「成績登錄」工作表、逗號分隔值 (.csv) 後的網址
-  csvUrl: '',
+  csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR-kRv06Poe42U1hNl-P8Cef2wDZFIRQaKQCAGJsi3UBG_PunWEDkd1-_gknSzEouIwCHjixIbFj4gn/pub?output=csv',
   // 網頁每隔幾秒重新讀取一次（最少 30）
   refreshSeconds: 60,
   // 顯示在標題下的比賽名稱
