@@ -236,7 +236,7 @@ function home(){
  const pct=nHeats?Math.round(nDone/nHeats*100):0;
  const evList=[];S.forEach((sl,si)=>sl.e.forEach(e=>evList.push({si,sl:sl.s,e})));
  const item=({si,e})=>{const hs=e.h,dn=hs.filter(isDone).length,n=hs.reduce((a,h)=>a+h.l.length,0);
-  return `<a class="prog" href="#order" data-slot="${si}" data-e="${esc(e.n)}"><span class="no num">${esc(NO[e.n]||'')}</span><span class="pn"><b>${esc(evName(e.n))}</b><small>${t('slotN',hs.length)} · ${e.n.includes('接力')?t('relay')+' '+n:t('pplN',n)}${dn?' · '+t('finished')+' '+dn:''}</small></span><span class="mini"><i style="width:${hs.length?dn/hs.length*100:0}%"></i></span></a>`};
+  return `<a class="prog" href="#order" data-slot="${si}" data-e="${esc(e.n)}"><span class="no num">${esc(String(NO[e.n]||'').padStart(2,'0'))}</span><span class="pn"><b>${esc(evName(e.n))}</b><small>${t('slotN',hs.length)} · ${e.n.includes('接力')?t('relay')+' '+n:t('pplN',n)}${dn?' · '+t('finished')+' '+dn:''}</small></span><span class="mini"><i style="width:${hs.length?dn/hs.length*100:0}%"></i></span></a>`};
  $('#view').innerHTML=`
  <section class="card hero">${poolSvg()}
   <div><div class="lab">${t('done')}</div><div class="big num">${nDone}<small>/ ${nHeats}</small></div><div class="meter"><i style="width:${pct}%"></i></div>
