@@ -10,5 +10,9 @@ window.SWIM_CONFIG = {
   lanes: 8,
   // 名次積分（第 1 名到第 8 名）與接力參賽分
   points: [9, 7, 6, 5, 4, 3, 2, 1],
-  relayEntry: 4
+  relayEntry: 4,
+  // 自動編排：個人賽水道（快→慢），組數依報名人數＝人數 ÷ 水道數（無條件進位）
+  laneOrder: '4,5,3,6,2,1',
+  // 接力水道（每班一隊，抽籤）
+  relayLaneOrder: '4,5,3,6,2,7,1,8'
 };

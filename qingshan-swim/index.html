@@ -88,6 +88,11 @@ a.cell:hover{transform:translateY(-2px);border-color:var(--sw)}
 .mini{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:auto}.mini i{display:block;height:100%;background:var(--aq)}
 .cell .st{font-size:12px;color:var(--mute)}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.week{grid-template-columns:1fr}.week .h,.week .p.e{display:none}.cell.none{display:none}.week .p{margin-top:6px;font-weight:700;color:var(--ink)}}
+.plan-in{display:grid;gap:12px}.plan-in textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--soft);color:var(--ink);font:14px/1.5 ui-monospace,monospace}
+.plan-in label{font-weight:700}.plan-in input[type=text]{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--soft);color:var(--ink);font:500 15px Oswald,"Noto Sans TC",sans-serif;min-height:44px;width:12em}
+.prow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.warn{margin:0;padding-left:1.2em}.warn li{margin:2px 0}.warn .e{color:var(--rp);font-weight:700}
+.pev{border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px}.pev h3{font-size:17px}.pev .hs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:8px}
+.ph{background:var(--soft);border-radius:12px;padding:8px 10px;font-size:14px}.ph b.t{display:block;margin-bottom:4px}.ph div{display:grid;grid-template-columns:2em 3.4em 1fr 4.6em;gap:6px}.ph .ln{font:700 15px Oswald,sans-serif;color:var(--sw)}.ph .sd{color:var(--mute);text-align:right}
 </style>
 <main class="wrap" id="view" aria-live="polite"><section class="card empty2">資料載入中…</section></main>
 
@@ -163,13 +168,13 @@ const st={lang:'zh',slot:0,ev:'all',q:'',cls:'',grade:3,sg:3};
 try{Object.assign(st,JSON.parse(localStorage.getItem('kcswim-qs')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('kcswim-qs',JSON.stringify({lang:st.lang,slot:st.slot,cls:st.cls,grade:st.grade,evt:st.evt,eg:st.eg,lv:st.lv,sg:st.sg}))}catch(e){}};
 const T={
- zh:{title:'青山校區水上運動會戰情板',lg:CFG.term,score:'班級總錦標',records:'大會紀錄',newRec:'破紀錄',recSub:'紅色標示＝本屆成績已打破紀錄（三、四年級分開）。',scoreSub:'積分＝個人賽與接力前八名（9、7、6、5、4、3、2、1 分）＋參賽人次（個人每項 1 分、接力每隊 4 分，有實際出賽才計）。同分比金牌數。',pts:'積分',indPts:'個人名次分',relPts:'接力名次分',partPts:'參賽分',gold:'金牌',total:'總分',draw:'抽籤後公布',sess:'今日賽程',sessSub:'點項目看該項秩序冊',evNo:'項次',upd:'最後更新 ',live:'● 即時連線',backup:'備份資料',home:'總覽',order:'秩序冊',find:'找選手',class:'班級',event:'項目',allG:'全部年級',cmp:'同項目比較',cmpSub:'有比賽成績的依秒數排序；三、四年級名次分開計算，可用年級篩選。',gap:'與第一名差距',notYet:'尚未比賽',where:'時段／組／水道',rank:'成績榜',rules:'比賽規則',dark:'深色',light:'淺色',
+ zh:{title:'青山校區水上運動會戰情板',lg:CFG.term,score:'班級總錦標',records:'大會紀錄',newRec:'破紀錄',recSub:'紅色標示＝本屆成績已打破紀錄（三、四年級分開）。',scoreSub:'積分＝個人賽與接力前八名（9、7、6、5、4、3、2、1 分）＋參賽人次（個人每項 1 分、接力每隊 4 分，有實際出賽才計）。同分比金牌數。',pts:'積分',indPts:'個人名次分',relPts:'接力名次分',partPts:'參賽分',gold:'金牌',total:'總分',draw:'抽籤後公布',sess:'今日賽程',sessSub:'點項目看該項秩序冊',evNo:'項次',upd:'最後更新 ',live:'● 即時連線',backup:'備份資料',home:'總覽',order:'秩序冊',find:'找選手',class:'班級',event:'項目',allG:'全部年級',cmp:'同項目比較',cmpSub:'有比賽成績的依秒數排序；三、四年級名次分開計算，可用年級篩選。',gap:'與第一名差距',notYet:'尚未比賽',where:'時段／組／水道',rank:'成績榜',rules:'比賽規則',plan:'賽程編排',dark:'深色',light:'淺色',
   done:'已完賽組數',slots:'比賽時段',heats:'賽程組數',indiv:'個人賽人次',relay:'接力隊數',classes:'參賽班級',week:'今日賽程',weekSub:'點項目看該項秩序冊',
   days:['星期一','星期二','星期三','星期四','星期五'],per:['第1–2節','第3–4節','第5–6節','第7–8節'],all:'全部項目',heat:'第{0}組',lane:'水道',cls:'班級',name:'選手',seed:'報名成績',res:'比賽成績',rk:'名次',
   finished:'已完賽',grk:'年級名次',dlX:'下載成績 Excel',dlC:'CSV',dlWait:'準備中…',rkNote:'名次＝同一項目、同一年級所有組別合併比秒數；有新成績進來會自動更新。',byRank:'依名次排',byLane:'依水道排',noOne:'空水道',lv:'級',search:'輸入姓名或班級，例如：張喬涵、305',found:'找到 {0} 筆',none:'找不到符合的選手',typeHint:'輸入至少一個字開始搜尋',
   pickCls:'選擇班級',entries:'參賽項目',grade:['七年級','八年級','九年級','十年級','十一年級','十二年級'],top:'前八名',noRes:'成績尚未登錄',noResSub:'比賽成績登錄後，這裡會自動依秒數排出各項目前八名。',
   rulesT:'競賽辦法',print:'列印本時段',foot:'資料來源：青山校區水上運動會 Google 試算表「成績登錄」（讀取 {0}），每分鐘自動重新讀取。',slotN:'{0} 組',pplN:'{0} 人次',hint:'提示：手機可左右滑動時段',goal:'各組完賽進度'},
- en:{title:'Qingshan Campus Swim Meet',lg:'Grades 3–4 Swimming Carnival',score:'Class standings',records:'Meet records',newRec:'New record',recSub:'Red = broken at this meet (grades 3 and 4 kept separately).',scoreSub:'Points = top 8 in individual events and relays (9, 7, 6, 5, 4, 3, 2, 1) + participation (1 per individual start, 4 per relay team, only if they swam). Ties go to more gold medals.',pts:'Points',indPts:'Individual places',relPts:'Relay places',partPts:'Participation',gold:'Golds',total:'Total',draw:'Lanes by draw',sess:'Today’s programme',sessSub:'Tap an event for its heat sheet',evNo:'No.',upd:'Updated ',live:'● Live',backup:'Offline copy',home:'Overview',order:'Heat sheet',find:'Find swimmer',class:'By class',event:'By event',allG:'All grades',cmp:'Compare an event',cmpSub:'Swimmers with times are ranked by time; the rest follow by level and entry time.',gap:'Behind 1st',notYet:'Not swum',where:'Session / heat / lane',rank:'Rankings',rules:'Rules',dark:'Dark',light:'Light',
+ en:{title:'Qingshan Campus Swim Meet',lg:'Grades 3–4 Swimming Carnival',score:'Class standings',records:'Meet records',newRec:'New record',recSub:'Red = broken at this meet (grades 3 and 4 kept separately).',scoreSub:'Points = top 8 in individual events and relays (9, 7, 6, 5, 4, 3, 2, 1) + participation (1 per individual start, 4 per relay team, only if they swam). Ties go to more gold medals.',pts:'Points',indPts:'Individual places',relPts:'Relay places',partPts:'Participation',gold:'Golds',total:'Total',draw:'Lanes by draw',sess:'Today’s programme',sessSub:'Tap an event for its heat sheet',evNo:'No.',upd:'Updated ',live:'● Live',backup:'Offline copy',home:'Overview',order:'Heat sheet',find:'Find swimmer',class:'By class',event:'By event',allG:'All grades',cmp:'Compare an event',cmpSub:'Swimmers with times are ranked by time; the rest follow by level and entry time.',gap:'Behind 1st',notYet:'Not swum',where:'Session / heat / lane',rank:'Rankings',rules:'Rules',plan:'Seeding',dark:'Dark',light:'Light',
   done:'Heats finished',slots:'Sessions',heats:'Heats',indiv:'Individual starts',relay:'Relay teams',classes:'Classes',week:'Today’s programme',weekSub:'Tap an event for its heat sheet',
   days:['Mon','Tue','Wed','Thu','Fri'],per:['P1–2','P3–4','P5–6','P7–8'],all:'All events',heat:'Heat {0}',lane:'Lane',cls:'Class',name:'Swimmer',seed:'Entry',res:'Time',rk:'Place',
   finished:'Finished',grk:'Grade place',dlX:'Download results (Excel)',dlC:'CSV',dlWait:'Preparing…',rkNote:'Place = rank by time among all swimmers of the same grade in this event, across every heat; updates as new times come in.',byRank:'Sort by place',byLane:'Sort by lane',noOne:'Empty lane',lv:'Lv',search:'Name or class, e.g. 305',found:'{0} found',none:'No match',typeHint:'Type a name or class to search',
@@ -221,10 +226,10 @@ async function load(first){let txt='',live=false;
  const f=document.getElementById('q');if(!first&&f&&document.activeElement===f){f.dispatchEvent(new Event('input'));return}route()}
 const rank=x=>{const n=parseInt(x);return n>=1&&n<=3?`<span class="medal m${n}">${n}</span>`:x?`<span class="medal">${esc(x)}</span>`:''};
 
-const tabs=['home','order','find','class','event','rank','score','records','rules'];
+const tabs=['home','order','find','class','event','rank','score','records','rules','plan'];
 function route(){const r=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'home';
  $('#tabs').innerHTML=tabs.map(k=>`<a href="#${k}"${k===r?' aria-current="page"':''}>${t(k)}</a>`).join('');
- ({home,order,find,class:byClass,event:byEvent,rank:ranks,score,records,rules})[r]();}
+ ({home,order,find,class:byClass,event:byEvent,rank:ranks,score,records,rules,plan})[r]();}
 function chrome(){document.documentElement.lang=st.lang==='zh'?'zh-Hant':'en';$('#ttl').textContent=t('title');$('#lg').textContent=t('lg');$('#upd').textContent=(LIVE?t('live'):t('backup'))+' · '+t('upd')+(DATA.updated||'—');$('#upd').className=LIVE?'on':'';
  $('#langBtn').textContent=st.lang==='zh'?'EN':'中文';const d=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);$('#themeTx').textContent=d?t('light'):t('dark');
  $('#foot').textContent=t('foot',DATA.updated||'—');document.title=t('title')}
@@ -365,6 +370,77 @@ async function download(f,btn){const{H,rows}=resultRows();const stamp=(DATA.upda
   add('全部',rows);[...new Set(rows.map(r=>r.g))].filter(Boolean).forEach(g=>add(gName(g)||('G'+g),rows.filter(r=>r.g===g)));
   XLSX.writeFile(wb,base+'.xlsx')}
  catch(e){download('csv',btn)}finally{btn.textContent=old;btn.disabled=false}}
+
+/* ===== 賽程編排：報名表 → 依人數分組 → 依報名成績排水道（同班際游泳賽排程規則） ===== */
+const PL={raw:'',rows:null,lo:String(CFG.laneOrder||'4,5,3,6,2,1'),ro:String(CFG.relayLaneOrder||'4,5,3,6,2,7,1,8'),seed:1,out:null};
+const lanesOf=s=>[...new Set(String(s).split(/[^0-9]+/).filter(Boolean).map(Number))];
+const rnd=n=>{let x=Math.sin(PL.seed*9301+n*49297)*233280;return x-Math.floor(x)};
+function readEntries(aoa){aoa=aoa.filter(r=>r&&r.some(v=>String(v??'').trim()!==''));if(!aoa.length)return{err:'沒有資料'};
+ const H=aoa[0].map(v=>String(v??'').trim());const f=(...k)=>H.findIndex(h=>k.some(x=>h===x||h.includes(x)));
+ const I={on:f('啟用'),s:f('比賽時段','時段'),no:f('項次'),e:f('比賽項目','項目'),c:f('班級'),n:f('姓名','選手'),sd:f('報名成績','種子','成績')};
+ if(I.e<0||I.c<0)return{err:'第一列要有「項目」「班級」欄（另可加：時段、項次、姓名、報名成績）'};
+ const g=(r,i)=>i<0?'':String(r[i]??'').trim();const out=[];
+ aoa.slice(1).forEach((r,k)=>{if(/^否|^n/i.test(g(r,I.on)))return;const e=g(r,I.e).replace(/\s+/g,' ');if(!e)return;out.push({k,s:g(r,I.s),no:g(r,I.no),e,c:g(r,I.c).replace(/\.0$/,''),n:g(r,I.n).replace(/\s+/g,e.includes('接力')?' ':''),sd:g(r,I.sd)})});
+ return{rows:out}}
+function seedSec(v){v=String(v||'').trim();if(!v)return null;if(/^\d+(\.\d+)?$/.test(v)&&+v<1)return +v*86400;const m=v.match(/(?:(\d+)[:：分'])?\s*(\d+(?:\.\d+)?)\s*秒?"?$/);return m?(+(m[1]||0))*60+ +m[2]:null}
+function makePlan(rows){const LO=lanesOf(PL.lo),RO=lanesOf(PL.ro);const W=[];if(!LO.length)return{err:'水道順序不正確'};
+ const curSlot={};S.forEach(sl=>sl.e.forEach(e=>curSlot[e.n]=sl.s));
+ const ev=new Map();rows.forEach(r=>{if(!ev.has(r.e))ev.set(r.e,{e:r.e,s:r.s||curSlot[r.e]||'上午',no:r.no||NO[r.e]||'',first:r.k,L:[]});const o=ev.get(r.e);if(!o.no&&r.no)o.no=r.no;if(r.s&&!o.s)o.s=r.s;o.L.push(r)});
+ const E=[...ev.values()].sort((a,b)=>slotKey(a.s)-slotKey(b.s)||(parseFloat(a.no)||999)-(parseFloat(b.no)||999)||a.first-b.first);
+ const per={};
+ E.forEach(o=>{const rel=o.e.includes('接力');const seen=new Set();
+  o.L=o.L.filter(r=>{const key=r.c+'|'+(rel?'':r.n);if(seen.has(key)){W.push(['e',`${o.e}：${r.c} ${r.n} 重複報名，已只排一次`]);return false}seen.add(key);return true});
+  if(!rel){o.L.forEach(r=>{if(r.n)(per[r.c+'|'+r.n]??=[]).push(o.e)});if(o.L.length<4)W.push(['e',`${o.e}：只有 ${o.L.length} 人報名（未達 4 人，依規程應取消）`])}
+  const miss=o.L.filter(r=>seedSec(r.sd)==null).length;if(!rel&&miss&&miss<o.L.length)W.push(['',`${o.e}：${miss} 人沒有報名成績，排在較慢的組`])});
+ Object.entries(per).forEach(([k,l])=>{if(l.length>2)W.push(['e',`${k.replace('|',' ')} 報了 ${l.length} 個個人項目（規定最多 2 項）`])});
+ let M=0;const heats=[];
+ E.forEach(o=>{const rel=o.e.includes('接力');const ord=rel?RO:LO;const L=ord.length;
+  const list=o.L.map((r,i)=>({...r,v:rel?null:seedSec(r.sd),z:rnd(i+o.first*31)})).sort((a,b)=>(a.v??1e9)-(b.v??1e9)||a.z-b.z); // 快→慢；沒成績的抽籤排最後
+  const n=list.length,k=Math.max(1,Math.ceil(n/L)),base=Math.floor(n/k),ex=n%k;
+  const sizes=Array.from({length:k},(_,i)=>base+(i>=k-ex?1:0)); // 慢→快，人數多的組放後面
+  let p=0;const hs=[];for(let gi=k-1;gi>=0;gi--){const part=list.slice(p,p+sizes[gi]);p+=sizes[gi];hs[gi]=part.map((r,j)=>({...r,lane:ord[j]}))}
+  o.H=hs.map((h,gi)=>({g:gi+1,m:++M,l:h.sort((a,b)=>a.lane-b.lane)}));o.sizes=sizes;heats.push(o)});
+ return{E:heats,W,M}}
+function planAoa(P){const A=[['場次','時段','項次','項目','組別','水道','班級','選手','比賽成績','名次']];
+ P.E.forEach(o=>o.H.forEach(h=>h.l.forEach(r=>A.push([h.m,o.s,String(o.no||'').padStart(2,'0'),o.e,h.g,r.lane,r.c,r.n,'','']))));return A}
+function currentEntries(){const A=[['時段','項次','項目','班級','姓名','報名成績']];
+ S.forEach(sl=>sl.e.forEach(e=>{const no=String(NO[e.n]||'').padStart(2,'0');const n0=A.length;e.h.forEach(h=>h.l.forEach(x=>A.push([sl.s,no,e.n,x[1],x[2].join(' '),x[4]||''])));
+  if(A.length===n0&&e.n.includes('接力')){const gp=e.n.match(/^(.)年級/);const gg=gp?ZG.indexOf(gp[1]):0;CLS.filter(c=>grade(c)===gg).forEach(c=>A.push([sl.s,no,e.n,c,'','']))}}));return A}
+async function needX(){if(!window.XLSX)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+async function xlsxOut(aoa,name,cols){await needX();const wb=XLSX.utils.book_new();const ws=XLSX.utils.aoa_to_sheet(aoa);if(cols)ws['!cols']=cols.map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,'工作表1');XLSX.writeFile(wb,name)}
+function plan(){const zh=st.lang==='zh';
+ $('#view').innerHTML=`<section class="card"><div class="chd"><h2>${zh?'賽程編排':'Seeding'}</h2><span class="mute">${zh?'給承辦老師用：報名表 → 自動分組、排水道':'For organisers: entry list → heats and lanes'}</span></div>
+ <div class="plan-in">
+  <p class="note" style="margin:0">${zh?'規則同班際游泳賽：<b>組數依報名人數</b>（每組最多 '+lanesOf(PL.lo).length+' 人，人數平均分配，例如 9 人分 4、5）；依報名成績<b>慢的在前面的組、快的在最後一組</b>；每組最快的排 <b>'+lanesOf(PL.lo).join('、')+'</b> 水道。沒有報名成績的抽籤排在較慢的組。接力每班一隊，依抽籤排 '+lanesOf(PL.ro).join('、')+' 水道。':'Heats depend on entries (max one per lane, balanced). Slowest heats first, fastest last; fastest in each heat gets the first lane in the order.'}</p>
+  <div class="prow"><button class="pillb" id="pTpl" type="button">${zh?'① 下載報名表範本（含目前名單）':'① Template'}</button>
+   <label class="pillb" style="display:inline-flex;align-items:center">${zh?'② 上傳報名表 Excel／CSV':'② Upload'}<input type="file" id="pFile" accept=".xlsx,.xls,.csv" hidden></label>
+   <button class="pillb s" id="pCur" type="button">${zh?'用目前名單試排':'Use current list'}</button></div>
+  <label for="pTxt">${zh?'或從 Excel 複製整張報名表（含第一列標題）貼在這裡':'Or paste from Excel (with header row)'}</label>
+  <textarea id="pTxt" placeholder="時段	項次	項目	班級	姓名	報名成績&#10;上午	01	50公尺自由式（女）	305	張喬涵	52.31">${esc(PL.raw)}</textarea>
+  <div class="prow"><label>${zh?'個人賽水道順序（快→慢）':'Lane order'} <input type="text" id="pLo" value="${esc(PL.lo)}"></label>
+   <label>${zh?'接力水道':'Relay lanes'} <input type="text" id="pRo" value="${esc(PL.ro)}"></label>
+   <button class="pillb" id="pGo" type="button" aria-pressed="true">${zh?'③ 自動編排':'③ Build heats'}</button></div>
+ </div></section><div id="pOut"></div>`;
+ const run=()=>{PL.lo=$('#pLo').value;PL.ro=$('#pRo').value;let rows=PL.rows;
+  if(!rows){const t=$('#pTxt').value;PL.raw=t;if(!t.trim()){$('#pOut').innerHTML='';return}const sep=t.includes('\t')?'\t':',';const r=readEntries(sep==='\t'?t.split(/\r?\n/).map(l=>l.split('\t')):parseCSV(t));if(r.err){$('#pOut').innerHTML=`<section class="card"><p class="warn e">${esc(r.err)}</p></section>`;return}rows=r.rows}
+  const P=makePlan(rows);if(P.err){$('#pOut').innerHTML=`<section class="card"><p>${esc(P.err)}</p></section>`;return}PL.out=P;showPlan(P)};
+ $('#pGo').onclick=()=>{PL.rows=null;run()};
+ $('#pCur').onclick=()=>{const A=currentEntries();PL.raw=A.map(r=>r.join('\t')).join('\n');$('#pTxt').value=PL.raw;PL.rows=null;run()};
+ $('#pTpl').onclick=()=>xlsxOut(currentEntries(),'青山水上運動會_報名表範本.xlsx',[8,6,26,7,22,10]);
+ $('#pFile').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{await needX();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets[wb.SheetNames.find(n=>/報名/.test(n))||wb.SheetNames[0]];
+  const A=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''});const r=readEntries(A);if(r.err){$('#pOut').innerHTML=`<section class="card"><p>${esc(r.err)}</p></section>`;return}
+  PL.raw=A.map(x=>x.join('\t')).join('\n');$('#pTxt').value=PL.raw;PL.rows=r.rows;run();PL.rows=null}catch(e){$('#pOut').innerHTML='<section class="card"><p>讀不到這個檔案，請另存成 .xlsx 或 .csv 再試。</p></section>'}};
+ if(PL.out)showPlan(PL.out)}
+function showPlan(P){const zh=st.lang==='zh';const nE=P.E.length,nP=P.E.reduce((a,o)=>a+o.L.length,0);
+ $('#pOut').innerHTML=`<section class="card"><div class="chd"><h2>${zh?'編排結果':'Result'}</h2><span class="mute">${nE} ${zh?'項':'events'} · ${P.M} ${zh?'組':'heats'} · ${nP} ${zh?'人次／隊':'entries'}</span></div>
+ ${P.W.length?`<ul class="warn">${P.W.map(([c,m])=>`<li class="${c}">${esc(m)}</li>`).join('')}</ul>`:`<p class="note">${zh?'檢查完成，沒有發現問題。':'No problems found.'}</p>`}
+ <div class="prow" style="margin-top:12px"><button class="pillb" id="pX" type="button" aria-pressed="true">${zh?'④ 下載秩序冊（成績登錄格式）':'④ Download'}</button><button class="pillb" id="pCp" type="button">${zh?'複製，貼到 Google 試算表 A1':'Copy for Google Sheets'}</button><button class="pillb s" id="pRe" type="button">${zh?'重新抽籤（沒有成績的）':'Redraw'}</button></div>
+ <p class="note" style="margin:8px 0 0">${zh?'要讓網站改用新賽程：打開「青山校區水上運動會_成績登錄」，全選刪除舊資料，在 A1 貼上（或用 檔案→匯入→取代目前工作表）。約 1–5 分鐘後網站更新。':''}</p></section>
+ <section class="card">${P.E.map(o=>`<div class="pev"><h3><span class="num mute">${esc(String(o.no||'').padStart(2,'0'))}</span> ${esc(evName(o.e))} <small class="mute">${esc(slotName(o.s))} · ${o.L.length}${zh?(o.e.includes('接力')?'隊':'人'):''} · ${o.H.length}${zh?'組（慢→快 ':' heats ('}${o.sizes.join('、')}）</small></h3>
+  <div class="hs">${o.H.map(h=>`<div class="ph"><b class="t">${zh?'第'+h.g+'組':'Heat '+h.g} <span class="mute num">#${h.m}</span></b>${h.l.map(r=>`<div><span class="ln">${r.lane}</span><span>${esc(r.c)}</span><span>${esc(r.n||(zh?'（抽籤後填）':''))}</span><span class="sd num">${esc(r.sd)}</span></div>`).join('')}</div>`).join('')}</div></div>`).join('')}</section>`;
+ $('#pX').onclick=()=>xlsxOut(planAoa(P),'青山水上運動會_秩序冊_自動編排.xlsx',[6,6,6,26,6,6,7,22,10,8]);
+ $('#pCp').onclick=async()=>{const tx=planAoa(P).map(r=>r.join('\t')).join('\n');try{await navigator.clipboard.writeText(tx);$('#pCp').textContent=zh?'已複製 ✓':'Copied ✓'}catch(e){$('#pTxt').value=tx}};
+ $('#pRe').onclick=()=>{PL.seed++;$('#pGo').click()}}
 chrome();
 load(true).catch(()=>{$('#view').innerHTML='<section class="card empty2">資料讀取失敗，請稍後重新整理。</section>'});
 setInterval(()=>{if(!document.hidden)load(false)},Math.max(30,CFG.refreshSeconds)*1000);
